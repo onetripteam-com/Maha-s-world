@@ -15,7 +15,7 @@ async function init(){
  const visits=beginVisit();const previousVisit=store.get('lastVisit');
  const catalogue={hug,flowerList,todayLines};
  function transition(type,render){unmount();frame.dataset.scene=type;root.innerHTML='';render();}
- function sceneHug(revisit=false){transition('hug',()=>{unmount=mountHug(root,hug,revisit?()=>sceneRoom(store.get('flowers',[])):sceneFlowers);});}
+ function sceneHug(revisit=false){transition('hug',()=>{unmount=mountHug(root,hug,revisit?()=>sceneRoom(store.get('flowers',[])):sceneFlowers,{revisit});});}
  function sceneFlowers(){transition('flowers',()=>{unmount=mountFlowers(root,flowerList,chosen=>{
   store.set('flowers',chosen);store.set('completed',true);sceneRoom(chosen);
  },()=>{const previous=store.get('flowers',[]);if(Array.isArray(previous)&&previous.length===7)sceneRoom(previous)});});}
@@ -23,6 +23,21 @@ async function init(){
   transition('room',()=>{unmount=mountRoom(root,{flowers:{today:todayLines},chosen,lastVisit:previousVisit,visits,onReplay:()=>sceneHug(true),onNewBouquet:sceneFlowers});});
   store.set('lastVisit',Date.now());
  }
+ // The MAHA signature is a proper Home control, even while a portal is open.
+ // If the welcome flowers have not been picked, the room remains explorable
+ // with an empty vase; she can still build a bouquet whenever she likes.
+ document.querySelector('#brand-home')?.addEventListener('click',event=>{
+  event.preventDefault();
+  const inRoom=frame.dataset.scene==='room';
+  const portalOpen=Boolean(frame.querySelector('#portal-screen:not([hidden])'));
+  if(inRoom&&!portalOpen){
+   frame.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close());
+   root.querySelector('.room-heading')?.scrollIntoView({block:'start',behavior:'auto'});
+   return;
+  }
+  const saved=store.get('flowers',[]);
+  sceneRoom(Array.isArray(saved)?saved:[]);
+ });
  // Keep existing local bouquets intact after the removed mislabelled bloom.
  const storedFlowers=store.get('flowers',[]);
  const flowers=Array.isArray(storedFlowers)?storedFlowers.map(id=>id==='marigold'?'frangipani':id):storedFlowers;
