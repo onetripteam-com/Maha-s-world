@@ -409,20 +409,36 @@
       "title": "Do you miss me?",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "Or did you just come here to tease this boy? Both answers are allowed.",
+      "preview": "Only open if you miss this boy. Or if you came to laugh at him. I won't know. ♡",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Habibiii… do you miss me? Wait, wait. I can already hear your reply: 'In your dreams, boy.' Please give me three seconds to feel cool before you completely destroy my confidence. Too late? Fine. I tried.",
-        "Maybe you opened this because something reminded you of one of our stupid jokes. Maybe you just saw the title and thought, 'Look at the confidence on this boy!' Honestly, I would believe either one. You don't have to tell me which.",
-        "I like how a little 'Hi, boy' can turn into a whole conversation about absolutely nothing. One ridiculous joke becomes another, somebody pretends to be annoyed, and suddenly a normal day has a funny little story in it. Those are the kinds of moments I wanted to keep here.",
-        "If we were sitting somewhere with chai, I would probably ask whether you had eaten. Then I would act as if it was a casual question that just happened to come to mind. You'd say, 'Mister, behave.' I would say 'Okay, okay,' and five minutes later ask if the tea was good. Very smooth, Sanjay.",
-        "I won't pretend I know what's going on in your head. I also don't want to turn this little envelope into a question you have to answer. You can miss someone, not miss them, be busy, be happy, change your mind, or simply open a funny letter. All of that is okay with me.",
-        "But I can tell you one small thing. I like being the ridiculous boy who can make a terrible joke and still mean the quiet things he says. I hope you eat well, sleep peacefully, find new things to love, and have people around you who make the ordinary days feel easy. You deserve that kind of day, Habibiii.",
-        "So if you came here for a tiny bit of me, hello again, Habibiii. The imaginary chai is warm and I've saved you the comfortable seat. And if you came here only to laugh at this question, congratulations, madam. You caught me being dramatic. I even wrote seven pages for you to make fun of. ♡"
+        "Habibiii… DO YOU MISS ME? Wait. You actually opened this? I need a second. No, no, I know what happened. You just wanted to see what nonsense this boy has written. I can already hear you saying, 'In your dreams, boy.' Fair enough. My confidence has left the room.",
+        "I can imagine your face right now: one eyebrow up, a tiny smile, and that look that says, 'Sanjay, what is wrong with you?' The answer is: many things, apparently. I wrote seven pages for a three-word question. This is not normal behaviour, mister.",
+        "You know what I like remembering? Those ridiculous little 'Hi, boy' conversations. One minute we're talking about nothing. The next, we're laughing at something that would make absolutely no sense to anybody else. And somehow those silly minutes become the good part of an ordinary day.",
+        "I would probably still ask if you've eaten, then pretend it was a casual question. 'Had food?' Very smooth. Very mysterious. You'd say, 'Boy, behave.' And I would behave for approximately four minutes before asking whether the chai was good. Some habits are impossible to retire.",
+        "Maybe you don't miss me at all. Maybe you're busy being wonderfully you. Maybe this is simply an inspection to see how embarrassing I've become. That's okay, Habibiii. This is a letter, not a test. I don't need an answer, and you don't have to feel anything just because I wrote something.",
+        "But IF a random little moment ever makes you think of this silly boy, I hope it brings a smile before anything else. No big speech. Just a familiar joke, a stupid grin, and a quiet wish that your days are treating you kindly. That part, at least, I mean with my whole heart.",
+        "Okay, last page. There is a dangerously cheesy pickup line folded under this letter. I'm not showing it unless you choose to look. If you only came to check my nonsense, I have an ending for that too. Either way, Habibiii, eat something nice and keep that beautiful laugh safe. Bye-bye, take care. ♡"
       ],
-      "ps": "P.S. No answer needed. I can already imagine 'I don't miss you, boy.' I'll nod very seriously while the whale laughs behind the door. Traitor."
+      "ps": "P.S. I still think you clicked this just to roast me. Just kidding. The whale has heard all seven pages and is asking for overtime pay. Bye-bye, Habibiii.",
+      "secret": {
+        "prompt": "A tiny secret, folded just for you. Pick your ending, madam. No answers leave this page.",
+        "yesLabel": "Okay... I missed you a little ♡",
+        "curiousLabel": "I came to roast you, boy 🙄",
+        "yesLines": [
+          "WAIT. You missed me? Habibiii, give me one second to act normal. ...Nope. Impossible. This boy is smiling at the wall.",
+          "Are you my favourite bookmark? Because out of all the pages in a long day, a little 'Hi, boy' from you is the one I want to read twice. There. I said it. The cheese level is criminal.",
+          "Now close your eyes for one second, only if you feel like it. Imagine a familiar 'Hey, Habibiii', a warm cup of chai, and me making a ridiculous face just to see you laugh. A tiny hello from me, right there in the middle of your day.",
+          "Okay, that's enough of my nonsense. No need to say a word. Bye-bye, take care, Habibiii. See you whenever you feel like teasing this boy again. ♡"
+        ],
+        "curiousLines": [
+          "Aha! I KNEW it. You didn't come here because you missed me. You came to see how badly I could embarrass myself. Excellent detective work, madam.",
+          "Well, congratulations. Seven whole pages of nonsense, one extremely nervous boy, and a whale who refuses to defend me. Five-star entertainment, apparently.",
+          "Just kidding, Habibiii. I'm glad you found something to laugh at. Go have a lovely day, eat something nice, and take care. Bye-bye! ♡"
+        ]
+      }
     },
     {
       "id": "for-a-big-day",

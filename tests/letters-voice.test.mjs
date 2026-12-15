@@ -31,6 +31,8 @@ test('existing letter shelves, milestones and occasions remain in the same order
  assert.deepEqual(byId('when-birthday').unlock,{type:'annual',month:7,day:7});
  for(const id of ['when-tired','when-missing-me','when-laugh','christmas-for-maha','easter-for-maha','onam-for-maha'])
   assert.ok(byId(id).pages.length===7,id);
+ assert.equal(letters.filter(l=>l.secret).length,1,'Only this explicitly chosen letter has a secret ending');
+ assert.equal(byId('when-missing-me').secret.yesLines.length,4);
 });
 test('letter reading surface has personal previews, accessible page turning and individual P.S.',()=>{
  const js=read('js/letters.js'),css=read('css/letterbox-handwritten.css'),index=read('index.html'),sw=read('sw.js');

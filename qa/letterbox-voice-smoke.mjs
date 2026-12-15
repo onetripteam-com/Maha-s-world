@@ -86,6 +86,29 @@ async function check(name,engine,viewport){
   await page.locator('.postroom-reader').waitFor();
   assert.equal(await page.locator('.postroom-reader h1').innerText(),'Do you miss me?');
   assert.match(await page.locator('.reader-page').innerText(),/In your dreams, boy/i);
+  assert.equal(await page.locator('[data-miss-choice]').count(),0,'Cheesy lines must be opt-in on page seven');
+  for(let n=2;n<=7;n++){
+   await page.locator('.reader-paper').focus();
+   await page.keyboard.press('ArrowRight');
+   await page.waitForFunction(target=>document.querySelector('.reader-progress')?.getAttribute('aria-valuenow')===String(target),n);
+  }
+  assert.equal(await page.locator('[data-miss-choice]').count(),2);
+  assert.equal(await page.locator('.reader-miss-reveal').isHidden(),true);
+  const secretBounds=await page.locator('.reader-miss-secret').boundingBox();
+  assert.ok(secretBounds&&secretBounds.x>=0&&secretBounds.x+secretBounds.width<=viewport.width+3,name+' secret fits phone');
+  await page.locator('[data-miss-choice="curious"]').click();
+  assert.match(await page.locator('.reader-miss-reveal').innerText(),/You came to see how badly/i);
+  assert.doesNotMatch(await page.locator('.reader-miss-reveal').innerText(),/favourite bookmark/i);
+  assert.equal(await page.locator('[data-miss-choice="curious"]').getAttribute('aria-pressed'),'true');
+  await page.locator('[data-miss-choice="yes"]').click();
+  const reveal=await page.locator('.reader-miss-reveal').innerText();
+  assert.match(reveal,/favourite bookmark/i);
+  assert.match(reveal,/close your eyes/i);
+  assert.match(reveal,/Bye-bye, take care/i);
+  assert.equal(await page.locator('[data-miss-choice="yes"]').getAttribute('aria-pressed'),'true');
+  assert.equal(await page.locator('[data-miss-choice="curious"]').getAttribute('aria-pressed'),'false');
+  assert.deepEqual(await page.evaluate(()=>Object.keys(localStorage).filter(k=>/missChoice|missAnswer|missingReply/i.test(k))),[],
+   'No private answer should be saved');
   await page.locator('[data-back-letters]').click();
   await page.locator('[data-tab="specialDays"]').click();
   assert.equal(await page.locator('.postroom-special-wrap').count(),5);

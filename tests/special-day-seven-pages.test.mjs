@@ -43,7 +43,9 @@ test('Christmas remains unlocked across New Year until ten days after',()=>{
 test('Do you miss me remains a deliberate seven-page note with working reader progress',()=>{
  const l=notes.find(l=>l.id==='when-missing-me');
  assert.equal(l.title,'Do you miss me?');
- assert.match(l.pages.join(' '),/don't want to turn this little envelope into a question you have to answer/);
+ assert.match(l.pages.join(' '),/This is a letter, not a test/);
+ assert.match(l.secret.yesLines.join(' '),/Bye-bye, take care/);
+ assert.match(l.secret.curiousLines.join(' '),/Just kidding, Habibiii/);
  const ui=read('js/letters.js');
  assert.match(ui,/readerProgress/);
  assert.match(ui,/specialDays\(\)/);

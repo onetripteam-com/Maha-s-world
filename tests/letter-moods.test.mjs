@@ -29,8 +29,16 @@ test('the Do you miss me letter is a warm seven-page choice, never a mood predic
  assert.equal(letter.pages.length,7);
  assert.ok(letter.pages.every(p=>p.length>125));
  assert.match(letter.pages[0],/In your dreams, boy/);
- assert.match(letter.pages[6],/hello again, Habibiii/);
- assert.match(letter.pages.join(' '),/don't want to turn this little envelope into a question you have to answer/);
+ assert.match(letter.pages[6],/Bye-bye, take care/);
+ assert.match(letter.pages.join(' '),/This is a letter, not a test/);
  assert.doesNotMatch(letter.pages.join(' '),/you must|you have to miss|you owe me|come back to me/i);
  assert.match(letter.ps,/whale/i);
+ assert.match(letter.preview,/Only open if you miss this boy/i);
+ assert.equal(letter.secret.yesLines.length,4);
+ assert.equal(letter.secret.curiousLines.length,3);
+ assert.match(letter.secret.yesLines.join(' '),/Are you my favourite bookmark/);
+ assert.match(letter.secret.yesLines.join(' '),/close your eyes/i);
+ assert.match(letter.secret.curiousLines.join(' '),/You came to see how badly/i);
+ assert.match(letter.secret.prompt,/No answers leave this page/);
+ assert.doesNotMatch(letter.secret.yesLines.join(' '),/you must|prove it|promise me|reply to me/i);
 });

@@ -223,6 +223,16 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
    <div class="reader-paper" tabindex="0" aria-label="Letter paper. Use the left and right arrow keys to turn pages."><span class="reader-tape" aria-hidden="true"></span><span class="reader-wax-stamp" aria-hidden="true">M</span>
     <div class="reader-intro"><span class="reader-dateline">${current.date?esc(niceDate(current.date))+' · ':''}A LITTLE NOTE FOR MAHA</span><h1>${esc(current.title)}</h1><p class="reader-deck">${esc(current.preview||'A little note from me to you.')}</p>${current.draft?'<span class="reader-draft">A LETTER STILL BEING WRITTEN</span>':''}</div>
     ${readerProgress()}<div class="reader-page" id="reader-page" aria-live="polite" aria-label="Letter page ${page+1} of ${totalPages()}">${readerPage()}</div>
+    ${last&&current.id==='when-missing-me'&&current.secret?`<section class="reader-miss-secret" aria-label="A playful extra note, only if you want one">
+      <span class="reader-miss-seal" aria-hidden="true">♡</span>
+      <span class="reader-miss-kicker">ONE TINY SEALED SECRET</span>
+      <p class="reader-miss-prompt">${esc(current.secret.prompt)}</p>
+      <div class="reader-miss-actions">
+       <button type="button" data-miss-choice="yes" aria-pressed="false">${esc(current.secret.yesLabel)}</button>
+       <button type="button" data-miss-choice="curious" aria-pressed="false">${esc(current.secret.curiousLabel)}</button>
+      </div>
+      <div class="reader-miss-reveal" role="status" aria-live="polite" hidden></div>
+     </section>`:''}
     ${last&&current.kind!=='handwritten'?(current.malayalam?`<p class="reader-malayalam">${esc(current.malayalam)}</p>`:'')+(current.ps?`<p class="reader-postscript"><strong>P.S.</strong> ${esc(current.ps)}</p>`:''):''}
     ${current.kind==='handwritten'?'':`<div class="reader-little-line"><span>A little bit of this page, for another day.</span><button type="button" data-keep-line aria-pressed="${keptLines()[current.id]===page}">${keptLines()[current.id]===page?'✳ Pinned to your shelf':'♡ Keep this passage'}</button></div>`}
     <div class="postroom-reader-signoff" aria-hidden="true"><span>✳</span> ${last?'WITH A LITTLE SMILE, FOR MAHA':'THERE IS A LITTLE MORE ON THE NEXT PAGE'}</div>
@@ -232,6 +242,19 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
   bindReader();
  }
  function bindReader(){
+  // This answer stays entirely on the page; it is never inferred, tracked or saved.
+  host.querySelectorAll('[data-miss-choice]').forEach(button=>button.addEventListener('click',()=>{
+   const selected=button.dataset.missChoice;
+   const words=selected==='yes'?current?.secret?.yesLines:current?.secret?.curiousLines;
+   const area=host.querySelector('.reader-miss-reveal');
+   if(!area||!Array.isArray(words))return;
+   area.replaceChildren(...words.map(line=>{
+    const p=document.createElement('p');p.textContent=line;return p;
+   }));
+   area.hidden=false;
+   host.querySelectorAll('[data-miss-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+   soundEffect('paper');
+  }));
   host.querySelector('[data-back-letters]')?.addEventListener('click',()=>{if(current)store.set('letterPage:'+current.id,page);soundEffect('paper');renderList();});
   host.querySelector('[data-keep-letter]')?.addEventListener('click',()=>{
    const kept=allKept();const next=kept.includes(current.id)?kept.filter(x=>x!==current.id):[...kept,current.id];store.set('keptLetters',next);store.set('keptLetter',next.length>0);onKeep();soundEffect('pick');
