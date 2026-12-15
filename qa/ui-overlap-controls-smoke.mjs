@@ -52,8 +52,11 @@ async function check(name,type,width,height){
    assert.equal(geometry.subtitleHit.ok,true,'Subtitle button must be tappable: '+JSON.stringify(geometry));
    assert.equal(geometry.fullscreenHit.ok,true,'Fullscreen button must be tappable: '+JSON.stringify(geometry));
    assert.equal(geometry.ticketPosition,'relative');
+   const beforeCaptions=await page.locator('[data-subtitles]').innerText();
    await page.locator('[data-subtitles]').click();
-   assert.match(await page.locator('[data-subtitles]').innerText(),/ML/);
+   const afterCaptions=await page.locator('[data-subtitles]').innerText();
+   assert.notEqual(afterCaptions,beforeCaptions,'Captions must change when tapped');
+   assert.match(afterCaptions,/^CC/);
    await page.locator('.portal-back').click();
    await page.locator('#portal-screen').waitFor({state:'hidden'});
    if(height<=760){
