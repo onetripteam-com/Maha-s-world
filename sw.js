@@ -1,5 +1,5 @@
 /* MAHA offline shell. Network-first for code/content prevents stale design after a deploy; local cache remains available offline. */
-const VERSION='maha-worlds-v22.2.0';
+const VERSION='maha-worlds-v22.3.0';
 const BASE=new URL('./',self.location.href).href;
 const FILES=[
  './css/little-joys.css','./js/games/flowershop.js','./js/games/hiddenroom.js','./studio.html','./js/content-studio.js','./js/studio-fields.js','./css/content-studio.css','./js/keepsake-collection.js','./css/keepsake-collection.css','./js/memory.js','./css/remembering-home.css','./css/atelier.css','./js/atelier-art.js','./js/atelier-life.js','./js/cinematic-home.js','./css/cinematic-room.css','./css/physical-room.css','./css/worlds-director.css','./css/directors-rebuild.css','./css/wide-worlds.css','./css/bouquet-grounding.css','./css/maha-world-2026.css','./css/room-touch-and-rest.css','./css/living-room-photo.css','./css/room-finishing.css','./css/three-rooms-and-hug.css','./css/scene-polish.css','./css/experience-polish.css','./css/arrival-and-kuwait.css','./css/flora-rebuild.css','./css/postroom-redesign.css','./css/letters-responsive-v2.css','./css/travel-desk-v3.css','./css/travel-desk-v4.css','./assets/travel/desk-walnut.svg','./assets/travel/compass-seal.svg','./assets/travel/passport-cover.svg','./assets/travel/world-atlas.svg','./assets/travel/landmark-kerala.svg','./assets/travel/landmark-bangalore.svg','./assets/travel/landmark-kuwait.svg','./assets/travel/landmark-alleppey.svg','./assets/travel/landmark-mysore.svg','./assets/travel/landmark-manali.svg','./assets/travel/landmark-munnar.svg','./assets/travel/landmark-ladakh.svg','./assets/travel/landmark-nepal.svg','./assets/travel/landmark-jaipur.svg','./assets/travel/postcard-kerala.svg','./assets/travel/postcard-bangalore.svg','./assets/travel/postcard-kuwait.svg','./assets/letters/ink-sprig.svg','./assets/rooms/maha-kuwait.webp','./assets/whale-courier.svg','./assets/butterfly-courier.svg','./assets/rooms/maha-kerala.webp','./assets/rooms/maha-bengaluru.webp','./assets/rooms/maha-welcome.webp','./js/photo-bouquet.js','./js/room-photo-stage.js','./assets/rooms/maha-living-room.webp','./js/room-moments.js','./assets/atlas-region.svg','./js/physical-room-objects.js','./js/botanical-miniatures.js','./js/pocket-peek.js','./js/original-room-art.js',
@@ -24,7 +24,18 @@ const FILES=[
  './manifest.json'
 ];
 self.addEventListener('install',event=>{
-  event.waitUntil((async()=>{const c=await caches.open(VERSION);await c.addAll(FILES.map(path=>new URL(path,BASE)));await self.skipWaiting();})());
+  event.waitUntil((async()=>{const c=await caches.open(VERSION);// The essential shell must not be held hostage by one optional poster or sound.
+ const core=['./','./index.html','./js/main.js','./css/style.css','./manifest.json'];
+ await c.addAll(core.map(path=>new URL(path,BASE)));
+ const optional=[...new Set(FILES.filter(path=>!core.includes(path)))];
+ for(let i=0;i<optional.length;i+=16){
+   const batch=optional.slice(i,i+16);
+   await Promise.allSettled(batch.map(async path=>{
+     const url=new URL(path,BASE),response=await fetch(url);
+     if(response.ok)await c.put(url,response);
+   }));
+ }
+ await self.skipWaiting();})());
 });
 self.addEventListener('activate',event=>{event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>(k.startsWith('maha-opening-')||k.startsWith('maha-studio-')||k.startsWith('maha-worlds-'))&&k!==VERSION).map(k=>caches.delete(k)));await self.clients.claim();})());});
 self.addEventListener('fetch',event=>{
