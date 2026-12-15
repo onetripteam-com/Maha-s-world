@@ -74,10 +74,14 @@ async function capture(page,engine,w,h,screen){
       clipped.push({text:e.textContent.trim().slice(0,55),overflow:e.scrollWidth-e.clientWidth,box:rect(e)});
    }
    const blocker=[];
+   const modal=document.querySelector('#portal-screen dialog[open]');
    const controls=active?[...document.querySelectorAll('#portal-screen button,#portal-screen a,#portal-screen input,#portal-screen textarea')]:
     [...document.querySelectorAll('.app-header button, .room-heading button, .f2-final-actions button, .new-hug button')];
    for(const e of controls){
     if(!visible(e)||e.disabled||e.getAttribute('aria-hidden')==='true')continue;
+    // Native dialogs correctly block *all* background controls. Test only
+    // controls inside the top-layer dialog while it is open.
+    if(modal&&!modal.contains(e))continue;
     const r=rect(e);
     if(r.x>=0&&r.right<=viewW&&r.y>=0&&r.bottom<=viewH){
      const px=(r.x+r.right)/2,py=(r.y+r.bottom)/2;
@@ -86,7 +90,7 @@ async function capture(page,engine,w,h,screen){
       const parent=e.closest('dialog');
       // A closed dialog is not a potential blocker.
       if(parent&&!parent.open)continue;
-      blocker.push({label:e.getAttribute('aria-label')||e.textContent.trim().slice(0,44),top:atop.tagName+'.'+String(atop.className).slice(0,70),box:r});
+      blocker.push({label:e.getAttribute('aria-label')||e.textContent.trim().slice(0,44),controlId:e.id,controlClass:String(e.className).slice(0,75),top:atop.tagName+'.'+String(atop.className).slice(0,70),topId:atop.id,topLabel:atop.getAttribute('aria-label')||atop.textContent?.trim().slice(0,55),topMarkup:atop.outerHTML.slice(0,180),box:r});
      }
     }
    }
@@ -113,7 +117,7 @@ async function capture(page,engine,w,h,screen){
   for(const x of report.blocker.filter(x=>/^(BUTTON|A|INPUT|TEXTAREA|DIALOG)\./.test(x.top)))
    push(engine,view,screen,'blocked-control',x);
   // Capture a representative image for review, without shipping raw photos in logs.
-  if((w===360||w===393||w===1440)&&['home','letters','letter','open-when','special-days','radio','movies','travel','arcade','garden','rest','flowers','hug'].includes(screen))
+  if((w===360||w===393||w===1440)&&['home','letters','letter','open-when','special-days','radio','movies','cinema-player','travel','travel-map','arcade','garden','rest','flowers','hug','hug-letter'].includes(screen))
    await page.screenshot({path:join(OUT,key(engine,w,h)+'-'+screen+'.png'),animations:'disabled'});
  }catch(e){push(engine,view,screen,'audit-script-error',String(e).slice(0,400));}
 }
@@ -197,7 +201,8 @@ async function audit(engine,launcher,w,h){
     await page.locator('#revisit-hug').click({timeout:9000});
     await page.locator('.new-hug').waitFor();
     await capture(page,engine,w,h,'hug');
-    await page.locator('#hug-open').click();
+    if(await page.locator('#hug-open').isVisible())await page.locator('#hug-open').click();
+    else await page.locator('#hug-letter').waitFor({state:'visible'});
     await capture(page,engine,w,h,'hug-letter');
     await page.locator('[data-hug-no]').first().click();
     await capture(page,engine,w,h,'hug-result');

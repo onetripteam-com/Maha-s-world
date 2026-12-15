@@ -55,6 +55,8 @@ jobs:
         run: node qa/flowers-and-hug-guides-smoke.mjs
       - name: Check the handwritten-style letterbox in Chromium and WebKit
         run: node qa/letterbox-voice-smoke.mjs
+      - name: Test real Back-to-Room hit targets across desktop and mobile engines
+        run: node qa/portal-header-smoke.mjs
       - name: Audit every scene at mobile, tablet and laptop sizes (report-only)
         run: node qa/ui-overlap-audit.mjs
       - name: Keep responsive screenshots for review

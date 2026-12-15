@@ -1,0 +1,97 @@
+/*
+ MAHA — responsive UI integrity, December 2026
+ Fixes measured from real Chrome/WebKit desktop, tablet and phone screenshots.
+ Purposefully scoped: no generic overflow:hidden band-aids on the document.
+*/
+/* The room's atmosphere controls sat ABOVE the portal's Back-to-Room button.
+   When a portal is open, that button is the navigation control. Keep MAHA's
+   signature logo visible, but remove duplicate header buttons and blur. */
+.app-frame[data-scene="room"][data-portal-open="true"] .app-header{
+ background:transparent!important;
+ background-image:none!important;
+ -webkit-backdrop-filter:none!important;
+ backdrop-filter:none!important;
+ border-color:transparent!important;
+ box-shadow:none!important;
+ pointer-events:none!important;
+}
+.app-frame[data-scene="room"][data-portal-open="true"] .app-header :is(
+ .room-top-controls,#sound-toggle,.sound-toggle
+){
+ visibility:hidden!important;
+ opacity:0!important;
+ pointer-events:none!important;
+}
+.app-frame[data-scene="room"][data-portal-open="true"] .app-header .identity{
+ pointer-events:none!important;
+}
+/* Keep the portal's single Back button visibly legible and easy to tap,
+   including 360px phones, instead of showing a ghost under the dark header. */
+.app-frame[data-scene="room"][data-portal-open="true"] #portal-screen .portal-back{
+ opacity:1!important;
+ visibility:visible!important;
+ pointer-events:auto!important;
+ -webkit-backdrop-filter:none!important;
+ backdrop-filter:none!important;
+ box-shadow:0 3px 12px #14241c29!important;
+}
+/* Eight India stops are represented by the same regional control. At the
+   old 62px size it physically covered Nepal (and at small widths Kuwait).
+   A smaller 46px, south-anchored marker gives independent nearby pins space. */
+#portal-screen[data-place="travel"] .travel-desk-v4 .atlas-region-cluster{
+ top:57.5%!important;left:71.2%!important;
+ width:46px!important;height:46px!important;
+ min-width:46px!important;min-height:46px!important;
+ padding:3px!important;
+ box-sizing:border-box!important;
+}
+#portal-screen[data-place="travel"] .travel-desk-v4 .atlas-region-cluster strong{
+ font-size:18px!important;line-height:1!important;
+}
+#portal-screen[data-place="travel"] .travel-desk-v4 .atlas-region-cluster span{
+ font-size:7px!important;line-height:1!important;
+}
+@media(max-width:759px){
+ #portal-screen[data-place="travel"] .travel-desk-v4 .atlas-region-cluster{
+  width:44px!important;height:44px!important;
+  min-width:44px!important;min-height:44px!important;
+ }
+}
+/* Keep cinema controls as separate hit targets, instead of letting the two
+   rightmost controls borrow space from adjacent grid cells. */
+#portal-screen[data-place="movies"] .cinema-player-controls{
+ min-width:0;
+}
+#portal-screen[data-place="movies"] .cinema-player-controls .cinema-button-row{
+ display:flex!important;align-items:center!important;
+ justify-content:flex-end!important;
+ flex-wrap:nowrap!important;
+ gap:8px!important;
+ min-width:112px!important;
+ width:max-content!important;
+ max-width:100%!important;
+ justify-self:end!important;
+}
+#portal-screen[data-place="movies"] .cinema-player-controls .cinema-button-row button{
+ display:inline-flex!important;align-items:center;justify-content:center;
+ box-sizing:border-box!important;
+ position:relative!important;
+ flex:0 0 50px!important;
+ min-width:50px!important;width:50px!important;
+ min-height:44px!important;height:44px!important;
+ margin:0!important;
+ transform:none!important;
+}
+@media(max-width:759px){
+ #portal-screen[data-place="movies"] .cinema-player-controls .cinema-button-row{
+  gap:7px!important;min-width:102px!important;
+ }
+ #portal-screen[data-place="movies"] .cinema-player-controls .cinema-button-row button{
+  width:47px!important;min-width:47px!important;flex-basis:47px!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .app-frame[data-scene="room"][data-portal-open="true"] #portal-screen .portal-back{
+  transition:none!important;
+ }
+}
