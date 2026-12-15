@@ -11,7 +11,7 @@ async function init(){
  initAudioUI();
  // GSAP is optional progressive enhancement. CSS/Web Animations stay functional offline.
  const [hug,flowerList,todayLines]=await Promise.all([
-  getJSON('../content/hug.json'),getJSON('../content/flowers.json'),getJSON('../content/today.json')]);
+  getJSON('../content/hug.json'),getJSON('../content/flowers.json'),getJSON('../content/today.json').catch(error=>{console.warn('Optional daily notes are unavailable:',error.message);return [];})]);
  const visits=beginVisit();const previousVisit=store.get('lastVisit');
  const catalogue={hug,flowerList,todayLines};
  function transition(type,render){unmount();frame.dataset.scene=type;root.innerHTML='';render();}
