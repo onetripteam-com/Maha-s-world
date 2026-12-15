@@ -34,7 +34,8 @@ test('letters and radio have no draft brackets and names are honest',()=>{
  assert.doesNotMatch(JSON.stringify(radio),/\[YOUR VOICE NOTE/i);
 });
 test('opening provides a genuine decline, keeps hug optional',()=>{
- const data=obj('content/hug.json');assert.ok(data.closing.includes('No hug. Entirely respected'));assert.ok(data.footnote);
+ const data=obj('content/hug.json');assert.match(data.closing,/No hug this time/);
+ assert.match(data.closing,/room and the flowers.*regardless/);assert.ok(data.footnote);
 });
 test('work with reduced motion and descriptive style layers',()=>{
  const css=read('css/directors-cut.css');assert.match(css,/prefers-reduced-motion:reduce/);assert.match(css,/\.director-illustration/);
