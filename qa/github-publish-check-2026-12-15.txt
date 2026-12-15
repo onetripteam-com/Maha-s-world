@@ -1,0 +1,3 @@
+Temporary, harmless GitHub publishing connectivity check on 2026-12-15.
+No website functionality or visual assets were modified.
+This file will be removed after the write is verified.
