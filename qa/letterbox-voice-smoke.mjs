@@ -61,6 +61,7 @@ async function check(name,engine,viewport){
   assert.equal(await page.locator('[data-choose-mood="missing-me"]').count(),0);
   assert.match(await page.locator('#postroom-mood-description').innerText(),/don't have to explain/i);
   await page.locator('[data-close-moods]').click();
+  await page.locator('dialog.postroom-mood-dialog').waitFor({state:'detached'});
   assert.equal(await page.locator('dialog.postroom-mood-dialog').count(),0);
   await page.locator('[data-pick-letter]').click();
   await page.locator('[data-choose-mood="rough"]').click();
