@@ -6,7 +6,7 @@ const moments = [
   {
     title:'The whale has questions.',
     note:'He has flown all this way to ask a one-sentence question. His sense of direction is still a mystery.',
-    question:'Baby, may a very tiny hug land here, or should he take the scenic route back?',
+    question:'Habibiii, may a very tiny hug land here, or should he take the scenic route back?',
     yes:'Fine. One little hug ♡',
     refusals:['Nope. Off you swim.','Dream on, sea boy 😂','Not even a splash.'],
     accepted:'Delivered! The whale tried to high-five a cloud and missed. Spectacularly.',
@@ -42,7 +42,7 @@ const moments = [
   {
     title:'The tiniest weather report.',
     note:'The forecast says: occasional stars, a 40% chance of giggles and one very stubborn whale-shaped cloud.',
-    question:'Can the cloud deliver a pocket-sized hug, baby?',
+    question:'Can the cloud deliver a pocket-sized hug, Habibiii?',
     yes:'One cloud-sized hug ♡',
     refusals:['Clouds are cancelled.','Nice forecast, nope.','Zero percent chance.'],
     accepted:'Forecast updated: 100% successful delivery, with scattered smiles.',
@@ -186,7 +186,7 @@ const moments = [
 ];
 export const firstDelivery={
  title:'A little something found its way to you.',
- opening:'Hey, baby. Before you accuse this of being dramatic, hear me out.',
+ opening:'Hey, Habibiii. Before you accuse this of being dramatic, hear me out.',
  second:'A tiny whale crossed a ridiculously big distance with a little envelope. He was told to deliver it gently, and not to make a fuss. So naturally, he brought butterflies.',
  question:'Inside is one pocket-sized virtual hug. No big speech, no catch, and no need to say yes. Should I let him deliver it?',
  yes:'Hmm… okay, just one ♡',
