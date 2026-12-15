@@ -86,3 +86,37 @@
  #app .new-hug .hug-letter.is-revealed,
  #app .new-hug .hug-heart-burst{animation:none!important}
 }
+
+
+/* Destinations cover the full frame. Keep the MAHA signature above them,
+   but let the original back button remain tappable just beside it. */
+#app[data-portal-open="true"] .app-header{
+ z-index:145!important;background:transparent!important;
+ pointer-events:none!important;
+}
+#app[data-portal-open="true"] .app-header #brand-home{
+ pointer-events:auto!important;
+ background:#f7eddfeb!important;color:#374d41!important;
+ border:1px solid #b7a383b9;box-shadow:0 3px 12px #181e1628;
+ backdrop-filter:blur(9px);
+}
+#app[data-portal-open="true"] .app-header .identity-type,
+#app[data-portal-open="true"] .app-header .identity-type small{
+ color:#374d41!important;
+}
+#app[data-portal-open="true"] .app-header #sound-toggle{
+ pointer-events:auto!important;
+}
+#app[data-portal-open="true"] .portal-screen .portal-back{
+ left:clamp(154px,16vw,215px)!important;
+ top:calc(6px + env(safe-area-inset-top,0px))!important;
+ min-width:100px;
+}
+@media(max-width:400px){
+ #app[data-portal-open="true"] .portal-screen .portal-back{
+  left:145px!important;min-width:92px;padding-inline:9px;
+ }
+ #app[data-portal-open="true"] .app-header #brand-home{
+  padding-inline:4px;margin-left:-5px;
+ }
+}
