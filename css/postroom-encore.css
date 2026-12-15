@@ -1,0 +1,209 @@
+/*
+ MAHA · LITTLE THINGS WORTH KEEPING
+ Calendar stationery, the note picker and locally pinned passages.
+ Intentionally scoped to the Letters portal. No tracking or external fonts.
+*/
+#portal-screen[data-place="letters"] .postroom-date-spotlight{
+ display:grid;grid-template-columns:92px minmax(0,1fr) auto;
+ align-items:center;gap:16px;position:relative;isolation:isolate;
+ margin:7px 0 23px;padding:18px clamp(15px,2.5vw,26px);
+ border:1px solid #ba9d7a;border-radius:13px;
+ background:
+  radial-gradient(circle at 12% 10%,#fff9e9 0%,transparent 42%),
+  linear-gradient(125deg,#f9edd7,#e5dac8 96%);
+ box-shadow:0 5px 0 #8f674b13,0 13px 27px #4c3c271e;
+}
+#portal-screen[data-place="letters"] .postroom-date-spotlight.is-ready{
+ border-color:#b87969;
+ background:linear-gradient(124deg,#fff4e2,#f2ddd1 69%,#eee3d5);
+}
+#portal-screen[data-place="letters"] .postroom-spotlight-seal{
+ display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1px;
+ width:82px;height:82px;border-radius:50%;transform:rotate(-7deg);
+ background:radial-gradient(circle at 27% 22%,#e9b8a28f,transparent 45%),#9e6059;
+ border:4px double #f1d9b9;outline:2px solid #9c625b;outline-offset:2px;
+ box-shadow:0 4px 11px #5d3c2b36,inset 0 0 0 3px #cda49559;
+ color:#fff6e8;flex:none;
+}
+#portal-screen[data-place="letters"] .postroom-spotlight-seal i{font:30px/1 Georgia,serif}
+#portal-screen[data-place="letters"] .postroom-spotlight-seal small{
+ color:#fff8ef;font:700 10px/1.3 system-ui,sans-serif;
+ letter-spacing:.07em;text-transform:uppercase;
+}
+#portal-screen[data-place="letters"] .postroom-date-spotlight.is-ready .postroom-spotlight-seal{
+ animation:maha-postbox-seal-pulse 4.8s ease-in-out infinite;
+}
+@keyframes maha-postbox-seal-pulse{
+ 0%,100%{box-shadow:0 4px 11px #5d3c2b36,inset 0 0 0 3px #cda49559}
+ 50%{box-shadow:0 5px 15px #5d3c2b56,0 0 0 9px #c58b7630,inset 0 0 0 3px #cda49559}
+}
+#portal-screen[data-place="letters"] .postroom-spotlight-words{min-width:0}
+#portal-screen[data-place="letters"] .postroom-spotlight-words h3{
+ margin:5px 0 4px!important;color:#3b5948;
+ font:400 clamp(20px,2.3vw,27px)/1.15 Georgia,serif;
+ letter-spacing:-.032em;text-wrap:balance;
+}
+#portal-screen[data-place="letters"] .postroom-spotlight-words p{
+ margin:0;max-width:58ch;
+ color:#675e50;font:13px/1.55 system-ui,sans-serif;
+}
+#portal-screen[data-place="letters"] .postroom-spotlight-wait{
+ padding:9px 12px;border:1px solid #c9b49b;border-radius:8px;
+ color:#85644f;font:700 11px/1.3 system-ui,sans-serif;
+ white-space:nowrap;transform:rotate(-2deg);
+}
+#portal-screen[data-place="letters"] .postroom-date-spotlight button,
+#portal-screen[data-place="letters"] .postroom-surprise button{
+ border:1px solid #8a6248;border-radius:999px;
+ min-height:44px;padding:11px 17px;cursor:pointer;
+ background:#3b5a49;color:#fff6e7;
+ font:700 12px/1.2 system-ui,sans-serif;
+ box-shadow:0 4px 9px #3c432932;
+ transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+}
+#portal-screen[data-place="letters"] .postroom-date-spotlight button:hover,
+#portal-screen[data-place="letters"] .postroom-surprise button:hover{
+ transform:translateY(-2px);
+ box-shadow:0 6px 13px #3c43293d;background:#294c3a;
+}
+#portal-screen[data-place="letters"] .postroom-date-spotlight button:focus-visible,
+#portal-screen[data-place="letters"] .postroom-surprise button:focus-visible,
+#portal-screen[data-place="letters"] .postroom-kept-actions button:focus-visible,
+#portal-screen[data-place="letters"] .reader-little-line button:focus-visible{
+ outline:3px solid #c08770!important;outline-offset:3px!important;
+}
+#portal-screen[data-place="letters"] .postroom-special-wrap.is-near .mail-row.is-available{
+ box-shadow:0 4px 0 #d3a47a24,0 11px 22px #75523a18!important;
+}
+#portal-screen[data-place="letters"] .postroom-surprise{
+ display:flex;align-items:center;justify-content:space-between;gap:16px;
+ padding:16px 20px;margin:0 0 23px;
+ border-radius:13px;border:1px dashed #baa081;
+ background:linear-gradient(110deg,#f3e4cc,#f9f4e7);
+}
+#portal-screen[data-place="letters"] .postroom-surprise span{
+ max-width:54ch;color:#6c6555;font:13px/1.55 system-ui,sans-serif;
+}
+#portal-screen[data-place="letters"] .postroom-surprise b{
+ display:block;color:#315342;
+ font:400 23px/1.2 Georgia,serif;margin:0 0 5px;
+}
+#portal-screen[data-place="letters"] .postroom-surprise button{
+ flex:none;background:#855e5f;border-color:#b18575;
+}
+#portal-screen[data-place="letters"] .postroom-surprise button:hover{background:#734956}
+#portal-screen[data-place="letters"] .postroom-reader .reader-little-line{
+ position:relative;z-index:1;flex:0 0 auto;
+ display:flex;align-items:center;justify-content:space-between;gap:13px;
+ max-width:650px;margin:11px 0 17px;padding:12px 0;
+ border-top:1px dashed #b8a58d80;border-bottom:1px dashed #b8a58d80;
+ color:#967561;font:italic 13px/1.4 Georgia,serif;
+}
+#portal-screen[data-place="letters"] .postroom-reader .reader-little-line button{
+ cursor:pointer;white-space:normal;flex:none;
+ min-height:43px;padding:8px 13px;
+ border:1px solid #bfa992;border-radius:99px;
+ color:#695d4b;background:#fff8e7;
+ font:700 12px/1.3 system-ui,sans-serif;
+ transition:background .17s ease,box-shadow .17s ease;
+}
+#portal-screen[data-place="letters"] .postroom-reader .reader-little-line button[aria-pressed="true"]{
+ color:#2e5543;border-color:#85aa93;background:#e2ede1;
+ box-shadow:0 2px 9px #506b401f;
+}
+#portal-screen[data-place="letters"] .postroom-kept-lines{
+ display:block;margin:23px 0 27px;padding:22px 0 0;border-top:1px solid #cfbda4;
+}
+#portal-screen[data-place="letters"] .postroom-shelf-intro h3{
+ margin:7px 0 5px;color:#2e4f3f;font:400 clamp(26px,2.6vw,34px)/1.13 Georgia,serif;
+ letter-spacing:-.04em;
+}
+#portal-screen[data-place="letters"] .postroom-shelf-intro h3 em{font-style:italic;color:#936455}
+#portal-screen[data-place="letters"] .postroom-shelf-intro p{
+ margin:0 0 17px;color:#738171;font:13px/1.5 system-ui,sans-serif;
+}
+#portal-screen[data-place="letters"] .postroom-kept-line-grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
+}
+#portal-screen[data-place="letters"] .postroom-kept-line{
+ min-width:0;display:flex;flex-direction:column;gap:12px;
+ padding:19px 17px 15px;position:relative;border-radius:3px 13px 13px 3px;
+ border:1px solid #d8c1a4;border-left:4px solid #ba8269;
+ background:linear-gradient(145deg,#fffdf6,#f3e9d8);
+ box-shadow:0 5px 15px #563d2817;
+}
+#portal-screen[data-place="letters"] .postroom-kept-line:nth-child(3n+2){border-left-color:#779585}
+#portal-screen[data-place="letters"] .postroom-kept-line:nth-child(3n){border-left-color:#b69aab}
+#portal-screen[data-place="letters"] .postroom-kept-source{
+ color:#906d59;font:700 10px/1.4 system-ui,sans-serif;letter-spacing:.09em;
+ text-transform:uppercase;
+}
+#portal-screen[data-place="letters"] .postroom-kept-line blockquote{
+ margin:0;flex:1;
+ color:#465647;font:italic clamp(15px,1.6vw,17px)/1.63 Georgia,serif;
+ overflow-wrap:anywhere;
+}
+#portal-screen[data-place="letters"] .postroom-kept-actions{
+ display:flex;align-items:center;gap:10px;
+ padding:11px 0 0;border-top:1px dashed #cbb9a2;
+}
+#portal-screen[data-place="letters"] .postroom-kept-actions button{
+ flex:none;min-height:44px;cursor:pointer;
+ padding:9px 12px;border-radius:8px;border:1px solid #c4aa8c;
+ color:#3d5b48;background:#fffdf7;font:700 11px/1.2 system-ui,sans-serif;
+}
+#portal-screen[data-place="letters"] .postroom-kept-actions button:last-child{
+ margin-left:auto;color:#8c6c61;background:transparent;border-color:transparent;
+}
+#portal-screen[data-place="letters"] .postroom-kept-actions button:hover{
+ background:#eee3d0;
+}
+@media(max-width:1000px){
+ #portal-screen[data-place="letters"] .postroom-date-spotlight{
+  grid-template-columns:74px minmax(0,1fr);gap:13px;
+ }
+ #portal-screen[data-place="letters"] .postroom-spotlight-seal{width:68px;height:68px}
+ #portal-screen[data-place="letters"] .postroom-date-spotlight button,
+ #portal-screen[data-place="letters"] .postroom-spotlight-wait{
+  grid-column:2;justify-self:start;
+ }
+}
+@media(max-width:759px){
+ #portal-screen[data-place="letters"] .postroom-date-spotlight{
+  padding:15px 13px;gap:11px;margin-bottom:19px;
+ }
+ #portal-screen[data-place="letters"] .postroom-spotlight-seal{
+  width:62px;height:62px;outline-width:1px;border-width:3px;
+ }
+ #portal-screen[data-place="letters"] .postroom-spotlight-seal i{font-size:23px}
+ #portal-screen[data-place="letters"] .postroom-spotlight-seal small{font-size:9px}
+ #portal-screen[data-place="letters"] .postroom-spotlight-words h3{font-size:20px}
+ #portal-screen[data-place="letters"] .postroom-spotlight-words p{font-size:12px}
+ #portal-screen[data-place="letters"] .postroom-surprise{
+  align-items:stretch;flex-direction:column;gap:12px;padding:17px;
+ }
+ #portal-screen[data-place="letters"] .postroom-surprise button{align-self:flex-start}
+ #portal-screen[data-place="letters"] .postroom-reader .reader-little-line{
+  align-items:flex-start;flex-direction:column;gap:9px;
+  font-size:12px;margin:8px 0 12px;
+ }
+ #portal-screen[data-place="letters"] .postroom-reader .reader-little-line button{
+  min-height:43px;font-size:11px;
+ }
+ #portal-screen[data-place="letters"] .postroom-kept-line-grid{
+  grid-template-columns:minmax(0,1fr);
+ }
+ #portal-screen[data-place="letters"] .postroom-kept-line{
+  padding:17px 14px 13px;
+ }
+ #portal-screen[data-place="letters"] .postroom-kept-actions button{
+  padding:9px 10px;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #portal-screen[data-place="letters"] .postroom-date-spotlight.is-ready .postroom-spotlight-seal{animation:none!important}
+ #portal-screen[data-place="letters"] .postroom-surprise button,
+ #portal-screen[data-place="letters"] .postroom-date-spotlight button{
+  transition:none!important;transform:none!important;
+ }
+}

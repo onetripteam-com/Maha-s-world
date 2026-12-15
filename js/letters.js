@@ -2,6 +2,7 @@
 import {store} from './store.js';
 import {soundEffect,startSound} from './audio.js';
 import {unlockStatus,unlocks,newlyUnlocked,quietLetterState,kuwaitDay,occasionVisible} from './letter-unlocks.js';
+import {postboxCalendarHighlight} from './postroom-calendar.js';
 const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const byId=(letters,id)=>letters.find(l=>l.id===id);
 const niceDate=value=>{try{return new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kuwait'}).format(new Date(`${value}T12:00:00Z`));}catch{return value||'';}};
@@ -29,6 +30,15 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
  host.innerHTML=`<div class="mail-loading" role="status">Sorting very important stationery…</div>`;
  const list=()=>quietVariant(letters,config,now());
  const allKept=()=>store.get('keptLetters',[]);
+ // Only a page index is stored, never copied text. It remains private here.
+ const keptLines=()=>{const value=store.get('keptLetterLines',{});return value&&typeof value==='object'&&!Array.isArray(value)?value:{};};
+ const pinnedSnippets=()=>{
+  const pins=keptLines();
+  return list().flatMap(l=>{
+   const index=pins[l.id];
+   return Number.isInteger(index)&&index>=0&&index<(l.pages?.length||0)?[{letter:l,page:index,quote:l.pages[index]}]:[];
+  });
+ };
 
  function postIcon(kind){
   const d={
@@ -52,7 +62,7 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
   return `<nav class="mail-tabs" aria-label="Choose a letter shelf">${options.map(([id,label,count,icon])=>`<button type="button" data-tab="${id}" ${activeTab===id?'aria-current="page"':''} aria-label="${esc(label)}${count===null?'':', '+count}">${postIcon(icon)}<span class="postroom-tab-name">${label}</span>${count===null?'':`<span class="postroom-tab-count" aria-hidden="true">${count}</span>`}</button>`).join('')}</nav>`;
  }
  function itemMarkup(l){
-  const state=asState(),read=store.get('readLetter:'+l.id,false),isKept=bookmark(allKept(),l.id);const status=(l.section==='occasion'&&isKept)?{open:true,label:'Ready to open'}:unlockStatus(l.unlock,state,now()),open=status.open;
+  const state=asState(),read=store.get('readLetter:'+l.id,false),isKept=bookmark(allKept(),l.id);const status=(l.section==='occasion'&&(isKept||Object.hasOwn(keptLines(),l.id)))?{open:true,label:'Ready to open'}:unlockStatus(l.unlock,state,now()),open=status.open;
   const number=String(Math.max(1,list().findIndex(x=>x.id===l.id)+1)).padStart(2,'0');
   const label=open?(read?'Read':'New'):'Sealed';
   const mood=l.section==='openWhen'?moodNames[l.id.replace('when-','')]:null;
@@ -79,7 +89,13 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
  }
  function specialDays(){
   const notes=list().filter(l=>l.section==='occasion');
-  return `<section class="mail-inbox-list postroom-special-days" aria-label="Letters for special days"><div class="mail-section-caption"><div><span class="postroom-section-kicker">THE CALENDAR SHELF / 03</span><h2>A day <em>of its own.</em></h2><p>A few envelopes have dates on them. They open on their special day, using Kuwait time. No need to wait here.</p></div></div><div class="postroom-special-date-grid">${notes.map(l=>`<div class="postroom-special-wrap ${occasionVisible(l.unlock,now())?'is-near':''}"><span class="postroom-special-date">${l.occasion==='birthday'?'07 JUL':l.occasion==='christmas'?'25 DEC':l.occasion==='newyear'?'01 JAN':l.occasion==='onam'?'ONAM':'EASTER'}</span>${itemMarkup(l)}</div>`).join('')}</div><p class="mail-draft-note">Until their day arrives, the words stay inside the envelope.</p></section>`;
+  const next=postboxCalendarHighlight(notes,now());
+  const spotlight=next?`<aside class="postroom-date-spotlight ${next.ready?'is-ready':'is-waiting'}" aria-label="A date worth remembering">
+    <span class="postroom-spotlight-seal" aria-hidden="true"><i>✳</i><small>${esc(next.when)}</small></span>
+    <div class="postroom-spotlight-words"><span class="postroom-section-kicker">A LITTLE NOTE · KUWAIT TIME</span><h3>${esc(next.title)}</h3><p>${esc(next.description)}</p></div>
+    ${next.ready?`<button type="button" data-open-occasion="${esc(next.id)}">Open your little wish ↗</button>`:`<span class="postroom-spotlight-wait">✉ Sealed for ${esc(next.when)}</span>`}
+   </aside>`:'';
+  return `<section class="mail-inbox-list postroom-special-days" aria-label="Letters for special days"><div class="mail-section-caption"><div><span class="postroom-section-kicker">THE CALENDAR SHELF / 03</span><h2>A day <em>of its own.</em></h2><p>Five little wishes with dates on them. They open when the day comes, on Maha's calendar in Kuwait.</p></div></div>${spotlight}<div class="postroom-special-date-grid">${notes.map(l=>`<div class="postroom-special-wrap ${occasionVisible(l.unlock,now())?'is-near':''}" data-occasion="${esc(l.occasion)}"><span class="postroom-special-date">${l.occasion==='birthday'?'07 JUL':l.occasion==='christmas'?'25 DEC':l.occasion==='newyear'?'01 JAN':l.occasion==='onam'?'ONAM':'EASTER'}</span>${itemMarkup(l)}</div>`).join('')}</div><p class="mail-draft-note">The dates are real. The paper is imaginary. The wish is written just for you.</p></section>`;
  }
  function openWhen(){
   const items=list().filter(l=>l.section==='openWhen');
@@ -92,12 +108,14 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
   const used=new Set(shelves.flatMap(s=>s.ids));
   const extras=items.filter(l=>!used.has(l.id));
   const section=(name,hint,group,index)=>`<section class="when-shelf" aria-label="${esc(name)}"><div class="when-shelf-heading"><div><span class="postroom-section-kicker">THE MOMENT SHELF / ${String(index).padStart(2,'0')}</span><h3>${esc(name)}</h3><p>${esc(hint)}</p></div><span class="when-shelf-flourish" aria-hidden="true">✳</span></div><div class="when-bundle">${group.map((l,i)=>`<div class="when-clip"><span class="when-symbol" aria-hidden="true">${String(i+1).padStart(2,'0')}</span>${itemMarkup(l)}</div>`).join('')}</div></section>`;
-  return `<section class="when-collection" aria-label="Letters for different moments"><div class="mail-section-caption"><div><span class="postroom-section-kicker">OPEN WHEN…</span><h2>For a day <em>like this.</em></h2><p>No right mood. No right order. Pick whatever feels like today.</p></div></div>${shelves.map((s,i)=>section(s.name,s.hint,s.ids.map(id=>items.find(l=>l.id===id)).filter(Boolean),i+1)).join('')}${extras.length?section('More for another day','A few more notes, in case you need one.',extras,3):''}<p class="mail-draft-note">These are yours to open whenever you like.</p></section>`;
+  return `<section class="when-collection" aria-label="Letters for different moments"><div class="mail-section-caption"><div><span class="postroom-section-kicker">OPEN WHEN…</span><h2>For a day <em>like this.</em></h2><p>No right mood. No right order. Pick whatever feels like today.</p></div></div><div class="postroom-surprise"><span><b>Can't decide, Habibiii?</b> Let the postbox pick something for the kind of day you're having.</span><button type="button" data-pick-letter>Pick one for me ✳</button></div>${shelves.map((s,i)=>section(s.name,s.hint,s.ids.map(id=>items.find(l=>l.id===id)).filter(Boolean),i+1)).join('')}${extras.length?section('More for another day','A few more notes, in case you need one.',extras,3):''}<p class="mail-draft-note">These are yours to open whenever you like.</p></section>`;
  }
  function keepsakes(){
   const selected=list().filter(l=>bookmark(allKept(),l.id));
-  return `<section class="mail-keepsakes" aria-label="Your saved letters"><div class="mail-section-caption"><div><span class="postroom-section-kicker">THE KEEPSAKE SHELF / 03</span><h2>The ones <em>you kept.</em></h2><p>Saved here on this device, for another day.</p></div><span class="postroom-section-count">${selected.length} saved</span></div>
-   <div class="postroom-letter-grid">${selected.length?selected.map(itemMarkup).join(''):'<div class="mail-keepsake-empty"><span aria-hidden="true">✳</span><h3>A little space for your favourites.</h3><p>When a letter feels worth keeping, open it and tap Save. It will be here.</p></div>'}</div>
+  const pinned=pinnedSnippets();
+  const savedLines=pinned.length?`<section class="postroom-kept-lines" aria-label="Favourite passages"><div class="postroom-shelf-intro"><span class="postroom-section-kicker">THE LITTLE LINES YOU KEPT</span><h3>Some words <em>are nice to find again.</em></h3><p>Just the pages you marked. Saved privately on this device.</p></div><div class="postroom-kept-line-grid">${pinned.map(({letter,page,quote})=>`<article class="postroom-kept-line" data-pinned-letter="${esc(letter.id)}"><span class="postroom-kept-source">${esc(letter.title)} · PAGE ${page+1}</span><blockquote>${esc(quote)}</blockquote><div class="postroom-kept-actions"><button type="button" data-open-pinned="${esc(letter.id)}">Read this page ↗</button><button type="button" data-remove-pinned="${esc(letter.id)}" aria-label="Remove pinned passage from ${esc(letter.title)}">Remove</button></div></article>`).join('')}</div></section>`:'';
+  return `<section class="mail-keepsakes" aria-label="Your saved letters"><div class="mail-section-caption"><div><span class="postroom-section-kicker">THE KEEPSAKE SHELF / 03</span><h2>The ones <em>you kept.</em></h2><p>Saved here on this device, for another day.</p></div><span class="postroom-section-count">${selected.length} letters · ${pinned.length} passages</span></div>
+   <div class="postroom-letter-grid">${selected.length?selected.map(itemMarkup).join(''):pinned.length?'<div class="mail-keepsake-empty"><span aria-hidden="true">✳</span><h3>Whole letters can live here, too.</h3><p>Open any letter and tap Save whenever one feels worth keeping.</p></div>':'<div class="mail-keepsake-empty"><span aria-hidden="true">✳</span><h3>A little space for your favourites.</h3><p>When a letter feels worth keeping, open it and tap Save. It will be here.</p></div>'}</div>${savedLines}
    <div class="future-note"><span class="future-note-pin" aria-hidden="true">✳</span><span class="postroom-section-kicker">ONE FROM YOU, TO YOU</span><h2>A note for another day</h2><p>Write anything you want future Maha to remember. Only this device keeps it.</p><label class="sr-only" for="future-note-text">A private note to future Maha</label><textarea id="future-note-text" rows="4" placeholder="Dear future Maha, remember…">${esc(store.get('futureNote',''))}</textarea><span class="future-save-indicator" role="status">Automatically saved on this device</span></div></section>`;
  }
  // Hide unfinished email settings; enable the button only when there is a real address.
@@ -119,6 +137,26 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
  function bindList(){
   host.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.tab===activeTab)return;tabScroll[activeTab]=host.querySelector('#mail-scroll')?.scrollTop||0;activeTab=b.dataset.tab;store.set('lettersTab',activeTab);soundEffect('paper');renderList();}));
   host.querySelectorAll('[data-open-letter]').forEach(b=>b.addEventListener('click',()=>openEnvelope(b.dataset.openLetter,b)));
+  host.querySelector('[data-pick-letter]')?.addEventListener('click',()=>{
+   const choices=list().filter(l=>l.section==='openWhen'&&unlockStatus(l.unlock,asState(),now()).open);
+   if(!choices.length)return;
+   const previous=Math.max(0,Math.floor(Number(store.get('postroomPickCount',0))||0));
+   const chosen=choices[(previous*5+2)%choices.length];
+   store.set('postroomPickCount',previous+1);
+   host.querySelector('[data-open-letter="'+chosen.id+'"]')?.click();
+  });
+  host.querySelector('[data-open-occasion]')?.addEventListener('click',e=>{
+   host.querySelector('[data-open-letter="'+e.currentTarget.dataset.openOccasion+'"]')?.click();
+  });
+  host.querySelectorAll('[data-open-pinned]').forEach(button=>button.addEventListener('click',()=>{
+   const id=button.dataset.openPinned,where=keptLines()[id];
+   if(Number.isInteger(where))store.set('letterPage:'+id,where);
+   openEnvelope(id,button);
+  }));
+  host.querySelectorAll('[data-remove-pinned]').forEach(button=>button.addEventListener('click',()=>{
+   const pins={...keptLines()};delete pins[button.dataset.removePinned];store.set('keptLetterLines',pins);
+   soundEffect('paper');renderList();
+  }));
   host.querySelector('[data-go-play]')?.addEventListener('click',onPlay);
   host.querySelector('[data-writeback]')?.addEventListener('click',writeBack);
   host.querySelector('#future-note-text')?.addEventListener('input',e=>{store.set('futureNote',e.currentTarget.value);});
@@ -132,7 +170,7 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
  }
  async function openEnvelope(id,button){
   const l=byId(list(),id);if(!l)return;
-  const status=(l.section==='occasion'&&bookmark(allKept(),l.id))?{open:true}:unlockStatus(l.unlock,asState(),now());
+  const status=(l.section==='occasion'&&(bookmark(allKept(),l.id)||Object.hasOwn(keptLines(),l.id)))?{open:true}:unlockStatus(l.unlock,asState(),now());
   if(!status.open){
    button.classList.remove('mail-shake');void button.offsetWidth;button.classList.add('mail-shake');
    const el=button.querySelector('.mail-status');if(el)el.setAttribute('aria-live','polite');soundEffect('undo');return;
@@ -158,13 +196,14 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
  function renderReader(){
   if(!current)return;
   const kept=bookmark(allKept(),current.id),last=page===totalPages()-1;
-  host.innerHTML=`<div class="letter-reader postroom-reader" data-letter-voice="${letterVoice(current)}" data-first-page="${page===0}" data-last-page="${last}">
+  host.innerHTML=`<div class="letter-reader postroom-reader" data-letter-id="${esc(current.id)}" data-letter-voice="${letterVoice(current)}" data-first-page="${page===0}" data-last-page="${last}">
    <div class="reader-navigation"><button type="button" data-back-letters><span aria-hidden="true">←</span> Back to letters</button><span class="reader-privacy">A NOTE, ONLY FOR MAHA <span aria-hidden="true">✳</span></span></div>
    <div class="postroom-reader-stage"><div class="postroom-paper-shadow" aria-hidden="true"></div>
    <div class="reader-paper" tabindex="0" aria-label="Letter paper. Use the left and right arrow keys to turn pages."><span class="reader-tape" aria-hidden="true"></span><span class="reader-wax-stamp" aria-hidden="true">M</span>
     <div class="reader-intro"><span class="reader-dateline">${current.date?esc(niceDate(current.date))+' · ':''}A LITTLE NOTE FOR MAHA</span><h1>${esc(current.title)}</h1><p class="reader-deck">${esc(current.preview||'A little note from me to you.')}</p>${current.draft?'<span class="reader-draft">A LETTER STILL BEING WRITTEN</span>':''}</div>
     ${readerProgress()}<div class="reader-page" id="reader-page" aria-live="polite" aria-label="Letter page ${page+1} of ${totalPages()}">${readerPage()}</div>
     ${last&&current.kind!=='handwritten'?(current.malayalam?`<p class="reader-malayalam">${esc(current.malayalam)}</p>`:'')+(current.ps?`<p class="reader-postscript"><strong>P.S.</strong> ${esc(current.ps)}</p>`:''):''}
+    ${current.kind==='handwritten'?'':`<div class="reader-little-line"><span>A little bit of this page, for another day.</span><button type="button" data-keep-line aria-pressed="${keptLines()[current.id]===page}">${keptLines()[current.id]===page?'✳ Pinned to your shelf':'♡ Keep this passage'}</button></div>`}
     <div class="postroom-reader-signoff" aria-hidden="true"><span>✳</span> ${last?'WITH A LITTLE SMILE, FOR MAHA':'THERE IS A LITTLE MORE ON THE NEXT PAGE'}</div>
    </div></div>
    <div class="reader-bottom">${readerFoot()}<button class="reader-heart ${kept?'is-kept':''}" data-keep-letter type="button" aria-pressed="${kept}"><span class="postroom-bookmark-icon" aria-hidden="true">${postIcon('saved')}</span><span class="postroom-save-label">${kept?'Saved':'Save letter'}</span></button></div>
@@ -176,6 +215,15 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
   host.querySelector('[data-keep-letter]')?.addEventListener('click',()=>{
    const kept=allKept();const next=kept.includes(current.id)?kept.filter(x=>x!==current.id):[...kept,current.id];store.set('keptLetters',next);store.set('keptLetter',next.length>0);onKeep();soundEffect('pick');
    const b=host.querySelector('[data-keep-letter]');b.classList.toggle('is-kept',next.includes(current.id));b.setAttribute('aria-pressed',String(next.includes(current.id)));const label=b.querySelector('.postroom-save-label');if(label)label.textContent=next.includes(current.id)?'Saved':'Save letter';
+  });
+  host.querySelector('[data-keep-line]')?.addEventListener('click',e=>{
+   const pins={...keptLines()};
+   if(pins[current.id]===page)delete pins[current.id];else pins[current.id]=page;
+   store.set('keptLetterLines',pins);
+   const marked=pins[current.id]===page,b=e.currentTarget;
+   b.setAttribute('aria-pressed',String(marked));
+   b.textContent=marked?'✳ Pinned to your shelf':'♡ Keep this passage';
+   soundEffect(marked?'pick':'paper');
   });
   host.querySelector('[data-prev-page]')?.addEventListener('click',()=>pageTurn(-1));
   host.querySelector('[data-next-page]')?.addEventListener('click',()=>pageTurn(1));
