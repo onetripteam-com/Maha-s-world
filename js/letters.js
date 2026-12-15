@@ -14,6 +14,12 @@ function bookmark(state,id){return Array.isArray(state)&&state.includes(id);}
 function renderAvatar(){return `<span class="sender-avatar" aria-hidden="true"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="20" fill="#f0d4a8" stroke="#b97d5b"/><path d="M9 28Q13 20 18 25M24 25Q30 21 34 29" fill="none" stroke="#754c3c" stroke-width="1.8"/><path d="M13 16q2-3 6 0m6 0q2-3 5 0" stroke="#754c3c" stroke-width="2" fill="none"/><path d="M17 24q4 5 9-1" fill="none" stroke="#a9644e" stroke-width="2"/><path d="M6 11q8-15 25-6M10 5q15-6 26 6" fill="none" stroke="#7e8b67" stroke-width="2.4" stroke-linecap="round"/></svg></span>`;}
 function envelopeIcon(sealed){return `<span class="mail-envelope ${sealed?'with-seal':''}" aria-hidden="true"><span class="mail-flap"></span><span class="mail-insert"></span><span class="mail-front"></span>${sealed?'<span class="mail-wax">✶</span>':''}</span>`;}
 const moodNames={tired:'Running on empty','miss-home':'Missing home','great-news':'Something wonderful','nervous':'A big day ahead','cant-sleep':'Wide awake',overthinking:'Too many thoughts',laugh:'Need a laugh',stuck:'Feeling stuck','finished-big':'You did the thing',raining:'Rainy day','change-scene':'A different view','first-vlog':'Your first vlog','forgot-yourself':'A little unsure','missing-me':'Missing a friend'};
+/* Letters have three distinct moods so the postbox feels curated,
+   not twenty-seven identical institutional announcements. */
+const playfulLetters=new Set(['hello-from-here','five-visits','when-great-news','when-laugh','when-finished-big','when-first-vlog','when-missing-me','when-birthday']);
+const quietLetters=new Set(['handwritten-thirty','when-tired','when-miss-home','when-nervous','when-cant-sleep','when-overthinking','when-stuck','when-forgot-yourself','for-a-big-day']);
+const letterVoice=l=>playfulLetters.has(l.id)?'smile':quietLetters.has(l.id)?'soft':'wander';
+
 export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=()=>{},onExit=()=>{}}={}){
  let disposed=false,activeTab=store.get('lettersTab','inbox'),current=null,page=0,asText=false,zoom=1,letters=[],config={senderName:'Your friend',senderEmail:null,quietLetterDate:null};
  const tabScroll={inbox:0,openWhen:0,specialDays:0,keepsakes:0};
@@ -36,7 +42,7 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
  function header(){
   const available=list().filter(l=>l.section==='inbox'&&unlockStatus(l.unlock,asState(),now()).open).length;
   return `<header class="mail-heading"><div class="mail-postmark"><span class="postroom-mark" aria-hidden="true">✳</span> A SMALL COLLECTION OF LETTERS <span class="postroom-edition">NO. 01 — FOR MAHA</span></div>
-   <div class="mail-header-row"><div class="postroom-title-copy"><h1>Letters, <em>for you.</em></h1><p>Some things are nicer to open slowly.</p></div>
+   <div class="mail-header-row"><div class="postroom-title-copy"><h1>Maha, <em>you’ve got post.</em></h1><p>I wrote a few things down. Some are sweet, some are ridiculous. All yours to open whenever.</p></div>
     <span class="postroom-pocket-scene" aria-hidden="true"><i class="pocket-sheet"></i><i class="pocket-envelope"></i><i class="pocket-wax">M</i></span><span class="mail-mini-stamp" aria-hidden="true"><span>MAHA</span><svg viewBox="0 0 56 56" fill="none"><path d="M28 9c-5 8-7 12-7 17a7 7 0 0 0 14 0c0-5-2-9-7-17ZM13 24c8 2 12 4 15 8M43 24c-8 2-12 4-15 8M13 42c8-7 14-8 15-8m15 8c-8-7-14-8-15-8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="28" cy="31" r="5" fill="currentColor"/></svg><small>WITH CARE</small></span>
    </div></header>`;
  }
@@ -50,7 +56,7 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
   const number=String(Math.max(1,list().findIndex(x=>x.id===l.id)+1)).padStart(2,'0');
   const label=open?(read?'Read':'New'):'Sealed';
   const mood=l.section==='openWhen'?moodNames[l.id.replace('when-','')]:null;
-  return `<button class="mail-row postroom-letter ${open?'is-available':'is-sealed'} ${read?'is-read':''}" data-open-letter="${esc(l.id)}" type="button" aria-label="${esc(l.title)}. ${open?(read?'Already read':'Ready to open'):status.label}">
+  return `<button class="mail-row postroom-letter ${open?'is-available':'is-sealed'} ${read?'is-read':''}" data-letter-voice="${letterVoice(l)}" data-open-letter="${esc(l.id)}" type="button" aria-label="${esc(l.title)}. ${open?(read?'Already read':'Ready to open'):status.label}">
     <span class="postroom-letter-index" aria-hidden="true">NO. ${number}</span>
     ${envelopeIcon(!open)}
     <span class="mail-row-words"><span class="mail-sender">${l.section==='occasion'?'A SMALL WISH FOR THE DAY':mood?'FOR A DAY LIKE THIS':'A LITTLE NOTE, JUST FOR YOU'}</span>
@@ -104,7 +110,7 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
   current=null;
   const savedPosition=tabScroll[activeTab]||0;
   host.innerHTML=`<div class="letterbox-app postroom" data-shelf="${activeTab}">
-   <aside class="postroom-side" aria-hidden="true"><div class="postroom-side-top"><span class="postroom-side-num">THE LITTLE ESCAPE / VOL. 01</span><span class="postroom-side-spark">✳</span></div><div class="postroom-side-art"><span class="postroom-side-halo"></span><span class="postroom-desk-letter"></span><span class="postroom-desk-envelope"><i></i></span><span class="postroom-desk-seal">M</span><span class="postroom-desk-flower">✳</span></div><div class="postroom-side-bottom"><span class="postroom-side-title">A little postbox<br><i>with your name on it.</i></span><p>For ordinary days, silly stories, and the things that don't fit in a text.</p><span class="postroom-side-rule"></span><span class="postroom-side-foot">MAHA’S POSTBOX · KEPT WITH CARE</span></div></aside>
+   <aside class="postroom-side" aria-hidden="true"><div class="postroom-side-top"><span class="postroom-side-num">THE LITTLE ESCAPE / VOL. 01</span><span class="postroom-side-spark">✳</span></div><div class="postroom-side-art"><span class="postroom-side-halo"></span><span class="postroom-desk-letter"></span><span class="postroom-desk-envelope"><i></i></span><span class="postroom-desk-seal">M</span><span class="postroom-desk-flower">✳</span></div><div class="postroom-side-bottom"><span class="postroom-side-title">A small pile of<br><i>things I wanted to tell you.</i></span><p>For chai days, tired days, big laughs, tiny wins, and the ordinary things I didn’t want to forget.</p><span class="postroom-side-rule"></span><span class="postroom-side-foot">MAHA’S POSTBOX · KEPT WITH CARE</span></div></aside>
    <section class="postroom-library" aria-label="Maha's letters">${header()}${tabs()}<div class="mail-scroll" id="mail-scroll">${activeTab==='inbox'?inbox():activeTab==='openWhen'?openWhen():activeTab==='specialDays'?specialDays():keepsakes()}</div>${footer()}</section>
   </div>`;
   bindList();
@@ -146,20 +152,20 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
    </div>`;
  }
  function readerPage(){return current.kind==='handwritten'?handwrittenPage():`<article class="letter-verse">${paragraphs([current.pages?.[page]||''])}</article>`;}
- function readerFoot(){const last=page===totalPages()-1;return `<div class="reader-pagination"><button data-prev-page type="button" ${page===0?'disabled':''} aria-label="Previous page">← Earlier</button><span class="reader-page-index">${page+1} / ${totalPages()}</span><button data-next-page type="button" ${last?'disabled':''} aria-label="Next page">Next →</button></div>`;}
+ function readerFoot(){const last=page===totalPages()-1;return `<div class="reader-pagination"><button data-prev-page type="button" ${page===0?'disabled':''} aria-label="Previous page">← Back</button><span class="reader-page-index">${page+1} / ${totalPages()}</span><button data-next-page type="button" ${last?'disabled':''} aria-label="Next page">Turn page →</button></div>`;}
  function readerProgress(){return `<div class="reader-progress" role="progressbar" aria-label="Page of this letter" aria-valuemin="1" aria-valuemax="${totalPages()}" aria-valuenow="${page+1}"><span class="reader-progress-label">PAGE ${String(page+1).padStart(2,'0')} / ${String(totalPages()).padStart(2,'0')}</span><span class="reader-progress-bars" aria-hidden="true">${Array.from({length:totalPages()},(_,i)=>`<i class="${i<=page?'is-read':''}"></i>`).join('')}</span></div>`;}
 
  function renderReader(){
   if(!current)return;
   const kept=bookmark(allKept(),current.id),last=page===totalPages()-1;
-  host.innerHTML=`<div class="letter-reader postroom-reader">
+  host.innerHTML=`<div class="letter-reader postroom-reader" data-letter-voice="${letterVoice(current)}" data-first-page="${page===0}" data-last-page="${last}">
    <div class="reader-navigation"><button type="button" data-back-letters><span aria-hidden="true">←</span> Back to letters</button><span class="reader-privacy">A NOTE, ONLY FOR MAHA <span aria-hidden="true">✳</span></span></div>
    <div class="postroom-reader-stage"><div class="postroom-paper-shadow" aria-hidden="true"></div>
-   <div class="reader-paper"><span class="reader-tape" aria-hidden="true"></span>
-    <div class="reader-intro"><span class="reader-dateline">${current.date?esc(niceDate(current.date))+' · ':''}A LITTLE NOTE FOR MAHA</span><h1>${esc(current.title)}</h1>${current.draft?'<span class="reader-draft">A LETTER STILL BEING WRITTEN</span>':''}</div>
-    ${readerProgress()}<div class="reader-page" id="reader-page">${readerPage()}</div>
+   <div class="reader-paper" tabindex="0" aria-label="Letter paper. Use the left and right arrow keys to turn pages."><span class="reader-tape" aria-hidden="true"></span><span class="reader-wax-stamp" aria-hidden="true">M</span>
+    <div class="reader-intro"><span class="reader-dateline">${current.date?esc(niceDate(current.date))+' · ':''}A LITTLE NOTE FOR MAHA</span><h1>${esc(current.title)}</h1><p class="reader-deck">${esc(current.preview||'A little note from me to you.')}</p>${current.draft?'<span class="reader-draft">A LETTER STILL BEING WRITTEN</span>':''}</div>
+    ${readerProgress()}<div class="reader-page" id="reader-page" aria-live="polite" aria-label="Letter page ${page+1} of ${totalPages()}">${readerPage()}</div>
     ${last&&current.kind!=='handwritten'?(current.malayalam?`<p class="reader-malayalam">${esc(current.malayalam)}</p>`:'')+(current.ps?`<p class="reader-postscript"><strong>P.S.</strong> ${esc(current.ps)}</p>`:''):''}
-    <div class="postroom-reader-signoff" aria-hidden="true"><span>✳</span> END OF THIS PAGE</div>
+    <div class="postroom-reader-signoff" aria-hidden="true"><span>✳</span> ${last?'WITH A LITTLE SMILE, FOR MAHA':'THERE IS A LITTLE MORE ON THE NEXT PAGE'}</div>
    </div></div>
    <div class="reader-bottom">${readerFoot()}<button class="reader-heart ${kept?'is-kept':''}" data-keep-letter type="button" aria-pressed="${kept}"><span class="postroom-bookmark-icon" aria-hidden="true">${postIcon('saved')}</span><span class="postroom-save-label">${kept?'Saved':'Save letter'}</span></button></div>
   </div>`;
@@ -175,6 +181,13 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
   host.querySelector('[data-next-page]')?.addEventListener('click',()=>pageTurn(1));
   // Horizontal swipes turn the pages; vertical reading scroll is untouched.
   const paper=host.querySelector('.reader-paper');let swipeX=null,swipeY=null;
+  // Arrow keys turn a focused letter page. Reading, scrolling and all
+  // other controls work normally, and no global listeners are left behind.
+  paper?.addEventListener('keydown',e=>{
+   if(e.target!==paper||e.altKey||e.ctrlKey||e.metaKey)return;
+   if(e.key==='ArrowRight'&&page<totalPages()-1){e.preventDefault();pageTurn(1);}
+   if(e.key==='ArrowLeft'&&page>0){e.preventDefault();pageTurn(-1);}
+  });
   paper?.addEventListener('touchstart',e=>{if(e.touches.length!==1){swipeX=swipeY=null;return;}swipeX=e.touches[0].clientX;swipeY=e.touches[0].clientY;},{passive:true});
   paper?.addEventListener('touchend',e=>{if(swipeX===null||!e.changedTouches.length)return;
    const dx=e.changedTouches[0].clientX-swipeX,dy=e.changedTouches[0].clientY-swipeY;swipeX=swipeY=null;

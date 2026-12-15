@@ -53,6 +53,8 @@ jobs:
         run: node qa/hug-explore-flower-smoke.mjs
       - name: Check English flowers, orchid and personal bouquet in mobile browsers
         run: node qa/flowers-and-hug-guides-smoke.mjs
+      - name: Check the handwritten-style letterbox in Chromium and WebKit
+        run: node qa/letterbox-voice-smoke.mjs
       - name: Full responsive visual sweep (manual workflow only)
         if: github.event_name == 'workflow_dispatch'
         run: node qa/responsive.mjs

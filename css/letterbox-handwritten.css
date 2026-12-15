@@ -1,0 +1,183 @@
+/*
+ MAHA POSTBOX · THE HANDWRITTEN EDITION
+ A warm paper letter, not another app-like dialog. All changes are scoped to
+ the Letters portal; no room, flower, game or hug styling is modified.
+*/
+#portal-screen[data-place="letters"] .postroom-letter[data-letter-voice="smile"],
+#portal-screen[data-place="letters"] .postroom-reader[data-letter-voice="smile"]{
+ --letter-color:#aa5c54;--letter-light:#f3dfbb;--letter-paper:#fff9ee;
+}
+#portal-screen[data-place="letters"] .postroom-letter[data-letter-voice="soft"],
+#portal-screen[data-place="letters"] .postroom-reader[data-letter-voice="soft"]{
+ --letter-color:#8c6774;--letter-light:#eddad6;--letter-paper:#fff9f5;
+}
+#portal-screen[data-place="letters"] .postroom-letter[data-letter-voice="wander"],
+#portal-screen[data-place="letters"] .postroom-reader[data-letter-voice="wander"]{
+ --letter-color:#57786b;--letter-light:#e7e6d2;--letter-paper:#fffdf1;
+}
+/* The envelopes feel like individual pieces of stationery, with very small
+ differences in ink and tint. Keep their locked state obvious. */
+#portal-screen[data-place="letters"] .postroom .mail-row.postroom-letter.is-available[data-letter-voice]{
+ background:linear-gradient(142deg,#fffdf8 0%,var(--letter-paper) 72%,var(--letter-light) 180%)!important;
+ border-color:color-mix(in srgb,var(--letter-color) 23%,#d6c8b1)!important;
+ transition:box-shadow .27s ease,transform .27s ease,background .27s ease!important;
+}
+#portal-screen[data-place="letters"] .postroom .mail-row.postroom-letter.is-available[data-letter-voice]:is(:hover,:focus-visible){
+ box-shadow:0 5px 0 #c6a67a29,0 13px 27px #453b281f!important;
+ transform:translateY(-3px)!important;
+}
+#portal-screen[data-place="letters"] .postroom .mail-row.postroom-letter.is-read{
+ opacity:1!important;
+}
+#portal-screen[data-place="letters"] .postroom .mail-row[data-letter-voice] .mail-sender,
+#portal-screen[data-place="letters"] .postroom .mail-row[data-letter-voice] .postroom-letter-index{
+ color:var(--letter-color)!important;
+}
+#portal-screen[data-place="letters"] .postroom .mail-row[data-letter-voice] .mail-subject{
+ color:#304c3d!important;letter-spacing:-.02em;
+}
+#portal-screen[data-place="letters"] .postroom .mail-row[data-letter-voice].is-available .mail-envelope{
+ filter:drop-shadow(0 4px 7px #66513a28);
+}
+#portal-screen[data-place="letters"] .postroom .mail-section-caption h2,
+#portal-screen[data-place="letters"] .postroom .when-shelf-heading h3{
+ text-wrap:balance;
+}
+/* The writing surface has a nearly invisible paper grain, soft folded edges,
+ and one wax impression. Do not overlay the text with photographic art. */
+#portal-screen[data-place="letters"] .postroom-reader .reader-paper{
+ background:
+  radial-gradient(ellipse 65% 33% at 100% 0%,var(--letter-light),transparent 85%),
+  linear-gradient(90deg,#d4ba9b26 0 1%,transparent 7% 94%,#dfc7a628 99%),
+  repeating-linear-gradient(180deg,transparent 0 32px,#957e5a07 33px 34px),
+  linear-gradient(145deg,#fffefb 0%,var(--letter-paper) 70%,#f0e5d5 100%)!important;
+ border-color:color-mix(in srgb,var(--letter-color) 18%,#cbbda0)!important;
+ box-shadow:0 6px 0 #e0cbb94d,0 11px 28px #071d195a,0 30px 65px #0d251b3d!important;
+}
+#portal-screen[data-place="letters"] .postroom-reader .reader-paper:focus-visible{
+ outline:2px solid #dfcfaf;outline-offset:-5px;
+}
+#portal-screen[data-place="letters"] .postroom-reader .reader-wax-stamp{
+ position:absolute;z-index:2;top:30px;right:clamp(24px,4vw,44px);
+ display:grid;place-items:center;width:48px;height:48px;border-radius:50%;
+ background:radial-gradient(circle at 29% 22%,#ffd4bd81,transparent 54%),var(--letter-color);
+ color:#fff4dd;font:italic 24px Georgia,serif;
+ border:3px double #f8d9b2b5;outline:2px solid var(--letter-color);
+ outline-offset:2px;transform:rotate(12deg);
+ box-shadow:0 4px 9px #7a574b31,inset 0 0 11px #4a312534;
+ pointer-events:none;user-select:none;
+}
+#portal-screen[data-place="letters"] .postroom-reader .reader-intro{
+ padding-right:0;position:relative;z-index:1;
+}
+#portal-screen[data-place="letters"] .postroom-reader .reader-dateline,
+#portal-screen[data-place="letters"] .postroom-reader .reader-progress-label{
+ color:var(--letter-color)!important;
+}
+#portal-screen[data-place="letters"] .postroom-reader .reader-intro h1{
+ color:#2d493e!important;
+ margin-bottom:12px!important;max-width:580px;letter-spacing:-.052em!important;
+ text-wrap:balance;
+}
+#portal-screen[data-place="letters"] .postroom-reader .reader-deck{
+ max-width:51ch;margin:0 0 27px!important;padding:0 0 17px;
+ border-bottom:1px solid color-mix(in srgb,var(--letter-color) 29%,#eadfd0);
+ font:italic clamp(14px,1.65vw,16px)/1.5 Georgia,serif;
+ color:color-mix(in srgb,var(--letter-color) 72%,#534c42);
+}
+#portal-screen[data-place="letters"] .postroom-reader .reader-page{
+ position:relative;z-index:1;margin-top:7px;
+}
+#portal-screen[data-place="letters"] .postroom-reader .letter-verse{
+ color:#3d483f!important;
+ font:400 clamp(17px,1.7vw,20px)/1.86 Georgia,'Iowan Old Style',serif!important;
+ letter-spacing:.002em!important;
+ max-width:62ch;
+ text-wrap:pretty;
+}
+#portal-screen[data-place="letters"] .postroom-reader[data-first-page="true"] .letter-verse p:first-child::first-letter{
+ float:left;padding:7px 8px 0 0;
+ font:400 clamp(51px,6vw,68px)/.8 Georgia,serif;
+ color:var(--letter-color);
+}
+#portal-screen[data-place="letters"] .postroom-reader .reader-progress-bars i.is-read{
+ background:var(--letter-color)!important;
+}
+#portal-screen[data-place="letters"] .postroom-reader .reader-postscript{
+ position:relative;z-index:1;flex:0 0 auto;
+ max-width:59ch;margin:8px 0 10px;padding:15px 16px 14px;
+ border-left:3px solid var(--letter-color);
+ background:color-mix(in srgb,var(--letter-paper) 70%,#f2dec9);
+ color:#765c56!important;font:italic clamp(15px,1.6vw,17px)/1.63 Georgia,serif;
+ transform:rotate(-.3deg);box-shadow:0 3px 10px #8c725016;
+}
+#portal-screen[data-place="letters"] .postroom-reader .reader-postscript strong{
+ font:750 11px system-ui,sans-serif;letter-spacing:.12em;
+ color:var(--letter-color);
+}
+#portal-screen[data-place="letters"] .postroom-reader .postroom-reader-signoff{
+ color:var(--letter-color)!important;opacity:.8;
+ padding-top:30px!important;font-size:9px;letter-spacing:.15em!important;
+}
+#portal-screen[data-place="letters"] .postroom-reader .reader-pagination button:not(:disabled):hover,
+#portal-screen[data-place="letters"] .postroom-reader .reader-heart:hover{
+ transform:translateY(-1px);box-shadow:0 3px 12px #09291a2f;
+}
+#portal-screen[data-place="letters"] .postroom-reader .reader-pagination button:focus-visible,
+#portal-screen[data-place="letters"] .postroom-reader .reader-heart:focus-visible{
+ outline:3px solid #d6af89!important;outline-offset:2px!important;
+}
+@media(max-width:759px){
+ #portal-screen[data-place="letters"] .postroom-reader .reader-paper{
+  padding:28px 21px 34px!important;
+ }
+ #portal-screen[data-place="letters"] .postroom-reader .reader-wax-stamp{
+  top:20px;right:18px;width:37px;height:37px;font-size:19px;
+ }
+ #portal-screen[data-place="letters"] .postroom-reader .reader-dateline{
+  display:block;max-width:calc(100% - 48px);font-size:9px!important;
+ }
+ #portal-screen[data-place="letters"] .postroom-reader .reader-intro h1{
+  margin:12px 0 9px!important;font-size:clamp(28px,7.4vw,35px)!important;
+ }
+ #portal-screen[data-place="letters"] .postroom-reader .reader-deck{
+  margin:0 0 18px!important;padding-bottom:12px;font-size:13px;line-height:1.42;
+ }
+ #portal-screen[data-place="letters"] .postroom-reader .reader-progress{margin-bottom:16px!important}
+ #portal-screen[data-place="letters"] .postroom-reader .letter-verse{
+  font-size:clamp(16px,4.15vw,18px)!important;line-height:1.69!important;
+ }
+ #portal-screen[data-place="letters"] .postroom-reader[data-first-page="true"] .letter-verse p:first-child::first-letter{
+  font-size:49px;padding:6px 7px 0 0;
+ }
+ #portal-screen[data-place="letters"] .postroom-reader .reader-postscript{
+  padding:12px 13px;font-size:14px;line-height:1.48;
+ }
+ #portal-screen[data-place="letters"] .postroom-reader .postroom-reader-signoff{
+  letter-spacing:.1em!important;font-size:8px;
+ }
+ #portal-screen[data-place="letters"] .postroom-reader .reader-pagination button{
+  white-space:nowrap;
+ }
+ #portal-screen[data-place="letters"] .postroom-reader .reader-page-index{white-space:nowrap}
+}
+@media(max-width:360px){
+ #portal-screen[data-place="letters"] .postroom-reader .reader-paper{
+  padding:24px 17px 28px!important;
+ }
+ #portal-screen[data-place="letters"] .postroom-reader .reader-wax-stamp{
+  width:32px;height:32px;right:14px;top:17px;font-size:16px;
+ }
+ #portal-screen[data-place="letters"] .postroom-reader .reader-bottom .reader-heart{
+  min-width:94px!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #portal-screen[data-place="letters"] .postroom .mail-row.postroom-letter{
+  transition:none!important;animation:none!important;
+ }
+ #portal-screen[data-place="letters"] .postroom-reader .reader-paper,
+ #portal-screen[data-place="letters"] .postroom-reader .reader-pagination button{
+  animation:none!important;transition:none!important;
+ }
+}

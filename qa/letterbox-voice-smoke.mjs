@@ -1,0 +1,60 @@
+/** MAHA postbox: personal copy, paper styling, saved letters and page turns on phones. */
+import assert from 'node:assert/strict';
+import {chromium,webkit} from 'playwright';
+import {createMahaServer} from '../scripts/dev-server.mjs';
+const server=createMahaServer();
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+const base='http://127.0.0.1:'+server.address().port+'/';
+async function check(name,engine,viewport){
+ const browser=await engine.launch({headless:true});
+ try{
+  const context=await browser.newContext({viewport,reducedMotion:'reduce'});
+  await context.addInitScript(()=>{
+   localStorage.setItem('maha.escape.v1.completed','true');
+   localStorage.setItem('maha.escape.v1.flowers',JSON.stringify(Array(7).fill('rose')));
+   localStorage.setItem('maha.escape.v1.visits','6');
+  });
+  const page=await context.newPage(),errors=[];
+  page.setDefaultTimeout(20000);
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(base,{waitUntil:'domcontentloaded'});
+  await page.locator('.room-scene.new-home').waitFor();
+  await page.locator('[data-door="letters"]').first().click();
+  await page.locator('#portal-screen.portal-arrived[data-place="letters"]').waitFor();
+  await page.locator('.postroom-letter[data-open-letter="hello-from-here"]').click();
+  await page.locator('.postroom-reader').waitFor();
+  assert.equal(await page.locator('.postroom-reader').getAttribute('data-letter-voice'),'smile');
+  assert.match(await page.locator('.reader-deck').innerText(),/normal hello|normal/i);
+  assert.match(await page.locator('.reader-page').innerText(),/Habibiii/i);
+  assert.equal(await page.locator('.reader-wax-stamp').count(),1);
+  const paper=await page.locator('.reader-paper').boundingBox();
+  assert.ok(paper&&paper.x>=0&&paper.width<=viewport.width+2,name+' paper must fit the screen');
+  for(let n=2;n<=7;n++){
+   await page.locator('.reader-paper').focus();
+   await page.keyboard.press('ArrowRight');
+   await page.waitForFunction(target=>document.querySelector('.reader-progress')?.getAttribute('aria-valuenow')===String(target),n);
+  }
+  assert.match(await page.locator('.reader-postscript').innerText(),/delivery rating|five stars/i);
+  await page.locator('[data-keep-letter]').click();
+  assert.equal(await page.locator('[data-keep-letter]').getAttribute('aria-pressed'),'true');
+  await page.locator('[data-back-letters]').click();
+  await page.locator('.mail-tabs').waitFor();
+  await page.locator('[data-tab="keepsakes"]').click();
+  await page.locator('[data-open-letter="hello-from-here"]').waitFor();
+  await page.locator('[data-tab="openWhen"]').click();
+  await page.locator('[data-open-letter="when-tired"]').click();
+  await page.locator('.postroom-reader').waitFor();
+  assert.equal(await page.locator('.postroom-reader').getAttribute('data-letter-voice'),'soft');
+  assert.match(await page.locator('.reader-page').innerText(),/Habibiii/i);
+  await page.locator('[data-back-letters]').click();
+  await page.locator('[data-tab="specialDays"]').click();
+  assert.equal(await page.locator('.postroom-special-wrap').count(),5);
+  assert.deepEqual(errors,[],name+': page errors '+errors.join('; '));
+  console.log(name+': letter personality, page turns, personal P.S., saved progress and dates PASS');
+  await context.close();
+ }finally{await browser.close();}
+}
+try{
+ await check('Chromium mobile',chromium,{width:393,height:852});
+ await check('WebKit mobile',webkit,{width:390,height:844});
+}finally{await new Promise((resolve,reject)=>server.close(e=>e?reject(e):resolve()));}

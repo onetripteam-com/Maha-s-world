@@ -1,0 +1,47 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const raw=JSON.parse(read('content/letters.json')),letters=raw.letters;
+const byId=id=>letters.find(l=>l.id===id);
+test('all twenty-seven letters are genuinely distinct, handwritten-feeling stories',()=>{
+ assert.equal(letters.length,27);
+ assert.equal(new Set(letters.map(l=>l.id)).size,27);
+ assert.equal(letters.reduce((n,l)=>n+l.pages.length,0),189);
+ const paragraphs=letters.flatMap(l=>l.pages);
+ assert.equal(new Set(paragraphs).size,paragraphs.length,'No reused paragraphs across letters');
+ for(const l of letters){
+  assert.equal(l.pages.length,7,l.id);
+  assert.ok(l.pages.every(p=>p.length>=55&&p.length<340),l.id);
+  assert.ok(l.ps?.length>=43,'Each letter has its own P.S.: '+l.id);
+  assert.ok(l.preview?.length>=23,'Each shelf entry previews the actual story: '+l.id);
+  assert.ok(/\b(I|I've|I'm|I'd|me|my)\b/i.test(l.pages.join(' ')),l.id+' must sound like a human writing');
+  assert.doesNotMatch(l.pages.join(' '),/dear valued customer|your request has been processed/i,l.id);
+ }
+ assert.equal(new Set(letters.map(l=>l.ps)).size,27,'No repeated postscripts');
+});
+test('existing letter shelves, milestones and occasions remain in the same order',()=>{
+ assert.equal(letters.filter(l=>l.section==='inbox').length,7);
+ assert.equal(letters.filter(l=>l.section==='openWhen').length,14);
+ assert.equal(letters.filter(l=>l.section==='quiet').length,1);
+ assert.equal(letters.filter(l=>l.section==='occasion').length,5);
+ assert.deepEqual(byId('five-visits').unlock,{type:'visits',n:5});
+ assert.deepEqual(byId('handwritten-thirty').unlock,{type:'daysAfterFirstVisit',n:30});
+ assert.deepEqual(byId('a-day-in-2027').unlock,{type:'date',on:'2027-07-07'});
+ assert.deepEqual(byId('when-birthday').unlock,{type:'annual',month:7,day:7});
+ for(const id of ['when-tired','when-missing-me','when-laugh','christmas-for-maha','easter-for-maha','onam-for-maha'])
+  assert.ok(byId(id).pages.length===7,id);
+});
+test('letter reading surface has personal previews, accessible page turning and individual P.S.',()=>{
+ const js=read('js/letters.js'),css=read('css/letterbox-handwritten.css'),index=read('index.html'),sw=read('sw.js');
+ for(const piece of ['reader-wax-stamp','reader-deck','letterVoice(current)','reader-postscript','data-keep-letter','letterPage:','keptLetters'])
+  assert.ok(js.includes(piece),piece);
+ assert.match(js,/e\.key==='ArrowRight'/);
+ assert.match(js,/e\.key==='ArrowLeft'/);
+ assert.match(js,/aria-live="polite"/);
+ assert.match(css,/data-letter-voice="smile"/);
+ assert.match(css,/data-letter-voice="soft"/);
+ assert.match(css,/prefers-reduced-motion:reduce/);
+ assert.ok(index.includes('./css/letterbox-handwritten.css'));
+ assert.ok(sw.includes("'./css/letterbox-handwritten.css'"));
+});
