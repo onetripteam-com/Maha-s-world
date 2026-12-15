@@ -47,6 +47,8 @@ jobs:
         run: node qa/maha-redesign-smoke.mjs
       - name: Check Little Jar, Memory Wall, escapes and new arcade games
         run: node qa/little-joys-smoke.mjs
+      - name: Verify photographed vase alignment, hug replay and Home navigation on phones
+        run: node qa/mobile-vase-hug-smoke.mjs
       - name: Full responsive visual sweep (manual workflow only)
         if: github.event_name == 'workflow_dispatch'
         run: node qa/responsive.mjs
