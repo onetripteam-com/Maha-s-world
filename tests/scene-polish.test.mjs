@@ -13,7 +13,10 @@ test('three real-world scenes change their copy with Kuwait-local time',()=>{
  }
  assert.equal(automaticLight(4),'night');
  assert.equal(automaticLight(9),'daylight');
- assert.equal(automaticLight(14),'golden');
+ assert.equal(automaticLight(5),'golden');
+ assert.equal(automaticLight(14),'daylight');
+ assert.equal(automaticLight(17),'golden');
+ assert.equal(automaticLight(22),'night');
  assert.equal(automaticLight(19),'evening');
 });
 test('all three photographs use a shared light exposure without losing scene-specific grading',()=>{
