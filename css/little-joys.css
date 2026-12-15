@@ -184,3 +184,86 @@
 @media(prefers-reduced-motion:reduce){
  .flower-shop-choice,.hidden-room-hotspot{transition:none!important}
 }
+
+
+/* Photographic escape spaces. All three original images were made for MAHA.
+   No external stock-photo dependencies. The same wood, olive, brass and linen
+   treatment that grounds the existing living room frames these detours. */
+.new-home .little-escapes-picker{width:min(92vw,900px);max-width:900px;max-height:min(91dvh,960px);overflow:auto}
+.new-home .little-escapes-picker .little-escapes-lead{max-width:60ch;line-height:1.6}
+.new-home .little-escapes-picker .little-escape-tabs{display:flex;flex-wrap:wrap;gap:9px}
+.new-home .little-escapes-picker .little-escape-tabs button{
+ min-height:44px;min-width:130px;padding:10px 13px
+}
+.new-home .little-escapes-picker .little-escape-scene{
+ width:100%;aspect-ratio:1100/619;min-height:220px;max-height:55vh;
+ border:7px solid #6a4b33;border-radius:7px;
+ background:#14231d;isolation:isolate;
+}
+.new-home .little-escapes-picker .little-escape-scene:before{
+ background-size:cover!important;background-position:center!important;
+ filter:saturate(.91) brightness(.9) contrast(1.02);
+}
+.new-home .little-escapes-picker .little-escape-scene[data-escape-scene="roof"]:before{
+ background-image:url('../assets/escapes/rooftop.webp')
+}
+.new-home .little-escapes-picker .little-escape-scene[data-escape-scene="library"]:before{
+ background-image:url('../assets/escapes/reading-nook.webp')
+}
+.new-home .little-escapes-picker .little-escape-scene[data-escape-scene="garden"]:before{
+ background-image:url('../assets/escapes/midnight-garden.webp')
+}
+.new-home .little-escapes-picker .little-escape-scene:after{
+ background:linear-gradient(0deg,#141d18bc 0%,transparent 35%),radial-gradient(ellipse at 75% 60%,#f3c2880b,transparent 70%);
+}
+.new-home .little-escapes-picker [data-escape-hotspots]{position:absolute;inset:0;z-index:3}
+.new-home .little-escapes-picker .little-escape-hotspot{
+ position:absolute;transform:translate(-50%,-50%);
+ display:grid;place-items:center;
+ width:clamp(34px,5vw,55px);height:clamp(34px,5vw,55px);
+ border:1px solid #ffecca8c;border-radius:50%;padding:0;
+ background:radial-gradient(circle,#3c49387d,#14241f2e 72%);
+ color:#fff6d7d6;font:24px Georgia,serif;
+ box-shadow:0 0 0 4px #fff8e20d,0 0 18px #eac38475;
+ cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s;
+}
+.new-home .little-escapes-picker .little-escape-hotspot:is(:hover,:focus-visible){
+ transform:translate(-50%,-50%) scale(1.08);
+ outline:2px solid #fff3d0;outline-offset:4px;
+ background:#283b35d9;box-shadow:0 0 18px #f7d8a9b0;
+}
+.new-home .little-escapes-picker .little-escape-hotspot.noticed{
+ color:#e8c98a;border-color:#f4dcb1;background:#344d3ad9
+}
+.new-home .little-escapes-picker .little-escape-clock{
+ display:block;text-transform:uppercase;letter-spacing:.15em;font:600 .65rem system-ui,sans-serif;
+ color:#76664e;margin:8px 1px 0;
+}
+.new-home .little-escapes-picker [data-escape-title]{
+ font:clamp(23px,3vw,33px) Georgia,serif;color:#483729;
+ margin:18px 0 5px;
+}
+.new-home .little-escapes-picker [data-escape-extra]{
+ padding:12px 15px;border-left:3px solid #ab885c;
+ background:#f6ecdaa3;color:#4a402f;min-height:0;
+}
+.new-home .little-escapes-picker [data-escape-extra]:empty{display:none}
+.new-home[data-season="monsoon"][data-theme="kerala"] .scene-atmosphere{
+ background:linear-gradient(120deg,transparent,#8ba6a015);pointer-events:none
+}
+.new-home[data-season="winter"] .scene-atmosphere{
+ background:radial-gradient(ellipse at 75% 70%,#eac68c20,transparent 65%);pointer-events:none
+}
+@media(max-width:600px){
+ .new-home .little-escapes-picker{width:calc(100vw - 16px);max-width:none}
+ .new-home .little-escapes-picker .little-escape-scene{
+  min-height:170px;aspect-ratio:1.4;max-height:43vh;
+ }
+ .new-home .little-escapes-picker .little-escape-hotspot{
+  width:36px;height:36px;font-size:20px;
+ }
+ .new-home .little-escapes-picker .little-escape-tabs button{flex:1;min-width:110px;font-size:.79rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .new-home .little-escapes-picker .little-escape-hotspot{transition:none}
+}
