@@ -147,7 +147,7 @@ export function sceneMoment(period,scene){
  }[period]||'A little place for whichever kind of day this is.';
  const scenes={
   story:{
-   morning:'Kuwait's skyline is showing off again. Typical.',
+   morning:"Kuwait's skyline is showing off again. Typical.",
    afternoon:'Outside: a busy city. Inside: absolutely no attendance register.',
    dusk:'The Gulf has borrowed all the golden paint for the evening.',
    night:'The city twinkles. This corner stays wonderfully unbothered.'
