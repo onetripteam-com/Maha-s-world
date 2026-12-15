@@ -1,0 +1,52 @@
+/* The Explore panel feels like a tiny illustrated map made of real paper.
+   The actual room photograph is still the navigation surface. */
+#app .home-menu{max-height:min(92dvh,940px);overflow-y:auto;overscroll-behavior:contain}
+#app .home-menu .explore-treasure{margin:17px 0 22px;max-width:100%;color:#4a4034}
+#app .home-menu .explore-treasure-kicker{
+ display:block;font:750 10px/1.5 system-ui,sans-serif;letter-spacing:.18em;color:#8b6750;margin-bottom:10px;
+}
+#app .home-menu .explore-treasure-intro{
+ font:italic clamp(16px,2vw,19px)/1.52 Georgia,serif;
+ color:#63513e;max-width:62ch;margin:0 0 14px;
+}
+#app .home-menu .explore-treasure-card{
+ display:grid;grid-template-columns:64px 1fr;gap:12px;
+ border:1px solid #aa8766;background:linear-gradient(142deg,#fff7e7,#efdec2);
+ box-shadow:0 7px 22px #40301b25,inset 0 1px 0 #fff9f2;
+ border-radius:10px;padding:16px;
+}
+#app .home-menu .explore-treasure-glyph{
+ grid-row:span 2;display:grid;place-items:center;align-self:start;
+ width:57px;height:57px;border-radius:50%;font:36px Georgia,serif;color:#b06d64;
+ background:radial-gradient(#f8e4ce,#debd96);border:1px solid #b99876;
+ box-shadow:0 2px 7px #4933221d;
+}
+#app .home-menu .explore-treasure-words strong{
+ font:italic clamp(19px,2.5vw,26px)/1.25 Georgia,serif;color:#3c4637;display:block;
+}
+#app .home-menu .explore-treasure-words p{font:14px/1.55 system-ui,sans-serif;color:#5c5141;margin:8px 0 0}
+#app .home-menu .explore-treasure-actions{
+ display:flex;gap:8px;flex-wrap:wrap;grid-column:2;
+}
+#app .home-menu .explore-treasure-actions button{
+ min-height:44px;border:1px solid #857158;border-radius:7px;
+ padding:10px 13px;font:650 12px/1.4 system-ui,sans-serif;
+ background:#3b5648;color:#f9efdc;cursor:pointer;
+}
+#app .home-menu .explore-treasure-actions [data-treasure-next]{
+ background:#f7efe0;color:#604b3b;border-color:#c7ac86;
+}
+#app .home-menu .explore-treasure-actions button:focus-visible{
+ outline:3px solid #aa725a;outline-offset:3px;
+}
+#app .home-menu .explore-room-tip{
+ margin:12px 0 0;font:italic 13px/1.55 Georgia,serif;color:#776653;
+}
+#app .home-menu .room-shortcuts{gap:9px;}
+#app .home-menu .room-shortcuts button{min-height:46px;}
+@media(max-width:540px){
+ #app .home-menu .explore-treasure-card{grid-template-columns:40px 1fr;gap:10px;padding:12px}
+ #app .home-menu .explore-treasure-glyph{width:39px;height:39px;font-size:25px}
+ #app .home-menu .explore-treasure-actions{grid-column:1/-1}
+ #app .home-menu .explore-treasure-actions button{flex:1 1 120px}
+}

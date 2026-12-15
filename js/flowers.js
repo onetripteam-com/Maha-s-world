@@ -141,7 +141,7 @@ export function mountFlowers(root,flowers,onDone,onCancel=null){
  }
  function pick(f,button){
   if(complete||chosen.length>=7) return;
-  chosen.push(f.id); root.querySelector("#flower-counter").classList.remove("f2-counter-pop"); void root.querySelector("#flower-counter").offsetWidth; root.querySelector("#flower-counter").classList.add("f2-counter-pop"); soundEffect('pick'); update(); const repeats=chosen.filter(id=>id===f.id).length;
+  chosen.push(f.id);document.dispatchEvent(new CustomEvent('maha:flower-added',{detail:{count:chosen.length}})); root.querySelector("#flower-counter").classList.remove("f2-counter-pop"); void root.querySelector("#flower-counter").offsetWidth; root.querySelector("#flower-counter").classList.add("f2-counter-pop"); soundEffect('pick'); update(); const repeats=chosen.filter(id=>id===f.id).length;
   root.querySelector('#meaning-line').textContent=`${String(chosen.length).padStart(2,'0')} / 07 — ${repeats>1?`Another ${f.name.toLowerCase()}? You've made your choice, and I respect it.`:floristWords[f.id]||f.meaning}`;
   flyPick(f,button);
   if(button&&!matchMedia('(prefers-reduced-motion: reduce)').matches){

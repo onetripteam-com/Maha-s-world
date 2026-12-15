@@ -1,5 +1,6 @@
 import {store,beginVisit} from './store.js';
 import {mountHug} from './hug.js';
+import {initFlowerWhispers} from './flower-whispers.js';
 import {mountFlowers} from './flowers.js';
 import {mountRoom} from './new-home.js';
 import {initAudioUI,startSound} from './audio.js';
@@ -9,6 +10,7 @@ let unmount=()=>{};
 const getJSON=async(path)=>{const r=await fetch(new URL(path,import.meta.url));if(!r.ok)throw new Error(`${path}: HTTP ${r.status}`);return r.json();};
 async function init(){
  initAudioUI();
+ initFlowerWhispers(root);
  // GSAP is optional progressive enhancement. CSS/Web Animations stay functional offline.
  const [hug,flowerList,todayLines]=await Promise.all([
   getJSON('../content/hug.json'),getJSON('../content/flowers.json'),getJSON('../content/today.json').catch(error=>{console.warn('Optional daily notes are unavailable:',error.message);return [];})]);

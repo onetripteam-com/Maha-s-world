@@ -1,10 +1,10 @@
 {
   "opening": [
-    "Hey, Maha.",
-    "The delivery department consists of a very determined whale and four butterflies. Qualifications are questionable; enthusiasm is excellent.",
-    "Inside the parcel: one ridiculously tiny virtual hug. Completely optional, of course."
+    "Hey, baby. Before you accuse this of being dramatic, hear me out.",
+    "A tiny whale crossed a ridiculously big distance with a little envelope. He was told to deliver it gently, and not make a fuss. So naturally, he brought butterflies.",
+    "Inside: seven flowers, a little home, and one very tiny hug (only if you want it)."
   ],
-  "yes": "One tiny virtual hug delivered. The whale requests a biscuit.",
+  "yes": "Delivered! One tiny hug, a handful of butterflies, and a whale who is far too pleased with himself.",
   "no": [
     "A very professional refusal. The whale respects it.",
     "Head of Flowers is hiring. He'll be fine.",
@@ -12,16 +12,16 @@
   ],
   "closing": "No hug. Entirely respected. The flowers, however, are still waiting.",
   "next": "The house has more surprises than this courier can count.",
-  "yesButton": "Okay, hug",
+  "yesButton": "Hmm… okay, just one ♡",
   "noButton": "Not today",
   "flowerButton": "The flowers, please",
-  "hugPrompt": "No pressure. The flowers don't take sides.",
-  "eyebrow": "MAHA'S VERY UNOFFICIAL PARCEL",
+  "hugPrompt": "No pressure, baby. This room is yours either way.",
+  "eyebrow": "A LITTLE SOMETHING, ACROSS A BIG DISTANCE",
   "heroFirst": "Some distances",
   "heroSecond": "are just ",
   "heroEmphasis": "rude.",
-  "illustrationCaption": "a whale, a letter and questionable shipping logistics",
-  "actionQuestion": "Shall the whale deliver it, or should he stick to flowers?",
+  "illustrationCaption": "A tiny whale with a very important envelope",
+  "actionQuestion": "One pocket-sized virtual hug. No big speech, no catch, and no need to say yes. Shall I let him deliver it?",
   "footnote": "No arms were shipped internationally. The whale prefers economy class.",
   "finalQuestion": "A perfectly good answer.",
   "lastNoButton": "Still no"

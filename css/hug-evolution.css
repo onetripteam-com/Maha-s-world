@@ -1,0 +1,68 @@
+/* Same cinematic envelope, whale artwork, walnut paper and rose-coloured wax.
+   Nothing animated on a decline. No button runs away from a cursor. */
+#app .new-hug .hug-letter[hidden],
+#app .new-hug .hug-envelope[hidden],
+#app .new-hug .hug-result[hidden],
+#app .new-hug .hug-skip[hidden],
+#app .new-hug .hug-receipt[hidden] { display:none!important; }
+#app .new-hug .hug-stage { width:min(100% - 28px,610px); }
+#app .new-hug h1 { max-width:590px; text-wrap:balance; }
+#app .new-hug .hug-letter {
+ width:min(100%,515px);
+ background:linear-gradient(142deg,#fff5e3,#f5e4c7 58%,#e6cda9);
+ box-shadow:0 20px 58px #10162480,inset 0 0 20px #fffbf4a8;
+ border:1px solid #d1ae84;
+ border-radius:5px;
+ overflow:visible;
+}
+#app .new-hug .hug-letter-stamp { letter-spacing:.21em;color:#8c6651; }
+#app .new-hug .hug-letter p { line-height:1.65; }
+#app .new-hug .hug-letter p em { color:#965a62; }
+#app .new-hug .hug-consent-note {
+ display:block;margin:14px auto 0;text-align:center;
+ color:#785d4d;font:italic 13px/1.55 Georgia,serif;
+}
+#app .new-hug .hug-response { display:grid;gap:12px;margin-top:20px; }
+#app .new-hug .hug-response .hug-accept{
+ width:100%;min-height:51px;background:linear-gradient(160deg,#ad6b73,#914e5a);
+ color:#fff7e8;border:1px solid #754451;box-shadow:0 3px 11px #6e3e4440;
+ font:700 14px/1.25 system-ui,sans-serif;
+}
+#app .new-hug .hug-no-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#app .new-hug .hug-no-choices .hug-decline {
+ padding:11px 8px;min-height:49px;white-space:normal;
+ border:1px solid #c1a789;background:#fff8ec;color:#70594c;
+ font:650 12px/1.4 system-ui,sans-serif;
+}
+#app .new-hug .hug-no-choices .hug-decline:hover{background:#f2e2cb}
+#app .new-hug .hug-delivery-inspection {
+ background:#fff9edbd;border:1px dashed #c2a17a;
+ color:#604f41;border-radius:7px;padding:12px 15px;margin-top:16px;
+}
+#app .new-hug .hug-delivery-inspection summary{
+ cursor:pointer;font:700 13px/1.4 system-ui,sans-serif;min-height:30px;
+}
+#app .new-hug .hug-delivery-inspection ul{margin:12px 0 7px;padding-left:22px}
+#app .new-hug .hug-delivery-inspection li{padding-block:4px;font:13px/1.5 Georgia,serif}
+#app .new-hug .hug-delivery-inspection .hug-postnote{font:italic 13px/1.5 Georgia,serif;color:#856749}
+#app .new-hug .hug-result {background:linear-gradient(145deg,#fff4e0,#f1dfc4);border:1px solid #d8bc96}
+#app .new-hug .hug-result[data-outcome="no"] .hug-heart-burst{color:#8c9874;font-size:68px}
+#app .new-hug .hug-result .hug-receipt{
+ width:100%;background:#fff8e9;color:#664e41;border:1px dashed #ad8966;
+ min-height:46px;padding:10px 16px;margin-bottom:13px;border-radius:5px;
+ font:650 12px/1.4 system-ui,sans-serif;cursor:pointer;
+}
+#app .new-hug .hug-result #next-flowers{width:100%;min-height:50px}
+#app .new-hug :is(button,summary):focus-visible{outline:3px solid #ecab70;outline-offset:3px}
+@media(max-width:759px){
+ #app .new-hug .hug-stage{padding-top:calc(80px + env(safe-area-inset-top,0px));padding-bottom:45px}
+ #app .new-hug .hug-letter{max-height:63dvh;overflow:auto;overscroll-behavior:contain}
+ #app .new-hug .hug-no-choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #app .new-hug .hug-no-choices .hug-decline:last-child{grid-column:1/-1}
+ #app .new-hug .hug-postbird{margin-bottom:3px}
+}
+@media(prefers-reduced-motion:reduce){
+ #app .new-hug .hug-envelope,
+ #app .new-hug .hug-letter,
+ #app .new-hug .hug-heart-burst{animation:none!important;transition:none!important}
+}

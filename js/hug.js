@@ -1,120 +1,108 @@
 import {startSound,soundEffect} from './audio.js';
-/** The arrival is a little story, not a fake building entrance.
- * Original whale/butterfly artwork is background-only. Text, envelope,
- * choices and letter folding are real DOM and accessible on every device.
+import {store} from './store.js';
+import {hugMoment,deliveryReceipts} from './hug-moments.js';
+
+/** An actual little ritual, not a forced sequence: always respects decline.
+ * New arrivals get the first envelope; 'A little hug' offers a new playful
+ * conversation each time without repeating the same three rejection lines.
  */
-const hugEsc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const select=(root,selector)=>root.querySelector(selector);
 export function mountHug(root,data,onDone,{revisit=false}={}){
- let finished=false,disposed=false,opened=revisit,receipt=0;
- const opening=Array.isArray(data?.opening)?data.opening:[];
- root.innerHTML=`<section class="scene new-hug" aria-label="A small letter for Maha">
+ const previous=Number(store.get('hugVisits',0));
+ const visit=Math.min(100000,Math.max(revisit?2:1,Math.max(0,Number.isFinite(previous)?Math.trunc(previous):0)+1));
+ store.set('hugVisits',visit);
+ const script=hugMoment(visit);
+ if(script.first&&data&&typeof data==='object'){
+  const opening=Array.isArray(data.opening)?data.opening:[];
+  if(typeof opening[0]==='string'&&opening[0].trim())script.opening=opening[0].slice(0,500);
+  if(typeof opening[1]==='string'&&opening[1].trim())script.second=opening[1].slice(0,500);
+  if(typeof data.actionQuestion==='string'&&data.actionQuestion.trim())script.question=data.actionQuestion.slice(0,400);
+  if(typeof data.yesButton==='string'&&data.yesButton.trim())script.yes=data.yesButton.slice(0,100);
+  if(typeof data.yes==='string'&&data.yes.trim())script.accepted=data.yes.slice(0,500);
+ }
+
+ let disposed=false,finished=false,opened=revisit||visit>1,receiptIndex=0;
+ const first=script.first&&!revisit;
+ const responseButtons=script.refusals.map((label,index)=>`<button type="button" class="hug-decline" data-hug-no="${['no','never','not-at-all'][index]}">${escapeHTML(label)}</button>`).join('');
+ const contents=first?`<details class="hug-delivery-inspection"><summary>What else came in the parcel? ✦</summary><ul>${script.contents.map(item=>'<li>'+escapeHTML(item)+'</li>').join('')}</ul><p class="hug-postnote">The best part? Nothing here asks you to stay, reply or explain.</p></details>`:'';
+ root.innerHTML=`<section class="scene new-hug" data-hug-visit="${visit}" aria-label="A small letter for Maha">
   <div class="hug-night-sky" aria-hidden="true"></div>
   <div class="hug-live-stars" aria-hidden="true"></div>
   <div class="hug-stage">
-   <div class="hug-overline">AN UNEXPECTED LITTLE DELIVERY · FOR MAHA</div>
-   <h1>A little hello, <em>before you go in.</em></h1>
-   <div class="hug-postbird" aria-hidden="true"><img class="hug-whale" src="./assets/whale-courier.svg" alt="" draggable="false"><div class="hug-butterflies" aria-hidden="true"><img class="flutter flutter-1" src="./assets/butterfly-courier.svg" alt=""><img class="flutter flutter-2" src="./assets/butterfly-courier.svg" alt=""><img class="flutter flutter-3" src="./assets/butterfly-courier.svg" alt=""><img class="flutter flutter-4" src="./assets/butterfly-courier.svg" alt=""></div><div class="hug-delivery-thread"></div></div>
-   <button type="button" class="hug-envelope" id="hug-open" aria-expanded="false" aria-controls="hug-letter">
-    <span class="hug-envelope-flap"></span><span class="hug-envelope-wax">M</span><span class="hug-envelope-address">TO MAHA · OPEN WHENEVER</span>
-    <span class="hug-open-instruction">A very unofficial delivery awaits ↗</span>
+   <div class="hug-overline">${first?'SPECIAL DELIVERY · MAHA, THIS ONE HAS YOUR NAME ON IT':'ANOTHER TINY DELIVERY · NO. '+visit}</div>
+   <h1>${first?'A little thing, <em>across a big distance.</em>':escapeHTML(script.title)}</h1>
+   <div class="hug-postbird" aria-hidden="true"><img class="hug-whale" src="./assets/whale-courier.svg" alt="" draggable="false"><div class="hug-butterflies"><img class="flutter flutter-1" src="./assets/butterfly-courier.svg" alt=""><img class="flutter flutter-2" src="./assets/butterfly-courier.svg" alt=""><img class="flutter flutter-3" src="./assets/butterfly-courier.svg" alt=""><img class="flutter flutter-4" src="./assets/butterfly-courier.svg" alt=""></div><div class="hug-delivery-thread"></div></div>
+   <button type="button" class="hug-envelope" id="hug-open" aria-expanded="${opened}" aria-controls="hug-letter" ${opened?'hidden':''}>
+    <span class="hug-envelope-flap"></span><span class="hug-envelope-wax">M</span><span class="hug-envelope-address">TO MAHA · PRIVATE LITTLE PARCEL</span>
+    <span class="hug-open-instruction">Tap to break the seal ↗</span>
    </button>
-   <div class="hug-letter" id="hug-letter" hidden>
-    <span class="hug-letter-stamp">MAHA'S VERY UNOFFICIAL PARCEL</span>
-    <p>${hugEsc(opening[0]||'Hey, Maha.')}</p>
-    <p>${hugEsc(opening[1]||'The delivery department is a whale and four butterflies. Qualifications are questionable.')}</p>
-    <p>${hugEsc(opening[2]||'One tiny virtual hug is waiting in the parcel. No pressure whatsoever.')} <em>${hugEsc(data?.actionQuestion||'Permission to deliver?')}</em></p>
+   <div class="hug-letter ${opened?'is-revealed':''}" id="hug-letter" ${opened?'':'hidden'}>
+    <span class="hug-letter-stamp">${first?'MAHA · OPEN WITH A SMILE':'REPEAT VISITOR · NEW LITTLE STORY'}</span>
+    <p>${escapeHTML(first?script.opening:'Oh, hello again, Maha.')}</p>
+    <p>${escapeHTML(first?script.second:script.note)}</p>
+    <p><em>${escapeHTML(script.question)}</em></p>
+    ${contents}
     <div class="hug-response">
-     <button type="button" class="hug-accept" id="hug-yes">Okay, one tiny hug ♡</button>
-     <div class="hug-no-choices" role="group" aria-label="Decline the virtual hug"><button type="button" class="hug-decline" data-hug-no="no">Nope, delivery boy</button><button type="button" class="hug-decline" data-hug-no="never">Never. Tell the whale 😂</button><button type="button" class="hug-decline" data-hug-no="not-at-all">Not even 1%</button></div>
+     <button type="button" class="hug-accept" id="hug-yes">${escapeHTML(script.yes)}</button>
+     <div class="hug-no-choices" role="group" aria-label="Decline the virtual hug">${responseButtons}</div>
     </div>
-    <small class="hug-consent-note">All answers are correct. The flowers don't take sides.</small>
+    <small class="hug-consent-note">No is always a complete answer. The flowers won't judge. ♡</small>
    </div>
    <div id="hug-result" class="hug-result" hidden aria-live="polite" data-outcome="yes">
     <div class="hug-heart-burst" aria-hidden="true">♡</div>
     <h2 id="hug-result-title">Consider yourself <em>hugged.</em></h2>
-    <p id="hug-result-copy">No international shipping. Just a small reminder that you're thought of.</p>
-    <button type="button" id="hug-one-more" class="hug-receipt" hidden>Read the official delivery receipt ✦</button>
-    <button type="button" id="next-flowers" class="hug-accept">See what's waiting ↗</button>
+    <p id="hug-result-copy">A tiny delivery has arrived.</p>
+    <button type="button" id="hug-one-more" class="hug-receipt" hidden>Read the very official delivery receipt ✦</button>
+    <button type="button" id="next-flowers" class="hug-accept">${first?'There are flowers waiting →':'Back to my room →'}</button>
    </div>
-   <button type="button" id="hug-skip" class="hug-skip">I'll take the flowers, please →</button>
+   <button type="button" id="hug-skip" class="hug-skip">${first?'Straight to the flowers, please →':'Back to my room, please →'}</button>
   </div>
  </section>`;
- const letter=root.querySelector('#hug-letter');
- const envelope=root.querySelector('#hug-open');
- const result=root.querySelector('#hug-result');
- const skip=root.querySelector('#hug-skip');
- const receiptButton=root.querySelector('#hug-one-more');
- const open=()=>{
+ const envelope=select(root,'#hug-open');
+ const letter=select(root,'#hug-letter');
+ const result=select(root,'#hug-result');
+ const skip=select(root,'#hug-skip');
+ const receipt=select(root,'#hug-one-more');
+ const next=select(root,'#next-flowers');
+ const yes=select(root,'#hug-yes');
+ const showLetter=()=>{
   if(disposed||opened)return;
   opened=true;startSound();soundEffect('paper');
-  envelope.classList.add('is-open');
-  envelope.setAttribute('aria-expanded','true');
-  letter.hidden=false;
-  letter.classList.add('is-revealed');
-  skip.textContent='Not today. Flowers, please →';
-  root.querySelector('#hug-yes').focus({preventScroll:true});
+  envelope.classList.add('is-open');envelope.setAttribute('aria-expanded','true');
+  envelope.hidden=true;letter.hidden=false;letter.classList.add('is-revealed');
+  skip.textContent='Flowers without the hug, please →';
+  yes.focus({preventScroll:true});
  };
- envelope.addEventListener('click',open);
- const leave=()=>{if(disposed)return;disposed=true;onDone()};
- const yes=()=>{
+ envelope.addEventListener('click',showLetter);
+ const leave=()=>{if(disposed)return;disposed=true;onDone();};
+ const finish=(outcome,message,title)=>{
   if(disposed||finished)return;
-  finished=true;startSound();soundEffect('complete');
-  letter.hidden=true;envelope.hidden=true;result.hidden=false;skip.hidden=true;
-  result.dataset.outcome='yes';
-  root.querySelector('#hug-result-title').innerHTML='Consider yourself <em>hugged.</em>';
-  root.querySelector('#hug-result-copy').textContent='One very tiny, extremely imaginary hug. The whale is celebrating an on-time delivery.';
-  receiptButton.hidden=false;
-  if(revisit)root.querySelector('#next-flowers').textContent='Back to my room →';
-  root.querySelector('#next-flowers').focus({preventScroll:true});
+  finished=true;letter.hidden=true;envelope.hidden=true;skip.hidden=true;
+  result.hidden=false;result.dataset.outcome=outcome;
+  select(root,'#hug-result-title').innerHTML=title;
+  select(root,'#hug-result-copy').textContent=message;
+  select(root,'.hug-heart-burst').textContent=outcome==='yes'?'♡':'✿';
+  receipt.hidden=outcome!=='yes';
+  if(outcome==='yes'){startSound();soundEffect('complete');}else soundEffect('tap');
+  next.textContent=first?'See your flowers →':'Back to my room →';
+  next.focus({preventScroll:true});
  };
- root.querySelector('#hug-yes').addEventListener('click',yes);
- const noLines={
-  no:{title:'Package <em>declined.</em>',copy:'The whale has updated his CV. He now delivers excellent flowers. Decision respected.'},
-  never:{title:'NEVER? <em>Message received.</em>',copy:'Very clear feedback. The butterflies have appointed him Head of Flowers. Zero negotiations.'},
-  'not-at-all':{title:'Not even <em>one percent?</em>',copy:'No-Hug Certificate issued. Signed by the whale. No fuss, no follow-up, seven flowers still included.'}
- };
- const decline=choice=>{
-  if(disposed||finished)return;
-  finished=true;soundEffect('tap');
-  const line=noLines[choice]||noLines.no;
-  result.dataset.outcome='no';
-  root.querySelector('#hug-result-title').innerHTML=line.title;
-  root.querySelector('#hug-result-copy').textContent=line.copy;
-  root.querySelector('#next-flowers').textContent='Fine. Show me the flowers →';
-  result.querySelector('.hug-heart-burst').textContent='✿';
-  receiptButton.hidden=true;
-  if(revisit)root.querySelector('#next-flowers').textContent='Back to my room →';
-  letter.hidden=true;envelope.hidden=true;result.hidden=false;skip.hidden=true;
-  root.querySelector('#next-flowers').focus({preventScroll:true});
- };
- root.querySelectorAll('[data-hug-no]').forEach(button=>button.addEventListener('click',()=>decline(button.dataset.hugNo)));
- const receipts=[
-  'Delivery receipt: one pocket-sized hug. Cost: zero. Customs duty: absolutely nothing.',
-  'Tracking update: the whale has requested a five-star rating. The butterflies are investigating.',
-  'Courier note: next time the delivery department would like chai and a biscuit.',
-  'Final update: the whale has gone to take a very well-deserved nap.'
- ];
- receiptButton.addEventListener('click',()=>{
-  if(disposed||result.dataset.outcome!=='yes'||!finished)return;
-  root.querySelector('#hug-result-copy').textContent=receipts[receipt%receipts.length];
-  receipt++;soundEffect('paper');
-  receiptButton.textContent='Another ridiculous receipt? ✦';
+ yes.addEventListener('click',()=>finish('yes',script.accepted,'One tiny hug, <em>delivered.</em>'));
+ const labels=['no','never','not-at-all'];
+ root.querySelectorAll('[data-hug-no]').forEach(button=>{
+  button.addEventListener('click',()=>{
+   const i=labels.indexOf(button.dataset.hugNo);
+   finish('no',script.declined[i<0?0:i],['Parcel <em>declined.</em>','Request <em>respectfully denied.</em>','Officially <em>not today.</em>'][i<0?0:i]);
+  });
  });
- if(revisit){
-  envelope.hidden=true;
-  letter.hidden=false;letter.classList.add('is-revealed');
-  root.querySelector('.hug-overline').textContent='THE WHALE HAS RETURNED · PERMISSION REQUESTED';
-  root.querySelector('.new-hug h1').innerHTML='A tiny hug, <em>if you fancy.</em>';
-  root.querySelector('.hug-letter-stamp').textContent='RETURN OF THE VERY POLITE WHALE';
-  const paragraphs=letter.querySelectorAll('p');
-  paragraphs[0].textContent='Oh, hello again, Maha.';
-  paragraphs[1].textContent='The whale spotted the hug button and came flying back. Somebody needs to explain office hours to him.';
-  paragraphs[2].innerHTML='He has one tiny virtual hug ready. <em>Accept, roast the delivery service, or send him back to the flower shop?</em>';
-  skip.textContent='Actually, back to my room →';
-  root.querySelector('#hug-yes').textContent='Fine. One tiny hug ♡';
-  root.querySelector('#hug-yes').focus({preventScroll:true});
- }
- root.querySelector('#next-flowers').addEventListener('click',leave);
+ receipt.addEventListener('click',()=>{
+  if(disposed||!finished||result.dataset.outcome!=='yes')return;
+  select(root,'#hug-result-copy').textContent=deliveryReceipts[receiptIndex%deliveryReceipts.length];
+  receiptIndex++;receipt.textContent='Another ridiculous receipt? ✦';soundEffect('paper');
+ });
+ next.addEventListener('click',leave);
  skip.addEventListener('click',leave);
+ if(opened)yes.focus({preventScroll:true});
  return ()=>{disposed=true;};
 }

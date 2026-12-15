@@ -1,3 +1,4 @@
+import {mountExploreTrail} from './explore-trail.js';
 import {store} from './store.js';
 import {kuwaitParts} from './time.js';
 import {copyForRoom,sceneMoment,LIGHT_CHOICES,automaticLight} from './room-moments.js';
@@ -102,6 +103,7 @@ export function mountRoom(root,{chosen,visits,lastVisit,onReplay,onNewBouquet}){
  escapes.querySelectorAll('[data-escape]').forEach(b=>b.onclick=()=>drawEscape(b.dataset.escape));
  escapes.querySelector('[data-escape-detail]').onclick=()=>{escapes.querySelector('[data-escape-extra]').textContent=escapeScenes[escapeScene][3];};
  drawEscape('roof');
+ mountExploreTrail(root);
  const openFromMenu=(id,source,line)=>{menu.close();portal.open(id,root.querySelector('#home-menu-trigger'),line)};
  const refresh=()=>{const kept=store.get('keptLetters',[]),dreams=store.get('dreamPins',[]),wins=store.get('gameCompletions',{});
  const travelNote=room.querySelector('.object-travel .object-label small');

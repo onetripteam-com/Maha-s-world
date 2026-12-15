@@ -4,6 +4,7 @@
  * Never draw or resample a vase rim: the vase is already in the room photo.
  */
 import {photoBloomHead} from './botanical.js';
+import {completeBloomSilhouette} from './bloom-depth.js';
 export function photoBloomsMarkup(chosen=[],scene='story'){
  const picks=Array.isArray(chosen)?chosen.slice(0,7):[];
  const spots=[
@@ -20,14 +21,18 @@ export function photoBloomsMarkup(chosen=[],scene='story'){
   '<path d="M78 97Q64 88 59 99Q67 108 80 106Z" fill="#819065" stroke="#45583d" stroke-width=".7"/>',
   '<path d="M86 101Q95 89 108 96Q102 108 89 110Z" fill="#72875c" stroke="#40553a" stroke-width=".7"/>'
  ].join(''):'';
+ const subtleFoliage=picks.length?'<g class="photo-flower-fill" clip-path="url(#maha-stem-neck)" opacity=".84">'+
+  '<path d="M79 108Q72 75 52 68M79 108Q89 73 106 65M79 108Q84 83 81 60" fill="none" stroke="#4e6545" stroke-width="1.25" stroke-linecap="round"/>'+
+  '<path d="M57 72Q42 57 43 76Q49 79 57 72ZM67 83Q55 73 56 89Q63 91 67 83ZM98 76Q112 62 110 83Q103 88 98 76ZM88 91Q100 82 97 99Q90 100 88 91Z" fill="#7c9160" stroke="#455c41" stroke-width=".7"/>'+
+  '</g>':'';
  const blooms=picks.map((id,i)=>{
   const [x,y]=spots[i];
-  return '<g transform="translate('+x+' '+y+')">'+photoBloomHead(id,i)+'</g>';
+  return '<g transform="translate('+x+' '+y+')"><g class="photo-bloom-sway">'+completeBloomSilhouette(id)+photoBloomHead(id,i)+'</g></g>';
  }).join('');
  // The real vase's visible opening is already baked into each photograph.
  // Crop only the lower ends of stems/foliage as they enter its mouth; never
  // paint an extra photo ellipse or SVG ceramic on top of the real vase.
  const neckMask='<defs><clipPath id="maha-stem-neck"><rect x="0" y="0" width="166" height="105"/></clipPath></defs>';
  return '<svg class="photo-blooms" data-scene="'+scene+'" viewBox="0 0 166 125" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">'+
- neckMask+'<g class="photo-flower-stems" clip-path="url(#maha-stem-neck)">'+stems+'</g><g class="photo-flower-leaves" clip-path="url(#maha-stem-neck)">'+leaves+'</g><g class="photo-flower-heads">'+blooms+'</g></svg>';
+ neckMask+'<g class="photo-flower-stems" clip-path="url(#maha-stem-neck)">'+stems+'</g>'+subtleFoliage+'<g class="photo-flower-leaves" clip-path="url(#maha-stem-neck)">'+leaves+'</g><g class="photo-flower-heads">'+blooms+'</g></svg>';
 }

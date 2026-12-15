@@ -3,17 +3,13 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 
-test('No, Never and Not at all are distinct replies, never forced hugs',()=>{
+test('each delivery keeps real yes and no choices without pursuit',()=>{
  const hug=read('js/hug.js');
- for(const id of ['no','never','not-at-all'])assert.ok(hug.includes('data-hug-no="'+id+'"'),id);
- assert.match(hug,/No-Hug Certificate/);
- assert.match(hug,/Head of Flowers/);
- assert.match(hug,/The whale has updated his CV/);
- assert.match(hug,/result\.dataset\.outcome='no'/);
- assert.match(hug,/textContent='Fine\. Show me the flowers →'/);
- assert.match(hug,/root\.querySelector\('#next-flowers'\)\.addEventListener\('click',leave\)/);
+ for(const token of ["hugMoment(visit)","data-hug-no","finish('no'","result.dataset.outcome=outcome","receipt.hidden=outcome!=='yes'","onDone()"])
+  assert.ok(hug.includes(token),token);
+ const stories=read('js/hug-moments.js');
+ for(const keyword of ['Case number TEN','Doctor, we have a situation','baby'])assert.ok(stories.includes(keyword));
 });
-
 test('flower studio uses current-room photography, not fake baked-in flower cards',()=>{
  const css=read('css/flora-rebuild.css');
  assert.match(css,/--f2-photo/);

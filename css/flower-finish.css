@@ -1,0 +1,67 @@
+/* Finish the photographed bouquet without replacing anyone's favourite room.
+   The seven chosen blossoms remain the focus; the real ceramic stays visible. */
+#app .cinematic-room[data-room-photo-scene="original"] .photographed-vase-flowers{
+ animation:none!important;transform:none!important;pointer-events:none!important;
+}
+#app .cinematic-room[data-room-photo-scene="original"] .photo-blooms,
+#app .cinematic-room[data-room-photo-scene="original"] .photo-flower-heads,
+#app .cinematic-room[data-room-photo-scene="original"] .photo-flower-heads>g{
+ overflow:visible!important;
+}
+/* A little movement in individual blossom heads, but never the vase join. */
+#app .cinematic-room[data-room-photo-scene="original"] .photo-bloom-sway{
+ transform-box:fill-box;transform-origin:50% 80%;
+ animation:maha-flower-head-nod 6.4s ease-in-out infinite alternate;
+}
+#app .cinematic-room[data-room-photo-scene="original"] .photo-flower-heads>g:nth-child(even) .photo-bloom-sway{
+ animation-duration:7.8s;animation-delay:-2.1s;
+}
+#app .cinematic-room[data-room-photo-scene="original"] .photo-flower-heads>g:nth-child(3n) .photo-bloom-sway{
+ animation-duration:9.1s;animation-delay:-4.8s;
+}
+@keyframes maha-flower-head-nod{0%{transform:rotate(-.8deg)}100%{transform:rotate(1.1deg)}}
+#app .cinematic-room[data-theme="kerala"][data-room-photo-scene="original"] .photographed-vase-flowers{
+ opacity:.9!important;
+ filter:saturate(.90) brightness(.99) drop-shadow(0 3px 3px #1b201b62)!important;
+}
+#app .cinematic-room[data-theme="bengaluru"][data-room-photo-scene="original"] .photographed-vase-flowers{
+ opacity:.9!important;
+ filter:saturate(.94) brightness(.98) drop-shadow(0 3px 3px #321f1b62)!important;
+}
+#app .cinematic-room[data-theme="story"][data-room-photo-scene="original"] .photographed-vase-flowers{
+ opacity:.95!important;
+}
+/* Flower-picker focus: no accidental rightward offset on narrow phones. */
+@media(max-width:899px){
+ #app .f2-scene .f2-bouquet{left:0!important;right:0!important;transform:none!important}
+ #app .f2-scene .f2-bouquet>.bouquet-svg,
+ #app .f2-scene .f2-bouquet>.studio-vase{
+ left:50%!important;right:auto!important;transform:translateX(-50%) translateY(-50%)!important;
+ transform-origin:50% 50%!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #app .cinematic-room[data-room-photo-scene="original"] .photo-bloom-sway{
+ animation:none!important;transform:none!important;
+ }
+}
+/* Quiet little reactions in the flower picker, not a seventh task. */
+#app .f2-scene .f2-whisper{
+ position:absolute;left:50%;top:clamp(88px,17vh,160px);
+ transform:translate(-50%,8px);z-index:42;pointer-events:none;
+ margin:0;padding:10px 16px;max-width:min(88vw,425px);
+ border:1px solid #d2b58d;border-radius:16px;
+ background:#27392ee8;color:#fff3d8;
+ box-shadow:0 8px 21px #0b1d174c;
+ font:italic clamp(13px,1.6vw,16px)/1.5 Georgia,serif;
+ text-align:center;opacity:0;
+}
+#app .f2-scene .f2-whisper[hidden]{display:none!important}
+#app .f2-scene .f2-whisper.is-visible{animation:f2-whisper-in .35s ease-out both}
+@keyframes f2-whisper-in{from{opacity:0;transform:translate(-50%,7px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(max-width:600px){
+ #app .f2-scene .f2-whisper{top:calc(68px + env(safe-area-inset-top,0px));font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ #app .f2-scene .f2-whisper.is-visible{animation:none!important;opacity:1;transform:translate(-50%,0)}
+}
