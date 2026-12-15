@@ -50,7 +50,7 @@ export const LIGHT_CHOICES=[
  {id:'lamplight',name:'Lamplight',hint:'Just the warm corners'}
 ];
 export function automaticLight(hour){
- return hour<6||hour>=21?'night':hour<11?'daylight':hour<17?'golden':'evening';
+ return hour<5||hour>=21?'night':hour<7?'golden':hour<16?'daylight':hour<18?'golden':'evening';
 }
 
 /** Kuwait-local time changes the welcome; each scene keeps its own character. */
