@@ -123,7 +123,7 @@ export function makePortalSystem({room,frame,visits,lastVisit,onReturn}){
  }
  async function open(id,source,intent){
   if(destroyed||busy||active||!PLACES[id]||!source)return;
-  room.inert=true;busy=true;pendingClose=false;active=id;lastSource=source;lastFocus=document.activeElement;
+  room.inert=true;busy=true;pendingClose=false;active=id;lastSource=source;lastFocus=document.activeElement;frame.dataset.portalOpen='true';
   const place=PLACES[id],locked=!isUnlocked(id,visits);
   startSound();soundEffect('door');await writeScreen(place,locked);
   if(intent){const note=document.createElement('p');note.className='portal-intent';note.textContent=intent;surface.querySelector('.portal-place').prepend(note);}
@@ -147,7 +147,7 @@ export function makePortalSystem({room,frame,visits,lastVisit,onReturn}){
   try{if(canView())await viewTransition(false,target);else await morphFallback(false,target);}catch(e){console.warn('Reverse transition fallback',e);room.classList.remove('room-portal-away');portal.hidden=true;}
   unmountPlace();unmountPlace=()=>{};
   setAudioPlace('room');
-  room.inert=false;const old=active;active=null;busy=false;onReturn?.(old);lastFocus?.focus({preventScroll:true});
+  room.inert=false;delete frame.dataset.portalOpen;const old=active;active=null;busy=false;onReturn?.(old);lastFocus?.focus({preventScroll:true});
  }
  async function navigate(placeId){
   if(!active||busy)return;
@@ -167,5 +167,5 @@ export function makePortalSystem({room,frame,visits,lastVisit,onReturn}){
  }
  const onKey=e=>{if(e.key==='Escape'&&active){if(portal.querySelector('dialog[open]'))return;e.preventDefault();close();}};
  document.addEventListener('keydown',onKey);
- return {open,close,get active(){return active;},destroy(){destroyed=true;unmountPlace();document.removeEventListener('keydown',onKey);portal.remove();setAudioPlace('room');}};
+ return {open,close,get active(){return active;},destroy(){destroyed=true;unmountPlace();delete frame.dataset.portalOpen;document.removeEventListener('keydown',onKey);portal.remove();setAudioPlace('room');}};
 }
