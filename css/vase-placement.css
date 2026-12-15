@@ -1,0 +1,73 @@
+/* MAHA — native-image vase registration (1672 × 941).
+   The vase mouth is the anchor, not the mobile viewport. The photographed
+   plane and the selected flowers pan together on narrow screens.
+
+   SVG bouquet: viewBox 0 0 166 125; stems converge near (78,107).
+   Each layer's width/height preserves that SVG aspect ratio in source pixels.
+   Formula: left = lipX - width*(78/166)
+            top  = lipY - height*(107/125).
+   These exact percentages stay stable at every responsive breakpoint. */
+
+#app .cinematic-room[data-room-photo-scene="original"] .photographed-vase-flowers{
+ display:block!important;
+ position:absolute!important;
+ transform:none!important;
+ animation:none!important;
+ transform-origin:50% 100%!important;
+ pointer-events:none!important;
+ overflow:visible!important;
+ z-index:7!important;
+}
+#app .cinematic-room[data-room-photo-scene="original"] .photographed-vase-flowers .photo-blooms{
+ width:100%!important;
+ height:100%!important;
+ display:block!important;
+ overflow:visible!important;
+}
+
+/* Kuwait photo: patterned ceramic vessel on the foreground table.
+   Lip ≈ (49.65%,61.85%) of the *photograph*. */
+#app .cinematic-room[data-room-photo-scene="original"][data-theme="story"][data-kuwait-photo="ready"] .photographed-vase-flowers{
+ left:42.60%!important;top:44.73%!important;
+ width:15.00%!important;height:20.00%!important;
+ filter:saturate(.88) brightness(.94) drop-shadow(0 2px 2px #35251b55)!important;
+}
+
+/* Kuwait original fallback: the pale green vase is further right.
+   Lip ≈ (56.5%,62.6%). */
+#app .cinematic-room[data-room-photo-scene="original"][data-theme="story"]:not([data-kuwait-photo="ready"]) .photographed-vase-flowers{
+ left:51.33%!important;top:49.92%!important;
+ width:11.00%!important;height:14.80%!important;
+ filter:saturate(.78) brightness(.93) drop-shadow(0 2px 2px #35251b4c)!important;
+}
+
+/* Quiet Kerala: deep olive vase on the round table.
+   Lip ≈ (55.75%,67.5%), native photograph coordinates. */
+#app .cinematic-room[data-room-photo-scene="original"][data-theme="kerala"] .photographed-vase-flowers{
+ left:49.64%!important;top:52.52%!important;
+ width:13.00%!important;height:17.50%!important;
+ opacity:.76!important;
+ filter:saturate(.72) brightness(.89) drop-shadow(0 2px 2px #1b201b61)!important;
+}
+
+/* Bengaluru: terracotta vessel, directly beneath the orange blooms.
+   Lip ≈ (57.75%,66.35%). */
+#app .cinematic-room[data-room-photo-scene="original"][data-theme="bengaluru"] .photographed-vase-flowers{
+ left:52.34%!important;top:53.11%!important;
+ width:11.50%!important;height:15.45%!important;
+ opacity:.78!important;
+ filter:saturate(.79) brightness(.9) drop-shadow(0 2px 2px #341d1857)!important;
+}
+
+/* No viewport-specific x/y overrides. In particular, mobile crop/pan
+   operates on .living-photo-plane, carrying the flowers and vase together. */
+@media(max-width:759px){
+ #app .cinematic-room[data-room-photo-scene="original"] .photographed-vase-flowers{
+  animation:none!important;transform:none!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #app .cinematic-room[data-room-photo-scene="original"] .photographed-vase-flowers{
+  transition:none!important;animation:none!important;
+ }
+}
