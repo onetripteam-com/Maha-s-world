@@ -3,8 +3,10 @@ import {startSound,soundEffect} from './audio.js';
  * Original whale/butterfly artwork is background-only. Text, envelope,
  * choices and letter folding are real DOM and accessible on every device.
  */
+const hugEsc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 export function mountHug(root,data,onDone,{revisit=false}={}){
  let finished=false,disposed=false,opened=revisit,receipt=0;
+ const opening=Array.isArray(data?.opening)?data.opening:[];
  root.innerHTML=`<section class="scene new-hug" aria-label="A small letter for Maha">
   <div class="hug-night-sky" aria-hidden="true"></div>
   <div class="hug-live-stars" aria-hidden="true"></div>
@@ -17,10 +19,10 @@ export function mountHug(root,data,onDone,{revisit=false}={}){
     <span class="hug-open-instruction">A very unofficial delivery awaits ↗</span>
    </button>
    <div class="hug-letter" id="hug-letter" hidden>
-    <span class="hug-letter-stamp">A NOTE, ACROSS THE MILES</span>
-    <p>Hey, Maha.</p>
-    <p>The delivery department is a whale and four butterflies. Qualifications are questionable, but enthusiasm is high.</p>
-    <p>One tiny virtual hug is waiting in the parcel. No pressure whatsoever. <em>Permission to deliver?</em></p>
+    <span class="hug-letter-stamp">MAHA'S VERY UNOFFICIAL PARCEL</span>
+    <p>${hugEsc(opening[0]||'Hey, Maha.')}</p>
+    <p>${hugEsc(opening[1]||'The delivery department is a whale and four butterflies. Qualifications are questionable.')}</p>
+    <p>${hugEsc(opening[2]||'One tiny virtual hug is waiting in the parcel. No pressure whatsoever.')} <em>${hugEsc(data?.actionQuestion||'Permission to deliver?')}</em></p>
     <div class="hug-response">
      <button type="button" class="hug-accept" id="hug-yes">Okay, one tiny hug ♡</button>
      <div class="hug-no-choices" role="group" aria-label="Decline the virtual hug"><button type="button" class="hug-decline" data-hug-no="no">Nope, delivery boy</button><button type="button" class="hug-decline" data-hug-no="never">Never. Tell the whale 😂</button><button type="button" class="hug-decline" data-hug-no="not-at-all">Not even 1%</button></div>
