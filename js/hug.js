@@ -31,7 +31,7 @@ export function mountHug(root,data,onDone,{revisit=false}={}){
   <div class="hug-night-sky" aria-hidden="true"></div>
   <div class="hug-live-stars" aria-hidden="true"></div>
   <div class="hug-stage">
-   <div class="hug-overline">${first?'A LITTLE LETTER · FOR HABIBIII':'ANOTHER LITTLE NOTE · NO. '+visit}</div>
+   <div class="hug-overline">${first?'A LITTLE LETTER · FOR HABIBIII':'ANOTHER LITTLE NOTE · JUST FOR YOU'}</div>
    <h1>${first?'A little place, <em>with your name on it.</em>':escapeHTML(script.title)}</h1>
    <div class="hug-postbird" aria-hidden="true"><img class="hug-whale" src="./assets/whale-courier.svg" alt="" draggable="false"><div class="hug-butterflies"><img class="flutter flutter-1" src="./assets/butterfly-courier.svg" alt=""><img class="flutter flutter-2" src="./assets/butterfly-courier.svg" alt=""><img class="flutter flutter-3" src="./assets/butterfly-courier.svg" alt=""><img class="flutter flutter-4" src="./assets/butterfly-courier.svg" alt=""></div><div class="hug-delivery-thread"></div></div>
    <button type="button" class="hug-envelope" id="hug-open" aria-expanded="${opened}" aria-controls="hug-letter" ${opened?'hidden':''}>
