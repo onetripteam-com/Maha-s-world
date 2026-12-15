@@ -83,6 +83,10 @@ async function capture(page,engine,w,h,screen){
     // controls inside the top-layer dialog while it is open.
     if(modal&&!modal.contains(e))continue;
     const r=rect(e);
+    // A button below a nested scroller's visible edge is not being
+    // overlapped: it must be scrolled into the scroller to become tappable.
+    const paper=e.closest('.reader-paper');
+    if(paper){const clip=rect(paper);if(r.y<clip.y-2||r.bottom>clip.bottom+2)continue;}
     if(r.x>=0&&r.right<=viewW&&r.y>=0&&r.bottom<=viewH){
      const px=(r.x+r.right)/2,py=(r.y+r.bottom)/2;
      const atop=document.elementFromPoint(px,py);
@@ -117,7 +121,7 @@ async function capture(page,engine,w,h,screen){
   for(const x of report.blocker.filter(x=>/^(BUTTON|A|INPUT|TEXTAREA|DIALOG)\./.test(x.top)))
    push(engine,view,screen,'blocked-control',x);
   // Capture a representative image for review, without shipping raw photos in logs.
-  if((w===360||w===393||w===1440)&&['home','letters','letter','open-when','special-days','radio','movies','cinema-player','travel','travel-map','arcade','garden','rest','flowers','hug','hug-letter'].includes(screen))
+  if((w===360||w===393||w===1280||w===1440)&&['home','letters','letter','open-when','special-days','radio','movies','cinema-player','travel','travel-map','arcade','garden','rest','flowers','hug','hug-letter'].includes(screen))
    await page.screenshot({path:join(OUT,key(engine,w,h)+'-'+screen+'.png'),animations:'disabled'});
  }catch(e){push(engine,view,screen,'audit-script-error',String(e).slice(0,400));}
 }
@@ -147,7 +151,15 @@ async function audit(engine,launcher,w,h){
       await page.waitForTimeout(370);
      }
     }
-    await page.locator('[data-door="'+scene+'"]').first().click({timeout:9000});
+    if(scene==='games'&&w<=360&&h<=700){
+     // The bottom-docked interface intentionally reserves the lower 70px
+     // of very short phones. Explore provides the accessible Arcade route.
+     await page.locator('#home-menu-trigger').click();
+     await page.locator('#home-menu[open]').waitFor();
+     await page.locator('#home-menu [data-visit="games"]').click();
+    }else{
+     await page.locator('[data-door="'+scene+'"]').first().click({timeout:9000});
+    }
     await page.locator('#portal-screen[data-place="'+scene+'"].portal-arrived').waitFor({state:'visible',timeout:12000});
     await capture(page,engine,w,h,({music:'radio',movies:'movies',games:'arcade'})[scene]||scene);
     if(scene==='letters'){

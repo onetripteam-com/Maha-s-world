@@ -95,3 +95,62 @@
   transition:none!important;
  }
 }
+
+
+/* Cinema ticket is a souvenir in the side-notes column, NOT a giant
+   absolute-positioned sticker over the playback controls. This corrects
+   a legacy .cinema-ticket rule inherited from the original cinema mockup. */
+#portal-screen[data-place="movies"] .cinema-viewer .cinema-side-notes .cinema-ticket{
+ box-sizing:border-box!important;
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+ gap:8px!important;
+ position:relative!important;
+ inset:auto!important;
+ top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
+ flex:none!important;
+ width:100%!important;max-width:100%!important;height:auto!important;
+ padding:14px 13px!important;margin:19px 0 8px!important;
+ transform:none!important;rotate:none!important;
+ border:1px dashed #c5a379!important;
+ border-radius:9px!important;
+ background:linear-gradient(138deg,#f0dfbe,#e6cba1)!important;
+ box-shadow:0 5px 14px #0e13102c!important;
+ color:#625041!important;
+ text-align:center!important;
+}
+#portal-screen[data-place="movies"] .cinema-viewer .cinema-side-notes .cinema-ticket>span{
+ display:block!important;margin:0 0 1px!important;
+ white-space:normal!important;font:700 9px/1.5 system-ui,sans-serif;
+ letter-spacing:.1em;
+}
+#portal-screen[data-place="movies"] .cinema-viewer .cinema-side-notes .cinema-ticket>[data-ticket]{
+ box-sizing:border-box!important;
+ display:block!important;width:100%!important;
+ min-width:0!important;min-height:44px!important;
+ padding:10px 12px!important;margin:0!important;
+ border-radius:6px!important;
+ font:700 12px/1.3 system-ui,sans-serif!important;
+ cursor:pointer;
+}
+#portal-screen[data-place="movies"] .cinema-viewer .cinema-side-notes .cinema-ticket>small{
+ display:block!important;
+ color:#625343!important;
+ font:11px/1.4 system-ui,sans-serif!important;
+ white-space:normal!important;
+}
+@media(max-width:759px){
+ #portal-screen[data-place="movies"] .cinema-viewer .cinema-side-notes .cinema-ticket{
+  margin:14px 0 5px!important;
+  padding:12px 11px!important;
+ }
+}
+/* Page-turning footer is intentionally fixed while the letter paper
+   scrolls independently. Give the last line comfortable scrolling space. */
+#portal-screen[data-place="letters"] .postroom-reader .reader-paper{
+ scroll-padding-bottom:80px!important;
+}
+#portal-screen[data-place="letters"] .postroom-reader .reader-little-line{
+ scroll-margin-bottom:36px!important;
+}

@@ -23,4 +23,7 @@ test('cinema subtitles and fullscreen use separate generous hit areas',()=>{
  const css=read('css/ui-integrity.css');
  assert.match(css,/\.cinema-button-row button/);
  assert.match(css,/flex:0 0 50px!important/);
+ assert.match(css,/\.cinema-side-notes \.cinema-ticket/);
+ assert.match(css,/position:relative!important/);
+ assert.match(css,/scroll-padding-bottom:80px!important/);
 });
