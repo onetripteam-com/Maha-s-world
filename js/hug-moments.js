@@ -4,47 +4,47 @@
  */
 const moments = [
   {
-    title:'The whale has questions.',
-    note:'He has flown all this way to ask a one-sentence question. His sense of direction is still a mystery.',
-    question:'Habibiii, may a very tiny hug land here, or should he take the scenic route back?',
-    yes:'Fine. One little hug ♡',
-    refusals:['Nope. Off you swim.','Dream on, sea boy 😂','Not even a splash.'],
+    title:'Oh, hello again, Habibiii.',
+    note:'The whale saw you press the hug button again and nearly fell off his cloud. He is trying very hard to look professional.',
+    question:'One tiny hug, Habibiii? Or are we going with “nice try, boy” today?',
+    yes:'Fine, boy. Just one ♡',
+    refusals:['Nice try, boy 🙄','In your dreams, mister 😂','What even is this? 😂'],
     accepted:'Delivered! The whale tried to high-five a cloud and missed. Spectacularly.',
-    declined:['Noted. The whale is now practising flower arranging.','The cloud is laughing too. He will recover.','Perfectly fair. The whale has collected his dignity. Most of it.']
+    declined:['Message received. The whale is helping out at the flower shop.','Dreams postponed. He has a lovely day planned anyway.','Extremely fair. Your room is yours, hug or no hug.']
   },
   {
-    title:'An extremely unofficial update.',
-    note:'The butterflies filed a report: one hug in storage, zero people required to accept it.',
-    question:'Should they release the tiny hug, or stamp this parcel RETURN TO OCEAN?',
+    title:'Mister is trying again. Very brave.',
+    note:'The butterflies have written a tiny note: “Mister, please stop making everything a grand entrance.” The whale agrees. Sort of.',
+    question:'One cheeky, pocket-sized hug? Or shall we stamp this RETURN TO OCEAN, boy?',
     yes:'Release the tiny parcel ♡',
-    refusals:['Return to ocean.','Not on your wings!','Parcel rejected, madam.'],
+    refusals:['I don’t like you, boy 🙄','Go away, mister 😂','Return to ocean.'],
     accepted:'Shipment complete. The butterflies are now demanding biscuits as overtime pay.',
     declined:['Ocean it is. Nobody has to explain their answer.','The butterflies have formed a very dramatic queue for lunch.','Stamped and settled. Even the envelope said “fair enough.”']
   },
   {
-    title:'Doctor, we have a situation.',
+    title:'Doctor Maha, a very silly case.',
     note:'A whale has diagnosed himself with an incurable urge to be ridiculously cute. The butterflies disagree.',
-    question:'Prescription: one imaginary hug, taken only with your permission. Approved?',
+    question:'Prescription: one imaginary hug, only if Doctor Maha approves. What’s the verdict?',
     yes:'Approved. Very small dose.',
-    refusals:['Prescription denied.','Absolutely contraindicated 😂','Ask the fish. Not me.'],
+    refusals:['Nice try, boy. Denied.','This is nonsense 😂','Ask the fish. Not me.'],
     accepted:'The patient is celebrating. Please remind him the prescription was for you, not him.',
     declined:['Doctor’s orders. The patient has been sent home with a flower.','Your clinical judgement is final. The whale requests a second opinion from a seahorse.','The fish declined to comment. Case safely closed.']
   },
   {
-    title:'A message from the sofa.',
+    title:'The sofa has an allegation.',
     note:'The sofa claims it has never seen such an overqualified hug delivery team.',
     question:'One little hug before the cushions steal the spotlight?',
     yes:'Okay, cushions can wait.',
-    refusals:['The sofa can keep it.','No. Cushions win.','Not even for cushions.'],
+    refusals:['Not today, boy.','No. Cushions win.','This silly whale 😂'],
     accepted:'The cushions are applauding. They have no hands, but the enthusiasm is unmistakable.',
     declined:['The sofa has won fair and square.','The whale is learning that comfort comes in many shapes.','The cushions are now officially in charge.']
   },
   {
-    title:'The tiniest weather report.',
+    title:'Breaking news: one very silly boy.',
     note:'The forecast says: occasional stars, a 40% chance of giggles and one very stubborn whale-shaped cloud.',
     question:'Can the cloud deliver a pocket-sized hug, Habibiii?',
     yes:'One cloud-sized hug ♡',
-    refusals:['Clouds are cancelled.','Nice forecast, nope.','Zero percent chance.'],
+    refusals:['Clouds are cancelled.','I hate this nonsense 😂','Zero percent chance.'],
     accepted:'Forecast updated: 100% successful delivery, with scattered smiles.',
     declined:['The cloud has drifted away peacefully.','Forecast revised: extra flowers, absolutely no hugs.','Zero percent it is. Meteorology respects boundaries.']
   },
@@ -186,14 +186,15 @@ const moments = [
 ];
 export const firstDelivery={
  title:'A little something found its way to you.',
- opening:'Hey, Habibiii. Before you accuse this of being dramatic, hear me out.',
- second:'A tiny whale crossed a ridiculously big distance with a little envelope. He was told to deliver it gently, and not to make a fuss. So naturally, he brought butterflies.',
- question:'Inside is one pocket-sized virtual hug. No big speech, no catch, and no need to say yes. Should I let him deliver it?',
+ opening:'Hey, Habibiii. I have a tiny surprise. Yes, the whale insisted on delivering it himself.',
+ second:'I wanted you to have a little corner for the ordinary days, the big-smile days, and the days when everything feels a bit loud. No special occasion required.',
+ third:'So here it is: a room, seven flowers, music, tiny adventures and a very excitable whale. You never have to earn a place here. It is simply yours.',
+ question:'The whale has one very tiny hug left in his envelope. Shall I let him deliver it, or will you say “nice try, boy”?',
  yes:'Hmm… okay, just one ♡',
- refusals:['Nice try, mister.','In your dreams 😂','Absolutely not, chief.'],
- accepted:'Delivered: one tiny hug, a handful of butterflies, and a whale who is far too proud of himself.',
- declined:['The whale salutes. The hug goes home, and the flowers are still yours.','In his dreams, he is an excellent florist. In real life, he is learning.','That is a complete answer, chief. Your room is still right here.'],
- contents:['One tiny hug (only with permission)','Seven flowers to choose yourself','A little place to call your own']
+ refusals:['Nice try, boy 🙄','In your dreams, mister 😂','What is this nonsense? 😂'],
+ accepted:'One tiny hug, delivered. The whale is celebrating. The butterflies insist that this was a group effort.',
+ declined:['Fair enough, Habibiii. The whale will deliver the flowers instead.','In his dreams he is a star courier. Today, he is a very polite florist.','Very fair. The hug goes back in the parcel; your little home stays right here.'],
+ contents:['A little home for the ordinary days','Seven flowers to make your own','One very optional whale-delivered hug']
 };
 export function hugMoment(n){
  const count=Math.max(1,Math.trunc(Number(n)||1));

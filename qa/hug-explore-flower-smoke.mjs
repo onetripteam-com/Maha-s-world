@@ -17,6 +17,14 @@ async function run(browserType,name,viewport){
   await page.goto(base,{waitUntil:'domcontentloaded'});
   await page.locator('#hug-open').waitFor();
   await page.locator('#hug-open').click();
+  assert.match(await page.locator('.hug-gift-note').innerText(),/little home|your little home/i);
+  const butterfly=await page.locator('.hug-butterflies .flutter-1').evaluate(el=>getComputedStyle(el).width);
+  assert.ok(parseFloat(butterfly)>=33,name+': butterflies should be larger and visible');
+  const svgAsset=await page.request.get(base+'assets/butterfly-courier.svg');
+  assert.equal(svgAsset.status(),200);
+  const svgSource=await svgAsset.text();
+  assert.match(svgSource,/courier-wing-left/);
+  assert.match(svgSource,/@keyframes maha-wing-right/);
   await page.locator('.hug-delivery-inspection').waitFor();
   await page.locator('.hug-delivery-inspection summary').click();
   assert.equal(await page.locator('.hug-delivery-inspection li').count(),3);

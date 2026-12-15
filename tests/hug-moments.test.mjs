@@ -7,7 +7,10 @@ test('the first delivery is special, and visits 2–21 have unique copy',()=>{
  assert.equal(hugMoment(1).first,true);
  assert.equal(hugMoment(10).title,'Case number TEN.');
  assert.equal(new Set(scenes.map(x=>x.title)).size,scenes.length);
- assert.ok(firstDelivery.opening.toLowerCase().includes('Habibiii'));
+ assert.ok(firstDelivery.opening.toLowerCase().includes('habibiii'));
+ assert.ok(firstDelivery.refusals.some(x=>/boy/i.test(x)));
+ assert.ok(firstDelivery.third.includes('simply yours'));
+ assert.ok(hugMoment(2).refusals.some(x=>/nice try, boy/i.test(x)));
  assert.ok(deliveryReceipts.length>=4);
  for(const m of scenes){
   assert.equal(m.refusals.length,3);

@@ -17,6 +17,7 @@ export function mountHug(root,data,onDone,{revisit=false}={}){
   const opening=Array.isArray(data.opening)?data.opening:[];
   if(typeof opening[0]==='string'&&opening[0].trim())script.opening=opening[0].slice(0,500);
   if(typeof opening[1]==='string'&&opening[1].trim())script.second=opening[1].slice(0,500);
+  if(typeof opening[2]==='string'&&opening[2].trim())script.third=opening[2].slice(0,500);
   if(typeof data.actionQuestion==='string'&&data.actionQuestion.trim())script.question=data.actionQuestion.slice(0,400);
   if(typeof data.yesButton==='string'&&data.yesButton.trim())script.yes=data.yesButton.slice(0,100);
   if(typeof data.yes==='string'&&data.yes.trim())script.accepted=data.yes.slice(0,500);
@@ -41,6 +42,7 @@ export function mountHug(root,data,onDone,{revisit=false}={}){
     <span class="hug-letter-stamp">${first?'MAHA · OPEN WITH A SMILE':'REPEAT VISITOR · NEW LITTLE STORY'}</span>
     <p>${escapeHTML(first?script.opening:'Oh, hello again, Maha.')}</p>
     <p>${escapeHTML(first?script.second:script.note)}</p>
+    ${first&&script.third?`<p class="hug-gift-note">${escapeHTML(script.third)}</p>`:''}
     <p><em>${escapeHTML(script.question)}</em></p>
     ${contents}
     <div class="hug-response">

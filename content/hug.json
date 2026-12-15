@@ -1,10 +1,10 @@
 {
   "opening": [
-    "Hey, Habibiii. Before you accuse this of being dramatic, hear me out.",
-    "A tiny whale crossed a ridiculously big distance with a little envelope. He was told to deliver it gently, and not make a fuss. So naturally, he brought butterflies.",
-    "Inside: seven flowers, a little home, and one very tiny hug (only if you want it)."
+    "Hey, Habibiii. I have a little surprise for you. And yes, the whale insisted on delivering it himself.",
+    "I wanted you to have a tiny corner for ordinary afternoons, happy mornings, and evenings that need a little softness. No occasion, no explanation, no pressure.",
+    "So here it is: your little home. Seven flowers, music, adventures and tiny surprises. You don't have to do anything to deserve it. Just make yourself at home."
   ],
-  "yes": "Delivered! One tiny hug, a handful of butterflies, and a whale who is far too pleased with himself.",
+  "yes": "Hug delivered. The whale is absolutely delighted. The butterflies say he is being a bit much.",
   "no": [
     "A very professional refusal. The whale respects it.",
     "Head of Flowers is hiring. He'll be fine.",
@@ -12,16 +12,16 @@
   ],
   "closing": "No hug. Entirely respected. The flowers, however, are still waiting.",
   "next": "The house has more surprises than this courier can count.",
-  "yesButton": "Hmm… okay, just one ♡",
+  "yesButton": "Hmm… fine. Just one, boy ♡",
   "noButton": "Not today",
   "flowerButton": "The flowers, please",
-  "hugPrompt": "No pressure, Habibiii. This room is yours either way.",
+  "hugPrompt": "No pressure, Habibiii. This little place is yours either way.",
   "eyebrow": "A LITTLE SOMETHING, ACROSS A BIG DISTANCE",
   "heroFirst": "Some distances",
   "heroSecond": "are just ",
   "heroEmphasis": "rude.",
-  "illustrationCaption": "A tiny whale with a very important envelope",
-  "actionQuestion": "One pocket-sized virtual hug. No big speech, no catch, and no need to say yes. Shall I let him deliver it?",
+  "illustrationCaption": "A tiny whale, a little envelope and four fluttering butterflies",
+  "actionQuestion": "The whale also brought one pocket-sized hug. Shall I let him deliver it, or are we going with 'nice try, boy' today?",
   "footnote": "No arms were shipped internationally. The whale prefers economy class.",
   "finalQuestion": "A perfectly good answer.",
   "lastNoButton": "Still no"

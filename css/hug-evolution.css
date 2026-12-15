@@ -66,3 +66,46 @@
  #app .new-hug .hug-letter,
  #app .new-hug .hug-heart-burst{animation:none!important;transition:none!important}
 }
+
+
+/* Butterfly wings fold inside their original SVG; these larger image frames
+   still drift independently around the whale. No unrelated clip art. */
+#app .new-hug .hug-butterflies .flutter{
+ width:clamp(34px,4.4vw,47px)!important;
+ height:auto!important;aspect-ratio:96/82;object-fit:contain;
+ opacity:.94;filter:drop-shadow(0 3px 8px #eebf777d);
+}
+#app .new-hug .hug-butterflies .flutter-1{
+ left:2%;top:32%;width:clamp(38px,4.7vw,50px)!important;
+}
+#app .new-hug .hug-butterflies .flutter-2{
+ left:15%;top:-8%;width:clamp(30px,3.8vw,42px)!important;
+}
+#app .new-hug .hug-butterflies .flutter-3{
+ right:0%;top:6%;width:clamp(37px,4.5vw,49px)!important;
+}
+#app .new-hug .hug-butterflies .flutter-4{
+ right:11%;bottom:0%;width:clamp(31px,4vw,44px)!important;
+}
+#app .new-hug .hug-postbird{
+ filter:drop-shadow(0 5px 11px #f2d09b28);
+}
+#app .new-hug .hug-envelope-wax{
+ box-shadow:0 4px 8px #3e262e71,0 0 0 3px #fff3df20,0 0 23px #ffd3b344;
+}
+#app .new-hug .hug-gift-note{
+ padding:11px 14px;margin:15px 0 18px;
+ border-left:2px solid #bc8f6b;
+ background:linear-gradient(90deg,#fbf2e4,#f5e6d4);
+ font-style:italic;color:#74533d;
+}
+@media(max-width:759px){
+ #app .new-hug .hug-butterflies{inset:-23% -12%}
+ #app .new-hug .hug-butterflies .flutter-1{width:38px!important}
+ #app .new-hug .hug-butterflies .flutter-2{width:33px!important}
+ #app .new-hug .hug-butterflies .flutter-3{width:39px!important}
+ #app .new-hug .hug-butterflies .flutter-4{width:34px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #app .new-hug .hug-butterflies .flutter{animation:none!important}
+}
