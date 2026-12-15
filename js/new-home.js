@@ -53,12 +53,55 @@ export function mountRoom(root,{chosen,visits,lastVisit,onReplay,onNewBouquet}){
  const saveWall=next=>{const ok=store.set('littleWall',next);memories=next;wallStatus.textContent=ok?'Your wall is updated.':'Browser storage unavailable; changes may not survive a reload.';renderWall();};
  const renderWall=()=>{const list=wall.querySelector('[data-wall-list]');list.replaceChildren();if(!memories.length){list.textContent='A lovely blank wall, waiting for your own little things.';return;}memories.forEach((m,i)=>{const item=document.createElement('article');item.style.cssText='border:1px solid currentColor;border-radius:12px;padding:12px;margin:10px 0;overflow-wrap:anywhere';const label=document.createElement('small');label.textContent=m.kind;const p=document.createElement('p');p.textContent=m.text;const b=document.createElement('button');b.type='button';b.textContent='Unpin';b.setAttribute('aria-label','Unpin '+m.text);b.onclick=()=>saveWall(memories.filter((_,j)=>i!==j));item.append(label,p,b);list.append(item);});};
  wall.querySelector('[data-wall-form]').onsubmit=e=>{e.preventDefault();const data=new FormData(e.currentTarget),value=String(data.get('memory')||'').trim();if(!value)return;if(memories.length>=80){wallStatus.textContent='Your wall is full. Unpin something to make room.';return;}saveWall([...memories,{text:value,kind:String(data.get('kind'))}]);e.currentTarget.reset();};renderWall();
- const escapes=makeExtra('little-escapes','Somewhere quiet','THREE LITTLE DETOURS','<div class="mood-actions"><button data-escape="roof" aria-pressed="true">Rooftop ☾</button><button data-escape="library" aria-pressed="false">Reading nook ▤</button><button data-escape="garden" aria-pressed="false">Midnight garden ✿</button></div><div class="little-escape-scene" data-escape-scene="roof"><div data-escape-art aria-hidden="true">☾</div></div><h3 data-escape-title>Above the city</h3><p data-escape-copy role="status">The sky is wide. Nothing needs to happen for a while.</p><button type="button" data-escape-detail>Notice something small</button><p data-escape-extra role="status"></p>');
- const escapeScenes={roof:['☾ ✧ ⋆','Above the city','The sky is wide. Nothing needs to happen for a while.','A tiny star is doing its best impression of a diamond.'],library:['▤ ☕ ✧','The reading nook','A soft chair, a book and absolutely no reading targets.','A bookmark says: snacks count as a literary activity.'],garden:['✿ ☾ ❀','The midnight garden','The flowers are quiet company under the moon.','A little moth has appointed itself garden manager.']};let escapeScene='roof';
- escapes.querySelectorAll('[data-escape]').forEach(b=>b.onclick=()=>{escapeScene=b.dataset.escape;const [art,title,copy]=escapeScenes[escapeScene];escapes.querySelector('[data-escape-art]').textContent=art;escapes.querySelector('.little-escape-scene').dataset.escapeScene=escapeScene;escapes.querySelectorAll('[data-escape]').forEach(choice=>choice.setAttribute('aria-pressed',String(choice===b)));escapes.querySelector('[data-escape-title]').textContent=title;escapes.querySelector('[data-escape-copy]').textContent=copy;escapes.querySelector('[data-escape-extra]').textContent='';});escapes.querySelector('[data-escape-detail]').onclick=()=>{escapes.querySelector('[data-escape-extra]').textContent=escapeScenes[escapeScene][3];};
- const seasonStyle=document.createElement('style');
- seasonStyle.textContent='.new-home[data-season="monsoon"][data-theme="kerala"] .scene-atmosphere{background:linear-gradient(120deg,transparent,#8ba6a015);pointer-events:none}.new-home[data-season="winter"] .scene-atmosphere{background:radial-gradient(ellipse at 75% 70%,#eac68c20,transparent 65%);pointer-events:none}.new-home [data-wall-list]{max-height:42vh;overflow:auto}.new-home [data-wall-form]{display:grid;gap:10px}.new-home [data-wall-form] select{font:inherit;max-width:100%}.new-home [data-escape-art]{border-radius:12px;background:linear-gradient(145deg,#25372e,#755d43);color:#f5e1bd;min-height:100px;display:grid;place-items:center}';
- room.append(seasonStyle);
+ const escapes=makeExtra('little-escapes','Somewhere quiet','THREE LITTLE DETOURS','<p class="little-escapes-lead">Three more corners of the same home. Nothing to unlock and nowhere to rush.</p><div class="mood-actions little-escape-tabs" role="group" aria-label="Choose a little escape"><button type="button" data-escape="roof" aria-pressed="true">Rooftop ☾</button><button type="button" data-escape="library" aria-pressed="false">Reading nook ▤</button><button type="button" data-escape="garden" aria-pressed="false">Midnight garden ✿</button></div><div class="little-escape-scene" data-escape-scene="roof" role="group" aria-label="Explore the photographed escape"><div data-escape-hotspots></div><div data-escape-art aria-hidden="true">☾ ✧ ⋆</div></div><small class="little-escape-clock">KUWAIT TIME · <span data-escape-clock></span> · FIND THE LITTLE GLIMMERS</small><h3 data-escape-title>Above the city</h3><p data-escape-copy role="status">The sky is wide. Nothing needs to happen for a while.</p><button type="button" data-escape-detail>Notice something small</button><p data-escape-extra role="status"></p>');
+ const escapeScenes={
+  roof:['☾ ✧ ⋆','Above the city','The sky is wide. Nothing needs to happen for a while.','A tiny star is doing its best impression of a diamond.'],
+  library:['▤ ☕ ✧','The reading nook','A soft chair, a book and absolutely no reading targets.','A bookmark says: snacks count as a literary activity.'],
+  garden:['✿ ☾ ❀','The midnight garden','The flowers are quiet company under the moon.','A little moth has appointed itself garden manager.']
+ };
+ const escapeTreasures={
+  roof:[
+   {name:'the city lights',x:81,y:33,note:'The city is busy. You are allowed to be wonderfully unbusy.'},
+   {name:'the warm lantern',x:65,y:79,note:'This lantern has been promoted to Chief of Soft Evenings.'},
+   {name:'the sofa',x:22,y:66,note:'An extremely important appointment with the most comfortable seat.'}
+  ],
+  library:[
+   {name:'the bookshelf',x:72,y:19,note:'So many stories. Not a single reading deadline.'},
+   {name:'the open book',x:46,y:83,note:'You can absolutely judge a book by how cosy the chair is.'},
+   {name:'the cup of tea',x:14,y:77,note:'A tiny tea break counts as an accomplishment.'}
+  ],
+  garden:[
+   {name:'the jasmine',x:20,y:28,note:'The flowers have decided that tonight is a good night.'},
+   {name:'the garden path',x:48,y:76,note:'Every little path counts as an adventure.'},
+   {name:'the garden bench',x:78,y:54,note:'A bench with zero questions and excellent listening skills.'}
+  ]
+ };
+ let escapeScene='roof';
+ const escapePhoto=escapes.querySelector('.little-escape-scene');
+ const drawEscape=id=>{
+  if(!escapeScenes[id])return;
+  escapeScene=id;
+  const [art,title,copy]=escapeScenes[id];
+  escapePhoto.dataset.escapeScene=id;
+  escapes.querySelector('[data-escape-art]').textContent=art;
+  escapes.querySelector('[data-escape-title]').textContent=title;
+  escapes.querySelector('[data-escape-copy]').textContent=copy;
+  escapes.querySelector('[data-escape-extra]').textContent='';
+  escapes.querySelector('[data-escape-clock]').textContent=kuwaitParts().clock;
+  escapes.querySelectorAll('[data-escape]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.escape===id)));
+  const spots=escapes.querySelector('[data-escape-hotspots]');spots.replaceChildren();
+  for(const treasure of escapeTreasures[id]){
+   const b=document.createElement('button');b.type='button';b.className='little-escape-hotspot';
+   b.style.left=treasure.x+'%';b.style.top=treasure.y+'%';
+   b.setAttribute('aria-label','Notice '+treasure.name);b.title=treasure.name;
+   b.textContent='✦';
+   b.onclick=()=>{b.classList.add('noticed');escapes.querySelector('[data-escape-extra]').textContent=treasure.note;};
+   spots.append(b);
+  }
+ };
+ escapes.querySelectorAll('[data-escape]').forEach(b=>b.onclick=()=>drawEscape(b.dataset.escape));
+ escapes.querySelector('[data-escape-detail]').onclick=()=>{escapes.querySelector('[data-escape-extra]').textContent=escapeScenes[escapeScene][3];};
+ drawEscape('roof');
  const openFromMenu=(id,source,line)=>{menu.close();portal.open(id,root.querySelector('#home-menu-trigger'),line)};
  const refresh=()=>{const kept=store.get('keptLetters',[]),dreams=store.get('dreamPins',[]),wins=store.get('gameCompletions',{});
  const travelNote=room.querySelector('.object-travel .object-label small');
