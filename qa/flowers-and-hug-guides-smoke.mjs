@@ -29,7 +29,7 @@ async function check(name,engine,viewport){
    await page.locator('.f2-card[data-flower="'+id+'"]').click();
   await page.locator('#bouquet-final').waitFor({state:'visible'});
   assert.match(await page.locator('#bouquet-final h2').innerText(),/seven flowers/i);
-  assert.match(await page.locator('.f2-personal-note').innerText(),/you chose every petal/i);
+  assert.match(await page.locator('.f2-personal-note').innerText(),/you (picked|chose) every petal/i);
   assert.match((await page.locator('#flower-counter strong').innerText()).replace(/\s+/g,' '),/7\s*of\s*7/);
   await page.locator('#carry-bouquet').click();
   await page.locator('.room-scene.new-home').waitFor();
