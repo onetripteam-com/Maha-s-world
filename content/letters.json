@@ -406,23 +406,23 @@
     },
     {
       "id": "when-missing-me",
-      "title": "Oh? You were thinking of this boy?",
+      "title": "Do you miss me?",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "I will pretend to be normal about this information.",
+      "preview": "Or did you just come here to tease this boy? Both answers are allowed.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Habibiii. Is this the letter you opened? The one labelled 'When you miss me'? Interesting. Very interesting.",
-        "Before you say anything, I would like it officially noted that I am behaving with great maturity. Please ignore the stupid grin.",
-        "Maybe you just clicked out of curiosity. Maybe you were looking for a reason to tease me. Both are excellent reasons to be here.",
-        "If something reminded you of one of our silly conversations, I hope it made you laugh. There are some jokes that never really become good, only familiar.",
-        "I like the ordinary side of knowing someone. Saying hi for no reason. Sending a ridiculous thought. Laughing over something that won't make sense to anybody else.",
-        "Anyway, you don't owe me an explanation for opening this. You don't even have to admit it. The envelope has promised to keep quiet.",
-        "I hope wherever you are, there's something that makes today feel a little lighter. And if this letter did the job, I'll consider it a very successful piece of stationery."
+        "Habibiii… do you miss me? Wait, wait. I can already hear your reply: 'In your dreams, boy.' Please give me three seconds to feel cool before you completely destroy my confidence. Too late? Fine. I tried.",
+        "Maybe you opened this because something reminded you of one of our stupid jokes. Maybe you just saw the title and thought, 'Look at the confidence on this boy!' Honestly, I would believe either one. You don't have to tell me which.",
+        "I like how a little 'Hi, boy' can turn into a whole conversation about absolutely nothing. One ridiculous joke becomes another, somebody pretends to be annoyed, and suddenly a normal day has a funny little story in it. Those are the kinds of moments I wanted to keep here.",
+        "If we were sitting somewhere with chai, I would probably ask whether you had eaten. Then I would act as if it was a casual question that just happened to come to mind. You'd say, 'Mister, behave.' I would say 'Okay, okay,' and five minutes later ask if the tea was good. Very smooth, Sanjay.",
+        "I won't pretend I know what's going on in your head. I also don't want to turn this little envelope into a question you have to answer. You can miss someone, not miss them, be busy, be happy, change your mind, or simply open a funny letter. All of that is okay with me.",
+        "But I can tell you one small thing. I like being the ridiculous boy who can make a terrible joke and still mean the quiet things he says. I hope you eat well, sleep peacefully, find new things to love, and have people around you who make the ordinary days feel easy. You deserve that kind of day, Habibiii.",
+        "So if you came here for a tiny bit of me, hello again, Habibiii. The imaginary chai is warm and I've saved you the comfortable seat. And if you came here only to laugh at this question, congratulations, madam. You caught me being dramatic. I even wrote seven pages for you to make fun of. ♡"
       ],
-      "ps": "If you tell me you clicked this by accident, I will say 'of course, madam' with an extremely suspicious smile."
+      "ps": "P.S. No answer needed. I can already imagine 'I don't miss you, boy.' I'll nod very seriously while the whale laughs behind the door. Traitor."
     },
     {
       "id": "for-a-big-day",

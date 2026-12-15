@@ -40,10 +40,10 @@ test('Christmas remains unlocked across New Year until ten days after',()=>{
  assert.equal(unlockStatus(rule,{},at('2027-01-04T21:01:00Z')).open,false);
  assert.equal(festivalVisible('christmas',at('2027-01-03T12:00:00Z')),true);
 });
-test('When you miss me remains present and the reader shows page progress',()=>{
+test('Do you miss me remains a deliberate seven-page note with working reader progress',()=>{
  const l=notes.find(l=>l.id==='when-missing-me');
- assert.equal(l.title,'Oh? You were thinking of this boy?');
- assert.match(l.pages.join(' '),/don't owe me an explanation/);
+ assert.equal(l.title,'Do you miss me?');
+ assert.match(l.pages.join(' '),/don't want to turn this little envelope into a question you have to answer/);
  const ui=read('js/letters.js');
  assert.match(ui,/readerProgress/);
  assert.match(ui,/specialDays\(\)/);

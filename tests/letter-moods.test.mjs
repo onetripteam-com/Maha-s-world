@@ -1,0 +1,36 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {MOOD_CHOICES,letterForMood} from '../js/letter-moods.js';
+const letters=JSON.parse(readFileSync(new URL('../content/letters.json',import.meta.url),'utf8')).letters;
+test('a person explicitly picks their mood before receiving a letter',()=>{
+ assert.equal(MOOD_CHOICES.length,8);
+ assert.equal(new Set(MOOD_CHOICES.map(x=>x.id)).size,8);
+ assert.equal(new Set(MOOD_CHOICES.map(x=>x.letterId)).size,8);
+ for(const mood of MOOD_CHOICES){
+  assert.ok(mood.label.length>10&&mood.hint.length>17);
+  assert.equal(letterForMood(mood.id,letters)?.id,mood.letterId);
+ }
+ assert.equal(letterForMood('unknown',letters),null);
+ assert.equal(letterForMood('rough',[]),null);
+ assert.equal(letterForMood('rough',[{id:'when-tired',section:'occasion',unlock:{type:'always'}}]),null);
+ assert.ok(!MOOD_CHOICES.some(x=>x.letterId==='when-missing-me'));
+});
+test('a hard day cannot be matched to a celebratory or personal letter',()=>{
+ assert.equal(letterForMood('rough',letters)?.id,'when-tired');
+ assert.equal(letterForMood('thoughts',letters)?.id,'when-overthinking');
+ assert.equal(letterForMood('good',letters)?.id,'when-great-news');
+ assert.equal(letterForMood('laugh',letters)?.id,'when-laugh');
+ assert.equal(letterForMood('wander',letters)?.id,'when-change-scene');
+});
+test('the Do you miss me letter is a warm seven-page choice, never a mood prediction',()=>{
+ const letter=letters.find(x=>x.id==='when-missing-me');
+ assert.equal(letter.title,'Do you miss me?');
+ assert.equal(letter.pages.length,7);
+ assert.ok(letter.pages.every(p=>p.length>125));
+ assert.match(letter.pages[0],/In your dreams, boy/);
+ assert.match(letter.pages[6],/hello again, Habibiii/);
+ assert.match(letter.pages.join(' '),/don't want to turn this little envelope into a question you have to answer/);
+ assert.doesNotMatch(letter.pages.join(' '),/you must|you have to miss|you owe me|come back to me/i);
+ assert.match(letter.ps,/whale/i);
+});

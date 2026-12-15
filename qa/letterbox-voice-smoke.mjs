@@ -53,14 +53,39 @@ async function check(name,engine,viewport){
   await page.locator('[data-remove-pinned="hello-from-here"]').click();
   assert.equal(await page.locator('[data-pinned-letter="hello-from-here"]').count(),0);
   await page.locator('[data-tab="openWhen"]').click();
+  // Mood is chosen first, never predicted or stored. A hard day cannot
+  // accidentally result in a happy-news letter.
   await page.locator('[data-pick-letter]').click();
+  await page.locator('dialog.postroom-mood-dialog[open]').waitFor();
+  assert.equal(await page.locator('[data-choose-mood]').count(),8);
+  assert.equal(await page.locator('[data-choose-mood="missing-me"]').count(),0);
+  assert.match(await page.locator('#postroom-mood-description').innerText(),/don't have to explain/i);
+  await page.locator('[data-close-moods]').click();
+  assert.equal(await page.locator('dialog.postroom-mood-dialog').count(),0);
+  await page.locator('[data-pick-letter]').click();
+  await page.locator('[data-choose-mood="rough"]').click();
   await page.locator('.postroom-reader').waitFor();
-  assert.match(await page.locator('.postroom-reader').getAttribute('data-letter-id'),/^when-/);
-  await page.locator('[data-back-letters]').click();
-  await page.locator('[data-open-letter="when-tired"]').click();
-  await page.locator('.postroom-reader').waitFor();
+  assert.equal(await page.locator('.postroom-reader').getAttribute('data-letter-id'),'when-tired');
   assert.equal(await page.locator('.postroom-reader').getAttribute('data-letter-voice'),'soft');
   assert.match(await page.locator('.reader-page').innerText(),/Habibiii/i);
+  await page.locator('[data-back-letters]').click();
+  await page.locator('[data-pick-letter]').click();
+  await page.locator('[data-choose-mood="good"]').click();
+  await page.locator('.postroom-reader').waitFor();
+  assert.equal(await page.locator('.postroom-reader').getAttribute('data-letter-id'),'when-great-news');
+  await page.locator('[data-back-letters]').click();
+  await page.locator('[data-pick-letter]').click();
+  await page.locator('[data-choose-mood="laugh"]').click();
+  await page.locator('.postroom-reader').waitFor();
+  assert.equal(await page.locator('.postroom-reader').getAttribute('data-letter-id'),'when-laugh');
+  await page.locator('[data-back-letters]').click();
+  assert.equal(await page.evaluate(()=>localStorage.getItem('maha.escape.v1.postroomPickCount')),null);
+  assert.equal(await page.evaluate(()=>localStorage.getItem('maha.escape.v1.mood')),null);
+  // The intimate envelope is only opened when she explicitly taps it.
+  await page.locator('[data-open-letter="when-missing-me"]').click();
+  await page.locator('.postroom-reader').waitFor();
+  assert.equal(await page.locator('.postroom-reader h1').innerText(),'Do you miss me?');
+  assert.match(await page.locator('.reader-page').innerText(),/In your dreams, boy/i);
   await page.locator('[data-back-letters]').click();
   await page.locator('[data-tab="specialDays"]').click();
   assert.equal(await page.locator('.postroom-special-wrap').count(),5);

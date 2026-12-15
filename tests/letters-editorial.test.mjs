@@ -23,12 +23,14 @@ test('fixed future date and major festival rules remain untouched',()=>{
  assert.deepEqual(letters.find(l=>l.id==='christmas-for-maha').unlock,{type:'festival',name:'christmas'});
  assert.deepEqual(letters.find(l=>l.id==='easter-for-maha').unlock,{type:'festival',name:'easter'});
 });
-test('open when has two curated groups of seven, with future additions visible',()=>{
+test('open when has gentle and playful shelves, and keeps the personal question separate',()=>{
  const js=read('js/letters.js');
  assert.equal(letters.filter(l=>l.section==='openWhen').length,14);
  const names=[...js.matchAll(/'when-(?:tired|miss-home|nervous|cant-sleep|overthinking|stuck|forgot-yourself|great-news|laugh|finished-big|raining|change-scene|first-vlog|missing-me)'/g)].map(m=>m[0].slice(1,-1));
  assert.equal(new Set(names).size,14);
- assert.match(js,/More for another day/);
+ assert.match(js,/One very cheeky envelope/);
+ assert.match(js,/No answer expected/);
+ assert.match(js,/openMoodPicker/);
  assert.ok(!letters.some(l=>l.section==='openWhen'&&l.id==='when-birthday'));
  assert.deepEqual(letters.find(l=>l.id==='when-birthday').unlock,{type:'annual',month:7,day:7});
 });

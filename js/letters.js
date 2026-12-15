@@ -3,6 +3,7 @@ import {store} from './store.js';
 import {soundEffect,startSound} from './audio.js';
 import {unlockStatus,unlocks,newlyUnlocked,quietLetterState,kuwaitDay,occasionVisible} from './letter-unlocks.js';
 import {postboxCalendarHighlight} from './postroom-calendar.js';
+import {MOOD_CHOICES,letterForMood} from './letter-moods.js';
 const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const byId=(letters,id)=>letters.find(l=>l.id===id);
 const niceDate=value=>{try{return new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kuwait'}).format(new Date(`${value}T12:00:00Z`));}catch{return value||'';}};
@@ -14,7 +15,7 @@ function paragraphs(lines){return (Array.isArray(lines)?lines:[lines]).map(s=>`<
 function bookmark(state,id){return Array.isArray(state)&&state.includes(id);}
 function renderAvatar(){return `<span class="sender-avatar" aria-hidden="true"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="20" fill="#f0d4a8" stroke="#b97d5b"/><path d="M9 28Q13 20 18 25M24 25Q30 21 34 29" fill="none" stroke="#754c3c" stroke-width="1.8"/><path d="M13 16q2-3 6 0m6 0q2-3 5 0" stroke="#754c3c" stroke-width="2" fill="none"/><path d="M17 24q4 5 9-1" fill="none" stroke="#a9644e" stroke-width="2"/><path d="M6 11q8-15 25-6M10 5q15-6 26 6" fill="none" stroke="#7e8b67" stroke-width="2.4" stroke-linecap="round"/></svg></span>`;}
 function envelopeIcon(sealed){return `<span class="mail-envelope ${sealed?'with-seal':''}" aria-hidden="true"><span class="mail-flap"></span><span class="mail-insert"></span><span class="mail-front"></span>${sealed?'<span class="mail-wax">✶</span>':''}</span>`;}
-const moodNames={tired:'Running on empty','miss-home':'Missing home','great-news':'Something wonderful','nervous':'A big day ahead','cant-sleep':'Wide awake',overthinking:'Too many thoughts',laugh:'Need a laugh',stuck:'Feeling stuck','finished-big':'You did the thing',raining:'Rainy day','change-scene':'A different view','first-vlog':'Your first vlog','forgot-yourself':'A little unsure','missing-me':'Missing a friend'};
+const moodNames={tired:'Running on empty','miss-home':'Missing home','great-news':'Something wonderful','nervous':'A big day ahead','cant-sleep':'Wide awake',overthinking:'Too many thoughts',laugh:'Need a laugh',stuck:'Feeling stuck','finished-big':'You did the thing',raining:'Rainy day','change-scene':'A different view','first-vlog':'Your first vlog','forgot-yourself':'A little unsure','missing-me':'Just a cheeky question'};
 /* Letters have three distinct moods so the postbox feels curated,
    not twenty-seven identical institutional announcements. */
 const playfulLetters=new Set(['hello-from-here','five-visits','when-great-news','when-laugh','when-finished-big','when-first-vlog','when-missing-me','when-birthday']);
@@ -69,7 +70,7 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
   return `<button class="mail-row postroom-letter ${open?'is-available':'is-sealed'} ${read?'is-read':''}" data-letter-voice="${letterVoice(l)}" data-open-letter="${esc(l.id)}" type="button" aria-label="${esc(l.title)}. ${open?(read?'Already read':'Ready to open'):status.label}">
     <span class="postroom-letter-index" aria-hidden="true">NO. ${number}</span>
     ${envelopeIcon(!open)}
-    <span class="mail-row-words"><span class="mail-sender">${l.section==='occasion'?'A SMALL WISH FOR THE DAY':mood?'FOR A DAY LIKE THIS':'A LITTLE NOTE, JUST FOR YOU'}</span>
+    <span class="mail-row-words"><span class="mail-sender">${l.section==='occasion'?'A SMALL WISH FOR THE DAY':l.id==='when-missing-me'?'A SILLY QUESTION · NO ANSWER NEEDED':mood?'FOR A DAY LIKE THIS':'A LITTLE NOTE, JUST FOR YOU'}</span>
       <strong class="mail-subject">${esc(l.title)}</strong><span class="mail-preview">${esc(l.preview||'A little note, just for you.')}</span>
       <span class="mail-status ${open?read?'status-read':'status-new':'status-locked'}">${open?(read?'Opened before':'<i class="marigold-dot"></i> Ready to open'):'<span aria-hidden="true">✳</span> '+esc(status.label)}</span>
     </span><span class="mail-row-edge" aria-hidden="true">${isKept?'SAVED':'↗'}</span>
@@ -99,16 +100,16 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
  }
  function openWhen(){
   const items=list().filter(l=>l.section==='openWhen');
-  // Deliberately curated in two easy-to-browse sets of seven. Any future
-  // additions still appear under "More for another day" rather than vanish.
+  // Curated into two shelves; the deeply personal question remains separate,
+  // and will never be automatically offered by a mood selection.
   const shelves=[
    {name:'For the slower days',hint:'When the day calls for a softer minute.',ids:['when-tired','when-miss-home','when-nervous','when-cant-sleep','when-overthinking','when-stuck','when-forgot-yourself']},
-   {name:'For the days with stories',hint:'Little wins, odd moments, big smiles and everything between.',ids:['when-great-news','when-laugh','when-finished-big','when-raining','when-change-scene','when-first-vlog','when-missing-me']}
+   {name:'For the days with stories',hint:'Little wins, odd moments, big smiles and everything between.',ids:['when-great-news','when-laugh','when-finished-big','when-raining','when-change-scene','when-first-vlog']}
   ];
   const used=new Set(shelves.flatMap(s=>s.ids));
   const extras=items.filter(l=>!used.has(l.id));
   const section=(name,hint,group,index)=>`<section class="when-shelf" aria-label="${esc(name)}"><div class="when-shelf-heading"><div><span class="postroom-section-kicker">THE MOMENT SHELF / ${String(index).padStart(2,'0')}</span><h3>${esc(name)}</h3><p>${esc(hint)}</p></div><span class="when-shelf-flourish" aria-hidden="true">✳</span></div><div class="when-bundle">${group.map((l,i)=>`<div class="when-clip"><span class="when-symbol" aria-hidden="true">${String(i+1).padStart(2,'0')}</span>${itemMarkup(l)}</div>`).join('')}</div></section>`;
-  return `<section class="when-collection" aria-label="Letters for different moments"><div class="mail-section-caption"><div><span class="postroom-section-kicker">OPEN WHEN…</span><h2>For a day <em>like this.</em></h2><p>No right mood. No right order. Pick whatever feels like today.</p></div></div><div class="postroom-surprise"><span><b>Can't decide, Habibiii?</b> Let the postbox pick something for the kind of day you're having.</span><button type="button" data-pick-letter>Pick one for me ✳</button></div>${shelves.map((s,i)=>section(s.name,s.hint,s.ids.map(id=>items.find(l=>l.id===id)).filter(Boolean),i+1)).join('')}${extras.length?section('More for another day','A few more notes, in case you need one.',extras,3):''}<p class="mail-draft-note">These are yours to open whenever you like.</p></section>`;
+  return `<section class="when-collection" aria-label="Letters for different moments"><div class="mail-section-caption"><div><span class="postroom-section-kicker">OPEN WHEN…</span><h2>For a day <em>like this.</em></h2><p>No right mood. No right order. Pick whatever feels like today.</p></div></div><div class="postroom-surprise"><span><b>Can't decide, Habibiii?</b> Tell me how the day feels first. No guessing, no wrong kind of letter.</span><button type="button" data-pick-letter>Pick one for me ✳</button></div>${shelves.map((s,i)=>section(s.name,s.hint,s.ids.map(id=>items.find(l=>l.id===id)).filter(Boolean),i+1)).join('')}${extras.length?section('One very cheeky envelope','Open this only if you want to roll your eyes at this boy. No answer expected.',extras,3):''}<p class="mail-draft-note">These are yours to open whenever you like.</p></section>`;
  }
  function keepsakes(){
   const selected=list().filter(l=>bookmark(allKept(),l.id));
@@ -134,17 +135,37 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
   bindList();
   const scroll=host.querySelector('#mail-scroll');if(scroll)scroll.scrollTop=savedPosition;
  }
+ function openMoodPicker(trigger){
+  // She chooses the feeling herself. The answer is neither predicted nor saved.
+  const modal=document.createElement('dialog');
+  modal.className='postroom-mood-dialog';
+  modal.setAttribute('aria-labelledby','postroom-mood-title');
+  modal.setAttribute('aria-describedby','postroom-mood-description');
+  modal.innerHTML=`<div class="postroom-mood-inner">
+    <div class="postroom-mood-top"><span class="postroom-section-kicker">A LITTLE LETTER, CHOSEN BY YOU</span><button type="button" data-close-moods aria-label="Close mood choices">×</button></div>
+    <h2 id="postroom-mood-title">How is your day feeling, Habibiii?</h2>
+    <p id="postroom-mood-description">Pick whichever comes closest. You don't have to explain anything to me, or to this little postbox.</p>
+    <div class="postroom-mood-choices">${MOOD_CHOICES.map(m=>`<button type="button" data-choose-mood="${esc(m.id)}"><span class="postroom-mood-symbol" aria-hidden="true">${esc(m.symbol)}</span><span class="postroom-mood-words"><strong>${esc(m.label)}</strong><small>${esc(m.hint)}</small></span></button>`).join('')}</div>
+    <p class="postroom-mood-footer">Not in the mood to choose? Close this and open any envelope yourself. ♡</p>
+   </div>`;
+  host.append(modal);
+  modal.addEventListener('close',()=>{modal.remove();if(trigger.isConnected)trigger.focus({preventScroll:true});},{once:true});
+  modal.querySelector('[data-close-moods]').addEventListener('click',()=>modal.close());
+  modal.addEventListener('click',e=>{if(e.target===modal)modal.close();});
+  modal.querySelectorAll('[data-choose-mood]').forEach(button=>button.addEventListener('click',()=>{
+   const picked=letterForMood(button.dataset.chooseMood,list());
+   modal.close();
+   if(!picked)return;
+   // Explicit, one-to-one mapping: rough days can never become celebration notes.
+   host.querySelector('[data-open-letter="'+picked.id+'"]')?.click();
+  }));
+  modal.showModal();
+  modal.querySelector('[data-choose-mood]')?.focus({preventScroll:true});
+ }
  function bindList(){
   host.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.tab===activeTab)return;tabScroll[activeTab]=host.querySelector('#mail-scroll')?.scrollTop||0;activeTab=b.dataset.tab;store.set('lettersTab',activeTab);soundEffect('paper');renderList();}));
   host.querySelectorAll('[data-open-letter]').forEach(b=>b.addEventListener('click',()=>openEnvelope(b.dataset.openLetter,b)));
-  host.querySelector('[data-pick-letter]')?.addEventListener('click',()=>{
-   const choices=list().filter(l=>l.section==='openWhen'&&unlockStatus(l.unlock,asState(),now()).open);
-   if(!choices.length)return;
-   const previous=Math.max(0,Math.floor(Number(store.get('postroomPickCount',0))||0));
-   const chosen=choices[(previous*5+2)%choices.length];
-   store.set('postroomPickCount',previous+1);
-   host.querySelector('[data-open-letter="'+chosen.id+'"]')?.click();
-  });
+  host.querySelector('[data-pick-letter]')?.addEventListener('click',e=>openMoodPicker(e.currentTarget));
   host.querySelector('[data-open-occasion]')?.addEventListener('click',e=>{
    host.querySelector('[data-open-letter="'+e.currentTarget.dataset.openOccasion+'"]')?.click();
   });

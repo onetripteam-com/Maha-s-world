@@ -1,0 +1,129 @@
+/*
+ MAHA · THE RIGHT LETTER FOR THE RIGHT MOMENT
+ An accessible, consentful mood chooser. No guessing and no saved mood data.
+ The personal "Do you miss me?" note is always a deliberate choice.
+*/
+#portal-screen[data-place="letters"] .postroom-mood-dialog{
+ box-sizing:border-box;
+ width:min(760px,calc(100vw - 32px));
+ max-height:min(83dvh,760px);
+ margin:auto;
+ padding:0;
+ overflow:auto;
+ overscroll-behavior:contain;
+ border:1px solid #ad8870;
+ border-radius:17px;
+ background:linear-gradient(143deg,#fffaf0 0%,#f5e8d7 85%,#efddcc 100%);
+ box-shadow:0 22px 85px #19171377,0 0 0 4px #fff5e644;
+ color:#385346;
+ scrollbar-color:#b79b85 #f5eadc;
+}
+#portal-screen[data-place="letters"] .postroom-mood-dialog::backdrop{
+ background:#19271fba;backdrop-filter:blur(5px);
+}
+#portal-screen[data-place="letters"] .postroom-mood-inner{
+ padding:clamp(20px,3.5vw,36px);
+}
+#portal-screen[data-place="letters"] .postroom-mood-top{
+ display:flex;align-items:center;justify-content:space-between;gap:14px;
+}
+#portal-screen[data-place="letters"] .postroom-mood-top button{
+ width:43px;height:43px;flex:none;cursor:pointer;
+ border-radius:50%;border:1px solid #c9b09c;background:#fff9eb;
+ color:#674f46;font:26px/1 Georgia,serif;
+}
+#portal-screen[data-place="letters"] .postroom-mood-dialog h2{
+ margin:14px 0 8px;
+ font:400 clamp(29px,4vw,39px)/1.16 Georgia,serif;
+ letter-spacing:-.042em;text-wrap:balance;color:#2f5141;
+}
+#portal-screen[data-place="letters"] .postroom-mood-dialog #postroom-mood-description{
+ margin:0 0 20px;max-width:61ch;
+ color:#765e51;font:15px/1.6 Georgia,serif;
+}
+#portal-screen[data-place="letters"] .postroom-mood-choices{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;
+}
+#portal-screen[data-place="letters"] .postroom-mood-choices button{
+ display:flex;align-items:center;gap:12px;min-width:0;
+ min-height:77px;padding:14px;
+ background:#fffcf4;
+ border:1px solid #d9c0a5;border-radius:12px;
+ text-align:left;cursor:pointer;
+ color:#3b5545;
+ box-shadow:0 2px 1px #c7a88712;
+ transition:transform .18s ease,background .18s ease,box-shadow .18s ease;
+}
+#portal-screen[data-place="letters"] .postroom-mood-choices button:is(:hover,:focus-visible){
+ background:#f9eee0;border-color:#b68979;
+ transform:translateY(-2px);
+ box-shadow:0 5px 12px #6a4d3019;
+}
+#portal-screen[data-place="letters"] .postroom-mood-choices button:focus-visible,
+#portal-screen[data-place="letters"] .postroom-mood-top button:focus-visible{
+ outline:3px solid #b58072;outline-offset:2px;
+}
+#portal-screen[data-place="letters"] .postroom-mood-symbol{
+ display:grid;place-items:center;flex:none;
+ width:38px;height:38px;border-radius:50%;
+ color:#9a5d62;background:#f5e7dd;
+ font:25px/1 Georgia,serif;
+}
+#portal-screen[data-place="letters"] .postroom-mood-choices button:nth-child(4n+2) .postroom-mood-symbol{background:#e4eee3;color:#5b7664}
+#portal-screen[data-place="letters"] .postroom-mood-choices button:nth-child(4n+3) .postroom-mood-symbol{background:#eee5ee;color:#806b89}
+#portal-screen[data-place="letters"] .postroom-mood-choices button:nth-child(4n+4) .postroom-mood-symbol{background:#f3ebd8;color:#987242}
+#portal-screen[data-place="letters"] .postroom-mood-words{display:block;min-width:0;}
+#portal-screen[data-place="letters"] .postroom-mood-words strong{
+ display:block;color:#355342;
+ font:650 clamp(13px,1.65vw,15px)/1.3 system-ui,sans-serif;
+ text-wrap:balance;
+}
+#portal-screen[data-place="letters"] .postroom-mood-words small{
+ display:block;margin-top:5px;
+ color:#846d5f;font:12px/1.4 system-ui,sans-serif;
+}
+#portal-screen[data-place="letters"] .postroom-mood-footer{
+ margin:19px 0 0;padding-top:14px;
+ border-top:1px dashed #cdb59a;color:#7b6659;
+ font:italic 13px/1.5 Georgia,serif;
+}
+#portal-screen[data-place="letters"] .when-shelf:last-of-type[data-personal-note]{
+ border-color:#d6b4ae;
+}
+#portal-screen[data-place="letters"] .postroom-letter[data-open-letter="when-missing-me"]{
+ border-color:#c99da1!important;
+ background:linear-gradient(145deg,#fff9ed,#fce9e4)!important;
+}
+#portal-screen[data-place="letters"] .postroom-letter[data-open-letter="when-missing-me"] .mail-sender{
+ color:#995a68!important;
+}
+@media(max-width:610px){
+ #portal-screen[data-place="letters"] .postroom-mood-dialog{
+  width:calc(100vw - 20px);max-height:87dvh;border-radius:14px;
+ }
+ #portal-screen[data-place="letters"] .postroom-mood-inner{padding:19px 15px}
+ #portal-screen[data-place="letters"] .postroom-mood-choices{
+  grid-template-columns:minmax(0,1fr);gap:9px;
+ }
+ #portal-screen[data-place="letters"] .postroom-mood-choices button{
+  min-height:64px;padding:11px 12px;
+ }
+ #portal-screen[data-place="letters"] .postroom-mood-dialog h2{
+  margin:10px 0 6px;font-size:clamp(26px,7vw,33px);
+ }
+ #portal-screen[data-place="letters"] .postroom-mood-dialog #postroom-mood-description{
+  font-size:13px;margin-bottom:14px;line-height:1.45;
+ }
+ #portal-screen[data-place="letters"] .postroom-mood-symbol{
+  width:33px;height:33px;font-size:21px;
+ }
+ #portal-screen[data-place="letters"] .postroom-mood-words small{
+  font-size:11px;margin-top:3px;
+ }
+ #portal-screen[data-place="letters"] .postroom-mood-footer{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ #portal-screen[data-place="letters"] .postroom-mood-choices button{
+  transition:none!important;transform:none!important;
+ }
+}
