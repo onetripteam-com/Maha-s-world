@@ -42,8 +42,8 @@ test('Christmas remains unlocked across New Year until ten days after',()=>{
 });
 test('When you miss me remains present and the reader shows page progress',()=>{
  const l=notes.find(l=>l.id==='when-missing-me');
- assert.equal(l.title,'When you miss me');
- assert.match(l.pages.join(' '),/signed and witnessed/);
+ assert.equal(l.title,'Oh? You were thinking of this boy?');
+ assert.match(l.pages.join(' '),/don't owe me an explanation/);
  const ui=read('js/letters.js');
  assert.match(ui,/readerProgress/);
  assert.match(ui,/specialDays\(\)/);
