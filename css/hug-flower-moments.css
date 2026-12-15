@@ -70,3 +70,11 @@
  #app .new-hug .hug-gentle-guide{transform:none!important;transition:none!important}
  #app .new-hug .hug-guide-wing{animation:none!important}
 }
+
+
+/* The photograph intentionally makes the rest of the room heading
+   click-through, but an actual dismiss button must remain clickable. */
+#app .cinematic-room[data-room-photo-scene="original"] .room-heading .bouquet-home-note,
+#app .cinematic-room[data-room-photo-scene="original"] .room-heading .bouquet-home-note *{
+ pointer-events:auto!important;
+}
