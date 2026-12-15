@@ -369,7 +369,7 @@ const moments = [
     "opening": "Hey, Habibiii. Nothing special happened.",
     "note": "I just thought of how nice it would be for you to open a little door and find something waiting—not a question, not a grand speech, just a small, ordinary bit of happiness. Sometimes 'just because' is the nicest reason.",
     "postscript": "P.S. I hope you find at least one reason to laugh today. Even if it's at me.",
-    "question": "One tiny hug, just because?",
+    "question": "Would you like one tiny hug, Habibiii, just because?",
     "yes": "Just because ♡",
     "refusals": [
       "Nope, boy.",
