@@ -34,5 +34,5 @@ export function mountRadio(host){
   let startX=null;const radio=host.querySelector('.fm-radio');radio.addEventListener('pointerdown',e=>startX=e.clientX);radio.addEventListener('pointerup',e=>{if(startX===null)return;const diff=e.clientX-startX;startX=null;if(Math.abs(diff)>48)switchStation(index+(diff<0?1:-1))});
  }
  fetch('./content/radio.json').then(r=>{if(!r.ok)throw Error('Manifest missing');return r.json()}).then(data=>{if(disposed)return;stations=data.stations||[];const remember=stations.findIndex(s=>s.id===store.get('radioLastStation'));index=remember>=0?remember:0;render()}).catch(()=>{if(!disposed)host.innerHTML='<p class="fm-error">The station list got lost in the static. Please reload.</p>'});
- return ()=>{disposed=true;if(sleepTimer)clearTimeout(sleepTimer);stop();document.removeEventListener('maha:mutechange',mute);host.classList.remove('radio-host');host.innerHTML=''};
+ return ()=>{disposed=true;stop();if(sleepTimer)clearTimeout(sleepTimer);document.removeEventListener('maha:mutechange',mute);host.classList.remove('radio-host');host.innerHTML=''};
 }
