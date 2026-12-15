@@ -25,6 +25,18 @@ async function run(browserType,name,viewport){
   const svgSource=await svgAsset.text();
   assert.match(svgSource,/courier-wing-left/);
   assert.match(svgSource,/@keyframes maha-wing-right/);
+  // Verify pixels of the SVG-as-image change without whole-element movement.
+  // This checks actual wing motion rather than merely the presence of keyframes.
+  const wingContext=await browser.newContext({viewport:{width:320,height:270},reducedMotion:'no-preference'});
+  const wingPage=await wingContext.newPage();
+  await wingPage.goto(base,{waitUntil:'domcontentloaded'});
+  await wingPage.setContent('<!doctype html><html><body style="margin:0;background:#102137"><img src="./assets/butterfly-courier.svg" width="290" height="248" style="display:block" alt="Animated butterfly"></body></html>');
+  await wingPage.waitForFunction(()=>document.querySelector('img')?.complete&&document.querySelector('img')?.naturalWidth>0);
+  const standalone=wingPage.locator('img');
+  const stills=[await standalone.screenshot({animations:'allow'})];
+  for(let i=0;i<4;i++){await wingPage.waitForTimeout(180);stills.push(await standalone.screenshot({animations:'allow'}));}
+  assert.ok(stills.slice(1).some(frame=>!frame.equals(stills[0])),name+': wings should visibly flap within the butterfly SVG image');
+  await wingContext.close();
   await page.locator('.hug-delivery-inspection').waitFor();
   await page.locator('.hug-delivery-inspection summary').click();
   assert.equal(await page.locator('.hug-delivery-inspection li').count(),3);
