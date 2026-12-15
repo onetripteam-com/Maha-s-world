@@ -267,3 +267,53 @@
 @media(prefers-reduced-motion:reduce){
  .new-home .little-escapes-picker .little-escape-hotspot{transition:none}
 }
+
+
+/* Habibii FM — a calm, optional sleep timer. */
+.radio-host .fm-sleep{
+ padding:20px clamp(14px,3vw,30px);margin:25px auto 18px;
+ background:linear-gradient(145deg,#34473f,#25352f);
+ border:1px solid #d1b58982;border-radius:12px;
+ max-width:720px;box-shadow:0 15px 35px #0c1a1640;
+ color:#fff3dd;
+}
+.radio-host .fm-sleep strong{
+ display:block;font:italic clamp(19px,2vw,26px) Georgia,serif;
+ margin-bottom:12px;color:#f8dfb9;
+}
+.radio-host .fm-sleep-buttons{display:flex;flex-wrap:wrap;gap:10px}
+.radio-host .fm-sleep-buttons button{
+ min-height:44px;min-width:76px;padding:10px 14px;
+ border-radius:6px;border:1px solid #d0b99182;
+ background:#f3e4c9;color:#3b3e32;font:600 13px system-ui,sans-serif;
+ cursor:pointer;
+}
+.radio-host .fm-sleep-buttons button[aria-pressed="true"]{
+ background:#c3a477;color:#1c2922;box-shadow:inset 0 0 0 2px #334639;
+}
+.radio-host .fm-sleep p{
+ margin:12px 0 0;font:12px/1.5 system-ui,sans-serif;color:#ecdec9;
+}
+/* A cinema souvenir, only when explicitly kept. */
+.cinema-host .cinema-ticket{
+ margin:22px 0 4px;padding:15px 17px;
+ border-top:3px double #b79d73;border-bottom:3px double #b79d73;
+ background:linear-gradient(90deg,#dfc99f,#faf0dc,#d8c3a0);
+ color:#423727;display:grid;gap:10px;
+ box-shadow:0 6px 18px #100b0930;
+}
+.cinema-host .cinema-ticket span{
+ font:700 10px/1.4 system-ui,sans-serif;letter-spacing:.17em
+}
+.cinema-host .cinema-ticket button{
+ min-height:44px;border:1px solid #72563e;border-radius:5px;
+ background:#31483b;color:#fff4dd;padding:9px 15px;
+ cursor:pointer;font:600 13px system-ui,sans-serif;
+}
+.cinema-host .cinema-ticket button:disabled{
+ cursor:default;background:#647863
+}
+.cinema-host .cinema-ticket small{font:11px/1.5 system-ui,sans-serif;color:#514535}
+@media(max-width:600px){
+ .radio-host .fm-sleep-buttons button{flex:1;min-width:68px}
+}
