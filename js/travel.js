@@ -17,7 +17,7 @@ const chapters=[
  {id:'bangalore',type:'Chapter',tag:'Long student days',line:'The city where student days quietly became their own collection of stories.',ticket:'The student chapter'},
  {id:'kuwait',type:'Now',tag:'A different sky',line:'Evenings beneath a different sky, with stories still being made.',ticket:'The now chapter'}
 ];
-const names={spark:'Tiny Joys',lettersmile:'Compliment Heist',softlanding:'Pocket Sunshine',doctor:'Decode the Doctor',world:'Where in the World',vlog:'Vlog Director',chai:'Chai Maker',sadya:'Sadya Builder',baggage:'Airport Baggage'};
+const names={spark:'Tiny Joys',lettersmile:'Compliment Heist',softlanding:'Pocket Sunshine',doctor:'Decode the Doctor',world:'Where in the World',vlog:'Vlog Director',chai:'Chai Maker',sadya:'Sadya Builder',baggage:'Airport Baggage',flowershop:'Little Flower Shop',hiddenroom:'Find the Little Things'};
 const fallbackArt={kerala:'palms',kuwait:'city',bangalore:'city',munnar:'hills',manali:'mountains',ladakh:'mountains',nepal:'mountains'};
 const pageArt=p=>landmarkArt.has(p.id)
  ?'<img src="./assets/travel/landmark-'+p.id+'.svg" alt="Illustrated landmark from '+esc(p.name)+'" loading="lazy" decoding="async">'
