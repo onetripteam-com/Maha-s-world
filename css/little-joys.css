@@ -1,0 +1,186 @@
+/* Little Joys — drawn from Maha's photographic room: walnut, ivory, olive, brass.
+   Lightweight material textures, not a competing illustration style. */
+.new-home #little-wall-trigger,.new-home #little-escapes-trigger,.new-home #little-jar-trigger{
+ color:inherit;cursor:pointer
+}
+.new-home .little-wall-picker,.new-home .little-escapes-picker,.new-home .little-jar-picker{
+ --maha-cream:#f9ecd4;--maha-walnut:#5d4736;--maha-leaf:#314c3e;
+ color:#382f25
+}
+.new-home .little-wall-picker{
+ background:linear-gradient(120deg,#efe2ca,#f9f1df 50%,#e9d9be);
+}
+.new-home .little-wall-picker [data-wall-form]{
+ display:grid;gap:12px;padding:16px;
+ border:1px solid #ac947a66;background:#fffaf0b8;border-radius:12px;
+}
+.new-home .little-wall-picker [data-wall-form] label{display:grid;gap:6px;font-size:.88rem;line-height:1.5}
+.new-home .little-wall-picker [data-wall-form] input,
+.new-home .little-wall-picker [data-wall-form] select{
+ width:100%;max-width:100%;min-height:42px;padding:9px 12px;
+ background:#fffdf7;color:#302b26;border:1px solid #a5937b;border-radius:6px;
+ font:inherit
+}
+.new-home .little-wall-picker [data-wall-form] button,
+.new-home .little-wall-picker [data-wall-list] button,
+.new-home .little-escapes-picker [data-escape-detail]{
+ font:inherit;min-height:42px;border-radius:5px;border:1px solid #67503e;
+ background:#354b3c;color:#fff5db;padding:10px 16px;cursor:pointer;
+}
+.new-home .little-wall-picker [data-wall-list]{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));
+ gap:12px;max-height:40vh;overflow-y:auto;padding:16px;
+ margin-top:12px;background:
+ repeating-linear-gradient(45deg,transparent 0 9px,#c7ab8430 10px 11px),
+ linear-gradient(135deg,#99744c,#c39e72 50%,#a68059);
+ border:9px ridge #72543a;box-shadow:inset 0 0 20px #3f2d2266,0 10px 25px #39271c26;
+ border-radius:5px;
+}
+.new-home .little-wall-picker [data-wall-list] article{
+ margin:0!important;padding:16px!important;border:0!important;
+ border-radius:2px!important;background:#fcf1d9;
+ box-shadow:1px 5px 9px #33231340;min-height:125px;position:relative;
+ transform:rotate(-1deg);
+}
+.new-home .little-wall-picker [data-wall-list] article:nth-child(3n){transform:rotate(1.3deg);background:#f3e6c9}
+.new-home .little-wall-picker [data-wall-list] article:nth-child(3n + 2){transform:rotate(.6deg);background:#e6e8d6}
+.new-home .little-wall-picker [data-wall-list] article:before{
+ content:'';position:absolute;top:4px;left:calc(50% - 5px);width:10px;height:10px;
+ border-radius:50%;background:radial-gradient(circle at 25% 25%,#ffe6ab,#875d3b 78%);
+ box-shadow:0 2px 3px #3f241f60
+}
+.new-home .little-wall-picker [data-wall-list] article small{font-size:.69rem;letter-spacing:.08em;color:#5d614c}
+.new-home .little-wall-picker [data-wall-list] article p{line-height:1.5;white-space:pre-wrap;color:#382f25}
+.new-home .little-wall-picker [data-wall-list] article button{
+ border:1px solid #968775;background:transparent;color:#59483b;
+ font-size:.75rem;min-height:30px;padding:5px 9px;
+}
+.new-home .little-jar-picker .little-jar-art{
+ width:120px;height:145px;margin:18px auto 24px;position:relative;
+ background:linear-gradient(90deg,#f1e7ce63,#e0eddc60 24%,#f5ecde88 47%,#8da69b5c 100%);
+ border:4px solid #97ada290;border-radius:25px 25px 33px 33px;
+ box-shadow:inset 9px 0 13px #fff9e9aa,inset -7px 0 9px #5d665146,0 15px 25px #3a271e2b;
+}
+.new-home .little-jar-picker .little-jar-art:before{
+ content:'';position:absolute;left:-9px;right:-9px;top:-17px;height:24px;
+ background:linear-gradient(#bda27d,#735d43);border:2px solid #6c563d;border-radius:7px;
+ box-shadow:0 3px 5px #3a271f4d;
+}
+.new-home .little-jar-picker .little-jar-art:after{
+ content:'✿  ✦  ♡';position:absolute;left:14px;right:14px;bottom:21px;
+ color:#72543e;font:22px Georgia;letter-spacing:3px;text-align:center;
+ background:#f4e7cbcc;border:1px solid #d2b992;transform:rotate(-5deg);padding:8px 2px;
+}
+.new-home .little-jar-picker [data-jar-note]{
+ padding:20px;text-align:center;background:#fff9eac9;border:1px solid #c6b497;
+ border-radius:7px;min-height:86px;font:italic clamp(17px,2vw,22px)/1.45 Georgia,serif;
+ color:#4e443b;
+}
+.new-home .little-escapes-picker .little-escape-scene{
+ min-height:230px;aspect-ratio:16/8;position:relative;border-radius:8px;overflow:hidden;
+ border:5px solid #5b4639;background:#263b34;
+ box-shadow:0 12px 24px #241a1252;margin:18px 0;
+}
+.new-home .little-escapes-picker .little-escape-scene:before{
+ content:'';position:absolute;inset:0;background-size:cover;background-position:center;
+ filter:saturate(.83) brightness(.74);
+}
+.new-home .little-escapes-picker .little-escape-scene[data-escape-scene="roof"]:before{
+ background-image:url('../assets/rooms/maha-kuwait.webp');background-position:center 25%
+}
+.new-home .little-escapes-picker .little-escape-scene[data-escape-scene="library"]:before{
+ background-image:url('../assets/rooms/maha-living-room.webp');background-position:left center
+}
+.new-home .little-escapes-picker .little-escape-scene[data-escape-scene="garden"]:before{
+ background-image:url('../assets/rooms/maha-kerala.webp');background-position:center
+}
+.new-home .little-escapes-picker .little-escape-scene:after{
+ content:'';position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(0deg,#161d1ac2,transparent 65%),radial-gradient(ellipse at 75% 40%,#d7a46b21,transparent 55%);
+}
+.new-home .little-escapes-picker [data-escape-art]{
+ position:absolute!important;inset:auto 14px 12px!important;min-height:0!important;
+ padding:0!important;text-align:left!important;
+ background:none!important;color:#fff0cf!important;z-index:1;
+ font:italic 26px Georgia,serif!important;letter-spacing:4px;
+}
+.new-home .little-escapes-picker [data-escape]{min-height:44px}
+.new-home .little-escapes-picker [data-escape][aria-pressed="true"]{
+ outline:2px solid #977044;outline-offset:2px
+}
+.new-home .little-escapes-picker [data-escape-copy]{line-height:1.6;max-width:55ch}
+.new-home .little-escapes-picker [data-escape-extra]{font:italic 17px Georgia,serif;min-height:25px}
+.flower-shop-game,.hidden-room-game{
+ color:#f1e8d2;--flower-cream:#f1e8d2;max-width:980px;margin:0 auto;
+}
+.flower-shop-game h2,.hidden-room-game h2{font:clamp(28px,4vw,46px) Georgia,serif;margin:10px 0 14px}
+.flower-shop-game p,.hidden-room-game p{line-height:1.55}
+.flower-shop-counter{
+ border:1px solid #c9ab7d8a;border-radius:12px;padding:22px;
+ background:linear-gradient(145deg,#725840,#3b4d40 90%);box-shadow:0 15px 40px #0d1a1944;
+ display:grid;gap:10px;min-height:142px;
+}
+.flower-shop-order{font-size:.72rem;letter-spacing:.2em;color:#f5d7ac}
+.flower-shop-counter strong{font:clamp(20px,2.5vw,30px) Georgia,serif}
+.flower-shop-counter p{margin:0}
+.flower-shop-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:18px 0}
+.flower-shop-choice{
+ min-height:175px;display:flex;flex-direction:column;align-items:center;gap:8px;
+ padding:20px 10px;background:linear-gradient(#efe2c8,#d5c1a1);color:#46362e;
+ border:2px solid #967c5e;border-radius:9px;cursor:pointer;
+ box-shadow:0 10px 20px #1a17112b;
+}
+.flower-shop-choice strong{font:20px Georgia,serif}
+.flower-shop-choice small{line-height:1.4}
+.flower-shop-choice:focus-visible,.hidden-room-hotspot:focus-visible{outline:3px solid #fff2cc;outline-offset:3px}
+.flower-shop-choice:not(:disabled):hover{transform:translateY(-2px);border-color:#eabf75}
+.flower-shop-choice.is-correct{box-shadow:inset 0 0 0 3px #617959}
+.flower-shop-choice.is-picked{border-color:#3b6f59}
+.flower-shop-bloom{width:62px;height:62px;position:relative;display:block}
+.flower-shop-bloom:before{content:'✿';font:70px Georgia,serif;line-height:1;color:#ab6659;text-shadow:0 2px 0 #e7ab80}
+.flower-shop-choice[data-flower="lavender"] .flower-shop-bloom:before,
+.flower-shop-choice[data-flower="orchids"] .flower-shop-bloom:before{color:#91768f}
+.flower-shop-choice[data-flower="sunflowers"] .flower-shop-bloom:before,
+.flower-shop-choice[data-flower="marigolds"] .flower-shop-bloom:before{color:#bf9251}
+.flower-shop-choice[data-flower="jasmine"] .flower-shop-bloom:before,
+.flower-shop-choice[data-flower="lilies"] .flower-shop-bloom:before{color:#f7efdc;text-shadow:0 0 1px #5c635a}
+.flower-shop-message{min-height:2.8em}
+.flower-shop-game [data-next],.flower-shop-game [data-finish]{
+ display:inline-block;min-height:44px;margin:6px 12px 6px 0
+}
+.flower-shop-game [data-next][hidden]{display:none}
+.hidden-room-prompt{
+ display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
+ background:#3b5144;color:#fff3dd;border:1px solid #b7a17c;
+ padding:12px 16px;border-radius:8px;margin-bottom:12px;
+}
+.hidden-room-scroller{
+ width:100%;max-width:100%;overflow:auto;border:6px solid #75583e;
+ border-radius:7px;box-shadow:0 16px 30px #09151161;background:#15231d
+}
+.hidden-room-board{min-width:700px;width:100%;position:relative;aspect-ratio:1672/941}
+.hidden-room-board img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.hidden-room-spots{position:absolute;inset:0}
+.hidden-room-hotspot{
+ display:grid;place-items:center;position:absolute;border:2px solid #fff1bb2b;
+ border-radius:45%;background:#f7d39312;color:#fff4ca3a;
+ cursor:pointer;transition:box-shadow .2s,background .2s;
+}
+.hidden-room-hotspot span{font:22px Georgia,serif}
+.hidden-room-hotspot:hover,.hidden-room-hotspot:focus-visible{
+ background:#eac58b45;box-shadow:0 0 0 5px #fff1bb33;color:#fff4ca
+}
+.hidden-room-hotspot.found{background:#e5c77c40;border-color:#f6e1ba}
+.hidden-room-feedback{min-height:3em}
+.hidden-room-actions button{min-height:44px;padding:10px 20px;border:1px solid #d3b88c;border-radius:6px;background:#415749;color:#fff4de;cursor:pointer}
+@media(max-width:620px){
+ .flower-shop-options{grid-template-columns:1fr;gap:8px}
+ .flower-shop-choice{min-height:90px;padding:10px;display:grid;grid-template-columns:65px 1fr;text-align:left;align-items:center}
+ .flower-shop-choice small{grid-column:2}
+ .flower-shop-bloom{grid-row:span 2}
+ .new-home .little-escapes-picker .little-escape-scene{min-height:180px}
+ .new-home .little-wall-picker [data-wall-list]{max-height:32vh}
+}
+@media(prefers-reduced-motion:reduce){
+ .flower-shop-choice,.hidden-room-hotspot{transition:none!important}
+}
