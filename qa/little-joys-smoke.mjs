@@ -41,6 +41,11 @@ async function check(name,engine,viewport){
   await page.locator('.little-escapes-picker[open]').waitFor();
   await page.locator('[data-escape="garden"]').click();
   assert.equal(await page.locator('.little-escape-scene').getAttribute('data-escape-scene'),'garden');
+  const photo=await page.request.get(base+'assets/escapes/midnight-garden.webp');
+  assert.equal(photo.status(),200,'Generated garden photograph must ship with the site.');
+  assert.match(await page.locator('.little-escape-scene').evaluate(el=>getComputedStyle(el,'::before').backgroundImage),/midnight-garden\.webp/);
+  await page.locator('.little-escape-hotspot').first().click();
+  assert.ok((await page.locator('[data-escape-extra]').innerText()).length>10);
   await page.locator('.little-escapes-picker .picker-close').click();
   await page.locator('[data-door="games"]').click();
   await page.locator('#portal-screen.portal-arrived[data-place="games"]').waitFor();
@@ -62,6 +67,20 @@ async function check(name,engine,viewport){
   }
   await page.locator('.arcade-result').waitFor();
   assert.match(await page.locator('.arcade-result').innerText(),/PASSPORT STAMPED/);
+  await page.locator('.portal-back').click();
+  await page.locator('#portal-screen').waitFor({state:'hidden'});
+  await page.locator('[data-door="music"]').click();
+  await page.locator('#portal-screen.portal-arrived[data-place="music"]').waitFor();
+  await page.locator('[data-sleep="10"]').click();
+  assert.equal(await page.locator('[data-sleep="10"]').getAttribute('aria-pressed'),'true');
+  await page.locator('.portal-back').click();
+  await page.locator('#portal-screen').waitFor({state:'hidden'});
+  await page.locator('[data-door="movies"]').click();
+  await page.locator('#portal-screen.portal-arrived[data-place="movies"]').waitFor();
+  await page.locator('.cinema-poster').first().click();
+  await page.locator('[data-ticket]').click();
+  const tickets=await page.evaluate(()=>JSON.parse(localStorage.getItem('maha.escape.v1.cinemaTickets')));
+  assert.ok(tickets?.length>=1,'Cinema ticket must be saved locally');
   assert.deepEqual(errors,[],name+' JavaScript errors: '+errors.join('; '));
   await context.close();
   console.log(name+': Little Jar, wall, escapes, flower shop, hidden room — PASS');
