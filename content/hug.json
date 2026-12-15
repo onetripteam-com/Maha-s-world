@@ -1,28 +1,28 @@
 {
   "opening": [
-    "Hey, Habibiii. I have a little surprise for you. And yes, the whale insisted on delivering it himself.",
-    "I wanted you to have a tiny corner for ordinary afternoons, happy mornings, and evenings that need a little softness. No occasion, no explanation, no pressure.",
-    "So here it is: your little home. Seven flowers, music, adventures and tiny surprises. You don't have to do anything to deserve it. Just make yourself at home."
+    "Hey, Habibiii. I sat with this little idea for a while, trying to find a way to make an ordinary day feel just a bit softer.",
+    "If I could, I'd put on the kettle, save you the comfiest spot, and leave a few flowers where you'd see them first. Since I can't quite pass a cup of chai through a screen, I made you this little place instead.",
+    "Seven flowers for you to choose, music for the quiet minutes, tiny doors when you're in the mood to explore. Your little home, for whichever kind of day this turns out to be. No occasion and nothing you need to do in return."
   ],
-  "yes": "Hug delivered. The whale is absolutely delighted. The butterflies say he is being a bit much.",
+  "yes": "Come here, Habibiii. Just one small, warm hug, and a wish that your day has something lovely waiting in it.",
   "no": [
-    "A very professional refusal. The whale respects it.",
-    "Head of Flowers is hiring. He'll be fine.",
-    "No hugs today. Still plenty of little joys inside."
+    "All right, Habibiii. No hug. The flowers are still waiting for you.",
+    "I'll save the hug in the envelope and let the whale carry on with his day.",
+    "Fair enough. The little room is yours, hug or no hug."
   ],
-  "closing": "No hug. Entirely respected. The flowers, however, are still waiting.",
-  "next": "The house has more surprises than this courier can count.",
-  "yesButton": "Hmm… fine. Just one, boy ♡",
+  "closing": "No hug this time. The room and the flowers are yours regardless.",
+  "next": "Your little home has a few more doors worth opening.",
+  "yesButton": "Hmm… okay, boy. One ♡",
   "noButton": "Not today",
   "flowerButton": "The flowers, please",
-  "hugPrompt": "No pressure, Habibiii. This little place is yours either way.",
-  "eyebrow": "A LITTLE SOMETHING, ACROSS A BIG DISTANCE",
+  "hugPrompt": "No pressure, Habibiii. The flowers are yours either way.",
+  "eyebrow": "A LITTLE LETTER · FOR HABIBIII",
   "heroFirst": "Some distances",
   "heroSecond": "are just ",
   "heroEmphasis": "rude.",
-  "illustrationCaption": "A tiny whale, a little envelope and four fluttering butterflies",
-  "actionQuestion": "The whale also brought one pocket-sized hug. Shall I let him deliver it, or are we going with 'nice try, boy' today?",
-  "footnote": "No arms were shipped internationally. The whale prefers economy class.",
+  "illustrationCaption": "The whale brought the envelope. I wrote what was inside.",
+  "actionQuestion": "I tucked a small hug into the envelope too. Want it, Habibiii? (Yes, I can already hear 'nice try, boy.')",
+  "footnote": "The whale handles the deliveries. The words are mine.",
   "finalQuestion": "A perfectly good answer.",
   "lastNoButton": "Still no"
 }

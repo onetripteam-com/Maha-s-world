@@ -54,6 +54,7 @@ async function run(browserType,name,viewport){
    assert.equal(await page.locator('#hug-open').isVisible(),false);
    greetings.push(await page.locator('.new-hug h1').innerText());
    assert.equal(Number(await page.locator('.new-hug').getAttribute('data-hug-visit')),visit);
+   assert.ok((await page.locator('.hug-gift-note').innerText()).length>20,'A new handwritten P.S. should appear on each visit');
    const labels=await page.locator('[data-hug-no]').allInnerTexts();
    assert.equal(new Set(labels).size,3);
    if(visit===10)assert.match(greetings.at(-1),/TEN/i);
