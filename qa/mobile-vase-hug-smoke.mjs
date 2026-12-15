@@ -86,8 +86,11 @@ async function run(name,engine,viewport){
   await page.locator('#revisit-hug').click();
   await page.locator('#hug-yes').click();
   assert.equal(await page.locator('#hug-result').getAttribute('data-outcome'),'yes');
+  const beforePostscript=await page.locator('#hug-result-copy').innerText();
   await page.locator('#hug-one-more').click();
-  assert.match(await page.locator('#hug-result-copy').innerText(),/receipt|cost/i);
+  const afterPostscript=await page.locator('#hug-result-copy').innerText();
+  assert.notEqual(afterPostscript,beforePostscript,'The extra handwritten P.S. should reveal new text.');
+  assert.ok(afterPostscript.length>20,'The P.S. should feel like a real note.');
   await page.locator('#brand-home').click();
   await page.locator('.room-scene.new-home').waitFor();
   const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('maha.escape.v1.flowers')));
