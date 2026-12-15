@@ -1,28 +1,28 @@
 {
   "opening": [
     "Hey, Maha.",
-    "There's a ridiculous amount of distance between us.",
-    "I had an idea that made absolutely no practical sense. Naturally, I built it."
+    "The delivery department consists of a very determined whale and four butterflies. Qualifications are questionable; enthusiasm is excellent.",
+    "Inside the parcel: one ridiculously tiny virtual hug. Completely optional, of course."
   ],
-  "yes": "One virtual hug delivered. Please excuse the terrible shipping arrangements.",
+  "yes": "One tiny virtual hug delivered. The whale requests a biscuit.",
   "no": [
-    "Fair. Consent department approves.",
-    "I shall file this under 'a perfectly reasonable refusal'.",
-    "Understood, Doctor. No hugging. There are still flowers, though."
+    "A very professional refusal. The whale respects it.",
+    "Head of Flowers is hiring. He'll be fine.",
+    "No hugs today. Still plenty of little joys inside."
   ],
   "closing": "No hug. Entirely respected. The flowers, however, are still waiting.",
-  "next": "Anyway, I found you a flower shop. Sort of.",
+  "next": "The house has more surprises than this courier can count.",
   "yesButton": "Okay, hug",
   "noButton": "Not today",
   "flowerButton": "The flowers, please",
-  "hugPrompt": "No pressure. It was a questionable proposal.",
-  "eyebrow": "A POSTCARD FROM SOMEWHERE ELSE",
+  "hugPrompt": "No pressure. The flowers don't take sides.",
+  "eyebrow": "MAHA'S VERY UNOFFICIAL PARCEL",
   "heroFirst": "Some distances",
   "heroSecond": "are just ",
   "heroEmphasis": "rude.",
-  "illustrationCaption": "a small delivery across the miles",
-  "actionQuestion": "Can I send you a virtual hug?",
-  "footnote": "No arms were shipped internationally.",
+  "illustrationCaption": "a whale, a letter and questionable shipping logistics",
+  "actionQuestion": "Shall the whale deliver it, or should he stick to flowers?",
+  "footnote": "No arms were shipped internationally. The whale prefers economy class.",
   "finalQuestion": "A perfectly good answer.",
   "lastNoButton": "Still no"
 }
