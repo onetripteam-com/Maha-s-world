@@ -9,6 +9,8 @@ export function keepsakeItems(){
  const letters=getArray('keptLetters');
  if(letters.length)items.push({type:'letters',icon:'✉',title:'Letters worth keeping',detail:letters.length+' '+(letters.length===1?'letter':'letters')+' saved in your letter box.'});
  if(String(store.get('futureNote','')||'').trim())items.push({type:'note',icon:'♡',title:'A note for another day',detail:'Your private future note is tucked into Letters.'});
+ const wall=getArray('littleWall');if(wall.length)items.push({type:'wall',icon:'❀',title:'Memory Wall',detail:wall.length+' little things pinned.'});
+ const tickets=getArray('cinemaTickets');if(tickets.length)items.push({type:'cinema',icon:'▣',title:'Cinema tickets',detail:tickets.length+' paper souvenirs kept.'});
  const stamps=getArray('passportStamps');
  if(stamps.length)items.push({type:'stamps',icon:'✦',title:'Passport of discoveries',detail:stamps.length+' '+(stamps.length===1?'stamp':'stamps')+' from postcards and play.'});
  const visited=getArray('visitedPlaces');
