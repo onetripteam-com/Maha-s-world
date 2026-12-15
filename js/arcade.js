@@ -7,7 +7,9 @@ const MODULES={
  baggage:()=>import('./games/baggage.js'),
  doctor:()=>import('./games/doctor.js'),
  world:()=>import('./games/world.js'),
- vlog:()=>import('./games/vlog.js')
+ vlog:()=>import('./games/vlog.js'),
+ flowershop:()=>import('./games/flowershop.js'),
+ hiddenroom:()=>import('./games/hiddenroom.js')
 };
 const CABINETS=[
  {id:'chai',name:'Chai Maker',marquee:'CHAAYA DEPARTMENT',subtitle:'Pour, simmer and get the spices right',colour:'#b87956',screen:'#453c3a',icon:'☕',accent:'#f5c984',blurb:'Run a tiny chai counter. Hold to pour, stop the boil at the right moment, then add ginger and cardamom on the beat. Complaints from imaginary aunties included.'},
@@ -15,7 +17,9 @@ const CABINETS=[
  {id:'baggage',name:'Airport Baggage',marquee:'KWI BAGGAGE DESK',subtitle:'Can it all fit in the suitcase?',colour:'#9a7665',screen:'#3a454d',icon:'▤',accent:'#e3c79a',blurb:'Pack the suitcase like a real airport puzzle: rotate shapes, watch the weight limit, save enough room for the jhumkas.'},
  {id:'doctor',name:'Decode the Doctor',marquee:'DR. SQUIGGLE',subtitle:'Certified handwriting chaos',colour:'#9c738c',screen:'#323753',icon:'✎',accent:'#f7c3de',blurb:'Five fake scribbles. A PharmD degree cannot save this pen.'},
  {id:'world',name:'Where in the World?',marquee:'POSTCARD HUNT',subtitle:'Five quick travel mysteries',colour:'#6a9a98',screen:'#284e54',icon:'⌖',accent:'#f4dea5',blurb:'Watch illustrated travel clues, then guess the destination.'},
- {id:'vlog',name:'Vlog Director',marquee:'DIRECTOR MAHA',subtitle:'Five shots · Twenty seconds',colour:'#b68475',screen:'#423c5a',icon:'▣',accent:'#e7d1fa',blurb:'Rearrange the story. Premiere your cinematic masterpiece.'}
+ {id:'vlog',name:'Vlog Director',marquee:'DIRECTOR MAHA',subtitle:'Five shots · Twenty seconds',colour:'#b68475',screen:'#423c5a',icon:'▣',accent:'#e7d1fa',blurb:'Rearrange the story. Premiere your cinematic masterpiece.'},
+ {id:'flowershop',name:'Little Flower Shop',marquee:'FLORIST FOR A DAY',subtitle:'Bouquets and ridiculous requests',colour:'#9c7864',screen:'#343d34',icon:'✿',accent:'#edd5ad',blurb:'Open a tiny flower counter. Five imaginary customers, zero time limits, all the blossoms.'},
+ {id:'hiddenroom',name:'Find the Little Things',marquee:'MAHA’S HOME DETECTIVE',subtitle:'Six little things to discover',colour:'#718778',screen:'#2b3834',icon:'⌕',accent:'#e7d9b6',blurb:'Explore the actual photographed living room and find six familiar objects. Take your time.'}
 ];
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const escape=s=>String(s).replace(/[&<>"']/g,v=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[v]));
@@ -37,7 +41,7 @@ export function mountArcade(host,{onStamp=()=>{},autoPlayId=null}={}){
    '<div class="arcade-info-rule"></div><div class="arcade-info-stats"><span>'+(record.stamp?'✳ PASSPORT STAMPED':'○ A FRESH CABINET')+'</span><strong>BEST '+record.best.toLocaleString('en-IN')+'</strong></div>'+
    '<small>Arrow keys, swipe, or use the cabinet controls. No rankings. No pressure.</small>';
  };
- function lobby(){showing='lobby';paused=false;current=null;host.innerHTML=`<div class="arcade-app arcade-lobby"><div class="arcade-sign"><span class="sign-sparks">✦ ✳ ✦</span> THE SLIGHTLY SILLY ARCADE <small>NO REAL COINS WERE HARMED</small></div><div class="cabinet-switcher"><button class="cabinet-arrow" data-prev type="button" aria-label="Previous cabinet">‹</button><div class="cabinet-stage" id="cabinet-stage" tabindex="0" role="group" aria-label="Arcade cabinet. Swipe to change games.">${markup(CABINETS[index])}</div><button class="cabinet-arrow" data-next type="button" aria-label="Next cabinet">›</button></div><div class="arcade-pips" aria-label="Game ${index+1} of ${CABINETS.length}">${CABINETS.map((c,i)=>`<button type="button" data-pip="${i}" aria-label="See ${c.name}" aria-pressed="${i===index}">${i===index?'●':'○'}</button>`).join('')}</div><button class="arcade-play" type="button" data-play>◉ INSERT COIN & PLAY</button><p class="arcade-footnote">Swipe the cabinet. Six little diversions. Absolutely no pressure.</p><div class="arcade-stamps" aria-label="Passport stamps">${CABINETS.map(c=>`<span class="${stats(c.id).stamp?'earned':''}" title="${c.name}">${c.icon}</span>`).join('')}</div><aside class="arcade-info" aria-live="polite">${renderDossier(CABINETS[index])}</aside></div>`;
+ function lobby(){showing='lobby';paused=false;current=null;host.innerHTML=`<div class="arcade-app arcade-lobby"><div class="arcade-sign"><span class="sign-sparks">✦ ✳ ✦</span> THE SLIGHTLY SILLY ARCADE <small>NO REAL COINS WERE HARMED</small></div><div class="cabinet-switcher"><button class="cabinet-arrow" data-prev type="button" aria-label="Previous cabinet">‹</button><div class="cabinet-stage" id="cabinet-stage" tabindex="0" role="group" aria-label="Arcade cabinet. Swipe to change games.">${markup(CABINETS[index])}</div><button class="cabinet-arrow" data-next type="button" aria-label="Next cabinet">›</button></div><div class="arcade-pips" aria-label="Game ${index+1} of ${CABINETS.length}">${CABINETS.map((c,i)=>`<button type="button" data-pip="${i}" aria-label="See ${c.name}" aria-pressed="${i===index}">${i===index?'●':'○'}</button>`).join('')}</div><button class="arcade-play" type="button" data-play>◉ INSERT COIN & PLAY</button><p class="arcade-footnote">Swipe the cabinet. Eight little diversions. Absolutely no pressure.</p><div class="arcade-stamps" aria-label="Passport stamps">${CABINETS.map(c=>`<span class="${stats(c.id).stamp?'earned':''}" title="${c.name}">${c.icon}</span>`).join('')}</div><aside class="arcade-info" aria-live="polite">${renderDossier(CABINETS[index])}</aside></div>`;
   host.querySelector('[data-prev]').addEventListener('click',()=>turn(-1));host.querySelector('[data-next]').addEventListener('click',()=>turn(1));
   host.querySelector('[data-play]').addEventListener('click',()=>launch());host.querySelectorAll('[data-pip]').forEach(b=>b.addEventListener('click',()=>turn(0,+b.dataset.pip)));
   const stage=host.querySelector('.cabinet-stage');let startX=null,startY=null;
