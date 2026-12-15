@@ -8,6 +8,8 @@ test('the open portal replaces duplicate header controls, not its branding',()=>
  assert.match(css,/\.room-top-controls/);
  assert.match(css,/\.portal-back/);
  assert.match(css,/backdrop-filter:none!important/);
+ assert.match(css,/\.app-header \.room-top-controls button/);
+ assert.match(css,/display:none!important;visibility:hidden!important/);
  assert.match(portal,/frame\.dataset\.portalOpen='true'/);
  assert.match(portal,/delete frame\.dataset\.portalOpen/);
  assert.match(html,/css\/ui-integrity\.css/);

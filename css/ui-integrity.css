@@ -154,3 +154,14 @@
 #portal-screen[data-place="letters"] .postroom-reader .reader-little-line{
  scroll-margin-bottom:36px!important;
 }
+
+
+/* WebKit can still hit a child that explicitly restored visibility while its
+   parent is hidden. Remove scene buttons from layout during portal visits. */
+.app-frame[data-scene="room"][data-portal-open="true"] .app-header .room-top-controls,
+.app-frame[data-scene="room"][data-portal-open="true"] .app-header .room-top-controls button,
+.app-frame[data-scene="room"][data-portal-open="true"] #theme-trigger,
+.app-frame[data-scene="room"][data-portal-open="true"] #room-light-trigger{
+ display:none!important;visibility:hidden!important;
+ pointer-events:none!important;
+}
