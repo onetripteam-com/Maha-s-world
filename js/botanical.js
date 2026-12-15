@@ -85,8 +85,12 @@ function bloom(id,uid){
   s+=`<circle r="10" fill="#f6d2a6"/>`;
   for(let i=0;i<6;i++){const a=i*Math.PI/3,tx=Math.sin(a)*31,ty=-Math.cos(a)*31;s+=path(`M0 2 Q${n(tx*.25)} ${n(ty*.5)} ${n(tx)} ${n(ty)}`,'none','#996445',1.7)+`<ellipse cx="${n(tx)}" cy="${n(ty)}" rx="3.5" ry="6" transform="rotate(${n(i*60) } ${n(tx)} ${n(ty)})" fill="#b06d35"/>`;}break;
  case 'orchid':
-  s+=petal(-21,4,-54,53,24,uid,1)+petal(21,4,54,53,24,uid,2)+petal(-17,-10,-29,49,24,uid,3)+petal(17,-10,29,49,24,uid,4)+petal(0,14,180,34,23,uid,5);
-  s+=`<path d="M-19 10Q0-15 20 10Q11 34 0 24Q-11 33-19 10Z" fill="${c[2]}" stroke="${c[3]}" stroke-width="2"/><path d="M-10 11Q0 1 10 11Q5 22-5 22Z" fill="#b77570"/>`;break;
+  // A complete moth-orchid: two broad side petals, three sepals, and a
+  // distinct sculpted labellum surrounding the warm central column.
+  s+=petal(-21,4,-54,53,24,uid,1)+petal(21,4,54,53,24,uid,2)
+    +petal(-17,-10,-29,49,24,uid,3)+petal(17,-10,29,49,24,uid,4)
+    +petal(0,-1,0,42,19,uid,5);
+  s+=`<g class="orchid-labellum"><path d="M-17 6Q-10-2-3 3Q0 8 3 3Q10-2 17 6Q14 20 9 22Q4 27 0 31Q-5 26-9 22Q-15 19-17 6Z" fill="${c[2]}" stroke="${c[3]}" stroke-width="1.8"/><path d="M-10 9Q-5 14 0 11Q6 14 10 9Q7 22 0 24Q-7 22-10 9Z" fill="#b8759a"/><path d="M-8 13Q0 19 8 13" fill="none" stroke="#f4d6b6" stroke-width="1.3" opacity=".8"/></g><g class="orchid-column"><ellipse cy="7" rx="5.6" ry="8" fill="#fff0d4" stroke="${c[3]}" stroke-width="1"/><ellipse cy="5" rx="2.6" ry="3.5" fill="#f1c26e"/><circle cx="-2" cy="4" r=".9" fill="#9c6177"/><circle cx="2" cy="4" r=".9" fill="#9c6177"/></g>`;break;
  case 'hibiscus':
   s+=ring(5,17,59,26,uid,0,3);
   s+=`<circle r="12" fill="#983846" opacity=".65"/><path d="M0 0Q17-6 37-35" fill="none" stroke="#bb494d" stroke-width="5" stroke-linecap="round"/>`;

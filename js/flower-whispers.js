@@ -9,7 +9,7 @@ const whispers=[
  'Four little blooms. Nobody tell the empty vase how excited it looks.',
  'Five. The bouquet has officially become a tiny show-off.',
  'Six! Even the sunflower is pretending not to be impressed.',
- 'Seven of seven! Look what you did, baby. The vase is absolutely blushing.'
+ 'Seven of seven, Habibiii! I think the vase has fallen a little bit in love with this bouquet. ♡'
 ];
 export function initFlowerWhispers(root){
  let scene=null,node=null,hideTimer=0;

@@ -45,6 +45,7 @@ export function mountHug(root,data,onDone,{revisit=false}={}){
     ${first&&script.third?`<p class="hug-gift-note">${escapeHTML(script.third)}</p>`:script.postscript?`<p class="hug-gift-note">${escapeHTML(script.postscript)}</p>`:''}
     <p><em>${escapeHTML(script.question)}</em></p>
     ${contents}
+    <div class="hug-gentle-guide" aria-hidden="true"><img class="hug-guide-wing hug-guide-wing-left" src="./assets/butterfly-courier.svg" alt="" draggable="false"><span>There's a little hug here, if you feel like one. ♡</span><img class="hug-guide-wing hug-guide-wing-right" src="./assets/butterfly-courier.svg" alt="" draggable="false"></div>
     <div class="hug-response">
      <button type="button" class="hug-accept" id="hug-yes">${escapeHTML(script.yes)}</button>
      <div class="hug-no-choices" role="group" aria-label="Decline the virtual hug">${responseButtons}</div>
@@ -68,13 +69,16 @@ export function mountHug(root,data,onDone,{revisit=false}={}){
  const receipt=select(root,'#hug-one-more');
  const next=select(root,'#next-flowers');
  const yes=select(root,'#hug-yes');
+ const gentleGuide=select(root,'.hug-gentle-guide');
+ const syncGuide=()=>{if(disposed||!gentleGuide)return;const distance=Math.max(0,letter.scrollHeight-letter.clientHeight);const progress=distance>0?Math.max(0,Math.min(1,letter.scrollTop/distance)):1;gentleGuide.style.setProperty('--hug-rise',(-12*(1-progress)).toFixed(1)+'px');};
+ letter.addEventListener('scroll',syncGuide,{passive:true});
  const showLetter=()=>{
   if(disposed||opened)return;
   opened=true;startSound();soundEffect('paper');
   envelope.classList.add('is-open');envelope.setAttribute('aria-expanded','true');
   envelope.hidden=true;letter.hidden=false;letter.classList.add('is-revealed');
   skip.textContent='Flowers without the hug, please →';
-  yes.focus({preventScroll:true});
+  syncGuide();yes.focus({preventScroll:true});
  };
  envelope.addEventListener('click',showLetter);
  const leave=()=>{if(disposed)return;disposed=true;onDone();};
@@ -105,6 +109,6 @@ export function mountHug(root,data,onDone,{revisit=false}={}){
  });
  next.addEventListener('click',leave);
  skip.addEventListener('click',leave);
- if(opened)yes.focus({preventScroll:true});
+ if(opened){syncGuide();yes.focus({preventScroll:true});}
  return ()=>{disposed=true;};
 }

@@ -1,6 +1,7 @@
 import {store} from './store.js';
 import {flowerSVG,flowerHeadSVG,bouquetMarkup,downloadBouquet} from './botanical.js';
 import {soundEffect} from './audio.js';
+import {bouquetPresentation} from './bouquet-notes.js';
 import {move,delay} from './animation.js';
 const esc=x=>String(x).replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
 const floristWords={
@@ -49,7 +50,7 @@ export function mountFlowers(root,flowers,onDone,onCancel=null){
     </div>
    </div>
   </div>
-  <div class="f2-final" id="bouquet-final" hidden><span class="eyebrow">SEVEN FLOWERS · MADE BY MAHA</span><h2>One lovely bunch. <span aria-hidden="true">✳</span></h2><p>Handpicked by you. No further approval needed.</p><div class="f2-final-actions"><button class="button button-outline" id="save-bouquet">Save as picture ↓</button><button class="button button-primary" id="carry-bouquet">Take them home ↗</button></div><p class="f2-export-hint" id="export-hint"></p></div>
+  <div class="f2-final" id="bouquet-final" hidden><span class="eyebrow">SEVEN FLOWERS · MADE BY MAHA</span><h2>Seven flowers, just for you. <span aria-hidden="true">✳</span></h2><p class="f2-personal-note">You chose every flower. I just had the paper ready. ♡</p><div class="f2-final-actions"><button class="button button-outline" id="save-bouquet">Save as picture ↓</button><button class="button button-primary" id="carry-bouquet">Take them home ↗</button></div><p class="f2-export-hint" id="export-hint"></p></div>
  </section>`;
  const rail=root.querySelector('#flower-rail'),renderPlace=root.querySelector('#bouquet-growing'),display=root.querySelector('#bouquet-display');
  for(const f of flowers){
@@ -190,7 +191,11 @@ export function mountFlowers(root,flowers,onDone,onCancel=null){
   // The wrapping paper, ribbon and label arrive in sequence, not one flat pop.
   // CSS owns this gentle reveal and disables it when reduced motion is chosen.
   await delay(matchMedia('(prefers-reduced-motion: reduce)').matches?80:1000); if(disposed) return;
-  updateInstruction('All seven, ready to go.');
+  updateInstruction('All seven, wrapped with a little extra care.');
+  const note=bouquetPresentation(chosen);
+  const finalText=root.querySelector('#bouquet-final');
+  finalText.querySelector('h2').textContent=note.title;
+  finalText.querySelector('.f2-personal-note').textContent=note.message;
   root.querySelector('#flower-bottom').hidden=true;
   root.querySelector('.f2-scene').classList.add('is-complete');
   root.querySelector('#bouquet-final').hidden=false;
@@ -208,7 +213,7 @@ export function mountFlowers(root,flowers,onDone,onCancel=null){
   if(disposed) return;
   const b=root.querySelector('.f2-bouquet');
   await move(b,{transform:'translate3d(0,0,0) scale(1)',opacity:1},{transform:'translate3d(37%, -30%, 0) scale(.28)',opacity:.25},740);
-  if(!disposed){disposed=true; onDone(chosen);} 
+  if(!disposed){disposed=true; onDone(chosen,bouquetPresentation(chosen).arrival);} 
  });
  update();
  return ()=>{disposed=true;window.removeEventListener('resize',onCardResize);if(resizeCardFrame)cancelAnimationFrame(resizeCardFrame);for(const orb of flights)orb.remove();flights.clear();};

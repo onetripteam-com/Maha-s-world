@@ -1,0 +1,72 @@
+/* Two small courier butterflies naturally follow the letter as Maha scrolls
+   toward the choice. They never intercept clicks or make "no" difficult. */
+#app .new-hug .hug-gentle-guide{
+ --hug-rise:-12px;display:flex;align-items:center;justify-content:center;
+ gap:clamp(7px,2vw,14px);width:min(100%,400px);
+ margin:17px auto 7px;padding:8px 6px;
+ border-top:1px dotted #bd9880;border-bottom:1px dotted #bd9880;
+ background:linear-gradient(90deg,transparent,#fff9e7a8,transparent);
+ color:#8b5762;font:italic clamp(13px,1.65vw,16px)/1.4 Georgia,serif;
+ transform:translateY(var(--hug-rise));transition:transform .35s ease-out;
+ pointer-events:none;
+}
+#app .new-hug .hug-gentle-guide span{flex:1;max-width:248px;text-wrap:balance}
+#app .new-hug .hug-guide-wing{
+ width:36px;height:31px;object-fit:contain;flex:none;
+ filter:drop-shadow(0 3px 6px #d7a57871);
+ animation:maha-guide-butterfly 3.4s ease-in-out infinite alternate;
+}
+#app .new-hug .hug-guide-wing-right{animation-duration:4s;animation-delay:-1.3s}
+@keyframes maha-guide-butterfly{
+ from{transform:translate3d(-4px,-4px,0) rotate(-8deg)}
+ to{transform:translate3d(4px,5px,0) rotate(9deg)}
+}
+#app .new-hug #hug-yes{scroll-margin-block:16px}
+/* The note deserves to be read, even on 360px phones. */
+#app .f2-final .f2-personal-note{
+ margin:7px auto 12px;max-width:49ch;
+ font:italic clamp(13px,1.65vw,16px)/1.5 Georgia,serif;color:#4e6855;
+}
+#app .f2-final h2{text-wrap:balance;letter-spacing:-.025em}
+#app .room-heading .bouquet-home-note{
+ display:flex;align-items:flex-start;gap:10px;
+ max-width:410px;margin:12px 0 4px;padding:12px 13px;
+ background:#fff3dbea;color:#354b3d;border:1px solid #bfa582;
+ border-radius:10px;box-shadow:0 5px 16px #31281b23;
+ font:italic 14px/1.5 Georgia,serif;
+}
+#app .room-heading .bouquet-home-note span{flex:1}
+#app .room-heading .bouquet-home-note button{
+ flex:none;width:28px;height:28px;border-radius:50%;cursor:pointer;
+ border:1px solid #b4a38d;background:#fffaf1;color:#594638;font:21px/1 system-ui,sans-serif;
+}
+#app .room-heading .bouquet-home-note button:focus-visible{outline:2px solid #5c4c38;outline-offset:2px}
+@media(max-width:899px){
+ #app .new-hug .hug-gentle-guide{margin:11px auto 6px;font-size:13px;padding:6px 3px}
+ #app .new-hug .hug-guide-wing{width:29px;height:27px}
+ #app .f2-scene.is-complete .f2-layout{
+  bottom:218px!important;height:calc(100% - 218px)!important;
+ }
+ #app .f2-scene.is-complete .f2-final{
+  max-height:min(226px,40dvh)!important;overflow:auto!important;scrollbar-width:thin;
+ }
+ #app .f2-scene.is-complete .f2-final h2{
+  font-size:clamp(21px,5.5vw,26px)!important;margin:5px 0 7px!important;
+ }
+ #app .f2-scene.is-complete .f2-final>.f2-personal-note{
+  display:block!important;max-height:none!important;margin:5px 0 11px!important;
+  font:italic 12px/1.4 Georgia,serif!important;
+ }
+ #app .room-heading .bouquet-home-note{font-size:12px;max-width:92%;margin:10px auto}
+}
+@media(max-width:899px) and (max-height:690px){
+ #app .f2-scene.is-complete .f2-layout{
+  bottom:202px!important;height:calc(100% - 202px)!important;
+ }
+ #app .f2-scene.is-complete .f2-final{max-height:195px!important}
+ #app .f2-scene.is-complete .f2-final>.f2-personal-note{font-size:11px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #app .new-hug .hug-gentle-guide{transform:none!important;transition:none!important}
+ #app .new-hug .hug-guide-wing{animation:none!important}
+}

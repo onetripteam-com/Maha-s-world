@@ -18,11 +18,21 @@ async function init(){
  const catalogue={hug,flowerList,todayLines};
  function transition(type,render){unmount();frame.dataset.scene=type;root.innerHTML='';render();}
  function sceneHug(revisit=false){transition('hug',()=>{unmount=mountHug(root,hug,revisit?()=>sceneRoom(store.get('flowers',[])):sceneFlowers,{revisit});});}
- function sceneFlowers(){transition('flowers',()=>{unmount=mountFlowers(root,flowerList,chosen=>{
-  store.set('flowers',chosen);store.set('completed',true);sceneRoom(chosen);
+ function sceneFlowers(){transition('flowers',()=>{unmount=mountFlowers(root,flowerList,(chosen,arrivalNote)=>{
+  store.set('flowers',chosen);store.set('completed',true);sceneRoom(chosen,arrivalNote);
  },()=>{const previous=store.get('flowers',[]);if(Array.isArray(previous)&&previous.length===7)sceneRoom(previous)});});}
- function sceneRoom(chosen){
+ function sceneRoom(chosen,arrivalNote=''){
   transition('room',()=>{unmount=mountRoom(root,{flowers:{today:todayLines},chosen,lastVisit:previousVisit,visits,onReplay:()=>sceneHug(true),onNewBouquet:sceneFlowers});});
+  if(arrivalNote){
+   const header=root.querySelector('.room-heading');
+   if(header){
+    const note=document.createElement('div');note.className='bouquet-home-note';note.setAttribute('role','status');
+    const words=document.createElement('span');words.textContent='✿ '+arrivalNote;
+    const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label','Dismiss bouquet welcome');
+    close.addEventListener('click',()=>note.remove());
+    note.append(words,close);header.append(note);
+   }
+  }
   store.set('lastVisit',Date.now());
  }
  // The MAHA signature is a proper Home control, even while a portal is open.
