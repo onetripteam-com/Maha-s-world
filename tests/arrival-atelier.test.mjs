@@ -8,7 +8,7 @@ test('each delivery keeps real yes and no choices without pursuit',()=>{
  for(const token of ["hugMoment(visit)","data-hug-no","finish('no'","result.dataset.outcome=outcome","receipt.hidden=outcome!=='yes'","onDone()"])
   assert.ok(hug.includes(token),token);
  const stories=read('js/hug-moments.js');
- for(const keyword of ['Ten little hellos.','Doctor Maha, a very silly case','Habibiii'])assert.ok(stories.includes(keyword));
+ for(const keyword of ['Ten little hellos.','Doctor Maha, a tiny prescription.','Habibiii'])assert.ok(stories.includes(keyword));
 });
 test('flower studio uses current-room photography, not fake baked-in flower cards',()=>{
  const css=read('css/flora-rebuild.css');
