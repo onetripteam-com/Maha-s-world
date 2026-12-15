@@ -43,9 +43,8 @@ export function mountHug(root,data,onDone,{revisit=false}={}){
     <p>${escapeHTML(script.opening)}</p>
     <p>${escapeHTML(first?script.second:script.note)}</p>
     ${first&&script.third?`<p class="hug-gift-note">${escapeHTML(script.third)}</p>`:script.postscript?`<p class="hug-gift-note">${escapeHTML(script.postscript)}</p>`:''}
-    <p><em>${escapeHTML(script.question)}</em></p>
     ${contents}
-    <div class="hug-gentle-guide" aria-hidden="true"><img class="hug-guide-wing hug-guide-wing-left" src="./assets/butterfly-courier.svg" alt="" draggable="false"><span>There's a little hug here, if you feel like one. ♡</span><img class="hug-guide-wing hug-guide-wing-right" src="./assets/butterfly-courier.svg" alt="" draggable="false"></div>
+    <div class="hug-gentle-guide"><img class="hug-guide-wing hug-guide-wing-left" src="./assets/butterfly-courier.svg" alt="" aria-hidden="true" draggable="false"><p class="hug-gentle-question"><em>${escapeHTML(script.question)}</em></p><img class="hug-guide-wing hug-guide-wing-right" src="./assets/butterfly-courier.svg" alt="" aria-hidden="true" draggable="false"></div>
     <div class="hug-response">
      <button type="button" class="hug-accept" id="hug-yes">${escapeHTML(script.yes)}</button>
      <div class="hug-no-choices" role="group" aria-label="Decline the virtual hug">${responseButtons}</div>

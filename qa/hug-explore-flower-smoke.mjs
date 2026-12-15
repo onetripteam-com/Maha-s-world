@@ -55,6 +55,9 @@ async function run(browserType,name,viewport){
    greetings.push(await page.locator('.new-hug h1').innerText());
    assert.equal(Number(await page.locator('.new-hug').getAttribute('data-hug-visit')),visit);
    assert.ok((await page.locator('.hug-gift-note').innerText()).length>20,'A new handwritten P.S. should appear on each visit');
+   const currentQuestion=await page.locator('.hug-gentle-question').innerText();
+   assert.ok(currentQuestion.length>30,'The note has a genuine visit-specific question');
+   assert.doesNotMatch(currentQuestion,/there's a little hug here/i);
    const labels=await page.locator('[data-hug-no]').allInnerTexts();
    assert.equal(new Set(labels).size,3);
    if(visit===10)assert.match(greetings.at(-1),/TEN/i);

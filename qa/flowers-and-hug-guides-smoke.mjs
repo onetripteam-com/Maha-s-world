@@ -14,7 +14,11 @@ async function check(name,engine,viewport){
   await page.locator('#hug-open').click();
   await page.locator('.hug-gentle-guide').waitFor();
   assert.equal(await page.locator('.hug-guide-wing').count(),2);
-  assert.match(await page.locator('.hug-gentle-guide').innerText(),/little hug.*feel like one/i);
+  const invitation=await page.locator('.hug-gentle-guide').innerText();
+  assert.match(invitation,/I tucked a small hug into the envelope/i,'Show the handwritten question here');
+  assert.doesNotMatch(invitation,/there's a little hug here/i,'Do not repeat a generic hug prompt');
+  assert.equal(await page.locator('.hug-gentle-question').count(),1,'Only one question, framed by butterflies');
+  assert.equal(await page.locator('.hug-gentle-question').getAttribute('aria-hidden'),null,'The question must remain accessible');
   await page.locator('#hug-yes').scrollIntoViewIfNeeded();
   assert.equal(await page.locator('.hug-gentle-guide').evaluate(el=>getComputedStyle(el).transform),'none');
   await page.locator('#hug-skip').click();

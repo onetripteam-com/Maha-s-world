@@ -10,7 +10,16 @@
  transform:translateY(var(--hug-rise));transition:transform .35s ease-out;
  pointer-events:none;
 }
-#app .new-hug .hug-gentle-guide span{flex:1;max-width:248px;text-wrap:balance}
+/* The butterflies frame the ONE invitation already written for this visit;
+   no second, fixed line that repeats on every return. */
+#app .new-hug .hug-gentle-guide .hug-gentle-question{
+ flex:1;max-width:290px;min-width:0;margin:0!important;
+ color:#855462;font:italic clamp(14px,1.75vw,17px)/1.52 Georgia,serif;
+ text-wrap:balance;
+}
+#app .new-hug .hug-gentle-guide .hug-gentle-question em{
+ font-style:italic;color:inherit;
+}
 #app .new-hug .hug-guide-wing{
  width:36px;height:31px;object-fit:contain;flex:none;
  filter:drop-shadow(0 3px 6px #d7a57871);
