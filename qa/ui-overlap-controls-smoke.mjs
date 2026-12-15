@@ -35,18 +35,22 @@ async function check(name,type,width,height){
    await page.locator('#portal-screen[data-place="movies"].portal-arrived').waitFor();
    await page.locator('.cinema-poster').first().click();
    await page.locator('.cinema-player-controls').waitFor();
+   // On 720px-high laptop windows, the player controls are initially below
+   // the fold. A native scroll is expected before their hit targets exist.
+   await page.locator('[data-subtitles]').scrollIntoViewIfNeeded();
+   await page.locator('[data-fullscreen]').scrollIntoViewIfNeeded();
    const geometry=await page.locator('#portal-screen').evaluate(root=>{
     const ticket=root.querySelector('.cinema-ticket'),notes=root.querySelector('.cinema-side-notes'),sub=root.querySelector('[data-subtitles]'),full=root.querySelector('[data-fullscreen]');
     const r=e=>e.getBoundingClientRect(),overlap=(a,b)=>Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left))*Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top));
-    const hit=el=>{const q=r(el),at=document.elementFromPoint(q.left+q.width/2,q.top+q.height/2);return at===el||el.contains(at)};
+    const hit=el=>{const q=r(el),at=document.elementFromPoint(q.left+q.width/2,q.top+q.height/2);return {ok:at===el||el.contains(at),at:at?.outerHTML.slice(0,140),rect:{x:q.x,y:q.y,width:q.width,height:q.height}}};
     return {ticketInColumn:r(ticket).left>=r(notes).left-1&&r(ticket).right<=r(notes).right+1,
      intersection:overlap(r(ticket),r(sub))+overlap(r(ticket),r(full)),
      subtitleHit:hit(sub),fullscreenHit:hit(full),ticketPosition:getComputedStyle(ticket).position};
    });
    assert.equal(geometry.ticketInColumn,true,'Ticket must sit inside its sidebar: '+JSON.stringify(geometry));
    assert.equal(geometry.intersection,0,'Ticket must not cover film playback buttons: '+JSON.stringify(geometry));
-   assert.equal(geometry.subtitleHit,true,'Subtitle button must be tappable: '+JSON.stringify(geometry));
-   assert.equal(geometry.fullscreenHit,true,'Fullscreen button must be tappable: '+JSON.stringify(geometry));
+   assert.equal(geometry.subtitleHit.ok,true,'Subtitle button must be tappable: '+JSON.stringify(geometry));
+   assert.equal(geometry.fullscreenHit.ok,true,'Fullscreen button must be tappable: '+JSON.stringify(geometry));
    assert.equal(geometry.ticketPosition,'relative');
    await page.locator('[data-subtitles]').click();
    assert.match(await page.locator('[data-subtitles]').innerText(),/ML/);
