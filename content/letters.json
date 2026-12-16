@@ -769,18 +769,18 @@
       "title": "When you miss me",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "I was going to ask you something. Let me go first instead.",
+      "preview": "Seven separate letters, each complete in itself. I was going to ask you something. Let me go first instead.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Habibiii… I wrote “Do you miss me?” on the front of this envelope and then stared at it. Why am I asking you first? That isn’t fair, and it isn’t even brave. So I’ll go first. I miss you, Maha. There. It’s out. The envelope can relax now.",
-        "It happens in the strangest places. I’m in the middle of an ordinary day, something silly happens, I laugh, and then I think, “She’d have loved that,” or “She’d have told me off for laughing.” Both thoughts make me smile. A second later, both make me wish you were there.",
-        "That second is the hardest one. I’d like to turn my head and see your face before either of us says a word. Just your face, in the moment where you decide whether to be amused or unimpressed. I wouldn’t know which I’d get, and I’d be happy with either.",
-        "If I could hear one ordinary “Hi, boy” in your voice right now, I think I’d go a bit soft. And then, knowing me, after all that build-up, I’d say, “Hi, Habibiii. Had food?” Because apparently that’s my version of poetry.",
-        "But I’d want the whole answer. What you ate, how the day went, who irritated you, who made you laugh. If you went quiet halfway through the story, I’d wait. I’m very good at waiting when it’s you telling it, and very bad at almost everything else.",
-        "You were my best friend, Maha, and I miss that as much as anything. Being the one you could tell the long version to. Telling you mine, with all the unnecessary details. Having somebody who understood what I meant before I’d finished saying it badly.",
-        "So if you came here missing me, even a little, sit with me on this last page for a minute. Nobody’s counting. And when you leave, take some of what I’ve put here. There’s plenty. I love you, Habibiii, in a way that asks nothing back. With love. ♡"
+        "Habibiii, I miss you, Maha. I wanted to say that without disguising it as a joke or turning it into a question for you. I miss the thought of being able to tell you a silly thing the moment it happens, and I miss the best friend who meant so much to me. You don't need to do anything with this confession. I just wanted you to find it somewhere gentle. With love. ♡",
+        "Maha jiii, if I could ask life for one small scene, it would be you smiling at something that made your day easier. Not a posed photograph, just the sudden smile you don't have to prepare. I've always found you lovely, Habibiii, and I still do. This note isn't asking you to smile for me. It's only wishing that something in your own day makes you smile for yourself. With love. ♡",
+        "Magaaa, imagine we happened to meet somewhere with two chairs and a quiet view. I think I'd notice the little pause before either of us knew what to say. I'd like to hold that peaceful second a little longer, without needing to change what life looks like now. Some people remain precious even when the shape of things changes. You're one of them to me, Maha. With love. ♡",
+        "Dr. Maha, do you know what I'd probably ask if your voice appeared at the other end of a call? 'Habibiii, had food?' All my grand sentences would disappear immediately. Then I'd want to know if your day was kind, whether you got a break, and what made you laugh. I don't expect that call. I just like remembering that my affection for you lives in such ordinary questions. With love. ♡",
+        "Maha jiii, I sometimes imagine the loveliest company is the kind where no one needs to perform. Two cups of tea, a comfortable silence, perhaps one completely unnecessary observation about the weather. I miss the possibility of that ease with you. If you feel like resting today, I hope you're somewhere that offers you the same unhurried comfort. You deserve it, Habibiii. With love. ♡",
+        "Maha, before anything else grew complicated, being your best friend was something I treasured deeply. I miss the warmth of thinking, 'I'd like to tell her that,' when an ordinary story crosses my mind. The friendship mattered. It still matters to the way I remember you. I'm not trying to reach into the present and claim a place there; I'm simply grateful for what was real. With love. ♡",
+        "Habibiii, if you ever open this envelope wanting a little closeness, imagine a hug you can accept or decline without explaining anything. If you'd like it, I'm sending the warmest one these words can carry: no hurry, no demands, just care. And if you'd rather choose a quiet goodnight, that's lovely too. I love you, Maha, and I want that love to feel gentle in your hands. With love. ♡"
       ],
       "ps": "I read this letter aloud to check how it sounded. Someone walked past the window and gave me a very strange look. Worth it.",
       "pageSecrets": [
@@ -866,127 +866,253 @@
           "I’m saying a small prayer for you before I sleep. Lord, please look after her, and especially the things she carries quietly.",
           "Sleep well, Habibiii. With love. ♡"
         ]
-      }
+      },
+      "noteTitles": [
+        "I'll say it first",
+        "Your smile, in my imagination",
+        "One second longer",
+        "The old question",
+        "A quiet kind of company",
+        "The best-friend part",
+        "A hug without a question"
+      ],
+      "notePostscripts": [
+        "I typed this with a surprisingly brave face. It lasted four seconds.",
+        "If this letter gets an eye-roll instead, I'll accept the outcome gracefully.",
+        "The imaginary seat beside you has a very excellent view.",
+        "The heart is romantic. The mouth is apparently a food questionnaire.",
+        "Yes, the boy has learned to be quiet in imaginary situations.",
+        "The long version of any story will always have a soft spot in my heart.",
+        "The softest part of this note is that nothing is required of you."
+      ]
     },
     {
       "id": "when-angry-with-me",
       "title": "When you’re angry with me",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "No defence. No speech. Just room for whatever you’re feeling.",
+      "preview": "Seven separate letters, each complete in itself. No defence. No speech. Just room for whatever you’re feeling.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Maha, I nearly began this with “Habibiii, listen to me once.” Then I stopped. You probably don’t want a speech right now. You want to be heard. So this letter is going to try, very hard, to be quiet.",
-        "I don’t know what you’re angry about, and I won’t guess. I won’t list possibilities or defend any of them. If you’re angry, you have your reasons, and they’re yours. You don’t have to justify them to me or to anyone.",
-        "I do know I can be quick to explain. I start explaining before the other person has even finished saying how they felt. If that has ever made things worse, I’m sorry, Maha. I’d rather learn to listen first.",
-        "You’re allowed to be angry for as long as you need and as loudly as you need, even if it’s only inside your own head. Nobody has the right to hurry you out of a feeling. Least of all me.",
-        "If you ever do want to say all of it, I’ll listen to the end. No “but,” no “let me explain,” no clever last line. And if you never want to say it, that’s allowed too. Some things you work through quietly, in your own time.",
-        "I’m not asking for forgiveness, for softer feelings, or for anything to change. This isn’t that kind of letter. It’s a small light left on, so you know there’s someone who takes your feelings seriously, including the ones aimed at him.",
-        "Whatever you feel while reading this can stay exactly as it is. Be angry, roll your eyes, close the tab. I’ll still be wishing you well. Eat something, drink some water, and let yourself rest. With love. ♡"
+        "Maha, if you're angry with me today, I'm not going to begin with 'listen to my side.' I know explanations can be exhausting when what you want is simply to be heard. Your feelings deserve room, even when they're difficult for me to sit with. I care about you too much to turn this note into a debate. Take whatever space you need, Dr. Maha. With love. ♡",
+        "Habibiii, I can't pretend to know exactly what hurt you, so I won't invent a scene or insist that I understand everything. But I can say I'm sorry for any hurt my words or choices have caused. There isn't a hidden request at the end of that sentence. I hope you are treated with gentleness, including by me. Your peace matters more than my perfect closing line. With love. ♡",
+        "Maha jiii, you can be annoyed with me. You can think I talk too much, worry too much, or make one silly joke at exactly the wrong moment. I won't try to charm your feelings into changing. If I were near you, the respectful thing might be to step back and let you have a peaceful evening. I hope you get one, with good food and no more nonsense. With love. ♡",
+        "Dr. Maha, I keep thinking about how easy it is to hear somebody's words while mentally preparing your own reply. I'd rather become better at listening. If you ever choose to share how something felt, I'd want to understand before explaining anything. And if you never choose that conversation, your decision deserves respect too. This note is a promise about how I want to behave, not a demand on you. With love. ♡",
+        "Magaaa, sometimes kindness looks less like a message and more like giving someone space. If that's what you want from me, I hope I have the grace to offer it without making the moment about my feelings. You're free to feel differently about me on different days. My wish for your happiness doesn't depend on where I stand in your life. With love. ♡",
+        "Habibiii, I know humour isn't the answer to every uncomfortable feeling. If you're upset, a clever line from me might be the last thing you need. So here's a letter with no trick to make you laugh: I take your feelings seriously. I respect you. I hope you have people around you who make it easy to say what's on your mind without being talked over. With love. ♡",
+        "Maha, whatever you're feeling about me when you find this note, I hope the rest of your evening is gentle. May you have time to rest, eat something comforting, and spend your attention on whatever makes you feel safe and calm. I'm not asking you to set aside your anger for my sake. I'm just wishing you well, with the same sincere affection that brought me here to write. With love. ♡"
       ],
-      "ps": "If this letter annoyed you even more, you can say “Boy, shut up” out loud to the screen. I’d much rather have that than politeness."
+      "ps": "If this letter annoyed you even more, you can say “Boy, shut up” out loud to the screen. I’d much rather have that than politeness.",
+      "noteTitles": [
+        "I won't argue with the feeling",
+        "The apology that doesn't negotiate",
+        "A day you're allowed to be annoyed",
+        "Listening properly",
+        "A quiet distance",
+        "When my jokes aren't funny",
+        "Wishing you a gentle evening"
+      ],
+      "notePostscripts": [
+        "For once, the boy is choosing not to interrupt.",
+        "No 'but' after the apology. I've confiscated it.",
+        "The boy has placed himself on a strict no-extra-jokes schedule.",
+        "My mouth has been advised to wait for its turn.",
+        "No dramatic exit. The door closes gently.",
+        "I have hidden the pun in a drawer and thrown away the key.",
+        "I hope the tea is exactly the way you like it."
+      ]
     },
     {
       "id": "when-dont-like-me",
       "title": "When you don’t like me very much",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "For the days when even “Habibiii” might be a bit much.",
+      "preview": "Seven separate letters, each complete in itself. For the days when even “Habibiii” might be a bit much.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Hi, Maha. Just Maha today, no extra “iii”s. I have a feeling a very long “Habibiii” might earn me a very long look. So I’ll keep this plain, short and well behaved. Watch me try.",
-        "This is the letter for days when my name makes you sigh. Days when you think, “Why is this boy like this?” I’d like to say first that I understand. I’m a lot. I’m very aware.",
-        "I send too many questions. I make jokes at exactly the wrong moment. I assume that if I’m funny enough, the mood will change. It doesn’t always oblige, and you’re free to be unmoved by me.",
-        "Here’s my list of faults, summarised for convenience: over-excitable, over-explaining, probably over-fed, and wildly overconfident about directions. If one of them bothers you in particular, say the word and I’ll quietly work on it.",
-        "I won’t treat today’s feelings as a verdict on anything. And I will definitely not try to win you round with charm. The best thing I can do, when you don’t like me very much, is stay out of your way and wish you well.",
-        "Your feelings about me belong to you, Maha. They can be mixed, or cool, or change by the day, and none of them needs my approval. If you need space, you have it. I’ll respect it without sulking. (I may sulk a little. Quietly. Into a biscuit.)",
-        "So I’ll keep this short, since you probably need less of me today. Drink something warm. Rest your eyes. And whichever way you feel tomorrow, I hope the day is kind to you. With love. ♡"
+        "Hi, Maha. No extra 'iii' today, in case my enthusiastic Habibiii would be a little too much. If you're not particularly fond of this boy at the moment, that's all right. I don't need to make a comedy routine out of it or ask you to explain. I hope your day still contains something lovely, even if the loveliest thing is a long break from my nonsense. With love. ♡",
+        "Dr. Maha, I have considered the evidence and concluded that I can be a bit much. Too many questions, too much excitement, an alarming tendency to begin stories in the middle. If any of that is irritating today, I understand. You deserve to be around people who respect your mood, not people who insist on improving it. I'll keep this letter very well behaved. With love. ♡",
+        "Maha jiii, I could attempt a spectacular pickup line right now, but that would be a questionable choice if you're not in the mood for me. So I'll save it. I hope someone makes you a good cup of tea, that your workday is manageable, and that nobody tests your patience unnecessarily. I can love and care about you without needing to be the centre of your afternoon. With love. ♡",
+        "Magaaa, there are days when certain voices are simply too much. If mine is one of them today, I hope you have the space you need. You don't have to be amused by me, warmed by a letter, or certain about how you feel. It's enough that your feelings belong to you. I'm wishing you peace, Maha, and there's no catch hiding in the P.S. With love. ♡",
+        "Habibiii, imagine I defend a ridiculous opinion—say, that dessert counts as breakfast—and you look at me like the medical profession should intervene. I would lose the argument immediately. If only all disagreements were that harmless. In real life I know some things aren't funny, and I want to treat them with care rather than jokes. I hope you feel respected, even when we don't see things the same way. With love. ♡",
+        "Maha, feelings can be mixed. Someone can have mattered deeply and still be difficult to think about now. I won't try to tidy that up for you with a reassuring quote. Whatever you feel today is yours. I hope you can set this letter down and return to a day that feels like your own, with no pressure to come to a conclusion about me. With love. ♡",
+        "Dr. Maha, even if this is a day when you would prefer not to hear from me, I can still wish you a lovely evening from the other side of a page. Good food. A comfortable bed. A laugh from somebody you enjoy. Something simple that makes tomorrow feel easier. You don't have to like this letter for me to mean those wishes. With love. ♡"
       ],
-      "ps": "I read this four times to make sure it wasn’t secretly trying to win you over. It isn’t. If anything charming slipped in by accident, I apologise."
+      "ps": "I read this four times to make sure it wasn’t secretly trying to win you over. It isn’t. If anything charming slipped in by accident, I apologise.",
+      "noteTitles": [
+        "Just Maha today",
+        "The boy is a lot",
+        "No charm offensive",
+        "A little space",
+        "The imaginary argument",
+        "You don't have to decide",
+        "A quiet wish"
+      ],
+      "notePostscripts": [
+        "I am attempting to be dignified. Please appreciate the effort.",
+        "Well behaved by my standards, which are admittedly modest.",
+        "The pickup line has been asked to wait politely outside.",
+        "The P.S. contains exactly one sincere wish: a good dinner.",
+        "For the record, I still think breakfast cake deserves a hearing.",
+        "No emotional paperwork to sign. The office is closed.",
+        "I will resist the urge to ask one more question. Mostly."
+      ]
     },
     {
       "id": "when-best-friend",
       "title": "When you miss your best friend",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "For the part of the story that was always just ordinary, and wonderful.",
+      "preview": "Seven separate letters, each complete in itself. For the part of the story that was always just ordinary, and wonderful.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "This one is only for the best-friend part, Maha. Not the rest. I want to talk about the friendship, because I think it deserves its own letter. It was a big thing to be to someone.",
-        "The best part of being somebody’s best friend isn’t the big conversations. It’s not having to explain. You can begin with “Okay, listen,” and the other person is already leaning in, already on your side, already waiting for the good part.",
-        "I miss that. I miss being the person you could say the unfiltered version to, and I miss having someone I could do the same with. There’s a particular relief in not editing yourself before you speak.",
-        "It was also the silly things. Conversations that went absolutely nowhere. Laughing at something that is clearly only funny to the two of you. Being able to say “I’m tired” and having it understood as “Please be a bit quieter and a bit closer.”",
-        "I think what made it special is that nothing was performed. I never had to arrive interesting. I could be silly, worried, excited and hungry in the same conversation, and it was all simply welcome.",
-        "Things are different now, and I know that. But a friendship doesn’t stop being real because its shape changes. If you miss that kind of company today, I understand, and I won’t pretend it was small. It was a real thing to have.",
-        "Being your best friend was one of the happiest things I’ve ever been, Maha. If you’re missing someone who just listens today, know this: you’re a wonderful person to listen to, and a wonderful friend to have had. With love. ♡"
+        "Habibiii, the best-friend part of knowing you meant so much to me. Not because every conversation needed to be important, but because ordinary things could feel worth telling. A silly observation, a disappointing meal, a little win. I miss the ease of wanting to share those details with you. I don't need to turn that feeling into a request. I only wanted to remember how lovely friendship can be. With love. ♡",
+        "Maha jiii, I think one of the nicest kinds of friendship is being able to sit beside someone without trying to be interesting. You can be tired, distracted, or full of stories. Nobody is keeping score. I treasured that kind of closeness with you. Today I hope you have people who let you arrive exactly as you are, and who hand you tea before asking anything complicated. With love. ♡",
+        "Magaaa, I still sometimes notice something funny and think you would have appreciated the absurdity of it. It's a small thought, and I let it pass with a smile. But it reminds me that friendship can leave warmth behind even when life changes. I'm grateful for the way knowing you gave ordinary days a person I wanted to tell them to. With love. ♡",
+        "Dr. Maha, if I had one imaginary evening with my best friend, I'd want the version of a story that takes fifteen minutes to reach a two-minute conclusion. Every interruption. Every 'wait, that isn't the important part.' Every unnecessary detail. I wouldn't be impatient. I'd be delighted that you felt comfortable enough to tell it that way. I hope somebody gives your stories that sort of attention today. With love. ♡",
+        "Habibiii, good friendship isn't always perfect agreement. Sometimes it includes eye-rolls, teasing, and one person being extremely certain about something unimportant. I miss the easy kind of disagreement that ends with both people laughing. For anything harder than that, I hope we both learned to be gentler. You remain someone I respect deeply, Maha. With love. ♡",
+        "Maha jiii, there's a special comfort in company that doesn't require a conversation to be filled. I liked the thought of that with you: a quiet moment still feeling companionable rather than empty. I hope your days have space for that kind of ease with people who care for you. A good friendship should sometimes feel like taking off heavy shoes at the door. With love. ♡",
+        "Maha, being your best friend was one of the happiest things I was lucky enough to be. Life is different now, and I respect that difference. It doesn't make the friendship unimportant or the affection unreal. I hope you're surrounded by wonderful people who laugh with you, listen carefully, and notice when you need rest. You deserve friends who make ordinary days feel warmer, Habibiii. With love. ♡"
       ],
-      "ps": "If you’re telling a story in your head right now, start from the beginning. And include the part where someone does something ridiculous. There’s always one."
+      "ps": "If you’re telling a story in your head right now, start from the beginning. And include the part where someone does something ridiculous. There’s always one.",
+      "noteTitles": [
+        "The ordinary stories",
+        "A seat without a performance",
+        "The person I'd tell",
+        "The long version",
+        "A little disagreement",
+        "When words aren't necessary",
+        "What I was lucky to have"
+      ],
+      "notePostscripts": [
+        "My favourite stories have always come with unnecessary side plots.",
+        "One comfortable chair is worth a thousand clever speeches.",
+        "You'd probably have a better punchline than I would.",
+        "I have cleared the imaginary calendar for the director's cut.",
+        "I will continue being wrong about directions. Consistency matters.",
+        "I would probably ruin the silence by asking if you wanted chai.",
+        "If you tell a long story today, I hope someone asks for the sequel."
+      ]
     },
     {
       "id": "when-tell-me",
       "title": "When you nearly tell me something",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "For that second when your thumb hovers over the phone.",
+      "preview": "Seven separate letters, each complete in itself. For that second when your thumb hovers over the phone.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Habibiii, was that you just now? Phone in hand, thumb hovering, the beginning of a message already in your head? Something like “Boy, you won’t believe what happened today…” If so, you have my full attention, even in letter form.",
-        "If you didn’t send it, that’s perfectly fine. I’m not writing this to make you feel you should. I’m writing it because I know what an unsent message feels like, and I wanted you to know there’s no wrong choice here.",
-        "I just want to say that the story was worth telling, whoever it ends up being told to. The tiny thing that made you laugh. The irritating thing that became funny three hours later. The odd detail nobody else noticed.",
-        "I’d love to hear how those stories sound when you tell them. Not the summary. The version with sound effects, the sudden “wait, wait,” and the dramatic pause where you decide whether to say the best part now or save it.",
-        "And honestly, I sometimes reach for my phone too, out of habit, when something happens that I think you’d find funny. Then I put it down, smile at the thought, and carry on. I like that I still think of you when something is funny.",
-        "So tell it however you like. To a friend, to a notebook, to the window. Tell it in the shower. Tell it to a plant. A good story deserves to be said aloud at least once, and I hope someone says, “Okay, start from the beginning.”",
-        "Whatever you decide about this one, Maha, I hope your days keep giving you more stories than you can keep up with, and that you remember every one of them. With love. ♡"
+        "Habibiii, maybe you picked up your phone to tell somebody a little story and then changed your mind. If it happened to be me you thought of, I hope the thought itself felt gentle, not complicated. There is no message you need to send. I just wanted to say your stories are worth telling, whether they end up in a chat, a notebook, or nowhere at all. With love. ♡",
+        "Dr. Maha, imagine something ridiculous happened in the middle of a busy day and you had to keep a straight face. I can almost picture you saving up the story until you found somebody who would laugh properly. I hope someone gets the full version, including the voices and the moment you nearly lost your composure. I would have loved listening, Magaaa. With love. ♡",
+        "Maha jiii, if something lovely happens and your fingers automatically start typing 'Yo, you won't believe this,' I hope you have people who celebrate at the right volume. The kind who ask what happened, insist on details, and let you enjoy it twice by telling it. I would be delighted at the thought of you that excited. And if you keep the news to yourself, that's lovely too. With love. ♡",
+        "Habibiii, sometimes all a person wants to say is 'Aiyyo, what a day.' No advice. No problem-solving. Just someone who understands why a particular little thing was annoying. If you have one of those stories, I hope it reaches a kind listener. I'd have been the boy offering chai and an extremely sympathetic face before saying anything clever. With love. ♡",
+        "Maha, not every feeling arrives as a neat message. Sometimes you start typing and realise you don't know how to explain it. You can leave it unsent. You can come back later. You can tell somebody else. I hope you never feel that your thoughts lose their worth because they weren't shared. They matter because they're yours. With love. ♡",
+        "Magaaa, imagine a long drive with gentle music and no deadline. Halfway through you remember something you've been meaning to tell somebody. I would turn the music down and listen. I love the idea of being trusted with the winding, slightly chaotic version of a story. But even if this is only an imaginary drive, I hope your real days give you people who listen like that. With love. ♡",
+        "Maha jiii, if you nearly told me something today, you can leave the thought exactly where it is. I won't turn this letter into a reminder to reach out. I simply want you to know how much I valued hearing your voice and your everyday stories when that was part of our lives. I hope your life now is full of listeners who make you feel safe and delighted to talk. With love. ♡"
       ],
-      "ps": "If the story turned out to be a long one, I hope somebody brought you a cup of tea halfway through. Stories like that are thirsty work."
+      "ps": "If the story turned out to be a long one, I hope somebody brought you a cup of tea halfway through. Stories like that are thirsty work.",
+      "noteTitles": [
+        "The almost-message",
+        "The funny thing at work",
+        "When the news is wonderful",
+        "A small complaint",
+        "The thing that didn't fit into words",
+        "A story for the long drive",
+        "The choice is yours"
+      ],
+      "notePostscripts": [
+        "The unsent message has no overdue notice.",
+        "Please include the exact expression on the other person's face.",
+        "A virtual cake has already been ordered, just in case.",
+        "My sympathetic face sometimes looks confused. It is trying its best.",
+        "No draft is required to become a finished conversation.",
+        "I would stop for snacks before the plot twist.",
+        "The best stories deserve a patient audience, wherever they are told."
+      ]
     },
     {
       "id": "when-what-i-meant",
       "title": "When you wonder what you meant to me",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "There’s a whole answer hiding inside “I’ll tell Maha.”",
+      "preview": "Seven separate letters, each complete in itself. There’s a whole answer hiding inside “I’ll tell Maha.”",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Maha, I could tell you that you meant the world to me. It’s true, but it sounds like something printed on a mug. So let me try to say what it actually felt like on an ordinary day.",
-        "Something good would happen, and before I had even finished enjoying it, a little voice said, “I’ll tell Maha.” You were already part of how I lived my own days. The good news felt only half finished until it had somewhere to go.",
-        "It felt like being understood without having to perform. Like being excused from the job of being impressive. On harder days, just hearing your voice go on about something completely ordinary was enough to bring me back to myself.",
-        "I found you beautiful, Habibiii. I’ve hidden that inside enough silly lines over the years. So here it is, with no joke at the end. You’re lovely, in your face, your mind and the way you move through the world. I thought it then. I still think it.",
-        "I admired how curious you are, how sure you are of what you think, and how you can tell someone off and make them feel cared for in the very same breath. I never worked out how you do that. I’m still a little in awe.",
-        "What we were has changed. I know that, and I’m not asking it to be anything it isn’t. But I want to say plainly: you mattered, you still matter, and nothing about how things are now makes that smaller. You don’t have to do anything with that. It’s just true.",
-        "That’s the whole answer, Maha. A lot of love, a lot of respect and a great deal of gratitude that you were part of my life. I hope you carry it lightly, not as something heavy. Just as a fact that’s yours to keep. With love. ♡"
+        "Maha, you meant an extraordinary amount to me. I could cover that sentence in flowers and metaphors, but perhaps it should be allowed to stand on its own. You were my best friend, someone I loved, someone whose happiness mattered to me beyond what I could say neatly. Life has changed; the truth of how much you mattered hasn't. I'm not asking you to carry that heavily. With love. ♡",
+        "Habibiii, there was something lovely about the thought of having news to share with you. Even the small, foolish news. The idea of telling Maha could make an ordinary moment feel more interesting. That is one way you mattered: you made me care about the little stories of my own day because there was somebody special I wanted to tell. I remain grateful for that closeness. With love. ♡",
+        "Dr. Maha, I think you are beautiful. Not just in the way a face can catch someone's attention, although yours certainly did mine. I admire your mind, your curiosity, and the way your personality can move from serious to mischievous. I don't need to pretend that affection vanished when life became different. I can admire you quietly and respectfully, without asking you to return the feeling. With love. ♡",
+        "Maha jiii, being your best friend mattered in ways I still find difficult to explain. It was the feeling that ordinary thoughts could be shared without polishing them. That there was room for humour, concern, and all the messy little details that make a person themselves. Whatever else changed, I'm grateful for the friendship we had. It was not a small chapter to me. With love. ♡",
+        "Magaaa, when I ask 'Had food?' or wonder whether you're getting enough rest, it isn't a clever romantic line. It's the most ordinary way my affection knows how to speak. I hope you are well looked after, especially on the days when you're busy looking after everyone else. I don't need to be the person providing that care to be genuinely happy that you receive it. With love. ♡",
+        "Habibiii, I loved you, and I have a great deal of love and tenderness for you still. I can say that without pretending we are in the same place we once were. I respect the life you're living, the choices you make, and the feelings that belong only to you. None of my affection comes with a request hidden inside it. I simply want you to know it was real. With love. ♡",
+        "Maha, if this were the last answer I could leave inside an envelope, I would want it to be gentle: you were deeply precious to me, and I hope your life is full of love, laughter, peace, good health, and people who notice the little things about you. I won't ask to be part of every happiness you find. I'll simply be glad you're finding it. Thank you for meaning so much to me. With love. ♡"
       ],
-      "ps": "I kept the jokes out of the last page on purpose, so you’d know this one was serious. They’ve all been moved here. There are none. I got nervous."
+      "ps": "I kept the jokes out of the last page on purpose, so you’d know this one was serious. They’ve all been moved here. There are none. I got nervous.",
+      "noteTitles": [
+        "The answer without poetry",
+        "What your name did to a day",
+        "The beautiful part",
+        "A friendship I treasured",
+        "The care in small questions",
+        "Love, without a demand",
+        "What I'd wish for you"
+      ],
+      "notePostscripts": [
+        "The boy has managed one serious answer with no distracting joke. Almost.",
+        "I still suspect you'd have improved my ending.",
+        "This is the part where the boy blushes and suddenly remembers he has work to do.",
+        "Some stories don't need dramatic music to be important.",
+        "I still believe a warm meal solves at least the problem of being hungry.",
+        "This P.S. is a quiet heart, not a question mark.",
+        "And please, my dear Doctor, remember to look after yourself too."
+      ]
     },
     {
       "id": "for-a-big-day",
       "title": "Just a minute before your big day",
       "kind": "typed",
       "section": "quiet",
-      "preview": "One steady thought, no speeches, no pressure.",
+      "preview": "Seven separate letters, each complete in itself. One steady thought, no speeches, no pressure.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Maam. Just a minute, okay? That’s all this is. You’ve got a big day ahead and I didn’t want to hand you one more thing to read. So this is small. You can read it standing up.",
-        "I don’t know what the day holds. Maybe it’s exciting, maybe nerve-racking, maybe both in the same breath. Whatever it is, you’ve prepared for it in your own way. You don’t need a speech from me.",
-        "So here are three small things. One: have you eaten something? Even a little. Two: have you had some water? Three: have you taken one slow breath that wasn’t a rushed one? If not, do it now. I’ll wait.",
-        "That’s it. The rest is out of this letter’s hands. I just wanted you to know someone is thinking of you before you walk in, someone who’s on your side and needs nothing from the outcome.",
-        "If it goes beautifully, enjoy it fully. If it wobbles, take a moment and be kind to yourself. Wobbles are normal, even for people who are very good at things. Especially for them, actually.",
-        "I’d offer a terrible joke right now, but I’ve been told they don’t help at moments like this. I’ve been told this several times. So I’ll just say: go on, Dr. Maha. I’ll stop talking.",
-        "One very small wish, then: may the day treat you gently, may the people around you be kind, and may you come home to a quiet evening and something warm to eat. With love. ♡"
+        "Maam, just a tiny note before the big thing. Have you eaten? Have you got what you need? Good. I hope the door opens easily, the people are kind, and the nervous part of your morning gets a little smaller once you're moving. I can't promise the outcome. I can only say I'm rooting for Dr. Maha with all my heart. With love. ♡",
+        "Habibiii, if the first five minutes feel awkward, don't let them decide the whole day. Settle into the room, take your time, and let the moment become ordinary. Even capable people get butterflies before things that matter. I hope you find your rhythm, and I hope the person going through all this gets some kindness afterward. That's you, Maha jiii. With love. ♡",
+        "Magaaa, I'm not giving you a lucky charm, because I suspect you'd inspect it for evidence. Instead I'm leaving you three wishes: clear thoughts, kind people, and a moment to breathe when you need it. Whatever today is about, you have every right to take it one step at a time. I'll be smiling at the thought of you finding your way through. With love. ♡",
+        "Dr. Maha, I hope when today's important thing is over, somebody asks how you are before asking for the result. I hope you get to sit down, take your shoes off, and eat something really nice. Even if the day goes beautifully, it might still tire you out. Please leave a little care for the girl who had to live through it. With love. ♡",
+        "Habibiii, if you feel nervous because this day matters, I understand. Caring about something can make the minutes before it seem extra long. I hope you can be brave without expecting yourself to be fearless. You're allowed to think before speaking, to ask a question, and to smile when something goes right. I'll quietly be wishing you well from here. With love. ♡",
+        "Maha jiii, if something unexpected happens today, I hope you're met with patience rather than pressure. Sometimes the timetable slips or a question arrives that nobody prepared for. Take the moment you need. It's still your day, and one wobble doesn't get to tell the whole story. When it's over, I hope you get a laugh, a meal, and some breathing room. With love. ♡",
+        "Maha, no long speech. May God watch over you today, guide your steps, and keep you safe. May the people around you be fair and gentle, and may you come home with a peaceful heart, whatever happens. You're very dear to me, Dr. Maha. I hope you feel a little cared for as you walk into the day. With love. ♡"
       ],
-      "ps": "If you forget everything else in this letter, remember the water. I won’t say more."
+      "ps": "If you forget everything else in this letter, remember the water. I won’t say more.",
+      "noteTitles": [
+        "Before you leave",
+        "The first five minutes",
+        "Your little lucky note",
+        "After the last task",
+        "The good kind of nervous",
+        "When plans change",
+        "One warm wish"
+      ],
+      "notePostscripts": [
+        "Please remember the water bottle. I am terribly predictable.",
+        "Butterflies are welcome. Entire zoos in the stomach are not.",
+        "The charm is imaginary. The affection is not.",
+        "I recommend an extremely serious dessert.",
+        "Imaginary applause is ready, but I promise not to interrupt the event.",
+        "My emergency plan is still tea. It has remarkable versatility.",
+        "That's it. Go on. I'll stop fussing now."
+      ]
     },
     {
       "id": "christmas-for-maha",
