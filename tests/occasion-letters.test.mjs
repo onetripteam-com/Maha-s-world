@@ -28,7 +28,7 @@ test('the seven dated occasions are separate from the everyday shelf',()=>{
  const p=JSON.parse(readFileSync(new URL('../content/letters.json',import.meta.url),'utf8'));
  assert.equal(p.letters.length,35);
  assert.deepEqual(p.letters.filter(l=>l.section==='occasion').map(l=>l.occasion),['christmas','easter','birthday','onam','newyear','womensday','palmsunday']);
- for(const l of p.letters.filter(l=>l.section==='occasion'))assert.ok(l.pages.length>=2);
+ for(const l of p.letters.filter(l=>l.section==='occasion')){assert.equal(l.pages.length,1,l.id);assert.ok(l.pages[0].length>450,l.id);}
 });
 test('mobile gets a real visual treatment and icon buttons remain accessible',()=>{
  const css=readFileSync(new URL('../css/letters-responsive-v2.css',import.meta.url),'utf8');
