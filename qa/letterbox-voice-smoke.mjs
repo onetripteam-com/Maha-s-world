@@ -36,8 +36,11 @@ async function check(name,engine,viewport){
   await page.locator('.postroom-letter[data-open-letter="hello-from-here"]').click();
   await page.locator('.postroom-reader').waitFor();
   assert.equal(await page.locator('.postroom-reader').getAttribute('data-letter-voice'),'smile');
-  assert.match(await page.locator('.reader-deck').innerText(),/normal hello|normal/i);
-  assert.match(await page.locator('.reader-page').innerText(),/Habibiii/i);
+  assert.equal(await page.locator('[data-select-note]').count(),7);
+  assert.match(await page.locator('.reader-deck').innerText(),/seven little letters/i);
+  assert.match(await page.locator('.reader-page').innerText(),/Maha jiii/i);
+  assert.equal(await page.locator('.reader-note-picker button').count(),7,'Seven independently selectable notes');
+  assert.equal(await page.locator('.reader-note-title').innerText(),'The boy who built a postbox');
   assert.equal(await page.locator('.reader-wax-stamp').count(),1);
   const paper=await page.locator('.reader-paper').boundingBox();
   assert.ok(paper&&paper.x>=0&&paper.width<=viewport.width+2,name+' paper must fit the screen');
@@ -46,7 +49,7 @@ async function check(name,engine,viewport){
    await page.keyboard.press('ArrowRight');
    await page.waitForFunction(target=>document.querySelector('.reader-progress')?.getAttribute('aria-valuenow')===String(target),n);
   }
-  assert.match(await page.locator('.reader-postscript').innerText(),/delivery rating|five stars/i);
+  assert.match(await page.locator('.reader-postscript').innerText(),/postbox accepts visits|attendance records/i);
   await page.locator('[data-keep-line]').click();
   assert.equal(await page.locator('[data-keep-line]').getAttribute('aria-pressed'),'true');
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('maha.escape.v1.keptLetterLines'))['hello-from-here']),6);
@@ -57,7 +60,7 @@ async function check(name,engine,viewport){
   await page.locator('[data-tab="keepsakes"]').click();
   await page.locator('[data-open-letter="hello-from-here"]').waitFor();
   await page.locator('[data-pinned-letter="hello-from-here"]').waitFor();
-  assert.match(await page.locator('[data-pinned-letter="hello-from-here"] blockquote').innerText(),/hello|whale/i);
+  assert.match(await page.locator('[data-pinned-letter="hello-from-here"] blockquote').innerText(),/Maha|affection/i);
   await page.locator('[data-open-pinned="hello-from-here"]').click();
   await page.locator('.postroom-reader').waitFor();
   assert.equal(await page.locator('.reader-progress').getAttribute('aria-valuenow'),'7');
@@ -147,7 +150,7 @@ async function check(name,engine,viewport){
   await page.locator('[data-next-page]').click();
   await page.waitForFunction(()=>document.querySelector('.reader-progress')?.getAttribute('aria-valuenow')==='7');
   assert.equal(await page.locator('.reader-miss-reveal').isHidden(),true,'Final secret is sealed again');
-  assert.match(await page.locator('.reader-postscript').innerText(),/Hiii, Habibiii/i);
+  assert.match(await page.locator('.reader-postscript').innerText(),/nothing is required|softest/i);
   assert.deepEqual(await page.evaluate(()=>Object.keys(localStorage).filter(k=>/missChoice|missAnswer|missingReply/i.test(k))),[],
    'No private answer should be saved');
   await page.locator('[data-back-letters]').click();
@@ -169,6 +172,8 @@ async function check(name,engine,viewport){
    assert.equal(await page.locator('[data-open-occasion]').count(),1);
    await page.locator('[data-open-occasion="'+id+'"]').click();
    await page.locator('.postroom-reader[data-letter-id="'+id+'"]').waitFor();
+   assert.equal(await page.locator('.reader-note-picker').count(),0,'Special days are a single complete letter');
+   assert.equal(await page.locator('.reader-progress').count(),0);
    if(id==='christmas-for-maha'||id==='new-year-for-maha'){
     const year=id==='christmas-for-maha'?'2027':'2028';
     assert.ok((await page.locator('.reader-deck').innerText()).includes(year));
@@ -176,7 +181,7 @@ async function check(name,engine,viewport){
    await page.locator('[data-back-letters]').click();
   }
   assert.deepEqual(errors,[],name+': page errors '+errors.join('; '));
-  console.log(name+': letter personality, page turns, personal P.S., saved progress and dates PASS');
+  console.log(name+': independent note choices, personal P.S., saved progress and special days PASS');
   await context.close();
  }finally{await browser.close();}
 }
