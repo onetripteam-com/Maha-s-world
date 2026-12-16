@@ -40,6 +40,7 @@ async function check(name,engine,viewport){
   assert.match(await page.locator('.reader-deck').innerText(),/seven little letters/i);
   assert.match(await page.locator('.reader-page').innerText(),/Maha jiii/i);
   assert.equal(await page.locator('.reader-note-picker button').count(),7,'Seven independently selectable notes');
+  assert.equal(await page.locator('.postroom-save-label').innerText(),'Save envelope');
   assert.equal(await page.locator('.reader-note-title').innerText(),'The boy who built a postbox');
   assert.equal(await page.locator('.reader-wax-stamp').count(),1);
   const paper=await page.locator('.reader-paper').boundingBox();
@@ -55,6 +56,7 @@ async function check(name,engine,viewport){
   assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('maha.escape.v1.keptLetterLines'))['hello-from-here']),6);
   await page.locator('[data-keep-letter]').click();
   assert.equal(await page.locator('[data-keep-letter]').getAttribute('aria-pressed'),'true');
+  assert.equal(await page.locator('.postroom-save-label').innerText(),'Envelope saved');
   await page.locator('[data-back-letters]').click();
   await page.locator('.mail-tabs').waitFor();
   await page.locator('[data-tab="keepsakes"]').click();
@@ -182,6 +184,7 @@ async function check(name,engine,viewport){
    await page.locator('.postroom-reader[data-letter-id="'+id+'"]').waitFor();
    assert.equal(await page.locator('.reader-note-picker').count(),0,'Special days are a single complete letter');
    assert.equal(await page.locator('.reader-progress').count(),0);
+   assert.equal(await page.locator('.postroom-save-label').innerText(),'Save letter');
    if(id==='christmas-for-maha'||id==='new-year-for-maha'){
     const year=id==='christmas-for-maha'?'2027':'2028';
     assert.ok((await page.locator('.reader-deck').innerText()).includes(year));
