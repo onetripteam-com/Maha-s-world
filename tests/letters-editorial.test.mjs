@@ -37,7 +37,8 @@ test('open when has gentle and playful shelves, and keeps the personal question 
 });
 test('reader labels centre Maha and public site has no admin token',()=>{
  const js=read('js/letters.js');
- assert.match(js,/A LITTLE NOTE FOR MAHA/);
+ assert.match(js,/ONE OF SEVEN LITTLE LETTERS/);
+ assert.match(js,/A SPECIAL DAY WISH FOR MAHA/);
  assert.match(js,/A LITTLE NOTE, JUST FOR YOU/);
  assert.doesNotMatch(js,/FROM \$\{esc\(config.senderName/);
  assert.match(read('README.md'),/GitHub/);
