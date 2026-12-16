@@ -201,6 +201,6 @@ export function mountKitchen(root) {
     refreshNote();
     noteStatus.textContent='The drawer is clear. Your next note can begin whenever you like.';
   });
-  dialog.addEventListener('close',()=>{if(lastFocus?.isConnected)lastFocus.focus();else menu.querySelector('.picker-close')?.focus();});
+  dialog.addEventListener('close',()=>root.querySelector('#home-menu-trigger')?.focus());
   return ()=>{dialog.close();dialog.remove();invite.remove();};
 }
