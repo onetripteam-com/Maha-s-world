@@ -1120,21 +1120,15 @@
       "kind": "typed",
       "section": "occasion",
       "occasion": "christmas",
-      "preview": "A Christmas star, a prayer for you and one very grateful boy.",
+      "preview": "One Christmas letter: a prayer, warm wishes, and an imaginary extra slice of plum cake.",
       "unlock": {
         "type": "festival",
         "name": "christmas"
       },
       "pages": [
-        "Merry Christmas, Maha! If I could send you one thing tonight, it would be the first star glowing outside a house after dark, with a carol drifting over from a few doors away.",
-        "Whenever I think about Christmas, I think about how quietly it began. God could have arrived in any way at all. He chose a stable, a manger and shepherds who happened to be awake. He came as close as anyone can come to being held.",
-        "That’s the part I love most. And when I pray for you, Maha, that’s the kind of nearness I mean. Not distant or formal, but close enough to hold. I hope you feel it this Christmas, in church, around a table, or in the middle of a quiet room.",
-        "My prayer for you is simple. May Jesus bring peace to your home and your heart. May He hold the people you miss today and bless those sitting beside you. May your health be good, your work be kind and your days be lighter than you expect.",
-        "Now the practical wishes, because I’m a practical boy. I hope somebody hands you a plate and says, “You sit, I’ll do this.” I hope there’s plum cake. I hope the carols are off-key, and that you laugh so much nobody notices.",
-        "If I were there, I’d volunteer for the washing up. Absolutely. Why are you looking at me like that? Fine, after one slice of cake. Two. And maybe one for the road. You’d call me greedy and I’d agree with full dignity.",
-        "Merry Christmas, Habibiii. I’m thankful to God that our paths crossed. Of all the things I could write to you today, that’s the one I mean the most. May this season wrap you in joy. With love. ♡"
+        "Merry Christmas, Habibiii. ♡ I hope today has a little of everything that makes Christmas feel like Christmas to you: the warmth of familiar voices, beautiful carols, something delicious on the table, and a moment to be still. I keep thinking of how the story began—not with splendour, but with a child in a manger, and the promise of God's love arriving close enough to be held. Maha jiii, my prayer is that Jesus keeps you safe and at peace, blesses the people you love, and gives you joy in the places where life has been tiring. I hope somebody notices if you need a break, hands you a plate before you ask, and makes you laugh until you forget the time. If I could add a tiny gift to your Christmas, it would be that feeling of being completely cherished, with nothing expected in return. And yes, Dr. Maha, I would bring plum cake. I might even share the bigger slice. Don't look so surprised, maam. I'm thankful our paths crossed, and I hope this Christmas is tender with you. With love. ♡"
       ],
-      "ps": "Please eat the first slice of cake before anyone starts a conversation. Warm cake waits for nobody."
+      "ps": "I was going to write a carol for you. For everyone's sake, I bought imaginary cake instead."
     },
     {
       "id": "easter-for-maha",
@@ -1142,44 +1136,32 @@
       "kind": "typed",
       "section": "occasion",
       "occasion": "easter",
-      "preview": "An Easter morning prayer for you, by name.",
+      "preview": "An Easter morning wish, a gentle prayer, and a little smile for Maha.",
       "unlock": {
         "type": "festival",
         "name": "easter"
       },
       "pages": [
-        "Happy Easter, Maha. He is risen. I wanted those to be the first words you found in this envelope today, before I get distracted and ask you something about food.",
-        "The part of Easter I keep returning to is the quiet before it. Mary Magdalene walking to the tomb in the dark, grieving, expecting nothing but sorrow. And what she met wasn’t an argument or a lecture. It was her name. “Mary.”",
-        "I love that. In the biggest moment in history, there was still room for one person to be seen, known and called by name. It tells me that nothing in your life is too small or too private to matter to Him.",
-        "So today, when I pray for you, I’m saying your name, Maha, slowly. Lord, You know her. Whatever she’s carrying this season, tiredness, a decision, something she hasn’t told anyone, let her hear You calling her gently.",
-        "May He bring light into the places that have felt shadowed. May there be good news, good health for the people you love, and a little more peace about the things you can’t see your way through yet.",
-        "And may today be joyful in ordinary ways too. Good clothes, a long meal, laughter around a table, a call with someone you love. I hope you sit down while the food is still hot. I’m very strict about this.",
-        "Happy Easter to you and the people dear to you. May the joy of this morning stay long after the festive food is finished and the week begins again. He is risen, Habibiii. With love. ♡"
+        "Happy Easter, Maha jiii. ♡ Today I wanted to leave you a letter that feels like morning light coming through a window. Easter speaks of Jesus rising, of hope that isn't simply wishful thinking, and of a love strong enough to reach into the hardest places. Habibiii, I pray that God's peace stays close to you—when your work is busy, when the distance from Kerala feels long, and in the quiet moments no one else sees. May you feel held by your faith and surrounded by people whose kindness comes without conditions. I hope this Sunday brings you a beautiful church service if that's part of your day, good food, familiar voices, and a little time that belongs only to you. If I were nearby, I'd try to behave during the solemn moments, then become extremely interested in where we were having lunch afterward. Some habits are apparently beyond redemption, Doctor. More than anything, I'm wishing you a lovely day and a gentle heart. Happy Easter, Magaaa. With love. ♡"
       ],
-      "ps": "After the Resurrection, Jesus made breakfast on the beach for His friends. So I’d say my habit of asking whether you’ve eaten is, at the very least, biblically supported."
+      "ps": "I promise my Easter lunch recommendations would be more confident than my sense of direction."
     },
     {
       "id": "when-birthday",
       "title": "Seven July. The day is yours.",
       "kind": "openWhen",
       "section": "occasion",
-      "preview": "Seven pages for the seventh of July, and one wish I’ll leave to you.",
+      "preview": "For July 7: one especially loving letter, a prayer, and the birthday wish closest to my heart.",
       "unlock": {
         "type": "annual",
         "month": 7,
         "day": 7
       },
       "pages": [
-        "Happy birthday, Maha! Seven July. A date that looks completely ordinary on a calendar and changes the whole mood of my day the moment I see it. Habibiii, I’ve been smiling since morning for no reason except that today is yours.",
-        "Let me say the biggest thing first, with no jokes. I’m so glad you were born. There is only one Maha, and I’m very lucky that I got to know her. If I only had one sentence today, that would be it.",
-        "Now the light stuff, since it’s a party. A pickup line, because it’s your birthday and I’m allowed one. Dr. Maha, I’m no expert, but I think I run a slight fever whenever I think of you. Could you please take a look? Strictly professional, of course.",
-        "If I could be there for five minutes today, I’d choose the five before you cut the cake. I’d watch you decide what to wish for, the little pause, the squint, the way you’d pretend it was nothing. Then I’d ask what you wished, and you’d say, “Can’t tell you, boy.”",
-        "I’d bring a cake that you’d judge harshly and eat anyway. I’d bring chai, made properly. And I’d have prepared a toast that fell apart halfway through, because I’d be looking at you instead of my notes. That would be the toast. Me, grinning.",
-        "I prayed for you this morning, Maha. I asked God to keep you healthy and safe this year, to stay close to the people you love, to give you work that fills you up, and to let you laugh far more than you worry. And I asked Him to look after that wish you’re keeping to yourself.",
-        "More than any wish, I want to say thank you. For being someone I love so very much, for being my friend, for being exactly you. I hope this year gives you every place you want to see and every happiness you haven’t thought to ask for yet. Happy birthday, Habibiii. With love. ♡"
+        "Happy birthday, my lovely Maha jiii. July 7. ♡ There are dates that belong to the calendar, and then there are dates that make somebody stop for a second and smile because a person so dear to them came into the world. This is that date for me. Habibiii, if I could arrange your day, I'd make sure you woke up rested, nobody rushed you, and your favourite people made you feel celebrated in all the small ways that matter. There would be wonderful food, laughter that goes on too long, something beautiful to see, and a photograph where you actually get to be in the frame. I'd bring cake, try to write something romantic on the icing, and probably spell it wrong because I'm looking at you instead of the letters. Dr. Maha, you are beautiful to me—in your face, your curious mind, and the many little ways you make an ordinary moment interesting. I'm grateful I got to know you, and I still have so much affection and respect for you. I won't ask anything of your birthday except that it be yours. May God bless your health, your work, your dreams, and the people you love. I hope this new year of your life gives you more reasons to laugh than to worry. Happy birthday, Magaaa. With love. ♡"
       ],
       "occasion": "birthday",
-      "ps": "Seven pages for the seventh of July. I’d love to say it was planned. It was. I’ve been counting pages like an anxious accountant since June."
+      "ps": "If I were handing over the birthday cake, you'd get the first slice. I would politely request the second."
     },
     {
       "id": "onam-for-maha",
@@ -1187,21 +1169,15 @@
       "kind": "typed",
       "section": "occasion",
       "occasion": "onam",
-      "preview": "Flowers, a proper sadya, and some familiar Kerala sunshine.",
+      "preview": "A little Kerala, a warm Onam wish, and the world's most serious payasam question.",
       "unlock": {
         "type": "festival",
         "name": "onam"
       },
       "pages": [
-        "Happy Onam, Maha! I wish I could send you the smell of a freshly served sadya, banana leaf and all. The internet hasn’t caught up with that feature yet, and the postman is still in training.",
-        "I picture the pookalam on a doorstep, flowers laid in careful circles, and someone leaning over it saying, “No, that colour doesn’t go there.” Every household has that one expert. Usually not the person who made it.",
-        "And the sadya, of course. Rice, sambar, avial, thoran, pachadi, pickle, a spoon of everything, then another round, then payasam. If there’s a more serious meal, I haven’t met it. A banana leaf isn’t a plate. It’s a promise.",
-        "If today finds you in Kuwait, I hope it still feels like Onam. A video call with everyone talking at once, someone in a kasavu saree or mundu, and that moment when somebody says “Just a little more” and it’s impossible to refuse. Home can reach you, even through a screen.",
-        "If you’re missing it, that’s natural. A festival is partly food and partly noise, people, the smell of a busy kitchen, the feeling of everyone sharing the same day. I hope you give yourself some of that, even if it’s a small sadya at a restaurant and a good song.",
-        "As for me, I’d be hopeless at the pookalam. I’d place three petals, step back and call it modern art. But I’d be excellent at the eating. I’ve trained for years. I’d also volunteer for payasam taste-testing at every stage of production.",
-        "Happy Onam, Maha. May your plate be full, your day be noisy in the best way, and someone be sitting nearby who says “Have more” and truly means it. With love. ♡"
+        "Onashamsakal, Habibiii. ♡ I hope a little Kerala warmth has found you today, even in Kuwait. When I think of Onam, I picture flowers arranged with care, a table full of familiar dishes, people talking over each other, and the kind of happy noise that makes a place feel like home. Whether your day looks like that or something completely different, I hope there's at least one familiar taste or sound that makes you smile. Maha jiii, I know distance can make celebrations feel unusual. So I'm wishing you a day where Kerala doesn't feel quite so far away: maybe a call with somebody dear, a proper sadya, or just a song that brings back the green of the monsoon. And Dr. Maha, if there's a sadya, I have several extremely important questions about the payasam. Actually, I'll spare you and simply hope the food is delicious and someone lets you eat it without being interrupted. May this Onam bring you joy, affection, good company, and a peaceful little pause in your busy life. With love. ♡"
       ],
-      "ps": "If anyone asks where I’d start on the sadya, the answer is payasam. Then I’d go back and eat everything else in order, for decency."
+      "ps": "The only banana-leaf rule I know with certainty: do not underestimate the payasam."
     },
     {
       "id": "new-year-for-maha",
@@ -1209,22 +1185,16 @@
       "kind": "typed",
       "section": "occasion",
       "occasion": "newyear",
-      "preview": "No resolution checklist. Just a few wishes for a kinder year.",
+      "preview": "One new-year wish: more peace, more laughter, and no resolution checklist.",
       "unlock": {
         "type": "annual",
         "month": 1,
         "day": 1
       },
       "pages": [
-        "Happy New Year, Maha! The calendar has put on a new outfit again. I’m hoping it comes with better manners this time, fewer surprises and more long weekends. Also, a first week of January that lets you sleep late, if the calendar is listening.",
-        "I’m not going to ask about your resolutions. January already has plenty of people telling everybody to become an entirely different person by Tuesday. I have a smaller question: what would you like to feel more of this year?",
-        "Not achieve. Not become. Feel. More calm? More freedom? More excitement? More plain, ordinary joy at plain, ordinary things? I’d like to know your answer, not to fix it, just because I’m curious how a good year looks to you.",
-        "My own hopes for you are simple. Good health, first of all, and real sleep. Work that treats you well. Travel that makes your camera happy. Meals eaten sitting down. And a few big, ridiculous laughs scattered through the months.",
-        "I hope this year surprises you in a good way. A place you’ve never seen. A new friend. A skill. A moment that makes you stop and say, “Oh, I didn’t see that coming.” And I hope you try that thing you’ve been quietly curious about.",
-        "If last year was complicated, it doesn’t need to be wrapped up with a lesson today. Some years are just things you got through. Turn the page without a speech. You can reflect in March, over chai, if you feel like it.",
-        "May God watch over you and the people you love this year, Maha. May some ordinary morning bring you good news, and may every day find you well fed and well rested. Happy New Year, Habibiii. Take care of yourself. With love. ♡"
+        "Happy New Year, Magaaa. ♡ Here we are at another January, and I don't want to hand you a list of resolutions. You have enough things to think about already, Dr. Maha. Instead, I want to wish you a year that has room for the things you genuinely love: work that feels meaningful without taking every last bit of your energy, beautiful places to discover, stories worth telling, and people who know when to make you laugh and when to let you rest. I hope you get good meals on busy days, a little extra sleep after hard ones, time with people dear to you, and surprises that turn out wonderfully. If life changes direction, may it lead somewhere that feels right to you. If it stays ordinary for a while, may the ordinary bits be lovely too. Habibiii, I'm grateful our paths crossed, and I carry a great deal of affection for you into this new year. I'm not asking the year to bring anything back. I'm simply asking God to be kind to you in whatever life becomes. Happy New Year, Maha jiii. With love. ♡"
       ],
-      "ps": "I considered resolving to eat more vegetables, then remembered I’d be lying to a doctor. Better to start the year honestly."
+      "ps": "My one resolution is to stop asking 'Had food?' at inappropriate times. It is already going badly."
     },
     {
       "id": "when-prayer",
@@ -1269,22 +1239,16 @@
       "title": "Happy Women’s Day, Maha",
       "kind": "typed",
       "section": "occasion",
-      "preview": "What I admire about you, in no particular order, and it’s a long list.",
+      "preview": "For the person beyond the white coat: admiration, affection, and a proper wish for rest.",
       "unlock": {
         "type": "annual",
         "month": 3,
         "day": 8
       },
       "pages": [
-        "Happy Women’s Day, Dr. Maha. I wanted to say something clever, then realised you’d see through clever in two seconds. So I’m just going to be honest and list what I admire. It’s a long list. Settle in.",
-        "I admire what you do. You chose a life where people hand you their worry and trust you with it. That takes knowledge, but it also takes something harder: staying steady while somebody else’s day is falling apart.",
-        "I admire that your kindness isn’t loud. You don’t announce it. It’s in your tone, your patience and the small things you notice. The loud kind gets seen more often, and I think the quiet kind is rarer.",
-        "I admire your mind. It’s sharp and curious and doesn’t accept things just because they were said confidently. Honestly, it’s a little intimidating. And I say that as someone who enjoys being intimidated by you.",
-        "And I admire the person outside the white coat, the one who sees a beautiful lane and wants to film it, who gets excited about new places and tells you off when you deserve it. Not for anything she does for anyone. Just for being herself.",
-        "On a day like this, I’d like you to be looked after, not just celebrated in a post. If I could, I’d cancel your to-do list, hide your phone and make you something warm. Then I’d ask what you wanted to do with your afternoon, and let you decide.",
-        "You’re someone special in your own right, Maha, with no need for anyone else’s definition. I’m proud to have known you. Happy Women’s Day. May today and tomorrow treat you the way you treat everyone else. With love. ♡"
+        "Happy Women's Day, Dr. Maha. ♡ Today I wanted to celebrate you without turning you into a list of inspiring adjectives. You are a person with your own thoughts, curious interests, opinions, little habits, and beautiful ways of seeing the world. I admire your intelligence, your work as a doctor, and the fact that you're so much more than any title can hold. I hope you are recognised for what you contribute without people forgetting that you also deserve rest, patience, kindness, and a life full of things you simply enjoy. Habibiii, I don't want to praise you only for being strong. I want to wish you days when you don't have to be strong all the time. Days when someone else handles the practical details, when the food is already on the table, and when you're free to be playful, sleepy, excited, stubborn, or gloriously yourself. You are very lovely to me, Maha jiii, and I remain grateful for the chance to know you. Today, and on any ordinary Tuesday, I hope you are treated with the respect and affection you deserve. With love. ♡"
       ],
-      "ps": "A very small request for this one day: please don’t say yes to any “Can you quickly…?” before you’ve eaten something.",
+      "ps": "A doctor deserves a proper lunch break. This is not inspirational advice; it's an extremely concerned boy speaking.",
       "occasion": "womensday"
     },
     {
@@ -1292,21 +1256,15 @@
       "title": "A palm leaf for you, Habibiii",
       "kind": "typed",
       "section": "occasion",
-      "preview": "A Hosanna and a prayer as Holy Week begins.",
+      "preview": "A Palm Sunday blessing, a little palm leaf, and one gentle prayer for her.",
       "unlock": {
         "type": "festival",
         "name": "palmsunday"
       },
       "pages": [
-        "Blessed Palm Sunday, Maha. I would have liked to send you a palm leaf, but the envelope refused. So you’ll have to make do with a Hosanna and a very sincere prayer.",
-        "I find the picture of that day so moving. Cloaks laid on the road, branches waved in the air, a whole crowd shouting louder than the people in charge expected. A noisy, joyful, slightly chaotic welcome.",
-        "And in the middle of it, the King arrives on a donkey. Not a horse, not a chariot. A donkey. The crowd wanted a loud king, and God sent a gentle one. I think about that a lot.",
-        "It makes me feel that the Lord isn’t impressed by how well we have it all together. He comes close to the tired ones, the ones carrying things, the ones who’ve worked hard and haven’t had a moment to sit. That sounds like someone I know.",
-        "So my prayer this Palm Sunday is that the gentle King comes into your day the way He came into Jerusalem: without fuss, and welcome. May He bring His peace into every room you walk into this week, even the ones where you have to be strong.",
-        "As Holy Week begins, I hope you find a little time with Him in whatever way suits you. A service, a short prayer on the way to work, a few minutes before the day takes over. It doesn’t have to be long to be real.",
-        "Hosanna, Habibiii. May God bless and keep you, and may He keep close the people you love, wherever each of you is this Sunday. May the week ahead be gentle with you. With love. ♡"
+        "Happy Palm Sunday, Habibiii. ♡ I hope today begins gently for you. I think of the people welcoming Jesus into Jerusalem with palm branches, full of hope, not knowing how much the coming days would hold. There's something tender in that moment: a welcome, a prayer, and the beginning of Holy Week. Maha jiii, I pray this season brings you a quiet sense of God's nearness. May Jesus guide you when things are uncertain, comfort you when the days feel heavy, and bless the people you keep close to your heart. I hope you get a little time for prayer or reflection if you want it, and also a very ordinary, comfortable part of the day: good food, a familiar voice, a chance to put your feet up. If I could place anything in this envelope, it would be a little palm leaf and the promise that I'm wishing you peace with all my heart. God bless you, my dear Doctor Maha. With love. ♡"
       ],
-      "ps": "If a slightly bent palm leaf does turn up, please blame the postal service. I only asked it to fold it very politely.",
+      "ps": "And after the solemn thoughts, a very practical one: please eat a proper lunch, maam.",
       "occasion": "palmsunday"
     }
   ]
