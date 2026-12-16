@@ -7,7 +7,7 @@
 }
 .new-home .mk-invite-icon{font-size:32px;filter:drop-shadow(0 5px 5px #73512b30);text-align:center}
 .new-home .mk-invite-copy h3{margin:3px 0 4px;font:400 clamp(20px,2.1vw,26px)/1.07 Georgia,serif;color:#62432f}
-.new-home .mk-invite-copy p{margin:0;font:13px/1.5 inherit;max-width:35ch}
+.new-home .mk-invite-copy p{margin:0;font:13px/1.5 system-ui,sans-serif;max-width:35ch}
 .new-home .mk-invitation .room-eyebrow{font-size:9px;letter-spacing:.14em;color:#816047}
 .new-home .mk-enter,.maha-kitchen button{cursor:pointer}
 .new-home .mk-enter{
