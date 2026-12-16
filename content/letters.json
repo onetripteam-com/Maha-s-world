@@ -351,20 +351,38 @@
       "title": "Wait. Something GOOD happened?",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "I have questions, but first: look at you!",
+      "preview": "Seven standalone stories for moments like this. I have questions, but first: look at you!",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Magaaa! Stop everything. Something good happened and you thought of this letter? I’m standing up. I actually stood up while writing that. The chair has been abandoned, and I’m now running a small, happy circle around the room.",
-        "Take a second first. Let it sink in. That moment after you hear something wonderful, when you stare at the screen and think, “Wait, is this real?” That one belongs only to you, and it’s one of the nicest feelings there is.",
-        "Then I’d like the details, in the correct order, with all your commentary. Where were you? Who told you? What did your face do while you tried to stay professional? Did you scream, Dr. Maha, or do a tiny, dignified dance? Aiyyo, I need to know.",
-        "Don’t leave anything out. Not even the boring bits. Who was standing nearby, what you were eating, what the weather was doing. The small stuff is how a good day gets stored in your head.",
-        "If it came after a lot of hard work, I hope you let yourself feel it properly. If it fell on you like a surprise, I hope you let it. Either way, don’t rush to be modest. Modesty can wait ten minutes.",
-        "The celebration rules, as decided by me: food first, something you love. A song that’s slightly too loud. Someone who’s happy for you in all the right places. A ridiculous amount of fuss, which you’d pretend to find embarrassing while secretly enjoying.",
-        "Whatever it is, Maha, I’m happy for you from here, with my whole face. You were already someone good news should be looking for. I’m glad it found you. With love. ♡"
+        "MAGAAA! Something good happened? My imaginary celebration has already begun, and I haven't even heard the news. Where were you? How did you find out? Did you do that lovely thing where you try to look calm while your entire face is smiling? I'm so happy at the thought of something going right for you, Habibiii. I hope you enjoy it without rushing to the next thing. With love. ♡",
+        "Dr. Maha, not every piece of good news comes with fireworks. Sometimes it's the email you were waiting for, a kind word at the end of a long shift, or a plan finally working out. I hope you let yourself enjoy even the smaller ones. I'd be the boy at the table raising a cup of chai like it was a trophy. You'd laugh, and I'd raise it higher. With love. ♡",
+        "Habibiii, if I were there when you got wonderful news, I'd ask where you wanted to eat. Not where I wanted to go. Where you wanted to go. You'd choose, and I would pretend to be a very generous gentleman while stealing one bite from your plate. I hope someone celebrates you with the kind of uncomplicated delight that leaves you smiling on the way home. With love. ♡",
+        "Maha jiii, perhaps the good news came after a hundred invisible little efforts. Things you prepared, checked, practised, and worried over when nobody was watching. I hope today you remember that part too. The lovely result belongs to all those ordinary, determined versions of you. I would be so proud to see your face when it finally lands. Dr. Maha, look at you. With love. ♡",
+        "Magaaa, I hope sometimes life surprises you kindly. An invitation you weren't expecting, a lovely message, a door opening just when you thought it was closed. If today brought something like that, please enjoy the delicious disbelief of it. I'd be asking you to say it again, not because I didn't hear, but because I like the sound of good things happening to you. With love. ♡",
+        "Habibiii, I can imagine a call where you're talking so fast you forget where the story began. 'Boy, wait, listen!' And I'd say, 'I am listening, maam, but please begin at the beginning.' I'd love hearing you so excited you couldn't organise the details. Whatever the news is, I hope you've told someone who was genuinely thrilled for you. With love. ♡",
+        "Maha, before the good news becomes just another item on the calendar, I hope you get one slow moment to enjoy it. Look around. Notice how your face feels when you smile without thinking. Maybe save a tiny reminder of today. I hope there are many more days like this waiting for you, Doctor. For now, this one is enough. I'm very happy for you. With love. ♡"
       ],
-      "ps": "If I ever hear the news myself, I’ll stay calm for exactly four seconds. You can time me."
+      "ps": "If I ever hear the news myself, I’ll stay calm for exactly four seconds. You can time me.",
+      "noteTitles": [
+        "Wait, tell me everything",
+        "The quiet little victory",
+        "A celebratory dinner",
+        "When the hard work finally pays",
+        "The good surprise",
+        "A call full of excitement",
+        "Keep this feeling"
+      ],
+      "notePostscripts": [
+        "My official celebration budget has been spent on cake before receiving the details.",
+        "A tea-cup toast is legally binding in my imaginary country.",
+        "I will pay for dessert. This is not a negotiation.",
+        "No 'it was nothing' allowed for at least five celebratory minutes.",
+        "Please imagine one very delighted boy saying 'No way!' repeatedly.",
+        "My questions will be extensive. I will provide snacks for the interview.",
+        "Official instruction: celebrate first, organise paperwork later."
+      ]
     },
     {
       "id": "when-nervous",
@@ -485,20 +503,38 @@
       "title": "A pigeon stole my boarding pass",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "A completely true story. Every single word of it is false.",
+      "preview": "Seven standalone stories for moments like this. A completely true story. Every single word of it is false.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Habibiii, I have to tell you what happened at the airport this morning. I was at the gate, boarding pass in hand, feeling organised for the first time in my life. Then a pigeon walked up, looked me in the eye and took it.",
-        "Not dropped. Took. With the beak. Calmly. As if he had a quota to meet. I said, “Excuse me?” The pigeon said nothing, because he’s a pigeon, but his face said, “Sir, you were holding it wrong.”",
-        "So I chased him. Past the perfumes, through duty free, across the food court, while a small crowd cheered and a man dropped his samosa. The pigeon led me straight to a coffee queue and just stood there, as if he fancied a flat white.",
-        "Then a voice behind me says, “Boy, what is going on?” I turn around. It’s you, Dr. Maha, with your bag and your extremely unimpressed face. You look at the pigeon, look at me, and say, “Sit down. I’ll handle this.”",
-        "You examine the pigeon like a patient. Pulse, eyes, general attitude. “Mild dehydration,” you announce. “Severe attitude problem.” The pigeon hands back the boarding pass immediately. Nobody argues with a doctor.",
-        "Then you ask the only question that matters. “Have you eaten?” I say no. You sigh, steer me to a table and order for both of us. The pigeon gets three crumbs and a warning.",
-        "That’s the whole story, and not a word of it happened. I just wanted to make you smile, and if you did, then the pigeon earned his crumbs. And I missed my flight completely. Worth it. With love. ♡"
+        "Habibiii, here's a completely invented emergency. A pigeon has appointed himself airport manager. His first policy is that every boarding pass must be inspected for crumbs. Mine fails immediately. You arrive, look at his tiny serious face, and say, 'Boy, is this your friend?' I say no. The pigeon produces a photograph of us sharing a samosa. My credibility is ruined. Did you smile, Magaaa? Mission accomplished. With love. ♡",
+        "Dr. Maha, I had prepared the perfect pickup line: 'Are you a cardiologist? Because—' Then I realised you are a doctor and would probably ask me to explain the physiology. Panic. I changed it to 'Had food?' which is less romantic but considerably more useful. I think my flirting credentials should be suspended. Still, you have a very unfair effect on my heart, maam. With love. ♡",
+        "Maha jiii, imagine the world's most serious chai competition. I present my cup with a flourish. The judges sip, consider, and ask whether I accidentally used soup stock. I am disqualified before round two. You take one sip and say, 'Boy, just give me the kettle.' Suddenly the whole room applauds. I don't even mind losing. I'd happily be your assistant, provided I may taste the biscuits. With love. ♡",
+        "Magaaa, suppose we enter a restaurant and discover the menu is only pictures of very confused vegetables. The waiter says each dish is 'chef's surprise.' I ask for something mild and receive a tiny volcano. You order confidently and get exactly what you wanted. I spend dinner sweating and insisting I'm fine. You look at me once and start laughing. I'd probably start laughing too. With love. ♡",
+        "Habibiii, here's a story that didn't happen but absolutely could: I carefully type a romantic line, check the spelling three times, and accidentally send it to the grocery delivery service. They reply, 'Sir, we only have onions.' I have to explain that nobody was asking the onions to be beautiful. Meanwhile you're reading this and thinking, 'Boy, please stop.' Aiyyo. With love. ♡",
+        "Dr. Maha, I have invented a training course called 'How to Be Cool in Front of Maha.' Lesson one: walk normally. I trip over absolutely nothing. Lesson two: say something clever. I forget the English language. Lesson three: keep eye contact. I look at the ceiling like it contains exam answers. At this point the course director advises me to go home and eat. Excellent advice, actually. With love. ♡",
+        "Maha jiii, I don't know what your day has been like, so I won't demand a big laugh. Maybe all I can manage is one small snort at a terrible joke, or that little smile you try not to give when somebody is being ridiculous. I'd be delighted with either. The world can be serious enough. I hope something unexpected makes you laugh today, Habibiii, even if only for a second. With love. ♡"
       ],
-      "ps": "If a pigeon ever steals anything of yours, you have my full permission to examine him and issue a stern warning."
+      "ps": "If a pigeon ever steals anything of yours, you have my full permission to examine him and issue a stern warning.",
+      "noteTitles": [
+        "The pigeon with a job title",
+        "The disastrous romantic line",
+        "The very serious chai competition",
+        "The restaurant with no menu",
+        "The message sent to the wrong person",
+        "How to be effortlessly cool",
+        "A tiny smile is enough"
+      ],
+      "notePostscripts": [
+        "The pigeon has requested a promotion to regional manager.",
+        "Medical review of this letter is not recommended.",
+        "The competition committee has banned me from touching cardamom.",
+        "I will not be trusting the illustrated chilli rating again.",
+        "The onions were flattered but declined to comment.",
+        "Certification denied. Attendance was enthusiastic.",
+        "I have several more bad jokes available, but I'll show restraint."
+      ]
     },
     {
       "id": "when-stuck",
@@ -543,80 +579,152 @@
       "title": "YOU DID IT. Sorry, was that loud?",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "I brought confetti. The celebration is very real.",
+      "preview": "Seven standalone stories for moments like this. I brought confetti. The celebration is very real.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "MAHA! Wait. You finished it? The actual thing? Not “almost,” not “mostly,” but finished? Hold on, I need to stand up and wave my arms around for a bit. I’m now running around the room. The neighbours are concerned.",
-        "I’m trying to be dignified. I’m lasting about four seconds. I know there’s a version of you saying, “Boy, calm down, it’s not a big deal.” Aiyyo, I heard you. I’m throwing the confetti anyway.",
-        "I don’t know everything it took. The unglamorous parts. The late nights. The mornings you didn’t feel like it. The times you redid something you thought was already done. Whatever it was, you did the work. You didn’t skip it.",
-        "And now I’d like you to do absolutely nothing for at least an hour. No planning the next one, no list. Just stand on top of the finished thing and look around. You can enjoy the view before the next climb.",
-        "Pick your celebration: a really good meal, a long walk, a loud song, a drive, or simply flopping down and being smug about it. If I were there I’d turn up with cake and a speech, and you’d cut me off by page two.",
-        "I hope you tell someone who will scream in all the right places. Someone who’ll ask for every detail and interrupt only to say “No way!” You deserve an audience that’s properly excited.",
-        "I’m proud of you, Maha. Really. One favour: when someone says “well done,” just say “thank you.” No footnotes, no “it was nothing.” Let it land. You earned the applause. With love. ♡"
+        "MAGAAA, you finished the thing? Actually finished? I'm trying to look calm and failing in several languages. I don't know how much effort went into it, but I hope someone noticed the invisible parts: the tired evenings, the second attempts, the details you kept getting right. I'm proud of you, Dr. Maha. Please give yourself a minute to enjoy the view before climbing anything else. With love. ♡",
+        "Habibiii, the first thing I'd do to celebrate you is bring cake. Not a motivational speech, not a list of future goals. Cake. I'd probably try to write something elegant on it and end up with icing that says 'WELL DNE.' You'd laugh and I'd insist it was a modern spelling. I hope the real celebration is delicious and full of people happy for you. With love. ♡",
+        "Maha jiii, when you've finally completed something difficult, there's often a strange quiet afterward. No task chasing you, no next step urgently asking to be done. I hope you let that quiet be nice. Go somewhere pleasant, eat properly, call somebody you like, or simply sit with the relief. You worked hard enough for the finishing line, Doctor. You don't need to run past it immediately. With love. ♡",
+        "Dr. Maha, if you told me you'd finished something you cared about, my reply would probably contain too many exclamation marks. I would ask for details, send something silly, and then write a quieter message later: I'm really happy for you. I know every achievement has an ordinary human being behind it who deserves rest as much as praise. I hope today gives you both. With love. ♡",
+        "Magaaa, congratulations on the parts nobody saw as well. The mornings you showed up when you were tired, the careful choices, the irritating corrections, the patient learning. I may not know this particular story, but I know good work doesn't appear by magic. I hope you feel genuinely proud of what you put into it, and that the next few days bring you some breathing space. With love. ♡",
+        "Habibiii, how shall we celebrate in this little pretend world? A long drive with good music? A meal in a place you've wanted to try? A quiet evening with no alarm? You get the deciding vote. The point isn't to make a performance of your achievement; it's to let you enjoy it in whatever way feels good to you. I'm cheering from my seat, Maha. With love. ♡",
+        "Maha, if you're the sort of person who moves immediately from 'I did it' to 'What's next?', this is a note to interrupt for one second. Look at what you've finished. Let yourself smile. You don't need to make it smaller so everybody else feels comfortable. I love seeing good things happen to you, and I hope you take the full joy of this one. With love. ♡"
       ],
-      "ps": "Somewhere out there, a boy is clapping so badly that the people nearby are moving seats. It is completely sincere."
+      "ps": "Somewhere out there, a boy is clapping so badly that the people nearby are moving seats. It is completely sincere.",
+      "noteTitles": [
+        "The ridiculously proud boy",
+        "A cake with your name on it",
+        "The moment after",
+        "The message I'd send",
+        "The little invisible efforts",
+        "Choose the celebration",
+        "Just this one line"
+      ],
+      "notePostscripts": [
+        "My imaginary applause is loud enough to concern the neighbours.",
+        "The missing O represents my professional composure.",
+        "I recommend a very serious nap with no performance targets.",
+        "Five exclamation marks is moderation in my language.",
+        "Please accept this imaginary medal made entirely of chocolate.",
+        "I am suspiciously in favour of every option that includes food.",
+        "There. You may resume being impressive after dessert."
+      ]
     },
     {
       "id": "when-raining",
       "title": "Rain on the window, chai on the table",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "For an afternoon when the clouds are doing all the talking.",
+      "preview": "Seven standalone stories for moments like this. For an afternoon when the clouds are doing all the talking.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Habibiii, listen. Can you hear it? That soft drumming on the window, the kind that makes the whole afternoon slow down and lower its voice. If you can, close your eyes for ten seconds. Nothing else is needed.",
-        "I’m a sucker for rain, and not only the poetic kind. The smell of wet roads. Autos splashing everybody. People standing in shop doorways, pretending they don’t mind being late. And Kerala rain especially, which looks like it’s showing off.",
-        "If it’s raining where you are, I’d love to know what you can see from your window. Is it grey and gentle, or the sideways kind? If it isn’t raining, please tell it from me that it’s being unreasonable.",
-        "My plan for an afternoon like this is simple. Chai, obviously. Something fried to go with it. A blanket, a window, and you with your camera, pointing at the raindrops on the glass and saying, “Wait, don’t move,” about absolutely nothing.",
-        "I’d make the chai properly this time. Not the first attempt, which tastes like a science experiment. I’d serve the second one and claim it was my first. You’d say, “Boy, I know,” and drink it anyway.",
-        "Then we’d say very little. Rain is excellent at doing the talking. We’d listen to the water on the roof, and every few minutes one of us would say, “It’s getting heavier,” as if the other hadn’t noticed.",
-        "So if it’s raining on you today, Maha, I hope it’s a gentle one. I hope somebody brings you something hot. I hope your shoes stay dry and there’s nowhere you have to rush to. With love. ♡"
+        "Habibiii, suppose it's raining gently outside and the only sensible plan is to sit near a window with chai. I'd bring you the cup with the better handle and steal the biscuit nobody wanted. We'd say very little and watch the road shine. I like imagining that sort of afternoon for you—comfortable, unhurried, with nothing requiring Dr. Maha to solve a problem. With love. ♡",
+        "Magaaa, Kerala rain knows how to make an entrance. The sky goes grey, the trees become extra green, and suddenly every road looks like a film location. I hope you get to enjoy a lovely shower of rain again, from somewhere dry and warm. I can imagine you lifting your camera at just the right moment. I'd be there asking whether we should get pazhampori. With love. ♡",
+        "Maha jiii, if rain catches you on a drive, I hope you're safe and not in a rush. Maybe you pull over somewhere cosy, wait for it to ease, and listen to the drops against the roof. Not every delay has to be a disaster. Sometimes the universe accidentally gives us ten quiet minutes. I hope yours come with a warm drink and a good view. With love. ♡",
+        "Dr. Maha, picture me arriving with one umbrella that is clearly too small for two people. I'd insist, with ridiculous confidence, that it will work. Five steps later my shoulder is completely soaked while you're reasonably dry. I would declare the experiment successful. You'd probably point out the obvious flaw in my design. I wouldn't mind. Seeing you laugh would be an excellent outcome. With love. ♡",
+        "Habibiii, I think rain deserves its own playlist—songs that don't compete with the sound at the window. I hope there's music that makes a rainy evening feel softer for you. In my imagination I'd choose something gentle, then immediately ask whether you preferred a different song. You'd have control of the playlist, of course. I'm simply supplying the chai. With love. ♡",
+        "Maha, I love the moment after rain when the air feels washed and the leaves look freshly painted. Maybe the sun appears for a minute, just enough to turn everything golden. If you're watching the weather today, I hope you get a little moment like that. Some beautiful things arrive quietly and last barely a minute. They're still worth seeing, Magaaa. With love. ♡",
+        "Maha jiii, if rain is tapping at your window tonight, I hope it makes the room feel peaceful rather than lonely. I wish I could leave a warm cup beside you and make sure the blanket reaches your feet. May you sleep well, safe and comfortable, while the clouds do their noisy work outside. Goodnight, Habibiii. With love. ♡"
       ],
-      "ps": "If you send me ten seconds of rain from your window, I’ll watch it with the volume turned up. Not a request. Just something I’d happily do."
+      "ps": "If you send me ten seconds of rain from your window, I’ll watch it with the volume turned up. Not a request. Just something I’d happily do.",
+      "noteTitles": [
+        "Window-side chai",
+        "Kerala's dramatic rain",
+        "Rain on the way home",
+        "The umbrella negotiation",
+        "A rainy little playlist",
+        "After the clouds clear",
+        "A rainy goodnight"
+      ],
+      "notePostscripts": [
+        "If I overbrew the tea, please provide a gentle professional review.",
+        "Yes. Every weather report ends at food.",
+        "Please don't attempt heroic driving in heavy rain to satisfy this letter.",
+        "Next time I am buying the larger umbrella. Apparently romance requires engineering.",
+        "I promise not to skip your favourite song just because I know the chorus badly.",
+        "If a rainbow appears, I shall claim absolutely no credit.",
+        "And if there's thunder, the imaginary boy is pretending he's not startled."
+      ]
     },
     {
       "id": "when-change-scene",
       "title": "Let’s go somewhere for no reason",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "An imaginary ticket to a lovely little detour.",
+      "preview": "Seven standalone stories for moments like this. An imaginary ticket to a lovely little detour.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Maha jiii, nothing is wrong. Just chumma, for no reason, I feel like taking you somewhere. Any day, a half-full tank, no plan. In my head I’ve already packed. You can negotiate the destination, but I’m not unpacking.",
-        "First rule of the trip: no destination. We point at something nice and go. Second rule: we stop wherever the food smells promising. Third rule: if someone asks “Are we nearly there?”, it’s your turn to answer. I’m terrible at that part.",
-        "Let me offer three options and you choose. A road with the sea on one side and sky on the other. A narrow lane in Kerala just after rain, with puddles you have to jump over. Or a café in a town where nobody knows you and the window table is free.",
-        "Whichever you pick, I’m in charge of snacks and music. You’re in charge of the camera and the route. I’ll occasionally ask whether we can stop, probably for chai. Definitely for chai.",
-        "And you’d be looking out of the window with the expression of someone who’s just spotted something worth filming. I’d pretend to watch the road. I’d really be watching you, and you’d catch me, and I’d say, “Nice view.”",
-        "If you can’t go anywhere today, we can cheat. Take a different route home. Stand outside for five minutes. Play a song that sounds like a road. A small change of scenery counts if you give it your whole attention.",
-        "I hope you get a real one soon, with fresh air, a stranger’s chai and nobody checking the time. Pick a direction, Dr. Maha. I’ll pack the biscuits. With love. ♡"
+        "Maha jiii, if I could take you somewhere for no particular reason, I'd choose a road with a lovely view and no urgent arrival time. We'd stop when the sky looked good, when the tea smelled promising, or when you wanted a photograph. The day wouldn't have to become a grand memory. I'd just enjoy seeing you curious and comfortable, Habibiii. With love. ♡",
+        "Magaaa, imagine a coastal road with the sea beside us and the windows slightly open. You choose the music. I keep spotting food stalls and pretending they're important landmarks. We'd stop somewhere safe, watch the waves for a little while, and talk about whatever comes to mind. I love the thought of a day that belongs to nobody's schedule. With love. ♡",
+        "Habibiii, here's a destination I can picture without buying a ticket: a narrow Kerala lane after the rain, wet leaves overhead, tiny shops waking up, and that wonderful smell from somewhere cooking breakfast. I hope you get the chance to wander through somewhere familiar without a rush. If I were beside you, I'd be smiling at how you notice every little thing. With love. ♡",
+        "Dr. Maha, imagine opening the door of a café in a town neither of us knows. You find the window table. I start reading the menu as if it's a complicated medical chart. You choose quickly, because you are clearly the competent one. We sit there watching a completely ordinary street, and for a little while nothing matters except the food and the company. With love. ♡",
+        "Maha jiii, you don't need a flight or a perfectly planned holiday for a change of scene. Sometimes a different street, a new bookshop, or a short walk somewhere quiet is enough to make a day feel fresh. I hope you get to do something just because it makes you curious. If there is good food at the end, I will regard the expedition as a masterpiece. With love. ♡",
+        "Habibiii, imagine a rooftop after sunset, city lights blinking below and a breeze finally making the evening comfortable. I'd bring two drinks, sit beside you, and say something unnecessarily dramatic about the view. You'd probably tell me to behave. I'd look at you and say, 'I am. I'm appreciating the best part.' Terrible pickup line? Possibly. Sincere? Completely. With love. ♡",
+        "Magaaa, if you could wake up anywhere tomorrow just to spend a lovely day, where would you go? Mountains, sea, a city street, somewhere full of trees? I don't need the answer. I just like thinking of you having that freedom someday, with time to enjoy whatever you choose. May the next little escape you take be exactly the one your heart wanted. With love. ♡"
       ],
-      "ps": "One rule is non-negotiable: before we go anywhere, we check whether the place has good food. I will not be taking questions."
+      "ps": "One rule is non-negotiable: before we go anywhere, we check whether the place has good food. I will not be taking questions.",
+      "noteTitles": [
+        "No destination required",
+        "The sea on one side",
+        "A rainy Kerala lane",
+        "The unfamiliar café",
+        "An adventure close to home",
+        "A night with city lights",
+        "Your turn to choose"
+      ],
+      "notePostscripts": [
+        "I have already packed snacks for this completely imaginary trip.",
+        "Navigation status: questionable. Snack inventory: excellent.",
+        "I would be the one stopping too often for tea.",
+        "The café receives five stars if you're smiling when we leave.",
+        "The official route is wherever the smell of baking leads.",
+        "I deserve the eye-roll that line would earn.",
+        "I vote for the location with excellent breakfast, but my vote is nonbinding."
+      ]
     },
     {
       "id": "when-first-vlog",
       "title": "Roll camera. Hello, superstar.",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "I’ve got a front-row seat and absolutely no plan to stay quiet.",
+      "preview": "Seven standalone stories for moments like this. I’ve got a front-row seat and absolutely no plan to stay quiet.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Magaaa, is it today? The first video going out into the world? Wait, let me find a seat in the front row. I want the one with the best view, because I’m definitely going to jump up at the end.",
-        "I imagine the last hour before posting: choosing the thumbnail, nudging the music two seconds left, changing the title, watching it again, deciding it’s terrible, watching it again, deciding it’s fine. Possibly eating something in between to calm down.",
-        "Posting something you made is a bit like leaving your handwriting in public. It’s nerve-racking. But it also says, “This is how I see the world,” and I’d honestly love to see that.",
-        "It doesn’t have to be perfect. The shaky shot, the accidental laugh, the bit where you walk past a sign and say something unplanned. Those are usually the parts people remember. The polished bits show you did your job. The messy bits show you were there.",
-        "And I suspect you’re a very good observer, Maha. Anyone can point a camera at a pretty place. Fewer people can find the small thing nobody else noticed. That’s what gives a video its personality.",
-        "If you want feedback, I’ll try to be useful. If you want applause, I’m outrageously qualified. I’ll replay it, pause on your face at least twice, and tell everybody who’ll listen. My neighbours have already started avoiding me.",
-        "Whatever happens with numbers and views, I’m proud of you for pressing the button. It only existed in your head before, and now it’s in the world. Roll camera, superstar. With love. ♡"
+        "MAGAAA! Did you make something and finally press publish? I'd be cheering whether it got ten views or ten thousand. There is something brave and lovely about putting your own way of seeing the world into a little film. I hope you let yourself enjoy the moment before worrying about numbers. Dr. Maha, the director has arrived. Someone fetch the imaginary red carpet. With love. ♡",
+        "Habibiii, I think my favourite part of your video might be the shot where you forget to look professional and start laughing at something off-camera. I'd want you to keep it. Perfect lighting is nice, but an unplanned laugh can make a film feel alive. Whatever you create, I hope some of your own joy stays in the final cut. With love. ♡",
+        "Maha jiii, suppose you're choosing between two thumbnails and can't decide. I'd examine both like a serious consultant, choose one confidently, and then immediately agree when you prefer the other. Excellent professional service, yes? I hope creating things stays fun for you, even when the tiny details get frustrating. Your curiosity matters much more than the algorithm. With love. ♡",
+        "Dr. Maha, I hope your camera catches something that other people walk straight past: an old doorway, a reflection on wet pavement, a small exchange of smiles. I'm fond of the idea of you noticing those things. You don't need a spectacular destination to make a lovely video. Sometimes a careful eye and a curious heart are the whole story. With love. ♡",
+        "Magaaa, the first version of something creative rarely looks exactly how it did in your head. I hope you can laugh at the awkward transitions, move the music around, and enjoy learning as you go. If I were sitting beside you, I'd be the person insisting that one particular two-second moment was perfect. Then I'd ask if you wanted chai before the next edit. With love. ♡",
+        "Habibiii, if you ever post a video you love and the numbers are smaller than you hoped, please don't let a screen convince you the day was wasted. You still made something real. You noticed a place, chose a frame, and shared a little of how you see the world. That's worth feeling good about. I would still watch it with a ridiculous amount of interest. With love. ♡",
+        "Maha jiii, I hope the camera takes you to places you love, and I also hope you sometimes forget to turn it on because you're enjoying being there. The best creative life should have room for both: making things and simply living. I wish you beautiful views, good stories, friendly people, plenty of laughter, and a few shots with you in the frame too. With love. ♡"
       ],
-      "ps": "If there’s room in the credits, I’d like to be listed as “person who clapped too loudly in the third row.” I’ll accept being cut."
+      "ps": "If there’s room in the credits, I’d like to be listed as “person who clapped too loudly in the third row.” I’ll accept being cut.",
+      "noteTitles": [
+        "Press publish, superstar",
+        "The accidental laugh",
+        "The thumbnail debate",
+        "The lovely little detail",
+        "The first imperfect edit",
+        "Numbers are not the whole story",
+        "Roll camera, keep living"
+      ],
+      "notePostscripts": [
+        "I have reserved the front-row seat and already eaten the popcorn.",
+        "The blooper reel has one very devoted imaginary viewer.",
+        "Consultation fee: one biscuit and no public mention of my terrible advice.",
+        "Please film the food too. Some of us are waiting for that scene.",
+        "Editor's assistant: highly enthusiastic, technically unreliable.",
+        "My official review: I liked the part where it was yours.",
+        "The director has earned dinner. Please call cut."
+      ]
     },
     {
       "id": "when-forgot-yourself",
