@@ -5,11 +5,17 @@ import {festivalVisible,occasionVisible,annualDay,unlockStatus} from '../js/lett
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const notes=JSON.parse(read('content/letters.json')).letters;
 const at=s=>new Date(s);
-test('every existing typed letter has seven different readable pages',()=>{
+test('every ordinary and Open When envelope has seven complete notes; special days have one',()=>{
  assert.equal(notes.length,35);
  for(const l of notes){
-  assert.equal(l.pages.length,7,l.id);
-  assert.equal(new Set(l.pages).size,7,l.id);
+  const expected=l.section==='occasion'?1:7;
+  assert.equal(l.pages.length,expected,l.id);
+  assert.equal(new Set(l.pages).size,expected,l.id);
+  if(expected===7){
+   assert.equal(l.noteTitles?.length,7,l.id);
+   assert.equal(l.notePostscripts?.length,7,l.id);
+   assert.equal(new Set(l.noteTitles).size,7,l.id);
+  }
   assert.ok(l.pages.every(p=>typeof p==='string'&&p.length>=40),l.id);
  }
 });
