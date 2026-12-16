@@ -275,40 +275,76 @@
       "title": "For the girl on 3% battery",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "No questions. Just a cup of chai that doesn’t exist yet and permission to stop.",
+      "preview": "Seven different little letters for days like this. No questions. Just a cup of chai that doesn’t exist yet and permission to stop.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Maha jiii, first rule: you don’t have to answer anything in this letter. Not even a “Hmm.” I know your “Hmm” is practically a full-time job on days like this. Lean back. Let your shoulders drop. I’ll talk quietly.",
-        "If I could, I’d have the chai ready before you even reached the sofa. I’d get something wrong on the first try, the sugar, the strength, the temperature, and you’d tell me. I’d be happy to be corrected. I’d make another one.",
-        "Then I’d ask the dangerous question. Have you eaten? Not biscuits standing at the counter. Not “I’ll eat later.” I mean a plate, a seat and a spoon. If the answer is no, I’m bringing food to wherever you are, and no, you may not argue, madam.",
-        "After that you wouldn’t need to be interesting. You could say nothing for an hour. You could stare at the ceiling. You could complain about every deadline and every person who said “just a quick thing.” I’d nod like it was the most important meeting of my life.",
-        "And when your eyes started closing mid-sentence, I’d stop talking, take the cup out of your hand and put it somewhere safe. Maybe I’d pull a blanket up. Maybe I’d just turn the lights down. Nothing dramatic. Just somebody making sure you can finally stop.",
-        "That’s all I want for you tonight, Maha. Not a solution. A meal that arrives, a soft place to land and no explanations. You spend your days being the one who knows what to do. For one evening, you can be the one who is looked after.",
-        "Go to sleep when you can, Habibiii. Drink some water first, a full glass and not one sip. And I hope tomorrow starts softly, with nothing urgent in its first hour. Goodnight. With love. ♡"
+        "Habibiii, if today's been long, this note isn't going to give you more work. Please sit somewhere comfortable. Imagine I bring you chai, put something nice on a plate, and then stop asking questions for five whole minutes. You spend so much time being capable, Dr. Maha. I hope tonight somebody looks after you a little, without needing you to say what to do. With love. ♡",
+        "Maha jiii, I know I sound like a broken record, but had food? Proper food, not three biscuits between things. If I were close by and you came home exhausted, I'd want dinner to be the one problem already solved. Warm food, a glass of water, and a chair that doesn't ask anything of you. You deserve that sort of ordinary care, Magaaa. With love. ♡",
+        "Dr. Maha, imagine a drive home after a very full day. The music is soft, the air is finally cool, and nobody asks for one last favour. If I were driving, I'd let the road do most of the talking. Maybe I'd stop somewhere for your favourite drink. Mostly I'd just want you to feel that, for a little while, you didn't have to be in charge of anything. With love. ♡",
+        "Habibiii, you can be quiet. You can be annoyed. You can yawn halfway through my funniest story. I wouldn't love your company any less just because you were too tired to laugh. If we had an evening together in imagination, I'd take the quieter version gladly: you curled up somewhere comfortable, me being surprisingly useful with the cups. Sleep is more important than making conversation, Maha. With love. ♡",
+        "Maha jiii, I don't know how much standing or rushing your day required. But I hope your feet are finally off the floor and your shoulders have stopped carrying the entire day. If I could offer you a tiny luxury, it would be fresh sheets, a warm shower, and absolutely nothing urgent in the next hour. May your evening feel softer than your workday, Doctor. With love. ♡",
+        "Magaaa, if today's been irritating, I hope you get to complain about it to someone without having to finish with a moral lesson. You can say, 'This was ridiculous,' and have somebody answer, 'Aiyyo, it really was.' If I were sitting nearby, I'd listen first and make tea second. Or perhaps tea first. You know my priorities. I hope the day loses its grip on you tonight. With love. ♡",
+        "Goodnight, Habibiii. That's the whole occasion. No grand advice, no 'tomorrow will change everything.' I only hope that when you put this phone down, you have something comfortable to sleep in, a quiet room, and enough rest for your body to feel cared for. I'll say a little prayer for your peace. You are very dear to me, Maha. With love. ♡"
       ],
-      "ps": "Put the phone on silent tonight. Whatever needs an answer will still be there in the morning, and it’ll be much easier to answer after sleep."
+      "ps": "Put the phone on silent tonight. Whatever needs an answer will still be there in the morning, and it’ll be much easier to answer after sleep.",
+      "noteTitles": [
+        "Come, sit for a minute",
+        "The plate I would bring",
+        "The quiet ride home",
+        "No need to entertain me",
+        "For your tired feet",
+        "The unsent complaint",
+        "A very small goodnight"
+      ],
+      "notePostscripts": [
+        "If you fell asleep reading this, I consider it a very successful letter.",
+        "Please don't tell a doctor how to take care of herself? I know. Here I am doing it again.",
+        "I would absolutely check that you'd eaten before starting the car.",
+        "Please note the phrase 'surprisingly useful.' It was chosen carefully.",
+        "If anyone says 'quick question,' tell them the office is closed.",
+        "I am available as an imaginary complaints department, with snacks.",
+        "No need to read another note. Close your eyes if they're ready."
+      ]
     },
     {
       "id": "when-miss-home",
       "title": "For the days Kerala feels far away",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "The small sounds, smells and familiar things a map can’t carry.",
+      "preview": "Seven different little letters for days like this. The small sounds, smells and familiar things a map can’t carry.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Habibiii, I don’t know exactly which part of Kerala is calling you today. Coconut oil in a kitchen. Rain on a rooftop. A church bell on a Sunday morning. Somebody talking in Malayalam in the next room. Home has so many ways of reaching you.",
-        "Kuwait can feel a long way from all that. Different air, different light, different heat. A day can go perfectly well and still carry a small ache in its pocket. You don’t have to explain that to anyone.",
-        "I’m curious which one you miss the most. The food? The roads? The way every stranger gets involved in your business? Tell someone, or just think it. Either way, I’ll nod seriously, like a man receiving very important information.",
-        "I wish I could parcel it all up and post it: the smell of frying, steam rising from a pot of rice, the particular green that everything turns after rain. The postman says he’s looking into it. The packaging is the problem.",
-        "I think the hardest moment might be right after a video call ends. The screen goes dark and the room is suddenly just your room again. If that’s where you are, stay there a minute. Then make something hot and familiar to eat. Preferably a bit too spicy.",
-        "Being far from home isn’t the same as being without it. Some of it travels with you. The way you cook, the words you reach for, the jokes you find funny. Kerala came along in your luggage, and it’s very good at hiding in small places.",
-        "So play something familiar today. A song, a recipe, a voice note from home. And whenever you next get to go back, I hope the flight is on time, the seat is comfortable, and the first smell outside is exactly the one you’ve been missing. With love. ♡"
+        "Habibiii, sometimes I think the smell of Kerala rain ought to be something we can bottle and post. Wet earth, leaves shining, that familiar afternoon light. I don't know which part of home you're missing today, but I hope you find a little reminder of it: a song, a familiar word, or a warm cup of tea. And I hope your next trip home feels wonderfully unhurried. With love. ♡",
+        "Maha jiii, imagine hearing Malayalam somewhere unexpected in Kuwait, turning your head before you even realise it. A language can make a strange place feel familiar in one second. I hope you have plenty of voices around you that sound like home, and people you can be completely yourself with. If not today, maybe a call with someone dear can bring a little of that closeness back. With love. ♡",
+        "Dr. Maha, I hope you get the chance to eat something that tastes exactly like home. Not 'almost like it,' but the kind of meal that makes you quiet for the first bite. Maybe a familiar curry, maybe a banana leaf feast, maybe something beautifully simple. If you find it in Kuwait, I hope you take your time enjoying it. Food sometimes carries affection better than a paragraph ever could. With love. ♡",
+        "Habibiii, sometimes the hardest part of a call with people you love must be the moment after it ends. The screen goes dark, and the distance is noticeable again. I can't pretend to know exactly how that feels for you. I just hope that on days home seems far away, there's something familiar waiting in your own room too. You deserve comfort in both places, Maha. With love. ♡",
+        "Maha jiii, if a Sunday in Kuwait ever makes you think of church bells, familiar roads, or mornings back in Kerala, I hope you carry a little of that warmth through the day. Maybe you go to church, maybe you pray quietly, maybe you just remember a place dear to you. May God keep you safe wherever you are, and may distance never make you feel forgotten. With love. ♡",
+        "Magaaa, there are probably roads in Kerala you could recognise without a map. A bend, a shop, a stretch of green after the rain. I love the idea that places can live inside us long after we leave them. I hope you get to walk a familiar street again soon, with no hurry and no reason beyond wanting to be there. With love. ♡",
+        "Habibiii, I wish you days in Kuwait that feel comfortable and full of your own little rituals: a favourite mug, food you like, a song that makes the room warmer. Missing Kerala and building a good life elsewhere aren't opposites. Both can be true. Wherever you find yourself this evening, I hope there is a little corner where you feel entirely at home, Dr. Maha. With love. ♡"
       ],
-      "ps": "If you ever find a place in Kuwait that serves really good parotta, I’d like a full review. Layers, curry, everything. I’ll treat it as important research."
+      "ps": "If you ever find a place in Kuwait that serves really good parotta, I’d like a full review. Layers, curry, everything. I’ll treat it as important research.",
+      "noteTitles": [
+        "Kerala in the rain",
+        "The sound of Malayalam",
+        "A proper plate",
+        "After the call",
+        "Sunday somewhere else",
+        "A street you know by heart",
+        "A home you can carry"
+      ],
+      "notePostscripts": [
+        "The imaginary parcel got stuck because the rain wouldn't fit in the box.",
+        "I am still working on how to send a proper Kerala evening by post.",
+        "Please imagine me requesting a food review with unreasonable seriousness.",
+        "If you need an extra call, I hope someone picks up on the first ring.",
+        "And may someone feed you something especially lovely after church.",
+        "Please do not let me navigate. We'd end up in the next district.",
+        "If that corner needs better snacks, the imaginary supply department is listening."
+      ]
     },
     {
       "id": "when-great-news",
@@ -335,60 +371,114 @@
       "title": "For the night before the big thing",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "If tomorrow feels loud, here’s one quiet page to rest on.",
+      "preview": "Seven different little letters for days like this. If tomorrow feels loud, here’s one quiet page to rest on.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Maha jiii, is there something tomorrow that your head has already rehearsed thirty times? With different endings, some of them ridiculous? Come, sit down. Let me be the boring person who reminds you to drink water.",
-        "I won’t tell you it will definitely go well. I don’t know what it is, and you’d see straight through me. What I do know is who’s walking into it: someone careful, sharp and stubborn in all the right ways.",
-        "Nerves are annoying. They show up uninvited, eat all your calm and leave you with a speech you’ll never use. But they also mean it matters to you. Most things I care about make my stomach do exactly the same thing.",
-        "So tonight, practical things only. Eat something real. Lay out whatever you’ll need. Set the alarm, then a backup alarm, then resist a third. Go to bed even if your brain wants to carry on rehearsing.",
-        "If you wake at 3 a.m. running through your first sentence, remember: the version of you who walks in tomorrow won’t be the tired one rehearsing in the dark. She’ll have a clearer head and, hopefully, a decent cup of coffee.",
-        "Keep one line in your pocket. Not a speech. Just: “Give me a moment.” Say it aloud or silently if you need it. Pausing to think is perfectly fine, Dr. Maha. It usually looks far more confident than rushing.",
-        "Afterwards, the first question I’d want to ask is not “How did it go?” but “How are you?” The result can queue behind that. Sleep well, Maha. May tomorrow be kind to you. With love. ♡"
+        "Maha jiii, is tomorrow one of those days your brain has already rehearsed a hundred times? I can't promise how it will go, and I wouldn't insult your intelligence by pretending I know. But I can tell you I admire how carefully you approach things that matter. Eat something, drink water, prepare what you need, and let tonight belong to you as much as possible. With love. ♡",
+        "Dr. Maha, imagine sitting outside a room before something important, trying not to look at the clock. If I could be there, I'd probably offer water, then make one very bad joke just to see if you rolled your eyes. Not to erase the nerves—just to remind you that you're a whole person, not only the thing you're waiting for. I'll be quietly wishing you well. With love. ♡",
+        "Habibiii, if a question catches you off guard tomorrow, you can take a moment to think. You don't owe anyone an instant perfect answer. The world can wait while Dr. Maha gathers her words. I hope you walk in remembering that careful and capable doesn't mean never feeling nervous. And if the day is difficult, I hope you come home to people and places that are kind. With love. ♡",
+        "Magaaa, I hope tonight doesn't disappear into checking the same details over and over. Lay out what you need. Eat dinner. Put the phone down. Let one thought be enough: you've done what you could for today. If I were there, I'd bring something warm and talk about an entirely unrelated silly subject until you smiled. Then I'd let you sleep. With love. ♡",
+        "Maha jiii, whatever the big thing is, I hope that when it ends you ask yourself how you feel before checking whether the result was perfect. Did you manage? Are you tired? Would a lovely meal help? If I had the chance to ask only one question afterward, it would be 'How are you now, Habibiii?' The result can have its turn later. With love. ♡",
+        "Dr. Maha, sometimes people see a capable woman and forget that she can be nervous too. I hope there's room in your day for both: the professional who knows her work and the human being whose stomach may be doing somersaults. I admire your courage, but I care about your comfort just as much. If you're nervous, you don't have to hide it from the entire universe. With love. ♡",
+        "Habibiii, maybe tomorrow will be wonderful. Maybe it will be messy. I hope you know neither outcome changes the affection with which I'm wishing you well tonight. Your value to people who care about you isn't a score at the end of a day. Go do the thing as best you can, Dr. Maha. And please be kind to yourself afterward. With love. ♡"
       ],
-      "ps": "A lucky biscuit is on its way. I can’t promise it’s lucky, but I can promise it’s edible, which is more than I can say for most luck."
+      "ps": "A lucky biscuit is on its way. I can’t promise it’s lucky, but I can promise it’s edible, which is more than I can say for most luck.",
+      "noteTitles": [
+        "Tomorrow has a name",
+        "The waiting room",
+        "You can take a moment",
+        "The night before",
+        "After it is over",
+        "Your brave little face",
+        "No matter how it goes"
+      ],
+      "notePostscripts": [
+        "The backup alarm is enough. Please don't set six.",
+        "My jokes have never passed a clinical trial, but my intentions are excellent.",
+        "I would personally like to give tomorrow a stern briefing about good behaviour.",
+        "Unrelated subject suggestion: why do all important pens disappear on important days?",
+        "If you want to celebrate with food, I am an enthusiastic imaginary volunteer.",
+        "I am sending an invisible biscuit. It's probably slightly crushed.",
+        "My official post-event protocol: water, food, comfortable clothes."
+      ]
     },
     {
       "id": "when-cant-sleep",
       "title": "Hello, midnight thinker",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "Your brain called a meeting. I brought the most boring agenda I could find.",
+      "preview": "Seven different little letters for days like this. Your brain called a meeting. I brought the most boring agenda I could find.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Hello, midnight thinker. Are we in one of those nights where the room is silent and your thoughts have decided it’s the perfect time for a meeting? No agenda, no chairs, just a lot of strong opinions.",
-        "I won’t tell you to count sheep. Sheep are unreliable. I won’t tell you to switch your brain off either, because if that were possible, somebody would be very rich. I’ll only say that some part of me is always hoping you’re sleeping well.",
-        "If I were there, I’d make you something warm and not too sweet. Turn off the big light. Put on the kind of song that forgives you for not listening. And I’d tell you a terrible joke, because a silence this late can get far too serious.",
-        "Midnight has a bad habit of making small things look enormous. The message you could have worded better. Something someone said. Tomorrow’s list. In daylight, most of them shrink back to their normal size. They usually do.",
-        "If one particular thought won’t leave tonight, say it aloud once in an ordinary voice. Or write it on a scrap of paper and leave it on the table. It doesn’t need solving at this hour. It just needs somewhere to wait.",
-        "Then try something very boring. Name every kind of curry you know, slowly, starting with the fish ones. If you get hungry halfway through, that’s a different problem, and a nicer one.",
-        "Goodnight, Maha. May God watch over you tonight, and over everyone you’re thinking about. If you fall asleep before the end of this page, it’s the best result I could have hoped for. With love. ♡"
+        "Habibiii, awake again? I wish I could make the room a little quieter for you. Not by telling you to 'just sleep'—as if nobody had thought of that—but by turning down the lights, putting something warm beside you, and leaving the day alone for a while. If this letter makes you drowsy, close it immediately. I will consider that my finest achievement. With love. ♡",
+        "Maha jiii, if your thoughts are keeping you up, I have one highly unscientific question: are you hungry? Sometimes a late-night problem is half worry and half an empty stomach. I'd bring you something simple, sit nearby for a minute, and refrain from explaining life to you. I hope your body gets whatever comfort it needs tonight, even if sleep is taking its time. With love. ♡",
+        "Magaaa, picture a quiet house with one small light still on. Not bright enough to wake anybody, just enough to make the room feel gentle. That's how I wish this letter could be for you: a tiny bit of company in the middle of a restless night. You don't have to work out tomorrow while everyone else is asleep. Let the questions wait on the table. With love. ♡",
+        "Dr. Maha, why does a brain remember the awkward thing someone said five years ago at exactly 1:37 a.m.? Terrible management. If yours is running an unnecessary meeting tonight, I hope you can cancel the agenda, drink a little water, and listen to something soft. I can't switch off your thoughts, but I can wish you a quieter hour. And I really do, Habibiii. With love. ♡",
+        "Habibiii, before you sleep, I'm sending one small prayer. Lord Jesus, please watch over Maha tonight. If she's worried, bring her peace. If she's tired, give her rest. Protect those she is thinking about, and let her wake feeling a little lighter. Amen. And from me: please don't feel you have to finish this letter. The nicest ending would be you closing your eyes. With love. ♡",
+        "Maha jiii, some nights the only miracle I'm asking for is a comfortable pillow, the right room temperature, and no alarm too early. Very unglamorous wishes, I know. But after a long day, that kind of comfort feels beautiful. If I could, I'd make sure the curtains were right and everything you need for morning was ready. Then I'd stop fussing. Probably. With love. ♡",
+        "Maha, if one thought keeps asking for an answer tonight, maybe write it down and let it stay there. I'm not trying to manage your mind from a letter. I simply care about the girl who might be lying awake with too much on her heart. You deserve rest even when every question remains unanswered. Goodnight, Habibiii. I hope sleep finds you gently. With love. ♡"
       ],
-      "ps": "If sleep still doesn’t come, drink some water and look at something far away for a minute. Then, if you like, read this again. I promise to be exactly as boring as the first time."
+      "ps": "If sleep still doesn’t come, drink some water and look at something far away for a minute. Then, if you like, read this again. I promise to be exactly as boring as the first time.",
+      "noteTitles": [
+        "Hello, midnight thinker",
+        "The midnight snack committee",
+        "The light under the door",
+        "The thoughts with terrible timing",
+        "A prayer at bedtime",
+        "The cool side of the pillow",
+        "This can wait until daylight"
+      ],
+      "notePostscripts": [
+        "No reply required from the world's sleepiest doctor.",
+        "This committee consists of one boy and a very concerned kettle.",
+        "The questions have been asked to report back after breakfast.",
+        "The midnight meeting is adjourned. All attendees may go home.",
+        "Goodnight, Doctor. The imaginary lamp is turned down.",
+        "The pillow-cooling department is working overtime.",
+        "Breakfast can host tomorrow's meeting instead."
+      ]
     },
     {
       "id": "when-overthinking",
       "title": "Please close tab number 47",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "For the thoughts that keep inviting more thoughts.",
+      "preview": "Seven different little letters for days like this. For the thoughts that keep inviting more thoughts.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "A quick message from the IT department of your head, Maha: you have forty-seven tabs open, and at least three of them are playing sound. We strongly recommend closing a few.",
-        "One tab is a conversation from last week that you’ve re-read twice. One is a decision that hasn’t been made. One says “what if.” One is a very old embarrassment that has no right to still be open. And one is a list of things you think you should have done differently.",
-        "I won’t say “don’t overthink.” That’s like telling a kettle to stop whistling. But try this: pick the loudest tab. Only that one. Say what it’s about, in one plain sentence. It often looks smaller once it has to fit inside a sentence.",
-        "Then ask the question you’d ask a friend in your spot: “What would I tell her if she were the one doing this?” I think you’d be gentle. You’d say, “It’s okay, it happens, you did what made sense then.” You’d probably add food.",
-        "You’re allowed to be unsure. You’re allowed to change your mind. You’re allowed to make a decision without writing a full report with references to justify it. And you’re allowed to go to bed with it unsolved. Tomorrow’s version of you will have better light and, hopefully, breakfast.",
-        "And sometimes the fix for a hundred tabs isn’t cleverer thinking. It’s a glass of water, a shower, ten minutes outside or something silly to watch. A brain that loops isn’t broken. It’s often just tired and a little hungry.",
-        "Be as kind to yourself as you’d be to a friend who is worried sick and apologising for it. I care about that girl, Maha. A lot. Close a few tabs for me, please. Start with the one playing sound. With love. ♡"
+        "Magaaa, I have inspected the imaginary laptop in your head and found forty-seven tabs open. One of them is playing music and nobody knows which. I wish I could sit beside you, make chai, and help you close only the ones you don't need tonight. Not every thought deserves an answer immediately, Dr. Maha. Some can be left until you've eaten and rested. With love. ♡",
+        "Habibiii, if you're rereading a message and wondering whether you should have used different words, I hope you're being fair to yourself. We all speak with the information and feelings we have in the moment. If someone you cared for were troubled by this, I imagine you'd listen kindly. Please offer Maha a little of that kindness too. She's very dear to me. With love. ♡",
+        "Maha jiii, what if you gave only one question your attention for a little while? Not because you must solve it, but because forty-seven questions speaking together make a terrible conversation. I would happily sit at a table with you, write down the important one, and then ask whether we should eat before deciding anything. That's not a solution to life. It's just an easier evening. With love. ♡",
+        "Dr. Maha, please stop putting yourself on trial for everything that didn't go exactly as planned. I can picture you arguing both sides of a case no one has filed. If I were there, I'd suggest a recess. A short walk, something funny, a cup of tea. You deserve a little space to be human without preparing a defence. With love. ♡",
+        "Habibiii, if you're between two choices, I hope nobody is rushing you for an answer you don't yet have. You can ask another question, change your mind, or simply sleep on it. I trust that your own hopes deserve a voice alongside everybody else's advice. And whichever road you eventually choose, I hope it feels like something you wanted, not just something you endured. With love. ♡",
+        "Maha jiii, imagine a friend sitting beside you, worrying she did everything wrong. What would you say to her? I suspect you'd make room for the full story before deciding anything. You deserve that same patience from yourself. I can't take your worries apart neatly, but I can remind you that being a thoughtful person doesn't mean you must carry every possible outcome. With love. ♡",
+        "Magaaa, sometimes the most caring thing I could offer you is not another suggestion. It's saying, 'Come, leave it for now. Had food?' I know some problems are real and won't disappear after a meal. But the girl dealing with them still needs her dinner, her sleep, and a little kindness. I care about her, even when the answers are far away. With love. ♡"
       ],
-      "ps": "I once tried to close all my tabs in one go and my laptop gave up. Please go slower than that. One at a time, with a snack break in the middle."
+      "ps": "I once tried to close all my tabs in one go and my laptop gave up. Please go slower than that. One at a time, with a snack break in the middle.",
+      "noteTitles": [
+        "The forty-seven tabs",
+        "The message you keep rereading",
+        "One question at a time",
+        "The imaginary courtroom",
+        "The unmade decision",
+        "What you would tell a friend",
+        "Nothing to fix this minute"
+      ],
+      "notePostscripts": [
+        "Tab number twelve is definitely an old embarrassing conversation. Close it first.",
+        "I once rewrote 'okay' three times. I have no qualifications to judge.",
+        "Most big discussions improve after something warm to eat.",
+        "Court adjourned for snacks. The judge is also hungry.",
+        "Please inspect restaurant options on both roads before selecting.",
+        "If you need me to be the imaginary friend with a biscuit, I volunteer.",
+        "The problem can return after a proper nap. It has no appointment tonight."
+      ]
     },
     {
       "id": "when-laugh",
@@ -415,20 +505,38 @@
       "title": "When the map stops making sense",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "You don’t have to work out the whole road today.",
+      "preview": "Seven different little letters for days like this. You don’t have to work out the whole road today.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Some days, Maha, the little blue dot on the map just spins in circles. The roads are all there, everyone else seems to know their turn, and yours is hiding somewhere. Let’s look at it together for a minute.",
-        "First: not knowing your next step isn’t a lack of intelligence. You’re a doctor. You’ve memorised more than most of us could fit in our heads. This is a different kind of knowing, and it doesn’t come with a textbook.",
-        "If I were beside you, I wouldn’t hand you a route. I’d only ask: if nobody was waiting for an answer and nobody could be disappointed, which direction would you drift towards? Say it quickly, before the sensible part of you wakes up.",
-        "Sometimes that first answer is a little embarrassing. A different city, a different kind of work, a different pace. Don’t judge it. Write it down. It isn’t a decision yet. It’s just information about what you want.",
-        "And if you genuinely don’t know, that’s fine too. Make the smallest move available: ask someone you trust, look up one thing, sleep on it, walk somewhere with no destination. Or have chai and decide nothing for an hour.",
-        "Also, be careful with too many opinions. People love giving directions to someone who looks lost, usually based on where they went themselves. Listen kindly, then check with your own gut. It has probably been quieter than it deserved to be.",
-        "Whatever you choose, I hope it feels like yours. And I hope there’s a nice view along the way and a good place to eat. That’s all I ask of any road. With love. ♡"
+        "Habibiii, some days the little blue dot on life's map just spins and spins. You can see so many roads and not know which one is yours. I wouldn't pretend to point you toward the correct one. I'd sit beside you, offer chai, and ask which direction makes you curious. No need to answer quickly, Maha. The map can stay open while you think. With love. ♡",
+        "Dr. Maha, imagine making a decision with nobody waiting to applaud or criticise it. What would you lean toward? I ask because I hope the life you're building has room for what you genuinely want, not only what other people expect. You don't have to choose today. I just hope your own voice gets heard when the time comes. With love. ♡",
+        "Maha jiii, if something feels too big to begin, perhaps the first step can be wonderfully tiny. Open a map. Ask one question. Save a recipe. Write down a thought. It doesn't have to become a heroic story by evening. I'd be pleased simply knowing something made you curious enough to try. And if today is for resting instead, that counts too. With love. ♡",
+        "Magaaa, I hope you sometimes let yourself have a day when you decide absolutely nothing important. Wear something comfortable, eat a favourite meal, put on a film, and ignore the imaginary pressure to have everything figured out. There will be time for the next turn. For now, I hope the girl looking at the map gets a proper break. With love. ♡",
+        "Habibiii, what if the path you choose is not the one you originally pictured? Maybe it has a different view, a strange detour, and a little café you didn't expect. I hope you stay open to those good surprises. It's your life, Maha, and it doesn't need to resemble anybody else's itinerary. I'd be cheering for the little moments that make it feel like yours. With love. ♡",
+        "Dr. Maha, people can be very generous with directions to roads they don't have to travel. I hope you listen to the voices you trust, and also notice what your own heart is trying to say. Not every suggestion is an instruction. You have every right to think, ask, and decide at your own pace. I'm wishing you clarity without pressure, Habibiii. With love. ♡",
+        "Maha jiii, if you don't know what comes next, I hope there's somewhere lovely to wait while you work it out. A comfortable chair, fresh air, a view, someone who doesn't hurry you. In my imagination I'd bring something warm and resist the urge to draw you a map. I might still ask 'Had food?' Some habits are impossible to retire. With love. ♡"
       ],
-      "ps": "For actual directions, please use an actual map. I once led myself confidently to the wrong side of a building."
+      "ps": "For actual directions, please use an actual map. I once led myself confidently to the wrong side of a building.",
+      "noteTitles": [
+        "The spinning blue dot",
+        "A choice without an audience",
+        "The smallest possible move",
+        "A day of no decisions",
+        "The road that surprises you",
+        "When everyone has an opinion",
+        "A lovely place to pause"
+      ],
+      "notePostscripts": [
+        "For physical navigation, however, please never trust my directions.",
+        "The imaginary committee has been excused from the meeting.",
+        "I personally spent fifteen minutes choosing a pen, so no judgement.",
+        "I can make the only decision required: dessert.",
+        "Please note that the café should have excellent chai.",
+        "Even my highly brilliant opinions about snacks are optional. Mostly.",
+        "Waiting is easier with a cup in your hand."
+      ]
     },
     {
       "id": "when-finished-big",
@@ -515,20 +623,38 @@
       "title": "When you don’t quite feel like yourself",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "No fixing speech. Just a little kindness for this version of you.",
+      "preview": "Seven different little letters for days like this. No fixing speech. Just a little kindness for this version of you.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Some days you look at yourself, Maha, and think, “Who is this? Where did my usual self go?” As if she stepped out for a moment and forgot to say when she’d be back.",
-        "I’m not going to try to fix that. A paragraph can’t. I only wanted to sit next to it with you for a minute, with no opinions and nothing to prove.",
-        "Maybe you’ve been tired for too long. Maybe a lot is changing. Maybe you’ve been everything for everybody and nobody has asked what you’d like for dinner. Not what’s convenient. What you actually want.",
-        "So here’s today’s small question: if the choice were entirely yours, what would you pick? A film, a meal, a song, a silence? Choose something tiny. A small “I want this” is sometimes how you find your way back.",
-        "I like the girl who’s curious about new places, who sees what others miss, who answers my silly jokes with a look that says everything. And I like the one who’s quiet today, wrapped in a blanket, not in the mood. Same Maha.",
-        "No part of you is on probation. You don’t have to perform your best self for anyone, including me. The spark isn’t gone. It’s resting, and probably annoyed that nobody gave it a lunch break.",
-        "Be gentle with today’s version, please. Feed her, let her rest, let her take her time. And if she’d like to complain about absolutely everything, I’m happy to listen. With love. ♡"
+        "Habibiii, maybe today you don't feel like your usual self. You don't have to explain that away or become cheerful for this letter. If I could, I'd put something warm beside you and let you be quiet. I care about the girl who laughs and the girl who would rather close her eyes for a while. Both are Maha. Both deserve tenderness. With love. ♡",
+        "Maha jiii, here's a question that isn't about work or anybody else's needs: what do you actually want to eat tonight? Not what is convenient, not what somebody else prefers. Just what sounds good to you. I hope you get little chances to choose for yourself on ordinary days. It makes me happy to imagine you taking pleasure in something as simple as a properly satisfying meal. With love. ♡",
+        "Magaaa, maybe it's been a while since you felt curious about a new place or stopped to film something pretty. That doesn't mean the curious part of you has gone anywhere. It might simply be tired. I hope you don't make yourself chase it. One day a beautiful patch of light or an unexpected song may catch your attention again. Let it happen naturally. With love. ♡",
+        "Dr. Maha, if everything feels a little dull today, you don't have to invent excitement. I hope there's someone around whom you can say, 'I'm just not in the mood,' and have that be enough. If it were me, I'd probably offer tea and then talk about a ridiculous food debate until you either laughed or told me to be quiet. Both would be fine. With love. ♡",
+        "Habibiii, on days you look in the mirror and feel a little unlike yourself, I hope you can remember that you're not required to be your brightest version every day. I still think of you with the same affection: curious, lovely, occasionally capable of giving a boy a very stern look. None of that needs proving today. Rest, eat, and be gentle with yourself if you can. With love. ♡",
+        "Maha jiii, I wish I could put one hour in a small envelope and give it to you. An hour with no work, no errands, no one else's timetable. You could spend it walking, napping, praying, listening to music, or doing nothing at all. I'd love the thought of you having space to hear your own wishes again. You matter beyond everything you do for others, Doctor. With love. ♡",
+        "Magaaa, maybe today feels strange. Maybe tomorrow won't. I won't ask you to turn this into a lesson about yourself. I just want you to have a little kindness while it passes. If you need a reminder that you're dear to someone, here it is: you are very precious to me, whether you're laughing loudly or barely saying a word. Take care of yourself, Habibiii. With love. ♡"
       ],
-      "ps": "The kettle is on. You don’t have to talk. You can look out of the window and I’ll look at you looking out. Sorry, I mean I’ll also look out. Mostly."
+      "ps": "The kettle is on. You don’t have to talk. You can look out of the window and I’ll look at you looking out. Sorry, I mean I’ll also look out. Mostly.",
+      "noteTitles": [
+        "The quiet version of Maha",
+        "Choose dinner for yourself",
+        "The girl who notices beauty",
+        "When nothing feels interesting",
+        "A softer mirror",
+        "An hour that belongs to her",
+        "Still here, still Maha"
+      ],
+      "notePostscripts": [
+        "No performance review is scheduled for today, maam.",
+        "If the answer is dessert first, I won't report you.",
+        "No one is allowed to set a deadline for enjoying sunsets.",
+        "The food debate is whether a second breakfast counts as lunch.",
+        "My face would soften at the first sight of yours. I'm very predictable.",
+        "The envelope unfortunately cannot carry actual extra time. Terrible design flaw.",
+        "And if you've been forgetting meals, the boy is still taking attendance on dinner—not on you."
+      ]
     },
     {
       "id": "when-missing-me",
@@ -871,20 +997,38 @@
       "title": "When you’d like someone to pray for you",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "You can keep the part that’s hard to say between you and Jesus.",
+      "preview": "Seven different little letters for days like this. You can keep the part that’s hard to say between you and Jesus.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Maha, come and sit for a minute. I’d like to pray for you, and you don’t have to say a word. If there’s something only you and Jesus know, tell Him softly, in your own way, while I say the rest.",
-        "Lord Jesus, You know Maha far better than I ever could. You know how her day began, what she carried into it, and what she hasn’t said aloud to anyone. I only know how much I want her to be well. So I’m bringing her to You.",
-        "Watch over her health, Lord. Her body, her rest, the long hours she keeps. Give her strength for the work You’ve placed in her hands, and wisdom when decisions feel heavy. Let the people she cares for feel her kindness, and let her feel Yours.",
-        "Keep her safe wherever she goes today, on the road, at work, in every place she walks into. Guard her mind when it gets loud. Give her a peace that doesn’t depend on everything going right.",
-        "Bless the people she loves, near and far. Hold the ones she misses. Give them health, joy and good news. And Lord, let somebody remember to ask Maha how she’s doing, and mean it, and wait for the answer.",
-        "Give her a laugh today, Lord. A real one that surprises her. Let there be a good meal and a few minutes just for herself. And when she feels far from home, or from friends, or from herself, let her know You’re closer than any distance.",
-        "Thank You for letting me know her, and for letting me pray for her. Bless her and keep her. Let Your face shine upon her and be gracious to her. Give her peace tonight and a gentle morning. In Jesus’ name. Amen. With love. ♡"
+        "Habibiii, may I pray for you today? Lord Jesus, please be close to Maha in whatever this day has brought. Give her strength where she needs it, rest where she's been carrying too much, and small moments of joy in places she didn't expect. Keep her safe as she goes about her work. And please remind her, gently, that she is loved. Amen. With love. ♡",
+        "Dr. Maha, I wish I could place a small blessing in your pocket before a busy day. Lord, guide her hands, steady her thoughts, and give her compassion without letting her own heart grow too tired. Help the people she cares for, and let her come home safely when the work is done. And please, Lord, make sure she eats something along the way. Amen. With love. ♡",
+        "Maha jiii, I know there may be people on your heart whose worries I don't know. I won't ask you to explain them. Lord Jesus, please look after the people Maha loves. Where there is sickness, bring healing; where there is fear, bring peace; where there is distance, keep affection strong. Let her feel that she doesn't have to carry every worry by herself. Amen. With love. ♡",
+        "Habibiii, maybe there's a decision ahead and you don't know how it will turn out. May I say a prayer? Lord, give Maha a clear mind and a gentle heart. Open the right doors, help her recognise them, and grant her patience with the things she can't settle tonight. Let her sleep without trying to control every tomorrow. Amen. With love. ♡",
+        "Magaaa, today I don't want to ask God for a hundred things. I want to thank Him for you. Lord, thank You for Maha—her mind, her warmth, her curiosity, and all the ways her presence has mattered to me. May she know joy without having to earn it and kindness without having to request it. Bless her life in ways I may never see. Amen. With love. ♡",
+        "Maha jiii, if you are holding something difficult tonight, you don't need to put it into words for me. Lord Jesus, please be near her in the things she keeps private. Bring comfort where there's hurt, wisdom where there's confusion, and rest where her mind won't slow down. Please surround her with people who are gentle and trustworthy. Let tomorrow have a little more light. Amen. With love. ♡",
+        "Habibiii, no special day and no particular reason. I just want to wish you something lovely. May God bless your mornings with strength, your afternoons with little reasons to smile, and your nights with peaceful sleep. May there be good food, kind company, meaningful work, and unexpected joy. Whatever happens between these letters, I'll still be grateful that our paths crossed. Amen. With love. ♡"
       ],
-      "ps": "If you’d like, make it your own prayer, or close this and speak to Him in your own words. He hears both perfectly. I’m just the postman here."
+      "ps": "If you’d like, make it your own prayer, or close this and speak to Him in your own words. He hears both perfectly. I’m just the postman here.",
+      "noteTitles": [
+        "A prayer for this day",
+        "Before her shift",
+        "A prayer for the ones she loves",
+        "For an uncertain tomorrow",
+        "A thankful prayer",
+        "For the nights that feel heavy",
+        "A blessing with no occasion"
+      ],
+      "notePostscripts": [
+        "I said your name slowly when I prayed. Some names deserve that.",
+        "That last request was from the concerned-boy department.",
+        "I hope someone remembers to look after the one doing the worrying too.",
+        "I would bring you chai while you're deciding. It is my one reliable contribution.",
+        "Yes, I got a little emotional. Don't tease me too much, maam.",
+        "If this made you sleepy, take that as permission to stop reading.",
+        "A prayer, and one reminder from the boy: had food?"
+      ]
     },
     {
       "id": "womens-day-for-maha",
