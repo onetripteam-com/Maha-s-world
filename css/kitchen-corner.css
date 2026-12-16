@@ -1,0 +1,153 @@
+/* The kitchen is a small, optional daily room: warm, tactile, and usable without sound. */
+.new-home .mk-invitation{
+  display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:14px;
+  margin:18px 0;padding:17px 19px;border:1px solid #c9af8f;border-radius:18px;
+  background:linear-gradient(130deg,#f6e5c8,#f5d9ba 52%,#f9ead3);color:#624733;
+  box-shadow:0 8px 22px #5a332512;
+}
+.new-home .mk-invite-icon{font-size:32px;filter:drop-shadow(0 5px 5px #73512b30);text-align:center}
+.new-home .mk-invite-copy h3{margin:3px 0 4px;font:400 clamp(20px,2.1vw,26px)/1.07 Georgia,serif;color:#62432f}
+.new-home .mk-invite-copy p{margin:0;font:13px/1.5 inherit;max-width:35ch}
+.new-home .mk-invitation .room-eyebrow{font-size:9px;letter-spacing:.14em;color:#816047}
+.new-home .mk-enter,.maha-kitchen button{cursor:pointer}
+.new-home .mk-enter{
+  appearance:none;background:#603f32;color:#fff3db;border:1px solid #603f32;
+  border-radius:999px;min-height:42px;padding:9px 16px;font:600 12px/1.2 system-ui,sans-serif;
+  transition:transform .2s,background .2s;
+}
+.new-home .mk-enter:hover{background:#80523d;transform:translateY(-2px)}
+.new-home .mk-enter:focus-visible,.maha-kitchen :focus-visible{outline:3px solid #aa6d4a;outline-offset:3px}
+
+.new-home .maha-kitchen{
+  position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(790px,calc(100vw - 24px));
+  max-width:none;max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;
+  border:1px solid #c3a688;border-radius:22px;padding:0;background:#fbf3e7;color:#533b30;
+  box-shadow:0 26px 88px #24181179;font:14px/1.6 system-ui,sans-serif;
+}
+.new-home .maha-kitchen::backdrop{background:#201b1bc9;backdrop-filter:blur(6px)}
+.new-home .maha-kitchen .mk-close{position:sticky;top:0;z-index:6;height:0;margin:0}
+.new-home .maha-kitchen .mk-close .picker-close{
+  position:absolute;right:13px;top:13px;display:grid;place-items:center;width:38px;height:38px;
+  padding:0;border-radius:50%;background:#f9eee0e8;border:1px solid #96765d;color:#4c342b;
+  box-shadow:0 3px 10px #30201920;font:18px/1 system-ui,sans-serif;
+}
+.maha-kitchen .mk-body{display:grid;grid-template-columns:minmax(240px,40%) 1fr;min-height:405px}
+.maha-kitchen .mk-visual{
+  position:relative;min-height:390px;overflow:hidden;isolation:isolate;
+  background:linear-gradient(#e8b88b 0 11%,#bc795f 11% 14%,#dd9c74 14% 69%,#aa604d 69% 73%,#d1a076 73%);
+  box-shadow:inset -16px 0 30px #7948321f;
+}
+.maha-kitchen .mk-visual::before{
+  content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  opacity:.18;background-image:repeating-linear-gradient(90deg,transparent 0 40px,#fff0dd 40px 41px,transparent 42px 82px);
+}
+.maha-kitchen .mk-arch{
+  position:absolute;left:19%;top:9%;width:62%;height:49%;overflow:hidden;
+  border:12px solid #7f4b36;border-bottom-width:16px;border-radius:48% 48% 3px 3px;
+  background:linear-gradient(165deg,#8ec1b7,#e4cd9d 70%,#f1b17e);
+  box-shadow:inset 0 0 0 4px #e3ad7b,0 8px 15px #4d272b35;
+}
+.maha-kitchen .mk-arch::after{
+  content:'';position:absolute;left:47%;top:0;width:5px;height:100%;background:#7e503e;box-shadow:0 0 0 2px #d6a177;
+}
+.maha-kitchen .mk-moon{position:absolute;right:21%;top:11%;font-size:45px;color:#f7e0ad}
+.maha-kitchen .mk-palm{position:absolute;font-size:96px;color:#567a55;opacity:.88;line-height:1}
+.maha-kitchen .mk-palm-one{left:-21%;bottom:-7%;transform:rotate(-12deg)}
+.maha-kitchen .mk-palm-two{right:-14%;bottom:-18%;transform:scale(.8) rotate(22deg)}
+.maha-kitchen .mk-shelf{position:absolute;left:0;right:0;bottom:27%;height:13px;background:#704233;box-shadow:0 9px 0 #8e5544;display:flex;align-items:flex-end;justify-content:space-around;color:#f7d19c;font-size:25px}
+.maha-kitchen .mk-shelf span{position:relative;bottom:15px;opacity:.8}
+.maha-kitchen .mk-kettle{
+  position:absolute;left:15%;bottom:15%;width:95px;height:91px;border-radius:43% 42% 30% 32%;
+  background:linear-gradient(110deg,#6b8b7f,#e2d3b4 49%,#698576 92%);
+  box-shadow:inset 0 -12px 15px #5b584948,3px 13px 12px #583b3150;
+}
+.maha-kitchen .mk-kettle::before{
+  content:'';position:absolute;top:11px;right:-21px;width:26px;height:28px;
+  border:9px solid #6d8275;border-left-width:4px;border-radius:40% 55% 55% 30%;
+}
+.maha-kitchen .mk-kettle::after{
+  content:'';position:absolute;top:-16px;left:31px;width:33px;height:17px;
+  border-top:9px solid #526a5d;border-radius:50%;
+}
+.maha-kitchen .mk-cup{
+  --brew:#b67a46;position:absolute;right:15%;bottom:11%;width:93px;height:91px;
+}
+.maha-kitchen .mk-cup[data-drink="chaaya"]{--brew:#9f6b55}
+.maha-kitchen .mk-cup[data-drink="coffee"]{--brew:#654334}
+.maha-kitchen .mk-cup[data-drink="water"]{--brew:#a9e1e3}
+.maha-kitchen .mk-cup-body{
+  position:absolute;left:13px;top:18px;width:63px;height:53px;border-radius:5px 5px 26px 26px;
+  background:linear-gradient(90deg,#ffeed1,#fff7e4,#efcc9e);
+  border:3px solid #eec595;box-shadow:inset 0 11px 0 var(--brew),3px 8px 10px #56382740;
+}
+.maha-kitchen .mk-cup-body::after{
+  content:'';position:absolute;right:-24px;top:5px;width:24px;height:30px;border:8px solid #eed1a6;
+  border-left-width:4px;border-radius:50%;z-index:-1;
+}
+.maha-kitchen .mk-steam{
+  position:absolute;left:30px;top:-28px;color:#fff5d6;font:43px/1 Georgia,serif;opacity:.9;
+  animation:mk-steam 3.2s ease-in-out infinite alternate;
+}
+.maha-kitchen .mk-saucer{position:absolute;left:0;bottom:8px;width:87px;height:9px;border-radius:50%;background:#ffe1bb;box-shadow:0 6px 12px #5d352f42}
+.maha-kitchen .mk-napkin{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#f6e3ca;font:italic 14px Georgia,serif}
+.maha-kitchen .mk-story{padding:42px clamp(22px,4vw,40px) 28px}
+.maha-kitchen .room-eyebrow{font-size:10px;line-height:1.5;letter-spacing:.14em;color:#9a604f}
+.maha-kitchen h2{font:400 clamp(32px,4vw,45px)/.99 Georgia,serif;letter-spacing:-.045em;color:#503829;margin:13px 0 13px;max-width:13ch}
+.maha-kitchen h2 em{color:#a8644c;font-weight:400}
+.maha-kitchen #mk-intro{max-width:38ch;color:#705647;margin:0 0 23px;font-size:13px}
+.maha-kitchen .mk-section-label{font:700 10px system-ui,sans-serif;letter-spacing:.14em;color:#926b56}
+.maha-kitchen .mk-drinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.maha-kitchen .mk-drinks button{
+  display:block;min-height:63px;padding:10px 11px;text-align:left;border:1px solid #d6bda1;
+  border-radius:12px;background:#fffaf0;color:#604838;font:600 13px/1.2 system-ui,sans-serif;
+}
+.maha-kitchen .mk-drinks small{display:block;font:11px/1.3 system-ui,sans-serif;font-weight:400;color:#987b67;margin-top:5px}
+.maha-kitchen .mk-drinks button[aria-pressed="true"]{background:#f0d9bd;border-color:#a96f4e;box-shadow:inset 0 0 0 1px #b57a54}
+.maha-kitchen .mk-drinks button:hover,.maha-kitchen .mk-biscuit:hover{border-color:#9f694c;background:#f7e6d0}
+.maha-kitchen .mk-response{margin:14px 0 10px;min-height:44px;color:#674537;font:italic 15px/1.5 Georgia,serif}
+.maha-kitchen .mk-biscuit{border:1px dashed #c2926a;background:#fff9ef;border-radius:999px;padding:9px 13px;color:#80563d;font:600 12px system-ui,sans-serif}
+.maha-kitchen .mk-biscuit span{font-size:18px;color:#a96b40;margin-right:5px}
+.maha-kitchen .mk-biscuit small{font-weight:400;font-size:10px;display:inline-block;margin-left:4px}
+.maha-kitchen .mk-tomorrow{padding:25px clamp(22px,4vw,40px);border-top:1px solid #e0cbb2;background:#f4e6d5}
+.maha-kitchen .mk-tomorrow h3{margin:6px 0;font:400 27px/1.1 Georgia,serif;color:#594234}
+.maha-kitchen .mk-tomorrow p{margin:8px 0 16px;color:#745947;font-size:13px}
+.maha-kitchen .mk-tomorrow form label{display:block;font-size:12px;font-weight:600;color:#654d3b;margin-bottom:7px}
+.maha-kitchen .mk-tomorrow textarea{display:block;box-sizing:border-box;width:100%;min-height:70px;resize:vertical;padding:13px;border:1px solid #c8a98b;border-radius:10px;background:#fffaf2;color:#50382a;font:14px/1.4 system-ui,sans-serif}
+.maha-kitchen .mk-save,.maha-kitchen [data-mk-read]{
+  border:0;border-radius:999px;background:#644735;color:#fff6ea;margin-top:10px;padding:10px 17px;
+  font:600 12px/1.3 system-ui,sans-serif;
+}
+.maha-kitchen .mk-folded p{margin-bottom:8px}
+.maha-kitchen .mk-folded blockquote{
+  margin:16px 0;padding:16px 20px;border-left:3px solid #ae7e57;background:#fffaf2;
+  color:#624739;white-space:pre-wrap;overflow-wrap:anywhere;font:italic 17px/1.55 Georgia,serif;
+}
+.maha-kitchen [data-mk-clear]{display:block;background:transparent;border:0;margin:12px 0 0;padding:4px 0;text-decoration:underline;text-underline-offset:3px;color:#876b59;font:12px system-ui,sans-serif}
+.maha-kitchen .mk-note-status{color:#6c503e;font:13px/1.5 system-ui,sans-serif;min-height:18px}
+.maha-kitchen .mk-privacy{display:block;color:#80695a;font-size:11px;line-height:1.5}
+.maha-kitchen .mk-last-line{text-align:center;margin:0;padding:16px 12px 20px;background:#f4e6d5;color:#7c5e49;font:italic 16px Georgia,serif}
+.maha-kitchen [hidden]{display:none!important}
+@keyframes mk-steam{from{opacity:.45;transform:translateY(6px)}to{opacity:1;transform:translateY(-8px)}}
+@media(max-width:680px){
+  .new-home .mk-invitation{grid-template-columns:42px 1fr;gap:10px;padding:14px}
+  .new-home .mk-invite-icon{font-size:25px}
+  .new-home .mk-enter{grid-column:2;justify-self:start;min-height:38px}
+  .maha-kitchen .mk-body{grid-template-columns:1fr}
+  .maha-kitchen .mk-visual{min-height:175px;height:175px}
+  .maha-kitchen .mk-arch{left:10%;top:-16%;width:28%;height:118%;border-width:7px}
+  .maha-kitchen .mk-kettle{left:47%;bottom:7%;transform:scale(.70);transform-origin:bottom left}
+  .maha-kitchen .mk-cup{right:7%;bottom:3%;transform:scale(.78);transform-origin:bottom right}
+  .maha-kitchen .mk-shelf{bottom:20%}
+  .maha-kitchen .mk-napkin{left:auto;right:19%;font-size:10px;bottom:10px}
+  .maha-kitchen .mk-story{padding:28px 22px 24px}
+  .maha-kitchen h2{font-size:34px;max-width:none}
+}
+@media(max-width:400px){
+  .maha-kitchen .mk-drinks button{min-height:58px}
+  .maha-kitchen .mk-biscuit small{display:block;margin:3px 0 0}
+  .new-home .mk-invite-copy h3{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  .maha-kitchen .mk-steam{animation:none}
+  .new-home .mk-enter{transition:none}
+}
