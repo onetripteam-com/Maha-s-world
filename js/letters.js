@@ -89,12 +89,16 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
   // WebKit can decode VP9 without preserving its alpha channel. Use the illustrated frame sequence there.
   if(/AppleWebKit/.test(navigator.userAgent)&&!/(Chrome|Chromium)\//.test(navigator.userAgent))return;
   video.muted=true;
-  let flights=0;
+  const minimumFlightMs=10000;
+  let flightStartedAt=0;
   const rest=()=>video.parentElement?.classList.remove('in-flight');
-  video.addEventListener('playing',()=>video.parentElement?.classList.add('in-flight'));
+  video.addEventListener('playing',()=>{
+   if(!flightStartedAt)flightStartedAt=performance.now();
+   video.parentElement?.classList.add('in-flight');
+  });
   video.addEventListener('error',rest);
   video.addEventListener('ended',()=>{
-   if(++flights>=3||reduced.matches||!video.isConnected){rest();return;}
+   if(performance.now()-flightStartedAt>=minimumFlightMs||reduced.matches||!video.isConnected){rest();return;}
    video.play().catch(rest);
   });
   video.src='./assets/letters/maha-pigeon.webm';
@@ -106,7 +110,7 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
    <div class="mail-header-row">
     <span class="postroom-pocket-scene" aria-hidden="true">${courier()}</span>
     <div class="postroom-title-copy"><h1>Maha, <em>you’ve got post.</em></h1><p>I thought of you, Habibiii. So I wrote it down.</p></div>
-    <img class="love-stamp" alt="Maha, with love" src="./assets/letters/maha-seal.webp" width="412" height="412">
+    <img class="love-stamp" alt="To Maha, with love" src="./assets/letters/maha-seal.webp" width="412" height="412">
    </div></header>`;
  }
  function tabs(){
@@ -186,7 +190,7 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
   current=null;
   const savedPosition=tabScroll[activeTab]||0;
   host.innerHTML=`<div class="letterbox-app postroom" data-shelf="${activeTab}">
-   <aside class="postroom-side" aria-hidden="true"><div class="postroom-side-top"><span class="postroom-side-num">A LITTLE ESCAPE</span><span class="postroom-side-spark">✳</span></div><div class="postroom-side-art"><span class="postroom-side-halo"></span>${courier()}</div><div class="postroom-side-bottom"><span class="postroom-side-title">A small pile of<br><i>things I wanted to tell you.</i></span><p>For chai days, tired days, big laughs, tiny wins, and the ordinary things I didn’t want to forget.</p><span class="postroom-side-rule"></span><span class="postroom-side-foot">WITH LOVE</span></div></aside>
+   <aside class="postroom-side" aria-hidden="true"><div class="postroom-side-top"><span class="postroom-side-num">A LITTLE ESCAPE</span><span class="postroom-side-spark">✳</span></div><div class="postroom-side-art"><span class="postroom-side-halo"></span>${courier()}</div><div class="postroom-side-bottom"><span class="postroom-side-title">A small pile of<br><i>things I wanted to tell you.</i></span><p>For chai days, tired days, big laughs, tiny wins, and the ordinary things I didn’t want to forget.</p><span class="postroom-side-rule"></span><span class="postroom-side-foot">TO MAHA</span></div></aside>
    <section class="postroom-library" aria-label="Maha's letters">${header()}${tabs()}<div class="mail-scroll" id="mail-scroll">${activeTab==='inbox'?inbox():activeTab==='openWhen'?openWhen():activeTab==='specialDays'?specialDays():keepsakes()}</div>${footer()}</section>
   </div>`;
   bindList();
@@ -293,7 +297,7 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
   // Every reveal stays local and resets on page turn.
   const missSecret=current.id==='when-missing-me'?(last?current.secret:current.pageSecrets?.[page]):null;
   host.innerHTML=`<div class="letter-reader postroom-reader" data-letter-id="${esc(current.id)}" data-letter-voice="${letterVoice(current)}" data-first-page="${page===0}" data-last-page="${last}">
-   <div class="reader-navigation"><button type="button" data-back-letters><span aria-hidden="true">←</span> Back to letters</button><span class="reader-privacy">A NOTE, ONLY FOR MAHA <span aria-hidden="true">✳</span></span></div>
+   <div class="reader-navigation"><button type="button" data-back-letters aria-label="Back to letters" title="Back to letters"><span aria-hidden="true">←</span></button><span class="reader-privacy">A NOTE, ONLY FOR MAHA <span aria-hidden="true">✳</span></span></div>
    <div class="postroom-reader-stage"><div class="postroom-paper-shadow" aria-hidden="true"></div>
    <div class="reader-paper" tabindex="0" aria-label="Letter paper. Use left and right arrow keys to choose another little letter."><span class="reader-tape" aria-hidden="true"></span><span class="reader-wax-stamp" aria-hidden="true">M</span>
     <div class="reader-intro"><span class="reader-dateline">${current.date?esc(niceDate(current.date))+' · ':''}${totalPages()>1?'ONE OF SEVEN LITTLE LETTERS':'A SPECIAL DAY WISH FOR MAHA'}</span><h1>${esc(current.title)}</h1>${totalPages()>1?`<h2 class="reader-note-title">${esc(current.noteTitles?.[page]||`Little letter ${page+1}`)}</h2>`:''}<p class="reader-deck">${esc(current.preview||'A little note from me to you.')}</p>${current.draft?'<span class="reader-draft">A LETTER STILL BEING WRITTEN</span>':''}</div>

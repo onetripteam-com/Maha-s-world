@@ -24,9 +24,10 @@ try{
 
    await page.locator('[data-door="letters"]').first().click();
    await page.locator('#portal-screen.portal-arrived[data-place="letters"]').waitFor();
-   assert.equal((await page.locator('.portal-back .portal-back-copy strong').innerText()).trim(),'Back to room');
-   const size=await page.locator('.portal-back').evaluate(el=>({height:el.getBoundingClientRect().height,width:el.getBoundingClientRect().width}));
-   assert.ok(size.height>=44&&size.width>=95,'Accessible room navigation on '+name);
+   assert.equal(await page.locator('.portal-back').getAttribute('aria-label'),'Return to Maha’s room');
+   assert.equal((await page.locator('.portal-back').innerText()).trim(),'←');
+   const size=await page.locator('.portal-back').evaluate(el=>({height:el.getBoundingClientRect().height,width:el.getBoundingClientRect().width,left:el.getBoundingClientRect().left}));
+   assert.ok(size.height>=44&&size.width>=44&&size.left>width/2,'Accessible upper-right room navigation on '+name);
    await page.locator('.portal-back').click();
    await page.locator('#portal-screen').waitFor({state:'hidden'});
 

@@ -280,7 +280,7 @@
  width:400%;max-width:none;right:auto;object-fit:fill;
 }
 @media(prefers-reduced-motion:no-preference){
- #portal-screen[data-place="letters"] .post-courier img{animation:post-wingbeat .66s steps(1,end) 3}
+ #portal-screen[data-place="letters"] .post-courier img{animation:post-wingbeat .66s steps(1,end) 16}
 }
 @keyframes post-wingbeat{
  0%,100%{transform:translateX(0)}

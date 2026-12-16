@@ -1,4 +1,24 @@
 /* Seven little letters, independently complete: quiet, tactile stationery navigation. */
+#portal-screen[data-place="letters"] .portal-back{
+ left:auto!important;right:clamp(11px,2vw,30px)!important;
+ width:48px!important;min-width:48px!important;
+ height:48px!important;min-height:48px!important;
+ padding:0!important;border-radius:50%!important;
+}
+#portal-screen[data-place="letters"] .portal-back .portal-back-arrow{
+ width:100%!important;height:100%!important;flex-basis:auto!important;
+ margin:0!important;background:transparent!important;color:inherit!important;
+ border-radius:50%!important;
+}
+#portal-screen[data-place="letters"] .postroom-reader .reader-navigation button[data-back-letters]{
+ display:grid!important;place-items:center!important;flex:0 0 44px!important;
+ width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;
+ padding:0!important;border-radius:50%!important;
+ font:400 23px/1 Georgia,serif!important;
+}
+#portal-screen[data-place="letters"] .postroom-reader .reader-navigation button[data-back-letters] span{
+ display:block;line-height:1;transform:translateY(-1px);
+}
 #portal-screen[data-place="letters"] .postroom .mail-row .mail-sender{line-height:1.55}
 #portal-screen[data-place="letters"] .postroom-reader .reader-note-title{
  margin:1px 0 11px;max-width:29ch;

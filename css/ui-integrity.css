@@ -31,9 +31,24 @@
  opacity:1!important;
  visibility:visible!important;
  pointer-events:auto!important;
+ left:auto!important;
+ right:clamp(12px,2.4vw,34px)!important;
+ width:48px!important;
+ min-width:48px!important;
+ height:48px!important;
+ min-height:48px!important;
+ padding:0!important;
+ border-radius:50%!important;
  -webkit-backdrop-filter:none!important;
  backdrop-filter:none!important;
  box-shadow:0 3px 12px #14241c29!important;
+}
+.app-frame[data-scene="room"][data-portal-open="true"] #portal-screen .portal-back .portal-back-arrow{
+ display:grid!important;
+ place-items:center!important;
+ width:100%!important;
+ height:100%!important;
+ margin:0!important;
 }
 /* Eight India stops are represented by the same regional control. At the
    old 62px size it physically covered Nepal (and at small widths Kuwait).

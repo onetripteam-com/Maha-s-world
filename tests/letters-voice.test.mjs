@@ -14,7 +14,7 @@ test('all thirty-five envelopes contain independent intimate letters or complete
   const isOccasion=l.section==='occasion';
   assert.equal(l.pages.length,isOccasion?1:7,l.id);
   assert.ok(l.pages.every(p=>p.length>=250&&p.length<(isOccasion?1600:750)),l.id);
-  assert.ok(l.pages.every(p=>/With love/.test(p)),l.id+' must have a closing signature');
+  assert.ok(l.pages.every(p=>!/(?:^|\s)With love\.\s*♡?$/i.test(p)),l.id+' must not repeat a closing signature');
   if(!isOccasion){
    assert.equal(l.noteTitles?.length,7,l.id);
    assert.equal(l.notePostscripts?.length,7,l.id);
@@ -44,6 +44,13 @@ test('existing letter shelves, milestones and occasions remain in the same order
  assert.equal(letters.filter(l=>l.secret).length,1,'Only this explicitly chosen letter has a secret ending');
  assert.equal(byId('when-missing-me').secret.yesLines.length,4);
 });
+test('what Maha means is written in past and present, without predicting the future',()=>{
+ const letter=byId('when-what-i-meant'),copy=[letter.title,letter.preview,...letter.pages].join(' ');
+ assert.equal(letter.title,'When you wonder what you mean to me');
+ assert.match(copy,/meant an extraordinary amount.*mean an extraordinary amount/is);
+ assert.match(copy,/were my best friend.*are my best friend/is);
+ assert.doesNotMatch(copy,/\b(future|tomorrow|someday|will|won't|shall)\b|\bI['’]ll\b/i);
+});
 test('letter reading surface has personal previews, accessible page turning and individual P.S.',()=>{
  const js=read('js/letters.js'),css=read('css/letterbox-handwritten.css'),index=read('index.html'),sw=read('sw.js');
  for(const piece of ['reader-wax-stamp','reader-deck','letterVoice(current)','reader-postscript','data-keep-letter','letterPage:','keptLetters','data-select-note','reader-note-picker','notePostscript'])
@@ -58,4 +65,6 @@ test('letter reading surface has personal previews, accessible page turning and 
  assert.ok(sw.includes("'./css/letterbox-handwritten.css'"));
  assert.ok(index.includes('./css/letters-seven-notes.css'));
  assert.ok(sw.includes("'./css/letters-seven-notes.css'"));
+ assert.match(js,/minimumFlightMs=10000/);
+ assert.match(read('css/postroom-encore.css'),/post-wingbeat \.66s steps\(1,end\) 16/);
 });

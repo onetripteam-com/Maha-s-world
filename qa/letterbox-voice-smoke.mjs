@@ -25,7 +25,7 @@ async function check(name,engine,viewport){
   await page.locator('[data-door="letters"]').first().click();
   await page.locator('#portal-screen.portal-arrived[data-place="letters"]').waitFor();
   await page.locator('.love-stamp').waitFor();
-  assert.equal(await page.locator('.love-stamp').getAttribute('alt'),'Maha, with love');
+  assert.equal(await page.locator('.love-stamp').getAttribute('alt'),'To Maha, with love');
   await page.locator('.love-stamp').evaluate(img=>img.decode());
   const courier=page.locator('.post-courier:visible img');
   await courier.evaluate(img=>img.decode());
@@ -35,6 +35,8 @@ async function check(name,engine,viewport){
   assert.ok(bird.width>35&&bird.x>=0&&bird.x+bird.width<stamp.x&&stamp.x+stamp.width<=viewport.width+1,'Courier and stamp fit their header');
   await page.locator('.postroom-letter[data-open-letter="hello-from-here"]').click();
   await page.locator('.postroom-reader').waitFor();
+  assert.equal((await page.locator('[data-back-letters]').innerText()).trim(),'');
+  assert.equal(await page.locator('[data-back-letters]').getAttribute('aria-label'),'Back to letters');
   assert.equal(await page.locator('.postroom-reader').getAttribute('data-letter-voice'),'smile');
   assert.equal(await page.locator('[data-select-note]').count(),7);
   assert.match(await page.locator('.reader-deck').innerText(),/seven little letters/i);

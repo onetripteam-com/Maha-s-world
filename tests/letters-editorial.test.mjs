@@ -30,7 +30,7 @@ test('open when has gentle and playful shelves, and keeps the personal question 
  assert.equal(new Set(names).size,20);
  assert.match(js,/When you think of me/);
  assert.doesNotMatch(js+JSON.stringify(letters),/Sanjay|one very cheeky envelope/i);
- assert.match(js,/alt="Maha, with love"/);
+ assert.match(js,/alt="To Maha, with love"/);
  assert.match(js,/openMoodPicker/);
  assert.ok(!letters.some(l=>l.section==='openWhen'&&l.id==='when-birthday'));
  assert.deepEqual(letters.find(l=>l.id==='when-birthday').unlock,{type:'annual',month:7,day:7});

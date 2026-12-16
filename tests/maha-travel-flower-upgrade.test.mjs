@@ -44,7 +44,7 @@ test('passport, better letter navigation and private dream page are real feature
  assert.match(cover,/Yum/);
  assert.match(cover,/airplane/);
  const portal=read('js/portal.js');
- assert.match(portal,/Back to room/);
+ assert.match(portal,/aria-label="Return to Maha’s room"/);
  const css=read('css/letters-responsive-v2.css');
  assert.match(css,/portal-back-arrow/);
  assert.match(css,/@media\(max-width:759px\)/);
