@@ -1,5 +1,5 @@
 /* MAHA offline shell. Network-first for code/content prevents stale design after a deploy; local cache remains available offline. */
-const VERSION='maha-worlds-v22.16.1';
+const VERSION='maha-worlds-v22.16.2';
 const BASE=new URL('./',self.location.href).href;
 const FILES=[
  './js/kitchen-corner.js','./css/kitchen-corner.css',
