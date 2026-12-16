@@ -24,10 +24,10 @@ test('occasion shelf appears near the actual date in Kuwait',()=>{
  assert.equal(unlockStatus({type:'festival',name:'onam'},{},now('2027-09-11T21:01:00Z')).open,true);
  assert.equal(unlockStatus({type:'annual',month:1,day:1},{},now('2026-12-31T21:01:00Z')).open,true);
 });
-test('the five dated occasions are separate from the everyday shelf',()=>{
+test('the ten dated occasions are separate from the everyday shelf',()=>{
  const p=JSON.parse(readFileSync(new URL('../content/letters.json',import.meta.url),'utf8'));
- assert.equal(p.letters.length,27);
- assert.deepEqual(p.letters.filter(l=>l.section==='occasion').map(l=>l.occasion),['christmas','easter','birthday','onam','newyear']);
+ assert.equal(p.letters.length,35);
+ assert.deepEqual(p.letters.filter(l=>l.section==='occasion').map(l=>l.occasion),['christmas','easter','birthday','onam','newyear','mothersday','palmsunday','maundythursday','goodfriday','pentecost']);
  for(const l of p.letters.filter(l=>l.section==='occasion'))assert.ok(l.pages.length>=2);
 });
 test('mobile gets a real visual treatment and icon buttons remain accessible',()=>{
@@ -40,4 +40,17 @@ test('mobile gets a real visual treatment and icon buttons remain accessible',()
  assert.match(html,/letters-responsive-v2.css/);
  assert.match(home,/aria-label="Choose a room scene"/);
  assert.match(home,/aria-label="Adjust room lighting"/);
+});
+
+test('Holy Week, Pentecost and both Mother’s Day dates use Kuwait midnight',()=>{
+ for(const [name,day] of [
+  ['palmsunday','2027-03-21'],['maundythursday','2027-03-25'],['goodfriday','2027-03-26'],
+  ['pentecost','2027-05-16'],['mothersday','2027-03-21'],['mothersday','2027-05-09'],
+  ['mothersday','2028-05-14'],['goodfriday','2028-04-14'],['pentecost','2028-06-04']
+ ]){
+  const start=Date.parse(day+'T00:00:00+03:00'),rule={type:'festival',name};
+  assert.equal(unlockStatus(rule,{},new Date(start-1)).open,false,name);
+  assert.equal(unlockStatus(rule,{},new Date(start)).open,true,name);
+  assert.equal(unlockStatus(rule,{},new Date(start+11*86400000)).open,false,name);
+ }
 });

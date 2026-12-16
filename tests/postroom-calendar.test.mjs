@@ -32,5 +32,15 @@ test('no invented calendar dates for unsupported future Onam years',()=>{
  const result=postboxCalendarHighlight(letters,at('2037-07-01T09:00:00Z'));
  assert.ok(result);
  assert.notEqual(result.when,'Invalid Date');
- assert.ok(['Maha\'s birthday','Christmas','New Year','Easter','Onam'].includes(result.name));
+ assert.equal(result.name,"Maha's birthday");
+});
+
+test('both letters appear on a shared day and the newest Holy Week date takes priority',()=>{
+ const atMidnight=postboxCalendarHighlight(letters,at('2027-03-20T21:00:00Z'));
+ assert.deepEqual(atMidnight.choices.map(c=>c.id),['mothers-day-for-maha','palm-sunday-for-maha']);
+ assert.equal(postboxCalendarHighlight(letters,at('2027-03-25T11:00:00Z')).name,'Maundy Thursday');
+ assert.equal(postboxCalendarHighlight(letters,at('2027-03-26T11:00:00Z')).name,'Good Friday');
+ assert.equal(postboxCalendarHighlight(letters,at('2027-03-28T11:00:00Z')).name,'Easter');
+ assert.equal(postboxCalendarHighlight(letters,at('2027-05-09T11:00:00Z')).name,'Mother’s Day');
+ assert.equal(postboxCalendarHighlight(letters,at('2027-05-16T11:00:00Z')).name,'Pentecost');
 });

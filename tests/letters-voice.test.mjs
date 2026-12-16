@@ -4,10 +4,10 @@ import {readFileSync} from 'node:fs';
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const raw=JSON.parse(read('content/letters.json')),letters=raw.letters;
 const byId=id=>letters.find(l=>l.id===id);
-test('all twenty-seven letters are genuinely distinct, handwritten-feeling stories',()=>{
- assert.equal(letters.length,27);
- assert.equal(new Set(letters.map(l=>l.id)).size,27);
- assert.equal(letters.reduce((n,l)=>n+l.pages.length,0),189);
+test('all thirty-five letters are genuinely distinct, handwritten-feeling stories',()=>{
+ assert.equal(letters.length,35);
+ assert.equal(new Set(letters.map(l=>l.id)).size,35);
+ assert.equal(letters.reduce((n,l)=>n+l.pages.length,0),245);
  const paragraphs=letters.flatMap(l=>l.pages);
  assert.equal(new Set(paragraphs).size,paragraphs.length,'No reused paragraphs across letters');
  for(const l of letters){
@@ -18,13 +18,13 @@ test('all twenty-seven letters are genuinely distinct, handwritten-feeling stori
   assert.ok(/\b(I|I've|I'm|I'd|me|my)\b/i.test(l.pages.join(' ')),l.id+' must sound like a human writing');
   assert.doesNotMatch(l.pages.join(' '),/dear valued customer|your request has been processed/i,l.id);
  }
- assert.equal(new Set(letters.map(l=>l.ps)).size,27,'No repeated postscripts');
+ assert.equal(new Set(letters.map(l=>l.ps)).size,35,'No repeated postscripts');
 });
 test('existing letter shelves, milestones and occasions remain in the same order',()=>{
  assert.equal(letters.filter(l=>l.section==='inbox').length,7);
- assert.equal(letters.filter(l=>l.section==='openWhen').length,14);
+ assert.equal(letters.filter(l=>l.section==='openWhen').length,17);
  assert.equal(letters.filter(l=>l.section==='quiet').length,1);
- assert.equal(letters.filter(l=>l.section==='occasion').length,5);
+ assert.equal(letters.filter(l=>l.section==='occasion').length,10);
  assert.deepEqual(byId('five-visits').unlock,{type:'visits',n:5});
  assert.deepEqual(byId('handwritten-thirty').unlock,{type:'daysAfterFirstVisit',n:30});
  assert.deepEqual(byId('a-day-in-2027').unlock,{type:'date',on:'2027-07-07'});

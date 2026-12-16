@@ -24,6 +24,14 @@ async function check(name,engine,viewport){
   await page.locator('.room-scene.new-home').waitFor();
   await page.locator('[data-door="letters"]').first().click();
   await page.locator('#portal-screen.portal-arrived[data-place="letters"]').waitFor();
+  await page.locator('.love-stamp').waitFor();
+  assert.match(await page.locator('.love-stamp').textContent(),/MAHA[\s\S]*with love/);
+  const courier=page.locator('.post-courier:visible img');
+  await courier.evaluate(img=>img.decode());
+  assert.equal(await courier.count(),1);
+  assert.equal(await page.locator('.post-courier video[src]').count(),0,'Reduced motion uses the still illustration');
+  const bird=await page.locator('.post-courier:visible').boundingBox(), stamp=await page.locator('.love-stamp').boundingBox();
+  assert.ok(bird.width>35&&bird.x>=0&&bird.x+bird.width<stamp.x&&stamp.x+stamp.width<=viewport.width+1,'Courier and stamp fit their header');
   await page.locator('.postroom-letter[data-open-letter="hello-from-here"]').click();
   await page.locator('.postroom-reader').waitFor();
   assert.equal(await page.locator('.postroom-reader').getAttribute('data-letter-voice'),'smile');
@@ -60,7 +68,7 @@ async function check(name,engine,viewport){
   // accidentally result in a happy-news letter.
   await page.locator('[data-pick-letter]').click();
   await page.locator('dialog.postroom-mood-dialog[open]').waitFor();
-  assert.equal(await page.locator('[data-choose-mood]').count(),8);
+  assert.equal(await page.locator('[data-choose-mood]').count(),11);
   assert.equal(await page.locator('[data-choose-mood="missing-me"]').count(),0);
   assert.match(await page.locator('#postroom-mood-description').innerText(),/don't have to explain/i);
   await page.locator('[data-close-moods]').click();
@@ -85,6 +93,12 @@ async function check(name,engine,viewport){
   await page.locator('[data-back-letters]').click();
   assert.equal(await page.evaluate(()=>localStorage.getItem('maha.escape.v1.postroomPickCount')),null);
   assert.equal(await page.evaluate(()=>localStorage.getItem('maha.escape.v1.mood')),null);
+  for(const mood of ['mum','lonely','prayer']){
+   await page.locator('[data-pick-letter]').click();
+   await page.locator('[data-choose-mood="'+mood+'"]').click();
+   await page.locator('.postroom-reader[data-letter-id="when-'+mood+'"]').waitFor();
+   await page.locator('[data-back-letters]').click();
+  }
   // The intimate envelope is only opened when she explicitly taps it.
   await page.locator('[data-open-letter="when-missing-me"]').click();
   await page.locator('.postroom-reader').waitFor();
@@ -126,11 +140,20 @@ async function check(name,engine,viewport){
    'No private answer should be saved');
   await page.locator('[data-back-letters]').click();
   await page.locator('[data-tab="specialDays"]').click();
-  assert.equal(await page.locator('.postroom-special-wrap').count(),5);
+  assert.equal(await page.locator('.postroom-special-wrap').count(),10);
   await page.locator('.postroom-date-spotlight').waitFor();
   assert.match(await page.locator('.postroom-date-spotlight').innerText(),/Kuwait/i);
   const spotlight=await page.locator('.postroom-date-spotlight').boundingBox();
   assert.ok(spotlight&&spotlight.x>=0&&spotlight.width<=viewport.width+2,'The date spotlight fits a phone');
+  await page.clock.setFixedTime(new Date('2027-03-20T21:00:00Z'));
+  await page.locator('[data-tab="inbox"]').click();
+  await page.locator('[data-tab="specialDays"]').click();
+  assert.equal(await page.locator('[data-open-occasion]').count(),2);
+  for(const id of ['mothers-day-for-maha','palm-sunday-for-maha']){
+   await page.locator('[data-open-occasion="'+id+'"]').click();
+   await page.locator('.postroom-reader[data-letter-id="'+id+'"]').waitFor();
+   await page.locator('[data-back-letters]').click();
+  }
   assert.deepEqual(errors,[],name+': page errors '+errors.join('; '));
   console.log(name+': letter personality, page turns, personal P.S., saved progress and dates PASS');
   await context.close();

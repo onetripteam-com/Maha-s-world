@@ -30,6 +30,10 @@ export function festivalDay(name,year){
   2032:'2032-09-16',2033:'2033-09-07',2034:'2034-08-28',
   2035:'2035-09-14',2036:'2036-09-03'
  })[y]||null;
+ if(name==='mothersday')return annualDay(3,21,y);
+ // Named days share the same Gregorian Easter as the original Easter letter.
+ const offset=new Map([['palmsunday',-7],['maundythursday',-3],['goodfriday',-2],['pentecost',49]]).get(name);
+ if(offset!==undefined)return new Date((dayNumber(festivalDay('easter',y))+offset)*86400000).toISOString().slice(0,10);
  if(name!=='easter')return null;
  const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4;
  const f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30;
@@ -50,10 +54,20 @@ export function occasionDate(rule,year){
  if(rule?.type==='annual')return annualDay(rule.month,rule.day,year);
  return null;
 }
-function occasionDates(rule,now){
+// One Mother's Day letter, two local traditions. Neither date duplicates the card.
+export function occasionDates(rule,now=new Date()){
  const year=Number(kuwaitDay(now).slice(0,4));
- return [year-1,year,year+1].map(y=>occasionDate(rule,y)).filter(Boolean).sort();
+ return [year-1,year,year+1].flatMap(y=>{
+  const date=occasionDate(rule,y);
+  if(!date)return [];
+  if(rule.type!=='festival'||rule.name!=='mothersday')return [date];
+  const weekday=new Date(Date.UTC(y,4,1)).getUTCDay();
+  return [date,annualDay(5,8+(7-weekday)%7,y)];
+ }).sort();
 }
+const eventNames={christmas:'Christmas Day',easter:'Easter Sunday',onam:'Thiruvonam',
+ palmsunday:'Palm Sunday',maundythursday:'Maundy Thursday',goodfriday:'Good Friday',
+ pentecost:'Pentecost Sunday',mothersday:'Mother’s Day'};
 /** Keep the preview window correct even when Christmas crosses New Year. */
 export function occasionVisible(rule,now=new Date(),daysBefore=21,daysAfter=10){
  const today=dayNumber(kuwaitDay(now));
@@ -79,8 +93,7 @@ export function unlockStatus(rule,state={},now=new Date()){
    const next=dates.find(d=>dayNumber(d)>todayN);
    const label=rule.type==='annual'
     ?(Number(rule.month)===1&&Number(rule.day)===1?'Opens on New Year’s Day':'Opens on your birthday')
-    :rule.name==='christmas'?'Opens on Christmas Day'
-    :rule.name==='onam'?'Opens on Thiruvonam':'Opens on Easter Sunday';
+    :('Opens on '+eventNames[rule.name]);
    return {open:false,label,remaining:next?dayNumber(next)-todayN:null};
   }
   case 'date':{

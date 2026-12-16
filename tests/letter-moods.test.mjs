@@ -4,9 +4,9 @@ import {readFileSync} from 'node:fs';
 import {MOOD_CHOICES,letterForMood} from '../js/letter-moods.js';
 const letters=JSON.parse(readFileSync(new URL('../content/letters.json',import.meta.url),'utf8')).letters;
 test('a person explicitly picks their mood before receiving a letter',()=>{
- assert.equal(MOOD_CHOICES.length,8);
- assert.equal(new Set(MOOD_CHOICES.map(x=>x.id)).size,8);
- assert.equal(new Set(MOOD_CHOICES.map(x=>x.letterId)).size,8);
+ assert.equal(MOOD_CHOICES.length,11);
+ assert.equal(new Set(MOOD_CHOICES.map(x=>x.id)).size,11);
+ assert.equal(new Set(MOOD_CHOICES.map(x=>x.letterId)).size,11);
  for(const mood of MOOD_CHOICES){
   assert.ok(mood.label.length>10&&mood.hint.length>17);
   assert.equal(letterForMood(mood.id,letters)?.id,mood.letterId);

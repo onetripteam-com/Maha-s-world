@@ -25,9 +25,9 @@ test('fixed future date and major festival rules remain untouched',()=>{
 });
 test('open when has gentle and playful shelves, and keeps the personal question separate',()=>{
  const js=read('js/letters.js');
- assert.equal(letters.filter(l=>l.section==='openWhen').length,14);
- const names=[...js.matchAll(/'when-(?:tired|miss-home|nervous|cant-sleep|overthinking|stuck|forgot-yourself|great-news|laugh|finished-big|raining|change-scene|first-vlog|missing-me)'/g)].map(m=>m[0].slice(1,-1));
- assert.equal(new Set(names).size,14);
+ assert.equal(letters.filter(l=>l.section==='openWhen').length,17);
+ const names=[...js.matchAll(/'when-(?:tired|miss-home|nervous|cant-sleep|overthinking|stuck|forgot-yourself|mum|prayer|lonely|great-news|laugh|finished-big|raining|change-scene|first-vlog|missing-me)'/g)].map(m=>m[0].slice(1,-1));
+ assert.equal(new Set(names).size,17);
  assert.match(js,/One very cheeky envelope/);
  assert.match(js,/No answer expected/);
  assert.match(js,/openMoodPicker/);
