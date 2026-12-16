@@ -10,6 +10,7 @@ import {mountOriginalRoomArt} from './original-room-art.js';
 import {mountLivingRoomPhoto} from './room-photo-stage.js';
 import {physicalObjectMarkup,bouquetObjectMarkup} from './physical-room-objects.js';
 import {mountMemoryTools} from './memory.js';
+import {mountKitchen} from './kitchen-corner.js';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const worlds=[['story','Kuwait'],['kerala','Kerala'],['bengaluru','Bangalore']];
 const objects=[['letters','Letters','A little post for any day'],['music','Habibii FM','Find your frequency'],['movies','Cinema','One seat. All yours.'],['travel','Travel','Where shall we go?'],['games','Arcade','Highly unserious business'],['garden','Word garden','Let a thought grow'],['rest','Rest','No plans required']];
@@ -157,6 +158,6 @@ root.querySelector('#room-traces').innerHTML=`${store.get('postcardPinned')?'<bu
  const roomToolbar=room.querySelector(".room-top-controls");
  const soundButton=appHeader?.querySelector("#sound-toggle");
  if(appHeader&&roomToolbar&&soundButton)appHeader.insertBefore(roomToolbar,soundButton);
- const disposeLivingPhoto=mountLivingRoomPhoto(room,chosen);const disposeLife=mountAtelierLife(room);const disposeCinema=mountCinematicHome(room);const disposePeek=mountPocketPeek(room);const disposeOriginalArt=mountOriginalRoomArt(room);const disposeMemory=mountMemoryTools(root);const timer=setInterval(()=>{root.querySelector('#clock-value').textContent=kuwaitParts().clock;refreshMoments()},60000);
- return ()=>{clearInterval(timer);roomToolbar?.remove();disposeLivingPhoto();disposeOriginalArt();disposePeek();disposeCinema();disposeLife();disposeMemory();portal.destroy()};
+ const disposeKitchen=mountKitchen(root);const disposeLivingPhoto=mountLivingRoomPhoto(room,chosen);const disposeLife=mountAtelierLife(room);const disposeCinema=mountCinematicHome(room);const disposePeek=mountPocketPeek(room);const disposeOriginalArt=mountOriginalRoomArt(room);const disposeMemory=mountMemoryTools(root);const timer=setInterval(()=>{root.querySelector('#clock-value').textContent=kuwaitParts().clock;refreshMoments()},60000);
+ return ()=>{clearInterval(timer);roomToolbar?.remove();disposeLivingPhoto();disposeOriginalArt();disposePeek();disposeCinema();disposeLife();disposeMemory();disposeKitchen();portal.destroy()};
 }
