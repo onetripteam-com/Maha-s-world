@@ -289,6 +289,7 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
  function renderReader(){
   if(!current)return;
   const kept=bookmark(allKept(),current.id),last=page===totalPages()-1,notePostscript=current.notePostscripts?.[page]||current.ps;
+  const savedLabel=totalPages()>1?(kept?'Envelope saved':'Save envelope'):(kept?'Saved':'Save letter');
   // Every reveal stays local and resets on page turn.
   const missSecret=current.id==='when-missing-me'?(last?current.secret:current.pageSecrets?.[page]):null;
   host.innerHTML=`<div class="letter-reader postroom-reader" data-letter-id="${esc(current.id)}" data-letter-voice="${letterVoice(current)}" data-first-page="${page===0}" data-last-page="${last}">
@@ -311,7 +312,7 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
     ${current.kind==='handwritten'?'':`<div class="reader-little-line"><span>Keep this little letter for another day.</span><button type="button" data-keep-line aria-pressed="${isPinned(current,page)}">${isPinned(current,page)?'✳ Saved to your shelf':'♡ Keep this letter'}</button></div>`}
     <div class="postroom-reader-signoff" aria-hidden="true"><span>✳</span> ${last?'WITH A LITTLE SMILE, FOR MAHA':'A COMPLETE LITTLE LETTER, FOR MAHA'}</div>
    </div></div>
-   <div class="reader-bottom">${readerFoot()}<button class="reader-heart ${kept?'is-kept':''}" data-keep-letter type="button" aria-pressed="${kept}"><span class="postroom-bookmark-icon" aria-hidden="true">${postIcon('saved')}</span><span class="postroom-save-label">${kept?'Saved':'Save letter'}</span></button></div>
+   <div class="reader-bottom">${readerFoot()}<button class="reader-heart ${kept?'is-kept':''}" data-keep-letter type="button" aria-pressed="${kept}"><span class="postroom-bookmark-icon" aria-hidden="true">${postIcon('saved')}</span><span class="postroom-save-label">${savedLabel}</span></button></div>
   </div>`;
   bindReader(missSecret);
  }
@@ -332,7 +333,7 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
   host.querySelector('[data-back-letters]')?.addEventListener('click',()=>{if(current)store.set('letterPage:'+current.id,page);soundEffect('paper');renderList();});
   host.querySelector('[data-keep-letter]')?.addEventListener('click',()=>{
    const kept=allKept();const next=kept.includes(current.id)?kept.filter(x=>x!==current.id):[...kept,current.id];store.set('keptLetters',next);store.set('keptLetter',next.length>0);onKeep();soundEffect('pick');
-   const b=host.querySelector('[data-keep-letter]');b.classList.toggle('is-kept',next.includes(current.id));b.setAttribute('aria-pressed',String(next.includes(current.id)));const label=b.querySelector('.postroom-save-label');if(label)label.textContent=next.includes(current.id)?'Saved':'Save letter';
+   const b=host.querySelector('[data-keep-letter]');b.classList.toggle('is-kept',next.includes(current.id));b.setAttribute('aria-pressed',String(next.includes(current.id)));const label=b.querySelector('.postroom-save-label');if(label)label.textContent=totalPages()>1?(next.includes(current.id)?'Envelope saved':'Save envelope'):(next.includes(current.id)?'Saved':'Save letter');
   });
   host.querySelector('[data-keep-line]')?.addEventListener('click',e=>{
    const pins={...keptLines()},selected=pinPages(pins,current.id),already=isPinned(current,page,pins);
