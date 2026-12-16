@@ -29,7 +29,7 @@ test('all published letters retain complete pages and their unlock rules',()=>{
  const letters=data('content/letters.json').letters;
  assert.equal(letters.length,35);
  assert.equal(new Set(letters.map(l=>l.id)).size,35);
- assert.ok(letters.every(l=>l.pages?.length>=2));
+ assert.ok(letters.every(l=>l.pages?.length===(l.section==='occasion'?1:7)));
  assert.ok(letters.every(l=>l.preview?.length>=23&&!l.preview.includes('...')));
  assert.ok(letters.every(l=>l.unlock?.type));
  assert.equal(letters.filter(l=>l.section==='openWhen').length,20);
