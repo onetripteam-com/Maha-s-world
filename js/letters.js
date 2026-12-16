@@ -217,21 +217,23 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
  function renderReader(){
   if(!current)return;
   const kept=bookmark(allKept(),current.id),last=page===totalPages()-1;
+  // Each page has its own optional, local P.S.; keep the original finale.
+  const missSecret=current.id==='when-missing-me'?(last?current.secret:current.pageSecrets?.[page]):null;
   host.innerHTML=`<div class="letter-reader postroom-reader" data-letter-id="${esc(current.id)}" data-letter-voice="${letterVoice(current)}" data-first-page="${page===0}" data-last-page="${last}">
    <div class="reader-navigation"><button type="button" data-back-letters><span aria-hidden="true">←</span> Back to letters</button><span class="reader-privacy">A NOTE, ONLY FOR MAHA <span aria-hidden="true">✳</span></span></div>
    <div class="postroom-reader-stage"><div class="postroom-paper-shadow" aria-hidden="true"></div>
    <div class="reader-paper" tabindex="0" aria-label="Letter paper. Use the left and right arrow keys to turn pages."><span class="reader-tape" aria-hidden="true"></span><span class="reader-wax-stamp" aria-hidden="true">M</span>
     <div class="reader-intro"><span class="reader-dateline">${current.date?esc(niceDate(current.date))+' · ':''}A LITTLE NOTE FOR MAHA</span><h1>${esc(current.title)}</h1><p class="reader-deck">${esc(current.preview||'A little note from me to you.')}</p>${current.draft?'<span class="reader-draft">A LETTER STILL BEING WRITTEN</span>':''}</div>
     ${readerProgress()}<div class="reader-page" id="reader-page" aria-live="polite" aria-label="Letter page ${page+1} of ${totalPages()}">${readerPage()}</div>
-    ${last&&current.id==='when-missing-me'&&current.secret?`<section class="reader-miss-secret" aria-label="A playful extra note, only if you want one">
+    ${missSecret?`<section class="reader-miss-secret" aria-label="P.S. secret note for page ${page+1}, only if you want one">
       <span class="reader-miss-seal" aria-hidden="true">♡</span>
-      <span class="reader-miss-kicker">ONE TINY SEALED SECRET</span>
-      <p class="reader-miss-prompt">${esc(current.secret.prompt)}</p>
+      <span class="reader-miss-kicker">P.S. · A TINY SEALED SECRET</span>
+      <p class="reader-miss-prompt">${esc(missSecret.prompt)}</p>
       <div class="reader-miss-actions">
-       <button type="button" data-miss-choice="yes" aria-pressed="false">${esc(current.secret.yesLabel)}</button>
-       <button type="button" data-miss-choice="curious" aria-pressed="false">${esc(current.secret.curiousLabel)}</button>
+       <button type="button" data-miss-choice="yes" aria-pressed="false" aria-controls="reader-miss-reveal">${esc(missSecret.yesLabel)}</button>
+       <button type="button" data-miss-choice="curious" aria-pressed="false" aria-controls="reader-miss-reveal">${esc(missSecret.curiousLabel)}</button>
       </div>
-      <div class="reader-miss-reveal" role="status" aria-live="polite" hidden></div>
+      <div class="reader-miss-reveal" id="reader-miss-reveal" role="status" aria-live="polite" hidden></div>
      </section>`:''}
     ${last&&current.kind!=='handwritten'?(current.malayalam?`<p class="reader-malayalam">${esc(current.malayalam)}</p>`:'')+(current.ps?`<p class="reader-postscript"><strong>P.S.</strong> ${esc(current.ps)}</p>`:''):''}
     ${current.kind==='handwritten'?'':`<div class="reader-little-line"><span>A little bit of this page, for another day.</span><button type="button" data-keep-line aria-pressed="${keptLines()[current.id]===page}">${keptLines()[current.id]===page?'✳ Pinned to your shelf':'♡ Keep this passage'}</button></div>`}
@@ -239,13 +241,13 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
    </div></div>
    <div class="reader-bottom">${readerFoot()}<button class="reader-heart ${kept?'is-kept':''}" data-keep-letter type="button" aria-pressed="${kept}"><span class="postroom-bookmark-icon" aria-hidden="true">${postIcon('saved')}</span><span class="postroom-save-label">${kept?'Saved':'Save letter'}</span></button></div>
   </div>`;
-  bindReader();
+  bindReader(missSecret);
  }
- function bindReader(){
+ function bindReader(missSecret){
   // This answer stays entirely on the page; it is never inferred, tracked or saved.
   host.querySelectorAll('[data-miss-choice]').forEach(button=>button.addEventListener('click',()=>{
    const selected=button.dataset.missChoice;
-   const words=selected==='yes'?current?.secret?.yesLines:current?.secret?.curiousLines;
+   const words=selected==='yes'?missSecret?.yesLines:missSecret?.curiousLines;
    const area=host.querySelector('.reader-miss-reveal');
    if(!area||!Array.isArray(words))return;
    area.replaceChildren(...words.map(line=>{

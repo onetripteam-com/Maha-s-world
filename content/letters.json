@@ -423,6 +423,74 @@
         "Okay, last page. There is a dangerously cheesy pickup line folded under this letter. I'm not showing it unless you choose to look. If you only came to check my nonsense, I have an ending for that too. Either way, Habibiii, eat something nice and keep that beautiful laugh safe. Bye-bye, take care. ♡"
       ],
       "ps": "P.S. I still think you clicked this just to roast me. Just kidding. The whale has heard all seven pages and is asking for overtime pay. Bye-bye, Habibiii.",
+      "pageSecrets": [
+        {
+          "prompt": "A little secret under the first page. Want to see what happened to this boy's confidence?",
+          "yesLabel": "Okay, show me ♡",
+          "curiousLabel": "In your dreams, boy 🙄",
+          "yesLines": [
+            "P.S. I was pretending to be very cool about you opening this. The moment you got to the first page, imaginary me forgot how to pronounce hello. Very professional, Habibiii. ♡"
+          ],
+          "curiousLines": [
+            "P.S. Fair enough, madam. The whale is filing a missing-person report for my confidence. Last seen somewhere between 'DO YOU' and 'MISS ME'."
+          ]
+        },
+        {
+          "prompt": "There's a very small confession underneath all this very large nonsense.",
+          "yesLabel": "Confession, please ♡",
+          "curiousLabel": "More nonsense, boy?",
+          "yesLines": [
+            "P.S. If making you smile were an exam, I would happily revise terrible jokes for seven pages. I suspect you'd give me marks for effort and deduct ten for being cheesy."
+          ],
+          "curiousLines": [
+            "P.S. Official report: the boy wrote seven pages, forgot the actual question, and has now been assigned remedial training in acting normal. Madam examiner, please be merciful."
+          ]
+        },
+        {
+          "prompt": "One familiar little hello, folded into a tiny envelope.",
+          "yesLabel": "Hi, boy ♡",
+          "curiousLabel": "What is it now?",
+          "yesLines": [
+            "P.S. A completely ordinary 'Hi, boy' has no business sounding so nice in my head. Consider this a little 'Hey, Habibiii' tucked into your day, with absolutely no homework attached."
+          ],
+          "curiousLines": [
+            "P.S. Somewhere in the imaginary archives is a folder labelled 'Things we laughed at for absolutely no reason'. File size: enormous. Contents: classified nonsense."
+          ]
+        },
+        {
+          "prompt": "An extra note from the entirely unofficial chai department.",
+          "yesLabel": "One chai, please ☕",
+          "curiousLabel": "Boy, behave 🙄",
+          "yesLines": [
+            "P.S. If I could send a cup of chai through this screen, I'd make it just the way you like it. Since technology is deeply disappointing, here's a warm little hello instead. Hope you've had something nice today."
+          ],
+          "curiousLines": [
+            "P.S. I have been instructed to behave. I accept the instruction. I will now remain perfectly quiet for four imaginary minutes. ...Is the chai good, though?"
+          ]
+        },
+        {
+          "prompt": "A quieter secret. You can open it or simply turn the page.",
+          "yesLabel": "A little quiet note ♡",
+          "curiousLabel": "Just checking, boy",
+          "yesLines": [
+            "P.S. You never have to miss me to deserve a kind little hello. I hope you get a moment today that feels unhurried, and a reason to smile that is entirely your own."
+          ],
+          "curiousLines": [
+            "P.S. Inspection complete, madam. No answers are required, no points are being counted, and this boy genuinely hopes your day is going nicely. That's all. ♡"
+          ]
+        },
+        {
+          "prompt": "Before the last page, one more little wish for your day.",
+          "yesLabel": "Tell me, boy ♡",
+          "curiousLabel": "Is this another joke?",
+          "yesLines": [
+            "P.S. If you ever remember one of my silly faces and laugh unexpectedly, I'm calling that a tiny victory. More than anything, Habibiii, I hope life gives you plenty of reasons to make that beautiful laugh."
+          ],
+          "curiousLines": [
+            "P.S. I was going to end this page with a profound quote. The whale suggested 'blub'. Honestly, he may be the wiser one. Smile if you want to, madam. ♡"
+          ]
+        }
+      ],
       "secret": {
         "prompt": "A tiny secret, folded just for you. Pick your ending, madam. No answers leave this page.",
         "yesLabel": "Okay... I missed you a little ♡",

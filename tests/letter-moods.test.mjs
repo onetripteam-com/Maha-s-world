@@ -42,3 +42,25 @@ test('the Do you miss me letter is a warm seven-page choice, never a mood predic
  assert.match(letter.secret.prompt,/No answers leave this page/);
  assert.doesNotMatch(letter.secret.yesLines.join(' '),/you must|prove it|promise me|reply to me/i);
 });
+
+test('all seven pages have a distinct opt-in P.S. secret and the original finale stays intact',()=>{
+ const letter=letters.find(x=>x.id==='when-missing-me');
+ const secrets=[...letter.pageSecrets,letter.secret];
+ assert.equal(secrets.length,letter.pages.length);
+ assert.equal(letters.filter(l=>l.pageSecrets).length,1);
+ assert.equal(new Set(secrets.map(s=>s.prompt)).size,7);
+ const replies=secrets.flatMap(s=>[s.yesLines.join(' '),s.curiousLines.join(' ')]);
+ assert.equal(new Set(replies).size,14);
+ for(const secret of secrets){
+  for(const key of ['prompt','yesLabel','curiousLabel']) assert.ok(secret[key]?.trim().length,key);
+  for(const key of ['yesLines','curiousLines']){
+   assert.ok(Array.isArray(secret[key])&&secret[key].length);
+   assert.ok(secret[key].every(line=>typeof line==='string'&&line.trim().length));
+   assert.doesNotMatch(secret[key].join(' '),/you must|you owe me|prove it|promise me|reply to me/i);
+  }
+ }
+ const reader=readFileSync(new URL('../js/letters.js',import.meta.url),'utf8');
+ assert.ok(reader.includes("last?current.secret:current.pageSecrets?.[page]"));
+ assert.ok(reader.includes("selected==='yes'?missSecret?.yesLines:missSecret?.curiousLines"));
+ assert.match(reader,/reader-miss-reveal[^\n]*hidden/);
+});

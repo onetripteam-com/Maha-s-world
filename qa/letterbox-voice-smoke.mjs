@@ -2,6 +2,9 @@
 import assert from 'node:assert/strict';
 import {chromium,webkit} from 'playwright';
 import {createMahaServer} from '../scripts/dev-server.mjs';
+import {readFileSync} from 'node:fs';
+const missing=JSON.parse(readFileSync(new URL('../content/letters.json',import.meta.url),'utf8')).letters.find(l=>l.id==='when-missing-me');
+const pageSecrets=[...missing.pageSecrets,missing.secret];
 const server=createMahaServer();
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const base='http://127.0.0.1:'+server.address().port+'/';
@@ -87,27 +90,38 @@ async function check(name,engine,viewport){
   await page.locator('.postroom-reader').waitFor();
   assert.equal(await page.locator('.postroom-reader h1').innerText(),'Do you miss me?');
   assert.match(await page.locator('.reader-page').innerText(),/In your dreams, boy/i);
-  assert.equal(await page.locator('[data-miss-choice]').count(),0,'Cheesy lines must be opt-in on page seven');
-  for(let n=2;n<=7;n++){
-   await page.locator('.reader-paper').focus();
-   await page.keyboard.press('ArrowRight');
-   await page.waitForFunction(target=>document.querySelector('.reader-progress')?.getAttribute('aria-valuenow')===String(target),n);
+  for(let n=1;n<=7;n++){
+   const expected=pageSecrets[n-1];
+   assert.equal(await page.locator('.reader-progress').getAttribute('aria-valuenow'),String(n));
+   assert.equal(await page.locator('[data-miss-choice]').count(),2);
+   assert.match(await page.locator('.reader-miss-kicker').innerText(),/P\.S\./);
+   assert.equal(await page.locator('.reader-miss-prompt').innerText(),expected.prompt);
+   assert.equal(await page.locator('.reader-miss-reveal').isHidden(),true,'Page '+n+' starts sealed');
+   assert.equal(await page.locator('.reader-miss-reveal').textContent(),'','No previous reveal should survive a page turn');
+   const bounds=await page.locator('.reader-miss-secret').boundingBox();
+   assert.ok(bounds&&bounds.x>=0&&bounds.x+bounds.width<=viewport.width+3,name+' secret fits phone on page '+n);
+   const storageBefore=await page.evaluate(()=>Object.entries(localStorage).sort());
+   for(const choice of ['curious','yes']){
+    const other=choice==='yes'?'curious':'yes';
+    const trigger=page.locator('[data-miss-choice="'+choice+'"]');
+    await trigger.click();
+    assert.equal(await trigger.getAttribute('aria-pressed'),'true');
+    assert.equal(await page.locator('[data-miss-choice="'+other+'"]').getAttribute('aria-pressed'),'false');
+    assert.deepEqual(await page.locator('.reader-miss-reveal p').allTextContents(),expected[choice==='yes'?'yesLines':'curiousLines']);
+    assert.deepEqual(await page.evaluate(()=>Object.entries(localStorage).sort()),storageBefore,'Reveal is not stored');
+   }
+   if(n<7){
+    await page.locator('[data-next-page]').click();
+    await page.waitForFunction(target=>document.querySelector('.reader-progress')?.getAttribute('aria-valuenow')===String(target),n+1);
+   }
   }
-  assert.equal(await page.locator('[data-miss-choice]').count(),2);
-  assert.equal(await page.locator('.reader-miss-reveal').isHidden(),true);
-  const secretBounds=await page.locator('.reader-miss-secret').boundingBox();
-  assert.ok(secretBounds&&secretBounds.x>=0&&secretBounds.x+secretBounds.width<=viewport.width+3,name+' secret fits phone');
-  await page.locator('[data-miss-choice="curious"]').click();
-  assert.match(await page.locator('.reader-miss-reveal').innerText(),/You came to see how badly/i);
-  assert.doesNotMatch(await page.locator('.reader-miss-reveal').innerText(),/favourite bookmark/i);
-  assert.equal(await page.locator('[data-miss-choice="curious"]').getAttribute('aria-pressed'),'true');
-  await page.locator('[data-miss-choice="yes"]').click();
-  const reveal=await page.locator('.reader-miss-reveal').innerText();
-  assert.match(reveal,/favourite bookmark/i);
-  assert.match(reveal,/close your eyes/i);
-  assert.match(reveal,/Bye-bye, take care/i);
-  assert.equal(await page.locator('[data-miss-choice="yes"]').getAttribute('aria-pressed'),'true');
-  assert.equal(await page.locator('[data-miss-choice="curious"]').getAttribute('aria-pressed'),'false');
+  await page.locator('[data-prev-page]').click();
+  await page.waitForFunction(()=>document.querySelector('.reader-progress')?.getAttribute('aria-valuenow')==='6');
+  assert.equal(await page.locator('.reader-miss-reveal').isHidden(),true,'Revisiting a page resets the secret');
+  await page.locator('[data-next-page]').click();
+  await page.waitForFunction(()=>document.querySelector('.reader-progress')?.getAttribute('aria-valuenow')==='7');
+  assert.equal(await page.locator('.reader-miss-reveal').isHidden(),true,'Final secret is sealed again');
+  assert.match(await page.locator('.reader-postscript').innerText(),/whale/i);
   assert.deepEqual(await page.evaluate(()=>Object.keys(localStorage).filter(k=>/missChoice|missAnswer|missingReply/i.test(k))),[],
    'No private answer should be saved');
   await page.locator('[data-back-letters]').click();
