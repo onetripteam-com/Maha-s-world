@@ -6,183 +6,183 @@
       "title": "I made you a postbox. Obviously.",
       "kind": "typed",
       "section": "inbox",
-      "preview": "A normal hello was apparently too simple for this boy.",
+      "preview": "A hello that got completely out of hand, and the reason it did.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Hey, Habibiii. I was going to send you a normal hello. Two lines, maybe three. Look what happened instead.",
-        "There's now a postbox, a room, seven flowers, and a whale who thinks he has a very important job. Yes, you are allowed to laugh at me.",
-        "You know what I was picturing, Maha? You finally sitting down after a long day, opening this, and going, 'Aiyyo, what has this boy done now?' I was smiling here all by myself.",
-        "There are days when I ask you, 'Had food?' and what I really want to ask is, 'How are you, Habibiii? Did anybody take care of you today?'",
-        "I don't know which little corner you'll like most. Maybe the flowers. Maybe the games. Maybe you'll just come here to judge my design choices. Fair enough, madam.",
-        "I made this because you mean so much to me. There. I managed to say it properly in one line. Why I needed an entire website to get to that line, even I don't know.",
-        "So, hello again, Maha. Come in whenever you feel like it. I saved you the good seat by the window. With love. ♡"
+        "Maha jiii, I sat down to write you a hello. Two lines, three at the very most. Then somehow there was a postbox, a little room, a set of flowers and an entire website. I have no excuse. I just kept going.",
+        "Here’s the honest version of how that happened. Every time I thought of something small I wanted to tell you, it kept growing until it needed walls and a door. So I built the walls. And the door. Mostly the door, if I’m being truthful.",
+        "Nothing in here is a favour you have to return. Nothing asks you to reply, to stay, or to feel anything in particular. It’s only a place with your name on it. Walk in, read a little, laugh at my choices, and leave whenever you like.",
+        "I did spend a lot of time picturing you opening this. Probably after a long day, shoes still on, thumb hovering, going, “Aiyyo, what has this boy done now?” I’ve been smiling at that thought for days, completely alone, like a man with no hobbies.",
+        "Some letters in here are silly. A few are soft. One or two might get a bit too honest, because that’s what happens when I type for too long. Open them in whatever order your mood picks. Nobody is checking, not even the postman.",
+        "The real reason fits in one line, so here it is: you matter very much to me, Maha, and I wanted a corner of the world that says so properly. It took an entire website to reach that sentence. Inefficient, yes. But I stand by it.",
+        "So, hello again, Dr. Maha. The seat by the window is free whenever you feel like it. Stay five minutes or five hours. Either way, they’ll be some of my favourite minutes of the day. With love. ♡"
       ],
-      "ps": "If the whale asks you for a delivery rating, please give him five stars. He's very sensitive about his swimming speed."
+      "ps": "The little flag on the postbox doesn’t actually do anything. I added it because a postbox without a flag looked like it had no confidence, and I know that feeling very well."
     },
     {
       "id": "ordinary-tuesday",
       "title": "Tell me the unimportant part too",
       "kind": "typed",
       "section": "inbox",
-      "preview": "You said “nothing much” and I still want the whole story.",
+      "preview": "You said “nothing much.” I’d still like the whole story.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Habibiii, today might be one of those days that has absolutely no interesting news. I think those days deserve letters too.",
-        "Maybe the biggest event was finding a decent cup of chai. Maybe someone said something so silly you laughed for no reason. Maybe you just got through the day.",
-        "I like the part after you say 'Nothing much, boy' and then remember one thing. And then one more thing. By the third thing, I'm hoping you'll remember a fourth.",
-        "I'd listen to a whole story about a disappointing coffee. I'd probably ask whether it deserved a second chance. I'm a very serious investigator of unimportant things.",
-        "It's your version I want to hear. The part where you imitate the other person, interrupt yourself, laugh and start all over again. That's the best part for me.",
-        "If today was dull, I hope tonight is cosy. If it was messy, I hope tomorrow behaves a little better. If it was wonderful, please tell the universe to make more of those.",
-        "So if all you did today was go to work, come home and eat, I'd still have a question. What did you eat, madam? See, I can happily talk to you about absolutely anything."
+        "If you’re reading this on a day when nothing happened, Maha, good. This letter was written for exactly those days. The big ones already get all the attention. The plain, ordinary ones deserve a little post of their own.",
+        "So how was it, really? Not the version for people who ask politely, with “fine” and “busy” in it. I mean the true one. The long queue, the lukewarm coffee, the song that’s been stuck in your head since morning.",
+        "I want the small things. Which part dragged? Who annoyed you in a funny way? Did something taste better than it had any right to? Did anything make you say “Hmm” out loud, alone, to no one at all?",
+        "Don’t give me a summary, Dr. Maha. I’m sure your summaries are very efficient, but efficient isn’t what I’m after. I want the wandering version, with the dramatic pauses and the sudden “wait, I should have mentioned…” in the middle.",
+        "And if the whole day was just work, home and bed, that counts as a story too. I’d still ask what you ate. I’m sorry. I can’t help it. It’s the one question my heart has learned by memory.",
+        "I hope there was at least one tiny good thing hiding in there. A hot shower. Ten quiet minutes. A message that arrived at exactly the right second. Ordinary days are built out of those, and I’m fond of every single one.",
+        "So tonight, if you feel like it, tell somebody about the unimportant part. Or just tell yourself and smile. Either way, I’m glad you had a day, Maha. Even the dull ones have you in them. With love. ♡"
       ],
-      "ps": "I was going to send you imaginary cake, but I ate the imaginary cake. Terrible character development, boy."
+      "ps": "If you fell asleep around page four, I’ll take that as a review. A rested Maha is a better result than a finished letter."
     },
     {
       "id": "five-visits",
       "title": "Five visits? Hello, madam inspector.",
       "kind": "typed",
       "section": "inbox",
-      "preview": "You've checked this little place five times. Suspicious.",
+      "preview": "You’ve checked this little place five times. Suspicious. Very suspicious.",
       "unlock": {
         "type": "visits",
         "n": 5
       },
       "pages": [
-        "Wait. Five visits, Habibiii? So you came back to check whether this boy has learned how to behave. Very fair question.",
-        "I imagine you walking around like a serious inspector: flowers, approved. Sofa, acceptable. Whale, still making a scene. Boy, needs improvement.",
-        "And the funniest part? You're probably not doing any of that. You're just opening a page, and I'm here making up an entire documentary.",
-        "Can I tell you something without you making fun of me for two seconds? When I made this, I wondered if you'd ever feel like coming back a second time.",
-        "If you spotted something odd, I'd probably be the first person to say, 'Wait, how did that happen?' and then pretend I meant to do it.",
-        "I can't see you opening these pages. Your phone keeps count for the letters. But sitting here writing this, the thought of you coming back of your own accord makes me very happy.",
-        "Okay, two seconds over. You can start laughing now. The whale has put on a tie for your inspection. Nobody asked him to."
+        "Five visits, Dr. Maha? At this point I can’t tell whether you’re visiting or inspecting. If it’s the second, please bring a clipboard so I can prepare. I’ll go and straighten the flowers right now.",
+        "I can already imagine the report. Postbox: acceptable. Letters: far too long. Spelling of “Habibiii”: under review. Whale: refuses to wear the tie. Builder: nervous, over-caffeinated, pretending to be relaxed. Overall rating: pending further investigation.",
+        "The truth is, I have no idea what you do when you come in. Your phone keeps the count, not me. I can’t see a thing, so I’m only guessing. You might be reading, scrolling, or hunting for something else entirely. All of it is fine by me.",
+        "But I’ll tell you what a small part of me did while writing this. It smiled. Because five visits means this corner isn’t completely terrible, and that’s a real relief to a boy who built it mostly on enthusiasm and a great deal of Googling.",
+        "If you came for the letters, good. For the games, good. To check on the whale, he’s fine, he’s pretending to be busy. And if you came for no particular reason at all, that’s honestly my favourite reason.",
+        "Come when it feels nice, skip it when it doesn’t. The postbox doesn’t take attendance, and its builder is far too busy being pleased to complain about anything. Five or fifty, the number was never the point.",
+        "Right. Inspection over. I’m sitting very straight, waiting for the verdict. Thank you for visiting, Maha. Even if you only came to find faults, you’re welcome to keep looking. I’ll make some fresh ones. With love. ♡"
       ],
-      "ps": "Official result: Maha passes every inspection. The website and its very nervous builder are still under review."
+      "ps": "Final verdict: the site passes with minor comments. The inspector passes with distinction. The builder has been asked to leave the room."
     },
     {
       "id": "handwritten-thirty",
       "title": "A small note, a month later",
       "kind": "typed",
       "section": "inbox",
-      "preview": "Thirty days, a cup of chai, and something I wanted to say.",
+      "preview": "Thirty days, one cup of chai I can’t actually send, and three small questions.",
       "unlock": {
         "type": "daysAfterFirstVisit",
         "n": 30
       },
       "pages": [
-        "Hey, Habibiii. A whole month has wandered past since this little door first opened. Time is doing that rude thing where it runs without asking.",
-        "If we were sitting with chai now, I'd ask you one thing first. 'Maha, out of this whole month, which day would you like to have once more?'",
-        "I'd want to know why. Was it something you waited ages for? Or did everybody just happen to be home, the food was good and you laughed till your stomach hurt?",
-        "And which day would you have liked somebody to sit through with you? That one matters to me just as much. I'd want to hear it even if you had to stop halfway.",
-        "Sometimes I finish a conversation and think, 'Aiyyo, I should have asked her about that.' So I'm leaving the question here, even if you only answer it to yourself.",
-        "I can't put a real cup of chai beside you from here. But I can leave this small piece of paper and hope it arrives on a day when a little softness feels nice.",
-        "A month later, the thing I wanted to tell you is still the same. I'm very glad I got to know you, Maha. You make ordinary days worth remembering."
+        "A month ago this little place opened its door, Maha, and I’ve been wondering what a decent “one month later” note should say. Then I decided to skip the speech and simply ask you things. Shall we?",
+        "Question one: out of the last thirty days, which one would you happily live again? Not the biggest. The one that felt best. A slow morning counts. So does a really good lunch.",
+        "Question two: what’s the nicest thing you ate this month? Don’t summarise it. I want the full report: where, what, how it compared with your expectations, and whether there was a second helping. I take this research very seriously.",
+        "Question three is a bit softer. Was there a day this month when you were so tired you wished somebody would just sit nearby and say nothing? If so, I hope someone did. If not, I’d have been that person, with chai, and silence. I know. Hard to believe.",
+        "You don’t have to answer any of these, of course. Some questions are only meant for thinking about. If you answer them in your head while brushing your teeth tonight, I’ll count it as a full reply. I’ll never know. That’s part of the charm.",
+        "A month is a funny length of time. Long enough for things to shift a little, short enough that you can still remember what you were worried about at the start. I hope whatever was sitting on your mind then has got lighter since.",
+        "That’s everything, really. Thirty days later I’m still glad you’re in the world, Maha, and still a little amazed at how much an ordinary day improves when I picture you somewhere in it. Eat on time. Sleep well. With love. ♡"
       ],
-      "ps": "I considered writing an inspiring speech. Then I remembered you'd probably say, 'Boy, what is all this?' This is much more us."
+      "ps": "I wrote three drafts of this note. One had a quote, one had a metaphor, and one had a very long sentence about time. I could hear you saying, “Boy, what is all this?” So I started again."
     },
     {
       "id": "a-day-in-2027",
       "title": "Hello from your very nosy past",
       "kind": "typed",
       "section": "inbox",
-      "preview": "A letter that waited until July 2027 to say hello.",
+      "preview": "A letter that waited until July 2027 just to ask you a few questions.",
       "unlock": {
         "type": "date",
         "on": "2027-07-07"
       },
       "pages": [
-        "Dear Habibiii of July 2027. This letter has been sitting here since 2026, behaving like a time traveller with absolutely no qualifications.",
-        "It's the seventh of July there already, isn't it? Or perhaps you found this later. Either way, I know there's a birthday letter in here. This one is a little different.",
-        "Did you try the thing you were curious about? Did you film something lovely? Did you change your mind about a plan? I hope a few surprises turned out to be good ones.",
-        "I'm curious about something I can't possibly know from here. What's the last thing that made you laugh so much you couldn't finish telling the story?",
-        "Maybe life looks different now. That's okay. You don't owe an old letter the same version of yourself who first opened this place.",
-        "I like thinking that while I was typing this, you hadn't lived that moment yet. Somewhere between my today and yours, a whole new story happened to you.",
-        "From the boy sitting in 2026, one wish for you, Maha. May there be a day this year when you're in the middle of something you once prayed for, and you suddenly realise it."
+        "Dear Maha of July 2027, hello from the end of 2026. This letter has been waiting for you like a time traveller with no luggage, no qualifications and a lot of questions. Please be gentle with him.",
+        "If you’re reading this on the seventh, there’s a birthday letter waiting too, and it’s much better at being sweet. This one is its nosy cousin, who showed up early and immediately started asking things.",
+        "Here are my questions. What’s the best thing you’ve eaten this year? Which place did you finally get to? Did you make that video, learn that skill, take that trip, or buy that thing you kept thinking about? I’m guessing blindly. I’m a detective with no clues.",
+        "And the most important one: when did you last laugh so hard you couldn’t finish the sentence? I’d like to know what it was about. If you’ve already forgotten, that’s even better. The best laughs usually leave behind only the feeling.",
+        "Maybe life looks very different from where you are. New city, new work, new everything. Whatever it is, you’re not expected to match anything I’ve written here. An old letter has no right to demand the same Maha. It should be thrilled to meet the new one.",
+        "I find it odd, in the nicest way, that I’m typing this in my today while you read it in your future, and a whole stretch of your life happened in between without me knowing. It feels almost unfair. I hope that stretch was kind to you.",
+        "So, a wish from 2026 to 2027: I hope you’ve been eating on time, sleeping reasonably and laughing a lot. And I hope this reaches you on a good day. If it doesn’t, please enjoy the P.S. anyway. With love. ♡"
       ],
-      "ps": "If my jokes are outdated by now, please remember this letter came with a very limited warranty."
+      "ps": "If this letter has aged badly, please blame the year and not the author. I only had 2026 to work with."
     },
     {
       "id": "not-everything-needs-a-photo",
       "title": "Leave your laugh in the video",
       "kind": "typed",
       "section": "inbox",
-      "preview": "My favourite two seconds might be the ones you edit out.",
+      "preview": "My favourite two seconds are probably the ones you’d edit out.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Habibiii, can I tell you which part of a video I'd replay? Those two seconds when something funny happens behind the camera and I can hear you laughing.",
-        "You might cut that bit out while editing. I'd be sitting here saying, 'Aiyyo, put it back, that was my favourite part.'",
-        "Maybe it's a window on a rainy drive. Maybe the first bite of something delicious. Maybe a friend says something so stupid that everybody loses it.",
-        "I hope someone takes the phone from you once in a while and says, 'Maha, you come here also.' I want you in some of the pictures you love.",
-        "Of course, please keep filming the things you love. I will happily be the person who says, 'Wait, replay that part,' even if you've shown it three times.",
-        "But I hope there are days when you put the phone down and the real world steals your attention. I think that's a good kind of distraction.",
-        "And if you come home with no photos at all, sit down and tell me the story. I'll interrupt only to ask unnecessary questions. You know me."
+        "Maam, a small confession in advance. If you ever show me one of your videos, I already know which bit I’ll ask to replay: the two seconds where something funny happens off-camera and you laugh before you can stop yourself.",
+        "That’s usually the first thing an editor cuts. “Too noisy. Not smooth.” I would like to file a formal complaint. Some of the best audio in the world is a person laughing at the wrong moment.",
+        "I hope you keep filming. I love that you see places in frames and angles and want to hold on to them. Keep the sunsets, the roads, the food, the odd signboards. Keep all of it.",
+        "But I also hope someone says, “Maha, give me the phone, you stand there,” and takes the picture. The person who notices everything should end up in a few of the pictures too. Doctor, traveller, filmmaker, whatever you want to be called that day.",
+        "And some moments deserve no recording at all. The first sip of a really good cup of tea. A drive with the window down. A conversation that carries on in the car park because nobody wants it to end. Those don’t need a caption.",
+        "Memory is the only camera that records smell, mood and the exact way an afternoon felt. It’s slightly blurry, I admit, and the stabilisation is terrible. But the colours are beautiful.",
+        "So film what you love, then put the phone down when something better walks in. And if you come home with no photos at all, tell me the story anyway. Start with the funniest part. I’ll bring the laughter. With love. ♡"
       ],
-      "ps": "Exception: if you ever see a whale wearing sunglasses, I absolutely expect photographic evidence."
+      "ps": "If your laugh ever ends up in a video by accident, please don’t cut it out. I will happily pay for the uncut version in snacks."
     },
     {
       "id": "for-the-next-what-if",
       "title": "What if you just tried it?",
       "kind": "typed",
       "section": "inbox",
-      "preview": "For the little idea that keeps tapping you on the shoulder.",
+      "preview": "For the little idea that keeps standing at the door of your mind.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Hey, Habibiii. You know that little thought that keeps coming back? The one that starts with 'What if I tried...'",
-        "It might be a place you want to see, a video you want to make, a skill you want to learn, or just a different route home.",
-        "I love that part of you, Maha. The part that looks at a place and starts wondering what the road around the corner looks like.",
-        "You don't need to know how the whole thing ends. Sometimes the first step is just opening a map. Or writing the idea down. Or telling yourself, 'Maybe someday.'",
-        "And if you try it and decide it was a terrible idea, I want the full review. Especially the part where you say, 'Boy, why did you let me do this?'",
-        "And Maha, if a tiny part of you is already excited about it, I hope you give that part a say. I like the way you sound when you’ve just thought of something you’d love to do.",
-        "I care about those plans of yours. Even the ones you've only said out loud once, very casually, as if they didn't mean much. I hope you get to surprise yourself."
+        "Dr. Maha, I have a theory. Everybody has one “What if…” that keeps coming back. You tell it, “Not now,” and it just stands by the door, looking at you, not even a little bit offended.",
+        "I don’t know yours. A trip, a series of videos, a course, a new recipe, a different direction in your work. But I’d really love to know which one is sitting there for you at the moment.",
+        "I’m not going to tell you to take a giant leap. I’m terrible with leaps. I can take an hour to choose a restaurant. But I do think an idea deserves at least a small knock on its door.",
+        "Make the first step ridiculously small. Open the map. Type the idea into your notes with three question marks after it. Look up the price of a ticket purely for entertainment. That’s all a first step has to be.",
+        "And if you try it and it goes slightly wrong, I want the full story afterwards, including the part where you say, “Aiyyo, boy, why did you let me do this?” Detours make the best stories anyway. Nobody laughs for twenty minutes about the trip where everything went exactly to plan.",
+        "I’m willing to bet you sound different when an idea has just caught you. Faster. Brighter. Probably starting with “Listen, listen,” while the rest of us nod along before knowing the topic. I’d listen to that voice about anything.",
+        "Your ideas are yours, Dr. Maha, and you don’t need my permission for any of them. But I want you to know I care about those plans, even the ones you’ve only mentioned once, casually, as if they didn’t matter. They do. With love. ♡"
       ],
-      "ps": "I volunteer as the person who asks, 'Are we eating first?' before any adventure. Somebody has to be responsible."
+      "ps": "Whatever the idea turns out to be, please check the food options first. It isn’t planning. It’s survival."
     },
     {
       "id": "when-tired",
       "title": "For the girl on 3% battery",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "A cup of chai, half a story and somewhere to close your eyes.",
+      "preview": "No questions. Just a cup of chai that doesn’t exist yet and permission to stop.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Habibiii, if I asked you “Had food?” now and you said “Hmm,” I’d have one small doubt. Does that mean yes, or does it mean “Boy, I’m too tired to answer questions”?",
-        "Okay, no more questions. Come, sit down. Let me tell you how I’d take care of you this evening if I could.",
-        "First I’d make you a cup of chai. I’d bring it to wherever you’ve already sat down. I know the disappointment of getting comfortable and hearing “Come and take it.”",
-        "Then I’d sit nearby with my cup and a very important piece of news that I’d been saving up to tell you all day.",
-        "And if you closed your eyes halfway through, I’d lower my voice, quietly take your cup out of your hand and save the rest of the story for some other time.",
-        "You know, I’d be quite happy with an evening like that, Maha. Two cups in the sink, half a story left, and you finally getting a little rest.",
-        "So leave this page whenever your eyes get heavy, okay? I hope tonight you fall asleep before you even remember to worry about tomorrow. Goodnight, Habibiii. ♡"
+        "Maha jiii, first rule: you don’t have to answer anything in this letter. Not even a “Hmm.” I know your “Hmm” is practically a full-time job on days like this. Lean back. Let your shoulders drop. I’ll talk quietly.",
+        "If I could, I’d have the chai ready before you even reached the sofa. I’d get something wrong on the first try, the sugar, the strength, the temperature, and you’d tell me. I’d be happy to be corrected. I’d make another one.",
+        "Then I’d ask the dangerous question. Have you eaten? Not biscuits standing at the counter. Not “I’ll eat later.” I mean a plate, a seat and a spoon. If the answer is no, I’m bringing food to wherever you are, and no, you may not argue, madam.",
+        "After that you wouldn’t need to be interesting. You could say nothing for an hour. You could stare at the ceiling. You could complain about every deadline and every person who said “just a quick thing.” I’d nod like it was the most important meeting of my life.",
+        "And when your eyes started closing mid-sentence, I’d stop talking, take the cup out of your hand and put it somewhere safe. Maybe I’d pull a blanket up. Maybe I’d just turn the lights down. Nothing dramatic. Just somebody making sure you can finally stop.",
+        "That’s all I want for you tonight, Maha. Not a solution. A meal that arrives, a soft place to land and no explanations. You spend your days being the one who knows what to do. For one evening, you can be the one who is looked after.",
+        "Go to sleep when you can, Habibiii. Drink some water first, a full glass and not one sip. And I hope tomorrow starts softly, with nothing urgent in its first hour. Goodnight. With love. ♡"
       ],
-      "ps": "The cups are my problem. And yes, madam, I’ll wash the little strainer too."
+      "ps": "Put the phone on silent tonight. Whatever needs an answer will still be there in the morning, and it’ll be much easier to answer after sleep."
     },
     {
       "id": "when-miss-home",
       "title": "For the days Kerala feels far away",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "The small sounds, smells and familiar things a map can't carry.",
+      "preview": "The small sounds, smells and familiar things a map can’t carry.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Hey, Habibiii. Sometimes home comes back to you through the smallest things, doesn't it? A word, the rain, a familiar smell, a song.",
-        "A place can feel far away even when your day is going perfectly well. You don't have to explain that feeling to anybody.",
-        "Maybe it's the sound of somebody calling you from another room in Kerala. Or a familiar voice on a call asking, 'When are you coming?' and suddenly you really, really want to go.",
-        "I wish I could fold those familiar little details into a parcel and send them to Kuwait. The whale says he can do it. I have serious doubts about the packaging.",
-        "I think the hardest bit might be just after a call ends. Everybody was right there on that little screen, and then it's just your own room again.",
-        "Home isn't only one place on a map. It's also the tiny things that make you feel like yourself. I hope a few of them find you wherever you are.",
-        "If that's where I found you today, I'm sending you the longest hug this envelope can hold. I hope the next 'When are you coming?' gets a lovely, definite answer soon."
+        "Habibiii, I don’t know exactly which part of Kerala is calling you today. Coconut oil in a kitchen. Rain on a rooftop. A church bell on a Sunday morning. Somebody talking in Malayalam in the next room. Home has so many ways of reaching you.",
+        "Kuwait can feel a long way from all that. Different air, different light, different heat. A day can go perfectly well and still carry a small ache in its pocket. You don’t have to explain that to anyone.",
+        "I’m curious which one you miss the most. The food? The roads? The way every stranger gets involved in your business? Tell someone, or just think it. Either way, I’ll nod seriously, like a man receiving very important information.",
+        "I wish I could parcel it all up and post it: the smell of frying, steam rising from a pot of rice, the particular green that everything turns after rain. The postman says he’s looking into it. The packaging is the problem.",
+        "I think the hardest moment might be right after a video call ends. The screen goes dark and the room is suddenly just your room again. If that’s where you are, stay there a minute. Then make something hot and familiar to eat. Preferably a bit too spicy.",
+        "Being far from home isn’t the same as being without it. Some of it travels with you. The way you cook, the words you reach for, the jokes you find funny. Kerala came along in your luggage, and it’s very good at hiding in small places.",
+        "So play something familiar today. A song, a recipe, a voice note from home. And whenever you next get to go back, I hope the flight is on time, the seat is comfortable, and the first smell outside is exactly the one you’ve been missing. With love. ♡"
       ],
-      "ps": "If the whale arrives with a coconut tree in the envelope, please don't ask how he managed it."
+      "ps": "If you ever find a place in Kuwait that serves really good parotta, I’d like a full review. Layers, curry, everything. I’ll treat it as important research."
     },
     {
       "id": "when-great-news",
@@ -194,55 +194,55 @@
         "type": "always"
       },
       "pages": [
-        "Habibiii. Hold everything. Something good happened and you came to read a letter? I demand an imaginary celebration immediately.",
-        "First, I hope you had that wonderful little pause where you realise the good news is actually real. The kind that makes you grin at your phone.",
-        "I wish I could see your face when you tell a story you're excited about. I bet the explanation would involve several hand movements and at least one 'listen, listen!'",
-        "Wait, wait. Start from the beginning. Where were you when you found out? Who said it? What did you do with your face while you were trying to act normal?",
-        "If the good thing took effort, I hope you give yourself credit. If it was a lovely surprise, I hope more of those find you.",
-        "I'd celebrate with chai, cake, or whatever food the occasion deserves. The whale has suggested seventeen balloons. I have reduced his budget.",
-        "I love it when something good happens to you, Maha. Even sitting here writing this before I know what it is, I'm already grinning like an idiot."
+        "Magaaa! Stop everything. Something good happened and you thought of this letter? I’m standing up. I actually stood up while writing that. The chair has been abandoned, and I’m now running a small, happy circle around the room.",
+        "Take a second first. Let it sink in. That moment after you hear something wonderful, when you stare at the screen and think, “Wait, is this real?” That one belongs only to you, and it’s one of the nicest feelings there is.",
+        "Then I’d like the details, in the correct order, with all your commentary. Where were you? Who told you? What did your face do while you tried to stay professional? Did you scream, Dr. Maha, or do a tiny, dignified dance? Aiyyo, I need to know.",
+        "Don’t leave anything out. Not even the boring bits. Who was standing nearby, what you were eating, what the weather was doing. The small stuff is how a good day gets stored in your head.",
+        "If it came after a lot of hard work, I hope you let yourself feel it properly. If it fell on you like a surprise, I hope you let it. Either way, don’t rush to be modest. Modesty can wait ten minutes.",
+        "The celebration rules, as decided by me: food first, something you love. A song that’s slightly too loud. Someone who’s happy for you in all the right places. A ridiculous amount of fuss, which you’d pretend to find embarrassing while secretly enjoying.",
+        "Whatever it is, Maha, I’m happy for you from here, with my whole face. You were already someone good news should be looking for. I’m glad it found you. With love. ♡"
       ],
-      "ps": "If you do tell me, I promise to react like a normal boy. This is an obvious lie. I will be dramatic."
+      "ps": "If I ever hear the news myself, I’ll stay calm for exactly four seconds. You can time me."
     },
     {
       "id": "when-nervous",
       "title": "For the night before the big thing",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "If tomorrow feels loud, here's one quiet page.",
+      "preview": "If tomorrow feels loud, here’s one quiet page to rest on.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Hey, Habibiii. Is tomorrow one of those days your brain keeps rehearsing even though nobody asked it to?",
-        "Maybe it's an appointment, a decision, an interview, a difficult conversation, or something that simply matters a lot to you.",
-        "I don't know exactly how it will go. I won't pretend I do. But I hope you're giving yourself a little credit for getting this far.",
-        "If I were sitting nearby, I'd probably bring water, find something silly to distract you, and ask whether you've eaten. Very advanced emotional support, as you can see.",
-        "If you find yourself rehearsing what to say tomorrow, keep one line for yourself too. 'Give me a minute, please.' You're allowed that minute, Habibiii.",
-        "I know you're capable, Doctor Maha. And I also know that being good at what you do doesn't magically stop your stomach from doing somersaults.",
-        "When it's over, the first thing I'd ask is 'How are you now?' The result can come second. It's you I'm concerned about. Sleep well if you can, okay?"
+        "Maha jiii, is there something tomorrow that your head has already rehearsed thirty times? With different endings, some of them ridiculous? Come, sit down. Let me be the boring person who reminds you to drink water.",
+        "I won’t tell you it will definitely go well. I don’t know what it is, and you’d see straight through me. What I do know is who’s walking into it: someone careful, sharp and stubborn in all the right ways.",
+        "Nerves are annoying. They show up uninvited, eat all your calm and leave you with a speech you’ll never use. But they also mean it matters to you. Most things I care about make my stomach do exactly the same thing.",
+        "So tonight, practical things only. Eat something real. Lay out whatever you’ll need. Set the alarm, then a backup alarm, then resist a third. Go to bed even if your brain wants to carry on rehearsing.",
+        "If you wake at 3 a.m. running through your first sentence, remember: the version of you who walks in tomorrow won’t be the tired one rehearsing in the dark. She’ll have a clearer head and, hopefully, a decent cup of coffee.",
+        "Keep one line in your pocket. Not a speech. Just: “Give me a moment.” Say it aloud or silently if you need it. Pausing to think is perfectly fine, Dr. Maha. It usually looks far more confident than rushing.",
+        "Afterwards, the first question I’d want to ask is not “How did it go?” but “How are you?” The result can queue behind that. Sleep well, Maha. May tomorrow be kind to you. With love. ♡"
       ],
-      "ps": "I'm sending an imaginary lucky biscuit. Please don't ask why it looks suspiciously like a potato."
+      "ps": "A lucky biscuit is on its way. I can’t promise it’s lucky, but I can promise it’s edible, which is more than I can say for most luck."
     },
     {
       "id": "when-cant-sleep",
       "title": "Hello, midnight thinker",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "Your brain scheduled a meeting. I brought a very boring agenda.",
+      "preview": "Your brain called a meeting. I brought the most boring agenda I could find.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Habibiii, are we doing that thing where the whole world is quiet but your thoughts have booked the largest conference hall?",
-        "First question: why does a brain remember every embarrassing thing from six years ago at exactly midnight? Horrible timing.",
-        "I'm not going to tell you to 'just sleep'. If that worked, nobody would ever be awake counting ceiling tiles.",
-        "I wish I could lower the lights, put on something soft, and make you a warm drink. Then I'd probably whisper a very bad joke and ruin the peaceful atmosphere.",
-        "Some things feel so much bigger in the dark. If there's one of those sitting beside you tonight, I wish I could take its seat and keep you company for a while.",
-        "You can close this note halfway through. You can play the quiet radio. Or you can simply look out of the imaginary window for a minute.",
-        "Good night, Maha. May God watch over you and the people you're thinking about tonight. If you fall asleep halfway through my P.S., I'll consider that my finest work."
+        "Hello, midnight thinker. Are we in one of those nights where the room is silent and your thoughts have decided it’s the perfect time for a meeting? No agenda, no chairs, just a lot of strong opinions.",
+        "I won’t tell you to count sheep. Sheep are unreliable. I won’t tell you to switch your brain off either, because if that were possible, somebody would be very rich. I’ll only say that some part of me is always hoping you’re sleeping well.",
+        "If I were there, I’d make you something warm and not too sweet. Turn off the big light. Put on the kind of song that forgives you for not listening. And I’d tell you a terrible joke, because a silence this late can get far too serious.",
+        "Midnight has a bad habit of making small things look enormous. The message you could have worded better. Something someone said. Tomorrow’s list. In daylight, most of them shrink back to their normal size. They usually do.",
+        "If one particular thought won’t leave tonight, say it aloud once in an ordinary voice. Or write it on a scrap of paper and leave it on the table. It doesn’t need solving at this hour. It just needs somewhere to wait.",
+        "Then try something very boring. Name every kind of curry you know, slowly, starting with the fish ones. If you get hungry halfway through, that’s a different problem, and a nicer one.",
+        "Goodnight, Maha. May God watch over you tonight, and over everyone you’re thinking about. If you fall asleep before the end of this page, it’s the best result I could have hoped for. With love. ♡"
       ],
-      "ps": "The whale has been asked to count sheep. He counted four fish and fell asleep. Absolutely useless assistant."
+      "ps": "If sleep still doesn’t come, drink some water and look at something far away for a minute. Then, if you like, read this again. I promise to be exactly as boring as the first time."
     },
     {
       "id": "when-overthinking",
@@ -254,99 +254,99 @@
         "type": "always"
       },
       "pages": [
-        "Hey, Habibiii. I've looked at the imaginary screen inside your head and you appear to have forty-seven tabs open.",
-        "One is a conversation from last week. One is tomorrow. One is a question with no answer. At least three are probably about what to eat.",
-        "I know saying 'don't overthink' is not helpful. That's like telling the rain to please stop being wet.",
-        "I know what I'd do if you told me the same thing for the third time. I'd move my chair a little closer. Obviously there's a part of it that's still hurting you.",
-        "If you're reading some old message and wishing you'd worded it differently, remember how kindly you'd listen if the person explaining herself was someone you loved.",
-        "You're allowed to be unsure. You're allowed to change your mind. You're also allowed to make a choice without giving it a ninety-page report.",
-        "Give Maha a little of that kindness too, okay? She's somebody I care about very, very much. I'd hate for her to be sitting alone giving herself a hard time."
+        "A quick message from the IT department of your head, Maha: you have forty-seven tabs open, and at least three of them are playing sound. We strongly recommend closing a few.",
+        "One tab is a conversation from last week that you’ve re-read twice. One is a decision that hasn’t been made. One says “what if.” One is a very old embarrassment that has no right to still be open. And one is a list of things you think you should have done differently.",
+        "I won’t say “don’t overthink.” That’s like telling a kettle to stop whistling. But try this: pick the loudest tab. Only that one. Say what it’s about, in one plain sentence. It often looks smaller once it has to fit inside a sentence.",
+        "Then ask the question you’d ask a friend in your spot: “What would I tell her if she were the one doing this?” I think you’d be gentle. You’d say, “It’s okay, it happens, you did what made sense then.” You’d probably add food.",
+        "You’re allowed to be unsure. You’re allowed to change your mind. You’re allowed to make a decision without writing a full report with references to justify it. And you’re allowed to go to bed with it unsolved. Tomorrow’s version of you will have better light and, hopefully, breakfast.",
+        "And sometimes the fix for a hundred tabs isn’t cleverer thinking. It’s a glass of water, a shower, ten minutes outside or something silly to watch. A brain that loops isn’t broken. It’s often just tired and a little hungry.",
+        "Be as kind to yourself as you’d be to a friend who is worried sick and apologising for it. I care about that girl, Maha. A lot. Close a few tabs for me, please. Start with the one playing sound. With love. ♡"
       ],
-      "ps": "I closed one imaginary tab. It was playing a video of a dancing potato. Sorry. I should have kept that one."
+      "ps": "I once tried to close all my tabs in one go and my laptop gave up. Please go slower than that. One at a time, with a snack break in the middle."
     },
     {
       "id": "when-laugh",
       "title": "A pigeon stole my boarding pass",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "A completely true story, except every single part of it.",
+      "preview": "A completely true story. Every single word of it is false.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Habibiii, I have breaking news. A pigeon has been appointed airport manager. Nobody knows how. He was the only candidate wearing a tie.",
-        "His first rule: all passengers must bring one snack for the staff. His second rule: flights may be delayed if he sees a particularly interesting breadcrumb.",
-        "A whale arrives at the counter carrying an envelope. The pigeon looks at him and says, 'Sir, your hand luggage is a bit wet.'",
-        "The whale says, 'I'm literally a whale.' The pigeon replies, 'And I'm literally the manager. Please respect the uniform.'",
-        "I go to show him my boarding pass. Gone. The fellow has folded it into a paper plane and launched it towards Gate 7. 'Sir,' he says, 'your flight has departed.'",
-        "Then you arrive. The pigeon immediately straightens his tie. 'Ah, madam. Window seat?' You say, 'Obviously.' He upgrades you to the entire window.",
-        "So you're flying to Somewhere Nice with the entire window, and I'm standing at Gate 7 chasing a receipt with wings. If you laughed, Habibiii, it was worth missing the flight."
+        "Habibiii, I have to tell you what happened at the airport this morning. I was at the gate, boarding pass in hand, feeling organised for the first time in my life. Then a pigeon walked up, looked me in the eye and took it.",
+        "Not dropped. Took. With the beak. Calmly. As if he had a quota to meet. I said, “Excuse me?” The pigeon said nothing, because he’s a pigeon, but his face said, “Sir, you were holding it wrong.”",
+        "So I chased him. Past the perfumes, through duty free, across the food court, while a small crowd cheered and a man dropped his samosa. The pigeon led me straight to a coffee queue and just stood there, as if he fancied a flat white.",
+        "Then a voice behind me says, “Boy, what is going on?” I turn around. It’s you, Dr. Maha, with your bag and your extremely unimpressed face. You look at the pigeon, look at me, and say, “Sit down. I’ll handle this.”",
+        "You examine the pigeon like a patient. Pulse, eyes, general attitude. “Mild dehydration,” you announce. “Severe attitude problem.” The pigeon hands back the boarding pass immediately. Nobody argues with a doctor.",
+        "Then you ask the only question that matters. “Have you eaten?” I say no. You sigh, steer me to a table and order for both of us. The pigeon gets three crumbs and a warning.",
+        "That’s the whole story, and not a word of it happened. I just wanted to make you smile, and if you did, then the pigeon earned his crumbs. And I missed my flight completely. Worth it. With love. ♡"
       ],
-      "ps": "The pigeon has since joined the post office. If you see him carrying a letter, kindly check whose boarding pass it is."
+      "ps": "If a pigeon ever steals anything of yours, you have my full permission to examine him and issue a stern warning."
     },
     {
       "id": "when-stuck",
       "title": "When the map stops making sense",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "You don't have to figure out the whole road today.",
+      "preview": "You don’t have to work out the whole road today.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Hey, Habibiii. Some days feel like you opened a map and the little blue dot decided to take a holiday.",
-        "You can see the roads. You can see where other people are going. But the next turn for you isn't obvious at all.",
-        "If we were looking at that map together, I'd slide it back to you and ask, 'Maha, if nobody was waiting for an answer, which way would you want to go?'",
-        "But I do know that being unsure doesn't mean you're standing still. Sometimes you're learning what matters to you while it looks like nothing is happening.",
-        "You can take one tiny step. You can ask for a second opinion. You can also sit down, have chai, and make no decision for an hour.",
-        "And if the answer is 'I genuinely don't know, boy,' that's okay. We can sit here a bit longer. I'll try very hard to keep my extremely unqualified opinions to myself.",
-        "Wherever you go next, I hope it feels a little more like your choice. And I hope you find a nice view along the way."
+        "Some days, Maha, the little blue dot on the map just spins in circles. The roads are all there, everyone else seems to know their turn, and yours is hiding somewhere. Let’s look at it together for a minute.",
+        "First: not knowing your next step isn’t a lack of intelligence. You’re a doctor. You’ve memorised more than most of us could fit in our heads. This is a different kind of knowing, and it doesn’t come with a textbook.",
+        "If I were beside you, I wouldn’t hand you a route. I’d only ask: if nobody was waiting for an answer and nobody could be disappointed, which direction would you drift towards? Say it quickly, before the sensible part of you wakes up.",
+        "Sometimes that first answer is a little embarrassing. A different city, a different kind of work, a different pace. Don’t judge it. Write it down. It isn’t a decision yet. It’s just information about what you want.",
+        "And if you genuinely don’t know, that’s fine too. Make the smallest move available: ask someone you trust, look up one thing, sleep on it, walk somewhere with no destination. Or have chai and decide nothing for an hour.",
+        "Also, be careful with too many opinions. People love giving directions to someone who looks lost, usually based on where they went themselves. Listen kindly, then check with your own gut. It has probably been quieter than it deserved to be.",
+        "Whatever you choose, I hope it feels like yours. And I hope there’s a nice view along the way and a good place to eat. That’s all I ask of any road. With love. ♡"
       ],
-      "ps": "If you actually get lost, please use a real map. This boy's imaginary directions are extremely unreliable."
+      "ps": "For actual directions, please use an actual map. I once led myself confidently to the wrong side of a building."
     },
     {
       "id": "when-finished-big",
       "title": "YOU DID IT. Sorry, was that loud?",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "I brought invisible confetti. The celebration is very real.",
+      "preview": "I brought confetti. The celebration is very real.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "HABIBIII! Wait. You finished the thing? The actual thing? Look at you!",
-        "Please imagine me attempting a very dignified celebration. I lasted approximately two seconds before cheering.",
-        "I don't know how many small efforts went into this. The days you had to try again. The boring bits. The moments you wondered whether it would work.",
-        "But here you are, at the other end of it. I hope you let yourself enjoy that for more than three seconds before thinking of the next task.",
-        "I wish I could go back to the version of you who was halfway through, tired and wondering if she'd finish, and show her your face today.",
-        "You deserve a little treat. Food, music, a walk, a quiet evening—whatever feels like a celebration to you. The imaginary confetti is complimentary.",
-        "I'm proud of you, Maha. Now please do me one favour. When somebody says 'Well done', let them finish before you start explaining why it was nothing."
+        "MAHA! Wait. You finished it? The actual thing? Not “almost,” not “mostly,” but finished? Hold on, I need to stand up and wave my arms around for a bit. I’m now running around the room. The neighbours are concerned.",
+        "I’m trying to be dignified. I’m lasting about four seconds. I know there’s a version of you saying, “Boy, calm down, it’s not a big deal.” Aiyyo, I heard you. I’m throwing the confetti anyway.",
+        "I don’t know everything it took. The unglamorous parts. The late nights. The mornings you didn’t feel like it. The times you redid something you thought was already done. Whatever it was, you did the work. You didn’t skip it.",
+        "And now I’d like you to do absolutely nothing for at least an hour. No planning the next one, no list. Just stand on top of the finished thing and look around. You can enjoy the view before the next climb.",
+        "Pick your celebration: a really good meal, a long walk, a loud song, a drive, or simply flopping down and being smug about it. If I were there I’d turn up with cake and a speech, and you’d cut me off by page two.",
+        "I hope you tell someone who will scream in all the right places. Someone who’ll ask for every detail and interrupt only to say “No way!” You deserve an audience that’s properly excited.",
+        "I’m proud of you, Maha. Really. One favour: when someone says “well done,” just say “thank you.” No footnotes, no “it was nothing.” Let it land. You earned the applause. With love. ♡"
       ],
-      "ps": "Actually, there is a certificate. It says 'Officially Amazing' and has a coffee stain. The whale designed it."
+      "ps": "Somewhere out there, a boy is clapping so badly that the people nearby are moving seats. It is completely sincere."
     },
     {
       "id": "when-raining",
       "title": "Rain on the window, chai on the table",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "For an afternoon when the clouds are doing the talking.",
+      "preview": "For an afternoon when the clouds are doing all the talking.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Habibiii, listen. Imagine the rain doing that gentle tap-tap on the window. The whole room suddenly feels like it has a soundtrack.",
-        "I love the smell of wet earth and the way leaves look after a shower. Kerala rain has a special talent for making ordinary streets look like a movie.",
-        "If it's raining where you are, I'd love to know what you can see from your window. You could send me ten seconds of just rain and I'd watch it twice.",
-        "If I were making chai, I'd probably spend too long trying to get it exactly right, then pretend the first attempt was a secret experiment.",
-        "Rain is nice when you're watching it from somewhere dry. Less nice when you've just stepped outside in the wrong shoes. Very unfair of it.",
-        "In my version of this afternoon, the chai is finally right. We sit down, the rain stops immediately, and you look at me as if I arranged the weather also.",
-        "Let the clouds make the dramatic entrance. You can stay comfortable and enjoy the show."
+        "Habibiii, listen. Can you hear it? That soft drumming on the window, the kind that makes the whole afternoon slow down and lower its voice. If you can, close your eyes for ten seconds. Nothing else is needed.",
+        "I’m a sucker for rain, and not only the poetic kind. The smell of wet roads. Autos splashing everybody. People standing in shop doorways, pretending they don’t mind being late. And Kerala rain especially, which looks like it’s showing off.",
+        "If it’s raining where you are, I’d love to know what you can see from your window. Is it grey and gentle, or the sideways kind? If it isn’t raining, please tell it from me that it’s being unreasonable.",
+        "My plan for an afternoon like this is simple. Chai, obviously. Something fried to go with it. A blanket, a window, and you with your camera, pointing at the raindrops on the glass and saying, “Wait, don’t move,” about absolutely nothing.",
+        "I’d make the chai properly this time. Not the first attempt, which tastes like a science experiment. I’d serve the second one and claim it was my first. You’d say, “Boy, I know,” and drink it anyway.",
+        "Then we’d say very little. Rain is excellent at doing the talking. We’d listen to the water on the roof, and every few minutes one of us would say, “It’s getting heavier,” as if the other hadn’t noticed.",
+        "So if it’s raining on you today, Maha, I hope it’s a gentle one. I hope somebody brings you something hot. I hope your shoes stay dry and there’s nowhere you have to rush to. With love. ♡"
       ],
-      "ps": "Important weather report: the whale has brought a tiny umbrella. It fits exactly one butterfly."
+      "ps": "If you send me ten seconds of rain from your window, I’ll watch it with the volume turned up. Not a request. Just something I’d happily do."
     },
     {
       "id": "when-change-scene",
-      "title": "Let's go somewhere for no reason",
+      "title": "Let’s go somewhere for no reason",
       "kind": "openWhen",
       "section": "openWhen",
       "preview": "An imaginary ticket to a lovely little detour.",
@@ -354,39 +354,39 @@
         "type": "always"
       },
       "pages": [
-        "Hey, Habibiii. Do you ever look out of a window and suddenly feel like going somewhere completely different?",
-        "Not because anything is wrong. Just because another street, another coffee shop, another piece of sky sounds nice.",
-        "Sometimes I think the best trips start with a very ordinary question: 'Shall we see what's over there?' Then somehow you're looking for snacks an hour away.",
-        "Tell me which one you'd pick today. A road with the sea beside it, a lane in Kerala just after the rain, or a café where nobody knows you and the window seat is free?",
-        "If you can't go today, a song, a new route home, or five minutes outside can still change the feeling of an afternoon.",
-        "I put a few imaginary doors in this place for that exact reason. You can step through one without packing, booking or explaining a single thing.",
-        "I hope you get a day like that soon, Maha. A whole day when somebody asks, 'Where do you want to go?' and then actually follows your directions."
+        "Maha jiii, nothing is wrong. Just chumma, for no reason, I feel like taking you somewhere. Any day, a half-full tank, no plan. In my head I’ve already packed. You can negotiate the destination, but I’m not unpacking.",
+        "First rule of the trip: no destination. We point at something nice and go. Second rule: we stop wherever the food smells promising. Third rule: if someone asks “Are we nearly there?”, it’s your turn to answer. I’m terrible at that part.",
+        "Let me offer three options and you choose. A road with the sea on one side and sky on the other. A narrow lane in Kerala just after rain, with puddles you have to jump over. Or a café in a town where nobody knows you and the window table is free.",
+        "Whichever you pick, I’m in charge of snacks and music. You’re in charge of the camera and the route. I’ll occasionally ask whether we can stop, probably for chai. Definitely for chai.",
+        "And you’d be looking out of the window with the expression of someone who’s just spotted something worth filming. I’d pretend to watch the road. I’d really be watching you, and you’d catch me, and I’d say, “Nice view.”",
+        "If you can’t go anywhere today, we can cheat. Take a different route home. Stand outside for five minutes. Play a song that sounds like a road. A small change of scenery counts if you give it your whole attention.",
+        "I hope you get a real one soon, with fresh air, a stranger’s chai and nobody checking the time. Pick a direction, Dr. Maha. I’ll pack the biscuits. With love. ♡"
       ],
-      "ps": "My travel plan has one rule: always check whether the place has good food. This is not negotiable."
+      "ps": "One rule is non-negotiable: before we go anywhere, we check whether the place has good food. I will not be taking questions."
     },
     {
       "id": "when-first-vlog",
       "title": "Roll camera. Hello, superstar.",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "I have a front-row seat and absolutely no intention of staying quiet.",
+      "preview": "I’ve got a front-row seat and absolutely no plan to stay quiet.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Habibiii, is this the day you put your first vlog into the world? Wait. I need to sit down. This is exciting.",
-        "I imagine you choosing a clip, moving the music two seconds, changing the title, and then checking everything just one more time.",
-        "A hundred people can stand in the same place and point their cameras in a hundred directions. I'm interested in where you pointed yours, Maha.",
-        "It doesn't have to be perfectly edited. A real laugh, a slightly shaky shot, or one lovely little moment can be the best part.",
-        "One view might be me. The next one might also be me, because I was too busy smiling the first time and missed half the video.",
-        "If you want feedback, I'll try to be useful. If you want somebody to cheer, I am extremely qualified for that job. My clapping is a public safety concern.",
-        "I'm proud of you for making it, Habibiii. When the credits roll, please imagine one very badly behaved boy standing up in the cinema and clapping."
+        "Magaaa, is it today? The first video going out into the world? Wait, let me find a seat in the front row. I want the one with the best view, because I’m definitely going to jump up at the end.",
+        "I imagine the last hour before posting: choosing the thumbnail, nudging the music two seconds left, changing the title, watching it again, deciding it’s terrible, watching it again, deciding it’s fine. Possibly eating something in between to calm down.",
+        "Posting something you made is a bit like leaving your handwriting in public. It’s nerve-racking. But it also says, “This is how I see the world,” and I’d honestly love to see that.",
+        "It doesn’t have to be perfect. The shaky shot, the accidental laugh, the bit where you walk past a sign and say something unplanned. Those are usually the parts people remember. The polished bits show you did your job. The messy bits show you were there.",
+        "And I suspect you’re a very good observer, Maha. Anyone can point a camera at a pretty place. Fewer people can find the small thing nobody else noticed. That’s what gives a video its personality.",
+        "If you want feedback, I’ll try to be useful. If you want applause, I’m outrageously qualified. I’ll replay it, pause on your face at least twice, and tell everybody who’ll listen. My neighbours have already started avoiding me.",
+        "Whatever happens with numbers and views, I’m proud of you for pressing the button. It only existed in your head before, and now it’s in the world. Roll camera, superstar. With love. ♡"
       ],
-      "ps": "My requested cameo: a very small animated whale in the credits. The director has every right to refuse."
+      "ps": "If there’s room in the credits, I’d like to be listed as “person who clapped too loudly in the third row.” I’ll accept being cut."
     },
     {
       "id": "when-forgot-yourself",
-      "title": "When you don't quite feel like yourself",
+      "title": "When you don’t quite feel like yourself",
       "kind": "openWhen",
       "section": "openWhen",
       "preview": "No fixing speech. Just a little kindness for this version of you.",
@@ -394,15 +394,15 @@
         "type": "always"
       },
       "pages": [
-        "Hey, Habibiii. Some days you look in the mirror and feel like your usual spark has gone to get tea without telling you.",
-        "Maybe you're tired. Maybe things are changing. Maybe you've been listening to too many opinions about what you should be doing.",
-        "I wonder when somebody last asked what you wanted to do on your day off and waited for you to answer before making plans.",
-        "You're allowed to be the girl who has a plan and the girl who has absolutely no idea what to do next. Those can both be you.",
-        "I think of the girl who wants to see new places, make little films, laugh at this boy and occasionally leave him completely speechless. I like her very much.",
-        "And if today you haven't got the energy for any of those things, I like you just as much. Did you think there were terms and conditions, madam?",
-        "Here's a small wish: I hope you find a moment today that makes you think, 'Ah, there I am.' And if not today, there is always another day."
+        "Some days you look at yourself, Maha, and think, “Who is this? Where did my usual self go?” As if she stepped out for a moment and forgot to say when she’d be back.",
+        "I’m not going to try to fix that. A paragraph can’t. I only wanted to sit next to it with you for a minute, with no opinions and nothing to prove.",
+        "Maybe you’ve been tired for too long. Maybe a lot is changing. Maybe you’ve been everything for everybody and nobody has asked what you’d like for dinner. Not what’s convenient. What you actually want.",
+        "So here’s today’s small question: if the choice were entirely yours, what would you pick? A film, a meal, a song, a silence? Choose something tiny. A small “I want this” is sometimes how you find your way back.",
+        "I like the girl who’s curious about new places, who sees what others miss, who answers my silly jokes with a look that says everything. And I like the one who’s quiet today, wrapped in a blanket, not in the mood. Same Maha.",
+        "No part of you is on probation. You don’t have to perform your best self for anyone, including me. The spark isn’t gone. It’s resting, and probably annoyed that nobody gave it a lunch break.",
+        "Be gentle with today’s version, please. Feed her, let her rest, let her take her time. And if she’d like to complain about absolutely everything, I’m happy to listen. With love. ♡"
       ],
-      "ps": "I left your seat by the window free. Come as you are, even if all you feel like doing is looking out."
+      "ps": "The kettle is on. You don’t have to talk. You can look out of the window and I’ll look at you looking out. Sorry, I mean I’ll also look out. Mostly."
     },
     {
       "id": "when-missing-me",
@@ -414,25 +414,25 @@
         "type": "always"
       },
       "pages": [
-        "Habibiii… I had written “Do you miss me?” on this envelope. Then I sat looking at it. Aiyyo, why am I asking you first? I miss you, Maha. There. Now you know.",
-        "Sometimes I’m halfway through a perfectly ordinary day and something funny happens. I laugh once because it’s funny. Then I laugh again because I know exactly which part you would have made fun of me for.",
-        "And then, for a second, I wish you were there. I’d have liked to turn my head and see your face before either of us said anything. That second is when I miss you the most.",
-        "You know what I’d give to hear one ordinary “Hi, boy” in your voice? And knowing me, after all this build-up, what would I say? “Hi, Habibiii. Had food?”",
-        "I’d want to know what you had. Then how your day went. Then why you went quiet halfway through telling me about it. I think I used to fit a whole evening of wanting to be with you into those two words.",
-        "You were my best friend, Maha. I miss being the boy you could tell the long version to. And I miss telling you mine, with all the unnecessary details you knew very well I was going to include.",
-        "If you came here missing me a little, come, sit with me on this last page for a minute. I’m happy to spend it with you. When you go, take a little of the love I put here for you. There’s plenty, Habibiii. ♡"
+        "Habibiii… I wrote “Do you miss me?” on the front of this envelope and then stared at it. Why am I asking you first? That isn’t fair, and it isn’t even brave. So I’ll go first. I miss you, Maha. There. It’s out. The envelope can relax now.",
+        "It happens in the strangest places. I’m in the middle of an ordinary day, something silly happens, I laugh, and then I think, “She’d have loved that,” or “She’d have told me off for laughing.” Both thoughts make me smile. A second later, both make me wish you were there.",
+        "That second is the hardest one. I’d like to turn my head and see your face before either of us says a word. Just your face, in the moment where you decide whether to be amused or unimpressed. I wouldn’t know which I’d get, and I’d be happy with either.",
+        "If I could hear one ordinary “Hi, boy” in your voice right now, I think I’d go a bit soft. And then, knowing me, after all that build-up, I’d say, “Hi, Habibiii. Had food?” Because apparently that’s my version of poetry.",
+        "But I’d want the whole answer. What you ate, how the day went, who irritated you, who made you laugh. If you went quiet halfway through the story, I’d wait. I’m very good at waiting when it’s you telling it, and very bad at almost everything else.",
+        "You were my best friend, Maha, and I miss that as much as anything. Being the one you could tell the long version to. Telling you mine, with all the unnecessary details. Having somebody who understood what I meant before I’d finished saying it badly.",
+        "So if you came here missing me, even a little, sit with me on this last page for a minute. Nobody’s counting. And when you leave, take some of what I’ve put here. There’s plenty. I love you, Habibiii, in a way that asks nothing back. With love. ♡"
       ],
-      "ps": "I tried saying “Hi, Maha” out loud while writing this. It still came out “Hiii, Habibiii.”",
+      "ps": "I read this letter aloud to check how it sounded. Someone walked past the window and gave me a very strange look. Worth it.",
       "pageSecrets": [
         {
           "prompt": "One thing I nearly left out of that first line…",
           "yesLabel": "Tell me, boy",
           "curiousLabel": "Just a hello",
           "yesLines": [
-            "I kept moving the comma in “I miss you, Maha.” As if the comma was the part making me shy."
+            "I typed “I miss you, Maha” and deleted it five times. The sixth time I closed my eyes and let it stay. Very brave. Almost heroic. Please don’t ask how long it took."
           ],
           "curiousLines": [
-            "Hiii, Habibiii. That extra long “iii” is how much my face would light up when I saw your name."
+            "Hiii, Habibiii. That long “iii” is how my face reacts when I see your name. It starts small and then takes over the entire expression."
           ]
         },
         {
@@ -440,10 +440,10 @@
           "yesLabel": "Your smile",
           "curiousLabel": "My smile",
           "yesLines": [
-            "Sometimes I catch myself doing your side of the conversation too. You win the argument even when I’m playing both parts."
+            "Your smile is the thing I’d choose to see first, if I could only have one. Everything else can wait until afterwards. Even food. Yes, even food."
           ],
           "curiousLines": [
-            "I like the little moment just before you laugh. When you’re still trying to look serious and I know I have about two seconds to make it worse."
+            "Mine happens when I imagine you rolling your eyes at me. It happens a lot, usually in queues, and strangers have started to worry."
           ]
         },
         {
@@ -451,10 +451,10 @@
           "yesLabel": "Which second?",
           "curiousLabel": "Where would we be?",
           "yesLines": [
-            "The one where our eyes meet and we both know. I could write you a hundred letters and still wish I could just look across at you once."
+            "The one where you look up and see me before I’ve said a word. I’d stretch that second out until it got embarrassing. For me. You’d be fine."
           ],
           "curiousLines": [
-            "Anywhere with two seats next to each other. I’d choose the one beside you even if the other one had a better view."
+            "Anywhere with two seats side by side. A bench, a bus, a boat. I’d choose the one next to you even if the other had a better view. Especially then."
           ]
         },
         {
@@ -462,10 +462,10 @@
           "yesLabel": "Ask me",
           "curiousLabel": "Have you eaten, boy?",
           "yesLines": [
-            "Did you enjoy it, Maha? I’d love to hear a very detailed review. Especially if it was good enough to make you say, “Boy, you have to try this.”"
+            "Was it nice? Was it good enough to make you say, “Boy, you have to try this”? I want a detailed review, with stars, and complaints about the salt."
           ],
           "curiousLines": [
-            "See, this. Being asked the same silly little question back. I miss how lovely it felt to be on the receiving end of your care."
+            "Ha. See? Being asked back is lovely. It means somebody is minding me too. I’ll be honest: I have eaten. I’m only hoping you can say the same."
           ]
         },
         {
@@ -473,10 +473,10 @@
           "yesLabel": "By the window",
           "curiousLabel": "Right here",
           "yesLines": [
-            "You get the window. I’ll sit opposite you and pretend I’m looking at the rain too. I think you’d catch me in about three seconds."
+            "You take the window. I’ll sit opposite and pretend to watch the rain too. You’ll catch me looking at you in about three seconds. I’ll look completely innocent."
           ],
           "curiousLines": [
-            "All right. Stay right here. I’ll be quiet for a minute. Yes, madam, I know. A historic occasion."
+            "All right. Right here, then. I’ll be quiet for a minute. Yes, I know. A historic occasion. Please enjoy it, because it may not repeat."
           ]
         },
         {
@@ -484,10 +484,10 @@
           "yesLabel": "The long stories",
           "curiousLabel": "The quiet bits",
           "yesLines": [
-            "When you’d have to go back to the beginning because one tiny detail suddenly mattered. I loved finding out what you’d noticed that everyone else had missed."
+            "The long ones, with the sudden “wait, I forgot to say” in the middle. I’d happily listen to the extended version, with deleted scenes."
           ],
           "curiousLines": [
-            "I could be halfway through finding the right word and still feel understood. You made it so easy for me to be myself, Maha."
+            "Being halfway through a thought and not having to finish it neatly. You made it easy to be unpolished. I think that’s one of the kindest things one person can do for another."
           ]
         }
       ],
@@ -497,13 +497,13 @@
         "curiousLabel": "A soft goodnight",
         "yesLines": [
           "Come here, Habibiii.",
-          "If a hug would feel nice today, this is the one I’d give you. One hand behind your head, the other around your shoulders, and a little extra time before letting go.",
-          "I’d probably whisper “Take care of my best friend, okay?” and then realise I was asking you to take care of yourself.",
-          "So I’ll say it properly. Take care of yourself, Maha. You’re very, very dear to me. ♡"
+          "If a hug would feel good today, this is the one I’d give. One hand on your back, the other around your shoulder, and no hurry about letting go. I’d count to ten and then pretend I lost count.",
+          "I’d probably say, “Take care of my best friend, okay?” and then realise I’m asking you to take care of yourself.",
+          "So I’ll just say it plainly. Take care of yourself, Maha. You’re so dear to me. ♡"
         ],
         "curiousLines": [
-          "Goodnight, Maha. I hope there’s a cool side to your pillow and no reason at all to set an early alarm.",
-          "I’m saying a little prayer for you before I sleep. God, please look after her, especially the things she’s keeping to herself.",
+          "Goodnight, Maha. I hope your pillow is on its cool side and there’s no early alarm waiting for you.",
+          "I’m saying a small prayer for you before I sleep. Lord, please look after her, and especially the things she carries quietly.",
           "Sleep well, Habibiii. With love. ♡"
         ]
       }
@@ -513,20 +513,20 @@
       "title": "When you’re angry with me",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "I’m putting my side of the story down for a minute.",
+      "preview": "No defence. No speech. Just room for whatever you’re feeling.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Maha, I was about to start this with “Habibiii, listen to me once.” Then I thought, how many times must you have wanted to say exactly that to me?",
-        "So, okay. You first. Even if the first thing you want to say is “Boy, please keep quiet. Let me finish.”",
-        "I can get so busy trying to tell you what I meant that I miss what you’re actually telling me. You’re saying, “It hurt me.” And there I am explaining the sentence that hurt you.",
-        "I’m sorry for the times I did that, Maha. I think the person who knows you well should be the first to put his explanation aside and listen.",
-        "I wish I could sit beside you and ask, “Which part stayed with you after we stopped talking?” And then have the sense to wait. Even if it takes a while. Especially then.",
-        "If we ever have that conversation, I want to hear you all the way through. And if you’ve already told me what you need me to change, it’s my turn to do something about it.",
-        "I care about you when you’re laughing with me. I care about you just as much when you’re furious with me. I should have made that easier for you to feel, Maha."
+        "Maha, I nearly began this with “Habibiii, listen to me once.” Then I stopped. You probably don’t want a speech right now. You want to be heard. So this letter is going to try, very hard, to be quiet.",
+        "I don’t know what you’re angry about, and I won’t guess. I won’t list possibilities or defend any of them. If you’re angry, you have your reasons, and they’re yours. You don’t have to justify them to me or to anyone.",
+        "I do know I can be quick to explain. I start explaining before the other person has even finished saying how they felt. If that has ever made things worse, I’m sorry, Maha. I’d rather learn to listen first.",
+        "You’re allowed to be angry for as long as you need and as loudly as you need, even if it’s only inside your own head. Nobody has the right to hurry you out of a feeling. Least of all me.",
+        "If you ever do want to say all of it, I’ll listen to the end. No “but,” no “let me explain,” no clever last line. And if you never want to say it, that’s allowed too. Some things you work through quietly, in your own time.",
+        "I’m not asking you to forgive me, to soften, or to feel any differently. This isn’t that kind of letter. It’s a small light left on, so you know there’s someone who takes your feelings seriously, including the ones aimed at him.",
+        "Whatever you feel while reading this can stay exactly as it is. Be angry, roll your eyes, close the tab. I’ll still be wishing you well. Eat something, drink some water, and let yourself rest. With love. ♡"
       ],
-      "ps": "You can leave this page angry with me. I’ll still be here wishing you a good night."
+      "ps": "If this letter annoyed you even more, you can say “Boy, shut up” out loud to the screen. I’d much rather have that than politeness."
     },
     {
       "id": "when-dont-like-me",
@@ -538,55 +538,55 @@
         "type": "always"
       },
       "pages": [
-        "Hi, Maha. Just Maha today, okay? I have a feeling a very long “Habibiii” from me might earn me one very long look from you.",
-        "There’s a difference between being upset about one thing I did and feeling tired of the way I am with you. I’ve been thinking about that second one.",
-        "Maybe something I thought was sweet felt like too much. Maybe you said enough and I thought one last joke would make it all right. You knew when you’d had enough. I should trust you on that.",
-        "You knew me so well. I loved being understood by you. I think sometimes I enjoyed that so much I forgot to ask myself how well I was understanding you.",
-        "I don’t want to pull out our nicest memories today and use them to win an argument with how you feel about me now. Those memories are dear to me. I’ll leave them where they are.",
-        "If you’d rather have a little space, I’ll respect that, Maha. I won’t keep knocking just because I have one more thing to say.",
-        "And one thing, Maha. You’ve never had to be sweet to me to deserve kindness from me. I hope I remember that best on the days it matters most."
+        "Hi, Maha. Just Maha today, no extra “iii”s. I have a feeling a very long “Habibiii” might earn me a very long look. So I’ll keep this plain, short and well behaved. Watch me try.",
+        "This is the letter for days when my name makes you sigh. Days when you think, “Why is this boy like this?” I’d like to say first that I understand. I’m a lot. I’m very aware.",
+        "I send too many questions. I make jokes at exactly the wrong moment. I assume that if I’m funny enough, the mood will change. It doesn’t always oblige, and you’re free to be unmoved by me.",
+        "Here’s my list of faults, summarised for convenience: over-excitable, over-explaining, probably over-fed, and wildly overconfident about directions. If one of them bothers you in particular, say the word and I’ll quietly work on it.",
+        "I won’t treat today’s feelings as a verdict on anything. And I will definitely not try to win you round with charm. The best thing I can do, when you don’t like me very much, is stay out of your way and wish you well.",
+        "Your feelings about me belong to you, Maha. They can be mixed, or cool, or change by the day, and none of them needs my approval. If you need space, you have it. I’ll respect it without sulking. (I may sulk a little. Quietly. Into a biscuit.)",
+        "So I’ll keep this short, since you probably need less of me today. Drink something warm. Rest your eyes. And whichever way you feel tomorrow, I hope the day is kind to you. With love. ♡"
       ],
-      "ps": "I’ll keep this little goodbye simple too. Take good care of yourself, Maha."
+      "ps": "I read this four times to make sure it wasn’t secretly trying to win you over. It isn’t. If anything charming slipped in by accident, I apologise."
     },
     {
       "id": "when-best-friend",
       "title": "When you miss your best friend",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "For the person who got the whole story, right from the beginning.",
+      "preview": "For the part of the story that was always just ordinary, and wonderful.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "You know which part of being your best friend I miss, Habibiii? Knowing who “she” was without you having to tell me her name.",
-        "Just imagine. You start with “You know what she did today?” and I’m already interested. I know about yesterday. I know why you’re annoyed. I’ve been waiting for today’s episode myself.",
-        "It takes so many ordinary days to get that close to somebody. You tell each other one tiny thing at a time, and one day you’re practically living in the middle of each other’s stories.",
-        "I loved it there, Maha. Even when the plot went completely missing and we spent twenty minutes discussing what to eat.",
-        "And I loved who I got to be with you. I could be silly, worried, excited, a little lost, sometimes all in the same conversation. I didn’t have to go away and come back interesting.",
-        "I know things are different now. Sometimes I still find myself wondering how a small story of yours ended. I hope some of them turned out even better than you’d hoped.",
-        "If you miss that friend today, I want you to know how happy I was to be him. Of all the things you could have called me, “my best friend” was such a beautiful thing to be."
+        "This one is only for the best-friend part, Maha. Not the rest. I want to talk about the friendship, because I think it deserves its own letter. It was a big thing to be to someone.",
+        "The best part of being somebody’s best friend isn’t the big conversations. It’s not having to explain. You can begin with “Okay, listen,” and the other person is already leaning in, already on your side, already waiting for the good part.",
+        "I miss that. I miss being the person you could say the unfiltered version to, and I miss having someone I could do the same with. There’s a particular relief in not editing yourself before you speak.",
+        "It was also the silly things. Conversations that went absolutely nowhere. Laughing at something that is clearly only funny to the two of you. Being able to say “I’m tired” and having it understood as “Please be a bit quieter and a bit closer.”",
+        "I think what made it special is that nothing was performed. I never had to arrive interesting. I could be silly, worried, excited and hungry in the same conversation, and it was all simply welcome.",
+        "Things are different now, and I know that. But a friendship doesn’t stop being real because its shape changes. If you miss that kind of company today, I understand, and I won’t pretend it was small. It was a real thing to have.",
+        "Being your best friend was one of the happiest things I’ve ever been, Maha. If you’re missing someone who just listens today, know this: you’re a wonderful person to listen to, and a wonderful friend to have had. With love. ♡"
       ],
-      "ps": "And yes, if you’re telling the story in your head, start from yesterday. I want all the details."
+      "ps": "If you’re telling a story in your head right now, start from the beginning. And include the part where someone does something ridiculous. There’s always one."
     },
     {
       "id": "when-tell-me",
       "title": "When you nearly tell me something",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "For that second when your hand goes straight to your phone.",
+      "preview": "For that second when your thumb hovers over the phone.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "“Boy, you won’t believe what happened.” If that’s how the message in your head starts, Maha, please know you already have my full attention.",
-        "Was it something lovely? Wait, let me guess. Something you were pretending you weren’t too bothered about, and now you can’t stop smiling?",
-        "I wish I could see you trying to tell the story slowly, in the correct order, while your face gives away the happy ending in the first three seconds.",
-        "Or maybe it was one of those days when you’d call somebody just to say, “Aiyyo, I can’t.” In that case, come, we’ll sit down first. The story can wait.",
-        "I know what it feels like to reach for the phone out of habit and then pause. I still do it sometimes. Especially when I see something and think, “Maha would love this.”",
-        "You can tell me the whole thing here in your head if you like. Skip to the good part. Go back. Change the subject halfway through. I can follow you, Habibiii.",
-        "And whether I ever hear that story or not, I hope there’s someone in your day who puts the phone face down, turns towards you and says, “Okay, tell me everything.”"
+        "Habibiii, was that you just now? Phone in hand, thumb hovering, the beginning of a message already in your head? Something like “Boy, you won’t believe what happened today…” If so, you have my full attention, even in letter form.",
+        "If you didn’t send it, that’s perfectly fine. I’m not writing this to make you feel you should. I’m writing it because I know what an unsent message feels like, and I wanted you to know there’s no wrong choice here.",
+        "I just want to say that the story was worth telling, whoever it ends up being told to. The tiny thing that made you laugh. The irritating thing that became funny three hours later. The odd detail nobody else noticed.",
+        "I’d love to hear how those stories sound when you tell them. Not the summary. The version with sound effects, the sudden “wait, wait,” and the dramatic pause where you decide whether to say the best part now or save it.",
+        "And honestly, I sometimes reach for my phone too, out of habit, when something happens that I think you’d find funny. Then I put it down, smile at the thought, and carry on. I like that I still think of you when something is funny.",
+        "So tell it however you like. To a friend, to a notebook, to the window. Tell it in the shower. Tell it to a plant. A good story deserves to be said aloud at least once, and I hope someone says, “Okay, start from the beginning.”",
+        "Whatever you decide about this one, Maha, I hope your days keep giving you more stories than you can keep up with, and that you remember every one of them. With love. ♡"
       ],
-      "ps": "My favourite bit is still the “Wait, wait, I forgot to tell you one thing” just when the story is supposed to be over."
+      "ps": "If the story turned out to be a long one, I hope somebody brought you a cup of tea halfway through. Stories like that are thirsty work."
     },
     {
       "id": "when-what-i-meant",
@@ -598,15 +598,15 @@
         "type": "always"
       },
       "pages": [
-        "Maha, I could tell you that you meant the world to me. It’s true. But if you asked me what that actually looked like on an ordinary Tuesday, I’d say this.",
-        "Something good would happen and, before I’d even finished enjoying it, there you were in my head. “I’ll tell Maha.” Just like that. As much a part of the good news as the news itself.",
-        "And if it was a bad day, sometimes I wanted to hear you talk about yours first. There was something about hearing your voice go on about a completely different problem that brought me back to myself.",
-        "I found you beautiful, Habibiii. I think I’ve tried to hide that inside enough silly lines. Let me say it once without a joke at the end.",
-        "I loved your curiosity, your very definite opinions, and that particular way you could tell me off and still make me feel cared for in the very same breath.",
-        "What we were to each other has changed. I know that. I can still be grateful that, for a part of my life, the person I had so much love for was also my best friend.",
-        "And if you’re wondering why I made you all this, it’s quite simple. I had a little happiness to share and my first thought was still, “I’ll tell Maha.” ♡"
+        "Maha, I could tell you that you meant the world to me. It’s true, but it sounds like something printed on a mug. So let me try to say what it actually felt like on an ordinary day.",
+        "Something good would happen, and before I had even finished enjoying it, a little voice said, “I’ll tell Maha.” You were already part of how I lived my own days. The good news felt only half finished until it had somewhere to go.",
+        "It felt like being understood without having to perform. Like being excused from the job of being impressive. On harder days, just hearing your voice go on about something completely ordinary was enough to bring me back to myself.",
+        "I found you beautiful, Habibiii. I’ve hidden that inside enough silly lines over the years. So here it is, with no joke at the end. You’re lovely, in your face, your mind and the way you move through the world. I thought it then. I still think it.",
+        "I admired how curious you are, how sure you are of what you think, and how you can tell someone off and make them feel cared for in the very same breath. I never worked out how you do that. I’m still a little in awe.",
+        "What we were has changed. I know that, and I’m not asking it to be anything it isn’t. But I want to say plainly: you mattered, you still matter, and nothing about how things are now makes that smaller. You don’t have to do anything with that. It’s just true.",
+        "That’s the whole answer, Maha. A lot of love, a lot of respect and a great deal of gratitude that you were part of my life. I hope you carry it lightly, not as something heavy. Just as a fact that’s yours to keep. With love. ♡"
       ],
-      "ps": "Look at that. An entire little world, and it started with the same three words. With love. ♡"
+      "ps": "I kept the jokes out of the last page on purpose, so you’d know this one was serious. They’ve all been moved here. There are none. I got nervous."
     },
     {
       "id": "for-a-big-day",
@@ -618,15 +618,15 @@
         "type": "always"
       },
       "pages": [
-        "Hey, Habibiii. I don't know whether today's big thing feels exciting, scary, or a confusing mix of both.",
-        "I won't give you a giant speech. You're not standing in front of a classroom waiting for somebody to hand you confidence.",
-        "I just hope you've had something to eat and found a second to breathe. Yes, the concerned boy has entered the chat. He'll try to be brief.",
-        "Some things are outside your control. I know that's not always comforting. But you can still be kind to yourself while you do your best.",
-        "If something goes beautifully, I hope you enjoy it. If something goes differently than planned, I hope you get a soft place to land afterwards.",
-        "I'd probably try to distract you with a terrible joke right about now. Then we'd both wonder why I thought it was helpful.",
-        "So here's my very small wish: may the day treat you gently, and may you get to come home to a calmer evening."
+        "Maam. Just a minute, okay? That’s all this is. You’ve got a big day ahead and I didn’t want to hand you one more thing to read. So this is small. You can read it standing up.",
+        "I don’t know what the day holds. Maybe it’s exciting, maybe nerve-racking, maybe both in the same breath. Whatever it is, you’ve prepared for it in your own way. You don’t need a speech from me.",
+        "So here are three small things. One: have you eaten something? Even a little. Two: have you had some water? Three: have you taken one slow breath that wasn’t a rushed one? If not, do it now. I’ll wait.",
+        "That’s it. The rest is out of this letter’s hands. I just wanted you to know someone is thinking of you before you walk in, someone who’s on your side and needs nothing from the outcome.",
+        "If it goes beautifully, enjoy it fully. If it wobbles, take a moment and be kind to yourself. Wobbles are normal, even for people who are very good at things. Especially for them, actually.",
+        "I’d offer a terrible joke right now, but I’ve been told they don’t help at moments like this. I’ve been told this several times. So I’ll just say: go on, Dr. Maha. I’ll stop talking.",
+        "One very small wish, then: may the day treat you gently, may the people around you be kind, and may you come home to a quiet evening and something warm to eat. With love. ♡"
       ],
-      "ps": "I packed an imaginary lucky biscuit. It crumbled in the envelope, which is honestly a very accurate description of my planning skills."
+      "ps": "If you forget everything else in this letter, remember the water. I won’t say more."
     },
     {
       "id": "christmas-for-maha",
@@ -640,15 +640,15 @@
         "name": "christmas"
       },
       "pages": [
-        "Merry Christmas, Habibiii! If I could send you one thing from Kerala tonight, it would be that first glimpse of a Christmas star glowing outside a house on the way home.",
-        "I keep thinking about that night in Bethlehem. Of all the ways Jesus could have come into this world, He came small enough for Mary to hold Him close.",
-        "There’s something about that part of Christmas I find so lovely, Maha. When I ask God to be near you, that’s the kind of nearness I mean.",
-        "My prayer this Christmas is that Jesus fills your home with peace and holds close the people you wish were sitting beside you today.",
-        "And Maha, somewhere between the calls and getting everything ready for everybody, I hope somebody puts a plate in your hand and says, 'You sit. I'll do this.'",
-        "If I were there I'd volunteer for the dishes. Yes, absolutely. Why are you looking at me like that? Okay, I might have a small piece of plum cake first.",
-        "Merry Christmas, Maha. I'm grateful to God that our paths crossed. Out of all the lovely things I could write to you today, that's the one I mean most. With love. ♡"
+        "Merry Christmas, Maha! If I could send you one thing tonight, it would be the first star glowing outside a house after dark, with a carol drifting over from a few doors away.",
+        "Whenever I think about Christmas, I think about how quietly it began. God could have arrived in any way at all. He chose a stable, a manger and shepherds who happened to be awake. He came as close as anyone can come to being held.",
+        "That’s the part I love most. And when I pray for you, Maha, that’s the kind of nearness I mean. Not distant or formal, but close enough to hold. I hope you feel it this Christmas, in church, around a table, or in the middle of a quiet room.",
+        "My prayer for you is simple. May Jesus bring peace to your home and your heart. May He hold the people you miss today and bless those sitting beside you. May your health be good, your work be kind and your days be lighter than you expect.",
+        "Now the practical wishes, because I’m a practical boy. I hope somebody hands you a plate and says, “You sit, I’ll do this.” I hope there’s plum cake. I hope the carols are off-key, and that you laugh so much nobody notices.",
+        "If I were there, I’d volunteer for the washing up. Absolutely. Why are you looking at me like that? Fine, after one slice of cake. Two. And maybe one for the road. You’d call me greedy and I’d agree with full dignity.",
+        "Merry Christmas, Habibiii. I’m thankful to God that our paths crossed. Of all the things I could write to you today, that’s the one I mean the most. May this season wrap you in joy. With love. ♡"
       ],
-      "ps": "I've asked the dove to bring you a piece of plum cake. If only crumbs arrive, we both know whom to question."
+      "ps": "Please eat the first slice of cake before anyone starts a conversation. Warm cake waits for nobody."
     },
     {
       "id": "easter-for-maha",
@@ -662,15 +662,15 @@
         "name": "easter"
       },
       "pages": [
-        "Happy Easter, Habibiii! Christ is risen. I wanted those to be the very first words you found in this envelope today.",
-        "Do you know the part of the Easter story I keep thinking about? Mary standing by the tomb, crying, until Jesus calls her by her name.",
-        "Just her name. I love that. In the middle of something that big, there was still this one very personal moment for somebody who was hurting.",
-        "So this morning, when I say a little prayer for you, I'm saying your name, Maha. May the risen Lord bring hope to the places in your heart that need it most.",
-        "May there be good news for you, good health for the people you love and a little more peace about the things you can't quite see a way through yet.",
-        "And if there's a big Easter lunch today, I hope you're sitting at the table laughing with everybody while the food is still hot. I'm very particular about this, madam.",
-        "Happy Easter to you and the people you love, Maha. May the joy of this morning stay with you long after the good clothes are put away and Monday comes knocking. ♡"
+        "Happy Easter, Maha. He is risen. I wanted those to be the first words you found in this envelope today, before I get distracted and ask you something about food.",
+        "The part of Easter I keep returning to is the quiet before it. Mary Magdalene walking to the tomb in the dark, grieving, expecting nothing but sorrow. And what she met wasn’t an argument or a lecture. It was her name. “Mary.”",
+        "I love that. In the biggest moment in history, there was still room for one person to be seen, known and called by name. It tells me that nothing in your life is too small or too private to matter to Him.",
+        "So today, when I pray for you, I’m saying your name, Maha, slowly. Lord, You know her. Whatever she’s carrying this season, tiredness, a decision, something she hasn’t told anyone, let her hear You calling her gently.",
+        "May He bring light into the places that have felt shadowed. May there be good news, good health for the people you love, and a little more peace about the things you can’t see your way through yet.",
+        "And may today be joyful in ordinary ways too. Good clothes, a long meal, laughter around a table, a call with someone you love. I hope you sit down while the food is still hot. I’m very strict about this.",
+        "Happy Easter to you and the people dear to you. May the joy of this morning stay long after the festive food is finished and the week begins again. He is risen, Habibiii. With love. ♡"
       ],
-      "ps": "If you're wondering how I got from the Gospel to whether you've eaten in two pages, Habibiii, you should know this boy by now."
+      "ps": "After the Resurrection, Jesus made breakfast on the beach for His friends. So I’d say my habit of asking whether you’ve eaten is, at the very least, biblically supported."
     },
     {
       "id": "when-birthday",
@@ -684,16 +684,16 @@
         "day": 7
       },
       "pages": [
-        "Happy birthday, Habibiii. Seven July. I’ve always liked how a date that looks so ordinary to somebody else can make me smile just because it’s yours.",
-        "I’m sitting here wondering how to say this without making a very long speech. Maha, I’m so happy you were born. And I’m so happy I got to know you.",
-        "If I could be there for five minutes today, I’d want the five just before you cut the cake. I’d love to watch you deciding what to wish for.",
-        "I’d probably be trying to get a decent picture of you. And then you’d look straight at me and laugh, and I’d forget to take it. That’s the picture I’d want, actually.",
-        "I hope this year takes you somewhere you’ve been wanting to go. Somewhere so beautiful that for once you forget about your camera too.",
-        "I’ve said a little prayer for you, Maha. I asked God to keep you safe, to be close to the people you love, and to remember that one wish you kept to yourself before you cut the cake.",
-        "There are so many lovely things I could wish for you. But today I mostly want to say thank you. Being your best friend was one of the happiest parts of my life. Happy birthday, Maha. With love. ♡"
+        "Happy birthday, Maha! Seven July. A date that looks completely ordinary on a calendar and changes the whole mood of my day the moment I see it. Habibiii, I’ve been smiling since morning for no reason except that today is yours.",
+        "Let me say the biggest thing first, with no jokes. I’m so glad you were born. There is only one Maha, and I’m very lucky that I got to know her. If I only had one sentence today, that would be it.",
+        "Now the light stuff, since it’s a party. A pickup line, because it’s your birthday and I’m allowed one. Dr. Maha, I’m no expert, but I think I run a slight fever whenever I think of you. Could you please take a look? Strictly professional, of course.",
+        "If I could be there for five minutes today, I’d choose the five before you cut the cake. I’d watch you decide what to wish for, the little pause, the squint, the way you’d pretend it was nothing. Then I’d ask what you wished, and you’d say, “Can’t tell you, boy.”",
+        "I’d bring a cake that you’d judge harshly and eat anyway. I’d bring chai, made properly. And I’d have prepared a toast that fell apart halfway through, because I’d be looking at you instead of my notes. That would be the toast. Me, grinning.",
+        "I prayed for you this morning, Maha. I asked God to keep you healthy and safe this year, to stay close to the people you love, to give you work that fills you up, and to let you laugh far more than you worry. And I asked Him to look after that wish you’re keeping to yourself.",
+        "More than any wish, I want to say thank you. For being someone I love so very much, for being my friend, for being exactly you. I hope this year gives you every place you want to see and every happiness you haven’t thought to ask for yet. Happy birthday, Habibiii. With love. ♡"
       ],
       "occasion": "birthday",
-      "ps": "Seven pages for the seventh of July. I’d love to tell you I planned that from the beginning. Of course I did, madam. ♡"
+      "ps": "Seven pages for the seventh of July. I’d love to say it was planned. It was. I’ve been counting pages like an anxious accountant since June."
     },
     {
       "id": "onam-for-maha",
@@ -707,15 +707,15 @@
         "name": "onam"
       },
       "pages": [
-        "Happy Onam, Habibiii! I wish I could send you the smell of a lovely sadya and a whole floor covered with flowers. The internet is still behind on that feature.",
-        "I imagine a bright pookalam, plenty of people talking at once, and somebody asking whether there's room for another spoonful of something.",
-        "If today finds you in Kuwait and a call from Kerala makes you miss the noise of home, I wish I could pull up one more chair for you right in the middle of it.",
-        "I would be completely useless at making a beautiful pookalam without instructions. I'd place three petals, step back, and pretend I was designing modern art.",
-        "But I would be extremely helpful at appreciating the food. This is a talent I have worked hard to develop.",
-        "My favourite picture of you today would be one where somebody else is serving and you're halfway through a story, laughing, with a whole banana leaf of good things in front of you.",
-        "Happy Onam, Maha. May the day be colourful, kind, and just chaotic enough to make a very good story afterwards."
+        "Happy Onam, Maha! I wish I could send you the smell of a freshly served sadya, banana leaf and all. The internet hasn’t caught up with that feature yet, and the postman is still in training.",
+        "I picture the pookalam on a doorstep, flowers laid in careful circles, and someone leaning over it saying, “No, that colour doesn’t go there.” Every household has that one expert. Usually not the person who made it.",
+        "And the sadya, of course. Rice, sambar, avial, thoran, pachadi, pickle, a spoon of everything, then another round, then payasam. If there’s a more serious meal, I haven’t met it. A banana leaf isn’t a plate. It’s a promise.",
+        "If today finds you in Kuwait, I hope it still feels like Onam. A video call with everyone talking at once, someone in a kasavu saree or mundu, and that moment when somebody says “Just a little more” and it’s impossible to refuse. Home can reach you, even through a screen.",
+        "If you’re missing it, that’s natural. A festival is partly food and partly noise, people, the smell of a busy kitchen, the feeling of everyone sharing the same day. I hope you give yourself some of that, even if it’s a small sadya at a restaurant and a good song.",
+        "As for me, I’d be hopeless at the pookalam. I’d place three petals, step back and call it modern art. But I’d be excellent at the eating. I’ve trained for years. I’d also volunteer for payasam taste-testing at every stage of production.",
+        "Happy Onam, Maha. May your plate be full, your day be noisy in the best way, and someone be sitting nearby who says “Have more” and truly means it. With love. ♡"
       ],
-      "ps": "If the banana chips disappear, I will be an obvious suspect. I accept this."
+      "ps": "If anyone asks where I’d start on the sadya, the answer is payasam. Then I’d go back and eat everything else in order, for decency."
     },
     {
       "id": "new-year-for-maha",
@@ -723,22 +723,22 @@
       "kind": "typed",
       "section": "occasion",
       "occasion": "newyear",
-      "preview": "No resolution checklist. Just a wish for a kinder year.",
+      "preview": "No resolution checklist. Just a few wishes for a kinder year.",
       "unlock": {
         "type": "annual",
         "month": 1,
         "day": 1
       },
       "pages": [
-        "Happy New Year, Habibiii! The calendar has changed its outfit again. I hope it has brought better manners this time.",
-        "I won't ask for ten big resolutions. January already has enough people telling everybody to become completely different by next Tuesday.",
-        "I've been thinking about the people I'm grateful I got to carry into another year. Your name came very quickly, Maha. I thought you should know that.",
-        "I hope you also find something new that surprises you in a lovely way. A place. A friendship. A skill. A quiet kind of confidence.",
-        "If last year was complicated, you don't have to wrap it up in a perfect lesson. Some chapters are just chapters, and turning the page is enough.",
-        "May God look after you and the people you love this year. I hope you get good news on an ordinary morning and say, 'Boy, guess what!' before I even finish saying hello.",
-        "And on the first difficult day of the year, please remember what I'm saying on the first happy one. I'm in your corner, Habibiii. Happy New Year. Take good care of yourself for me. ♡"
+        "Happy New Year, Maha! The calendar has put on a new outfit again. I’m hoping it comes with better manners this time, fewer surprises and more long weekends. Also, a first week of January that lets you sleep late, if the calendar is listening.",
+        "I’m not going to ask about your resolutions. January already has plenty of people telling everybody to become an entirely different person by Tuesday. I have a smaller question: what would you like to feel more of this year?",
+        "Not achieve. Not become. Feel. More calm? More freedom? More excitement? More plain, ordinary joy at plain, ordinary things? I’d like to know your answer, not to fix it, just because I’m curious how a good year looks to you.",
+        "My own hopes for you are simple. Good health, first of all, and real sleep. Work that treats you well. Travel that makes your camera happy. Meals eaten sitting down. And a few big, ridiculous laughs scattered through the months.",
+        "I hope this year surprises you in a good way. A place you’ve never seen. A new friend. A skill. A moment that makes you stop and say, “Oh, I didn’t see that coming.” And I hope you try that thing you’ve been quietly curious about.",
+        "If last year was complicated, it doesn’t need to be wrapped up with a lesson today. Some years are just things you got through. Turn the page without a speech. You can reflect in March, over chai, if you feel like it.",
+        "May God watch over you and the people you love this year, Maha. May some ordinary morning bring you good news, and may every day find you well fed and well rested. Happy New Year, Habibiii. Take care of yourself. With love. ♡"
       ],
-      "ps": "My New Year's resolution is to stop writing unnecessarily long letters. As you can see, progress is slow."
+      "ps": "I considered resolving to eat more vegetables, then remembered I’d be lying to a doctor. Better to start the year honestly."
     },
     {
       "id": "when-prayer",
@@ -750,37 +750,37 @@
         "type": "always"
       },
       "pages": [
-        "Habibiii, come. I’ll pray for you today. You can tell Jesus the part I don’t know, quietly, while I say the rest.",
-        "Dear Jesus, it’s Maha I want to talk to You about. You know her day right from the minute she opened her eyes. I only know how much I want her to be okay.",
-        "Please be with her in that little pause before she answers when somebody asks how she is. You know everything she might leave out of her answer.",
-        "If she’s waiting to hear something, sit with her while she waits. If she’s wondering what to do next, help her see which way to go.",
-        "Please take care of the people whose names came to her mind just now. And Jesus, let somebody remember to ask about her too.",
-        "Give her one of those laughs today, please. You know which one. The one where she has to start the whole sentence again. I love that laugh so much.",
-        "Thank You for letting me know her. Keep her safe on her way home and give her a peaceful sleep tonight. In Your name I pray. Amen. ♡"
+        "Maha, come and sit for a minute. I’d like to pray for you, and you don’t have to say a word. If there’s something only you and Jesus know, tell Him softly, in your own way, while I say the rest.",
+        "Lord Jesus, You know Maha far better than I ever could. You know how her day began, what she carried into it, and what she hasn’t said aloud to anyone. I only know how much I want her to be well. So I’m bringing her to You.",
+        "Watch over her health, Lord. Her body, her rest, the long hours she keeps. Give her strength for the work You’ve placed in her hands, and wisdom when decisions feel heavy. Let the people she cares for feel her kindness, and let her feel Yours.",
+        "Keep her safe wherever she goes today, on the road, at work, in every place she walks into. Guard her mind when it gets loud. Give her a peace that doesn’t depend on everything going right.",
+        "Bless the people she loves, near and far. Hold the ones she misses. Give them health, joy and good news. And Lord, let somebody remember to ask Maha how she’s doing, and mean it, and wait for the answer.",
+        "Give her a laugh today, Lord. A real one that surprises her. Let there be a good meal and a few minutes just for herself. And when she feels far from home, or from friends, or from herself, let her know You’re closer than any distance.",
+        "Thank You for letting me know her, and for letting me pray for her. Bless her and keep her. Let Your face shine upon her and be gracious to her. Give her peace tonight and a gentle morning. In Jesus’ name. Amen. With love. ♡"
       ],
-      "ps": "When I say “God bless you, Maha,” sometimes this whole letter is what I mean."
+      "ps": "If you’d like, make it your own prayer, or close this and speak to Him in your own words. He hears both perfectly. I’m just the postman here."
     },
     {
       "id": "womens-day-for-maha",
       "title": "Happy Women’s Day, Maha",
       "kind": "typed",
       "section": "occasion",
-      "preview": "A few things I’ve always admired about you, over a cup of chai.",
+      "preview": "What I admire about you, in no particular order, and it’s a long list.",
       "unlock": {
         "type": "annual",
         "month": 3,
         "day": 8
       },
       "pages": [
-        "Happy Women’s Day, Maha. I was trying to pick one thing I admire about you. Then I realised I’d already started a second page. So much for one thing.",
-        "I love how curious you are. I’d love to walk down a street with you, then go back and see the same street through your camera. I have a feeling I’d miss half the things you’d notice.",
-        "And I like that you have a mind of your own. Sometimes I’d be halfway through explaining my brilliant idea and think, “Aiyyo, she’s going to ask me the one question I haven’t thought of.”",
-        "You made me think a little harder. You made me laugh at myself too. I don’t think I ever told you how much I liked having both those things in a best friend.",
-        "If I could ask you one thing over chai today, I’d ask, “Maha, what would you really love to do next?” Then I’d sit there trying very hard to keep my suggestions to myself.",
-        "Maybe it’s that vlog. Maybe it’s a place you want to go, or something I know absolutely nothing about yet. Whatever it is, I hope you have the time and the freedom to give it a proper chance.",
-        "I’m proud of you, Habibiii. There’s so much I admire about the woman you are, and I’m very glad I got to know her. Happy Women’s Day. With love. ♡"
+        "Happy Women’s Day, Dr. Maha. I wanted to say something clever, then realised you’d see through clever in two seconds. So I’m just going to be honest and list what I admire. It’s a long list. Settle in.",
+        "I admire what you do. You chose a life where people hand you their worry and trust you with it. That takes knowledge, but it also takes something harder: staying steady while somebody else’s day is falling apart.",
+        "I admire that your kindness isn’t loud. You don’t announce it. It’s in your tone, your patience and the small things you notice. The loud kind gets seen more often, and I think the quiet kind is rarer.",
+        "I admire your mind. It’s sharp and curious and doesn’t accept things just because they were said confidently. Honestly, it’s a little intimidating. And I say that as someone who enjoys being intimidated by you.",
+        "And I admire the person outside the white coat, the one who sees a beautiful lane and wants to film it, who gets excited about new places and tells you off when you deserve it. Not for anything she does for anyone. Just for being herself.",
+        "On a day like this, I’d like you to be looked after, not just celebrated in a post. If I could, I’d cancel your to-do list, hide your phone and make you something warm. Then I’d ask what you wanted to do with your afternoon, and let you decide.",
+        "You’re someone special in your own right, Maha, with no need for anyone else’s definition. I’m proud to have known you. Happy Women’s Day. May today and tomorrow treat you the way you treat everyone else. With love. ♡"
       ],
-      "ps": "And if the answer over chai is “Boy, I’d like to finish this in peace,” I will understand. I’ll even order the second cup.",
+      "ps": "A very small request for this one day: please don’t say yes to any “Can you quickly…?” before you’ve eaten something.",
       "occasion": "womensday"
     },
     {
@@ -794,15 +794,15 @@
         "name": "palmsunday"
       },
       "pages": [
-        "Blessed Palm Sunday, Maha. I was trying to work out how to fold a palm leaf into this tiny envelope for you. You'll be relieved to know I left that job to the pigeon.",
-        "I love imagining that road into Jerusalem. Somebody spreading a cloak, somebody waving a branch, children making more noise than all the grown-ups put together.",
-        "And Jesus coming down that road on a donkey. There's something about the gentleness of that entrance that stays with me.",
-        "I was thinking of the door you walk through at the end of a long day. Of all the things you might still be thinking about as you turn the key.",
-        "My prayer is that the same gentle King comes into your home and brings His peace into every room, especially the one where you finally sit down.",
-        "May you have time this Holy Week to be with Him in whatever way is dear to you, even if it's a few quiet minutes before the rest of the house wakes up.",
-        "Hosanna, Habibiii. May God bless you and keep the people you love close, wherever each of you happens to be this Sunday."
+        "Blessed Palm Sunday, Maha. I would have liked to send you a palm leaf, but the envelope refused. So you’ll have to make do with a Hosanna and a very sincere prayer.",
+        "I find the picture of that day so moving. Cloaks laid on the road, branches waved in the air, a whole crowd shouting louder than the people in charge expected. A noisy, joyful, slightly chaotic welcome.",
+        "And in the middle of it, the King arrives on a donkey. Not a horse, not a chariot. A donkey. The crowd wanted a loud king, and God sent a gentle one. I think about that a lot.",
+        "It makes me feel that the Lord isn’t impressed by how well we have it all together. He comes close to the tired ones, the ones carrying things, the ones who’ve worked hard and haven’t had a moment to sit. That sounds like someone I know.",
+        "So my prayer this Palm Sunday is that the gentle King comes into your day the way He came into Jerusalem: without fuss, and welcome. May He bring His peace into every room you walk into this week, even the ones where you have to be strong.",
+        "As Holy Week begins, I hope you find a little time with Him in whatever way suits you. A service, a short prayer on the way to work, a few minutes before the day takes over. It doesn’t have to be long to be real.",
+        "Hosanna, Habibiii. May God bless and keep you, and may He keep close the people you love, wherever each of you is this Sunday. May the week ahead be gentle with you. With love. ♡"
       ],
-      "ps": "If a slightly bent palm leaf turns up, please be kind to the postman. It's his first Holy Week on the job.",
+      "ps": "If a slightly bent palm leaf does turn up, please blame the postal service. I only asked it to fold it very politely.",
       "occasion": "palmsunday"
     }
   ]
