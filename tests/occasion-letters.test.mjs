@@ -26,7 +26,7 @@ test('occasion shelf appears near the actual date in Kuwait',()=>{
 });
 test('the seven dated occasions are separate from the everyday shelf',()=>{
  const p=JSON.parse(readFileSync(new URL('../content/letters.json',import.meta.url),'utf8'));
- assert.equal(p.letters.length,37);
+ assert.equal(p.letters.length,35);
  assert.deepEqual(p.letters.filter(l=>l.section==='occasion').map(l=>l.occasion),['christmas','easter','birthday','onam','newyear','womensday','palmsunday']);
  for(const l of p.letters.filter(l=>l.section==='occasion'))assert.ok(l.pages.length>=2);
 });
@@ -46,7 +46,7 @@ test('March wishes use Kuwait midnight and removed festivals have no opening dat
  for(const event of ['maundythursday','goodfriday','pentecost','mothersday'])assert.equal(festivalDay(event,2027),null);
  assert.equal(festivalDay('palmsunday',2028),'2028-04-09');
  const womens={type:'annual',month:3,day:8};
- assert.match(unlockStatus(womens,{},now('2027-03-07T20:59:59Z')).label,/International Women’s Day/);
+ assert.match(unlockStatus(womens,{},now('2027-03-07T20:59:59Z')).label,/Women’s Day/);
  for(const [rule,day] of [[{type:'festival',name:'palmsunday'},'2027-03-21'],[womens,'2027-03-08'],[womens,'2028-03-08']]){
   const start=Date.parse(day+'T00:00:00+03:00');
   assert.equal(unlockStatus(rule,{},new Date(start-1)).open,false);

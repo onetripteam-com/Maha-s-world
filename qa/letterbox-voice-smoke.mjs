@@ -65,11 +65,16 @@ async function check(name,engine,viewport){
   await page.locator('[data-remove-pinned="hello-from-here"]').click();
   assert.equal(await page.locator('[data-pinned-letter="hello-from-here"]').count(),0);
   await page.locator('[data-tab="openWhen"]').click();
+  assert.deepEqual(await page.locator('.when-shelf-heading h3').allTextContents(),['For the slower days','For the days with stories','When you think of me']);
+  assert.equal(await page.locator('.when-shelf [data-open-letter]').count(),20);
+  assert.equal(await page.locator('.when-shelf').first().locator('[data-open-letter="when-prayer"]').count(),1);
+  assert.doesNotMatch(await page.locator('.when-collection').textContent(),/moment shelf|Amma|as a mum|wish somebody would stay/i);
   // Mood is chosen first, never predicted or stored. A hard day cannot
   // accidentally result in a happy-news letter.
   await page.locator('[data-pick-letter]').click();
   await page.locator('dialog.postroom-mood-dialog[open]').waitFor();
-  assert.equal(await page.locator('[data-choose-mood]').count(),11);
+  assert.equal(await page.locator('[data-choose-mood]').count(),9);
+  assert.equal(await page.locator('[data-choose-mood="mum"],[data-choose-mood="lonely"]').count(),0);
   assert.equal(await page.locator('[data-choose-mood="missing-me"]').count(),0);
   assert.match(await page.locator('#postroom-mood-description').innerText(),/don't have to explain/i);
   await page.locator('[data-close-moods]').click();
@@ -94,12 +99,11 @@ async function check(name,engine,viewport){
   await page.locator('[data-back-letters]').click();
   assert.equal(await page.evaluate(()=>localStorage.getItem('maha.escape.v1.postroomPickCount')),null);
   assert.equal(await page.evaluate(()=>localStorage.getItem('maha.escape.v1.mood')),null);
-  for(const mood of ['mum','lonely','prayer']){
-   await page.locator('[data-pick-letter]').click();
-   await page.locator('[data-choose-mood="'+mood+'"]').click();
-   await page.locator('.postroom-reader[data-letter-id="when-'+mood+'"]').waitFor();
-   await page.locator('[data-back-letters]').click();
-  }
+  await page.locator('[data-pick-letter]').click();
+  await page.locator('[data-choose-mood="prayer"]').click();
+  await page.locator('.postroom-reader[data-letter-id="when-prayer"]').waitFor();
+  assert.match(await page.locator('.reader-page').innerText(),/pray for you today/i);
+  await page.locator('[data-back-letters]').click();
   const shelf=page.locator('.when-shelf[aria-label="When you think of me"]');
   assert.equal(await shelf.locator('[data-open-letter]').count(),6);
   for(const id of ['angry-with-me','dont-like-me','best-friend','tell-me','what-i-meant']){

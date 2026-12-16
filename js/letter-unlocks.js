@@ -56,7 +56,7 @@ export function occasionDates(rule,now=new Date()){
  return [year-1,year,year+1].map(y=>occasionDate(rule,y)).filter(Boolean);
 }
 const eventNames={christmas:'Christmas Day',easter:'Easter Sunday',onam:'Thiruvonam',palmsunday:'Palm Sunday'};
-const annualNames={'01-01':'New Year’s Day','03-08':'International Women’s Day'};
+const annualNames={'01-01':'New Year’s Day','03-08':'Women’s Day'};
 /** Keep the preview window correct even when Christmas crosses New Year. */
 export function occasionVisible(rule,now=new Date(),daysBefore=21,daysAfter=10){
  const today=dayNumber(kuwaitDay(now));

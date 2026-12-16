@@ -4,7 +4,7 @@
 import {occasionDates,dayNumber,kuwaitDay} from './letter-unlocks.js';
 const shortDate=ymd=>new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(ymd+'T12:00:00Z'));
 const occasionNames={christmas:'Christmas',easter:'Easter',birthday:"Maha's birthday",onam:'Onam',newyear:'New Year',
- womensday:'International Women’s Day',palmsunday:'Palm Sunday'};
+ womensday:'Women’s Day',palmsunday:'Palm Sunday'};
 
 // Date a saved greeting by its most recent opening, even in early January.
 // Keep page contents and pinned lines intact while renewing the greeting.

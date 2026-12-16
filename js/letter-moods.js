@@ -8,8 +8,6 @@ export const MOOD_CHOICES=Object.freeze([
  {id:'thoughts',label:'My head is too full',hint:'A quieter page for busy thoughts.',symbol:'⋯',letterId:'when-overthinking'},
  {id:'nervous',label:'I am nervous about something',hint:'A steady thought, no big speech.',symbol:'✧',letterId:'when-nervous'},
  {id:'awake',label:'I cannot sleep',hint:'A note for the midnight thinker.',symbol:'☾',letterId:'when-cant-sleep'},
- {id:'mum',label:'Am I doing enough as a mum?',hint:'A few words for you, Amma.',symbol:'♡',letterId:'when-mum'},
- {id:'lonely',label:'I could use some company',hint:'Stay a little longer.',symbol:'☾',letterId:'when-lonely'},
  {id:'prayer',label:'Say a prayer for me',hint:'You can borrow my words.',symbol:'✧',letterId:'when-prayer'},
  {id:'laugh',label:'Please make me laugh',hint:'Absolute nonsense. You have been warned.',symbol:'✳',letterId:'when-laugh'},
  {id:'good',label:'Something good happened!',hint:'The imaginary confetti is ready.',symbol:'✦',letterId:'when-great-news'},

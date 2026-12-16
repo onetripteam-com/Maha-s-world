@@ -361,8 +361,8 @@ async function run(engine,launcher,w,h){
        await letterStudio.waitFor({state:'visible'});
        assert.equal(await page.locator('.postroom-letter-grid [data-open-letter]').count(),7,'Seven everyday inbox letters should be available');
        await page.locator('[data-tab="openWhen"]').click();
-       assert.deepEqual(await page.locator('.when-shelf .when-clip').count(),22,'The twenty-two open-when letters must remain available');
-       assert.equal(await page.locator('.when-shelf').count(),4,'Open-when messages appear in four curated groups');
+       assert.deepEqual(await page.locator('.when-shelf .when-clip').count(),20,'The twenty open-when letters must remain available');
+       assert.equal(await page.locator('.when-shelf').count(),3,'Open-when messages appear in three curated groups');
        await page.locator('[data-tab="specialDays"]').click();
        assert.equal(await page.locator('.postroom-special-date-grid [data-open-letter]').count(),7,'The calendar shelf contains seven chosen occasions');
        await page.locator('[data-tab="inbox"]').click();
@@ -410,7 +410,7 @@ async function run(engine,launcher,w,h){
        assert.ok(await page.locator('[data-open-letter="hello-from-here"]').isVisible(),'Saved shelf must contain kept letter');
        await page.locator('#future-note-text').fill('A little reminder for future Maha.');
        await page.locator('[data-tab="openWhen"]').click();
-       assert.equal(await page.locator('.when-clip [data-open-letter]').count(),22,'All Open When moments remain intact');
+       assert.equal(await page.locator('.when-clip [data-open-letter]').count(),20,'All Open When moments remain intact');
        await page.screenshot({path:join(OUT,key+'-open-when-desk.png'),animations:'disabled'});
        await page.locator('[data-tab="keepsakes"]').click();
        assert.equal(await page.locator('#future-note-text').inputValue(),'A little reminder for future Maha.',

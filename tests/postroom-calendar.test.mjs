@@ -37,7 +37,7 @@ test('no invented calendar dates for unsupported future Onam years',()=>{
 
 test('March highlights only the selected days, and May has no Mother’s Day',()=>{
  const highlight=day=>postboxCalendarHighlight(letters,at(day+'T00:00:00+03:00'));
- assert.equal(highlight('2027-03-08').name,'International Women’s Day');
+ assert.equal(highlight('2027-03-08').name,'Women’s Day');
  assert.deepEqual(highlight('2027-03-21').choices.map(c=>c.id),['palm-sunday-for-maha']);
  assert.equal(highlight('2027-03-28').name,'Easter');
  assert.equal(highlight('2027-05-09').name,"Maha's birthday");

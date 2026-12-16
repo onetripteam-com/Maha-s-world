@@ -25,9 +25,9 @@ test('fixed future date and major festival rules remain untouched',()=>{
 });
 test('open when has gentle and playful shelves, and keeps the personal question separate',()=>{
  const js=read('js/letters.js');
- assert.equal(letters.filter(l=>l.section==='openWhen').length,22);
- const names=[...js.matchAll(/'when-(?:tired|miss-home|nervous|cant-sleep|overthinking|stuck|forgot-yourself|mum|prayer|lonely|great-news|laugh|finished-big|raining|change-scene|first-vlog|missing-me|angry-with-me|dont-like-me|best-friend|tell-me|what-i-meant)'/g)].map(m=>m[0].slice(1,-1));
- assert.equal(new Set(names).size,22);
+ assert.equal(letters.filter(l=>l.section==='openWhen').length,20);
+ const names=[...js.matchAll(/'when-(?:tired|miss-home|nervous|cant-sleep|overthinking|stuck|forgot-yourself|prayer|great-news|laugh|finished-big|raining|change-scene|first-vlog|missing-me|angry-with-me|dont-like-me|best-friend|tell-me|what-i-meant)'/g)].map(m=>m[0].slice(1,-1));
+ assert.equal(new Set(names).size,20);
  assert.match(js,/When you think of me/);
  assert.doesNotMatch(js+JSON.stringify(letters),/Sanjay|one very cheeky envelope/i);
  assert.match(js,/alt="Maha, with love"/);
@@ -41,4 +41,13 @@ test('reader labels centre Maha and public site has no admin token',()=>{
  assert.match(js,/A LITTLE NOTE, JUST FOR YOU/);
  assert.doesNotMatch(js,/FROM \$\{esc\(config.senderName/);
  assert.match(read('README.md'),/GitHub/);
+});
+
+test('postroom avoids assumptions about Maha and shows only the three requested groups',()=>{
+ const js=read('js/letters.js'),moods=read('js/letter-moods.js');
+ const shelves=js.slice(js.indexOf('const shelves=['),js.indexOf('const used=new Set(shelves'));
+ assert.deepEqual([...shelves.matchAll(/name:'([^']+)'/g)].map(m=>m[1]),['For the slower days','For the days with stories','When you think of me']);
+ assert.match(shelves.split('\n')[1],/when-prayer/);
+ assert.doesNotMatch(js+moods+JSON.stringify(letters),/when-mum|when-lonely|moment shelf|Amma|\b(mum|mother|mom|married|husband|wife|boyfriend|girlfriend)\b/i);
+ assert.doesNotMatch(read('js/postroom-calendar.js')+read('js/letter-unlocks.js'),/International Women/);
 });

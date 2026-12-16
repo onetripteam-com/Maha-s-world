@@ -6,19 +6,19 @@ const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const notes=JSON.parse(read('content/letters.json')).letters;
 const at=s=>new Date(s);
 test('every existing typed letter has seven different readable pages',()=>{
- assert.equal(notes.length,37);
+ assert.equal(notes.length,35);
  for(const l of notes){
   assert.equal(l.pages.length,7,l.id);
   assert.equal(new Set(l.pages).size,7,l.id);
   assert.ok(l.pages.every(p=>typeof p==='string'&&p.length>=40),l.id);
  }
 });
-test('birthday is only in Special days, and Open when keeps twenty-two notes',()=>{
+test('birthday is only in Special days, and Open when keeps twenty notes',()=>{
  const b=notes.find(l=>l.id==='when-birthday');
  assert.equal(b.section,'occasion');
  assert.equal(b.occasion,'birthday');
  assert.deepEqual(b.unlock,{type:'annual',month:7,day:7});
- assert.equal(notes.filter(l=>l.section==='openWhen').length,22);
+ assert.equal(notes.filter(l=>l.section==='openWhen').length,20);
  assert.equal(notes.filter(l=>l.section==='occasion').length,7);
  assert.equal(notes.filter(l=>l.section==='inbox').length,7);
 });

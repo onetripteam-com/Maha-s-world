@@ -139,7 +139,7 @@
         "I love that part of you, Maha. The part that looks at a place and starts wondering what the road around the corner looks like.",
         "You don't need to know how the whole thing ends. Sometimes the first step is just opening a map. Or writing the idea down. Or telling yourself, 'Maybe someday.'",
         "And if you try it and decide it was a terrible idea, I want the full review. Especially the part where you say, 'Boy, why did you let me do this?'",
-        "Between work, being a mum and making sure everybody else is okay, I hope there's still room for something you want purely because it makes you happy.",
+        "And Maha, if a tiny part of you is already excited about it, I hope you give that part a say. I like the way you sound when you’ve just thought of something you’d love to do.",
         "I care about those plans of yours. Even the ones you've only said out loud once, very casually, as if they didn't mean much. I hope you get to surprise yourself."
       ],
       "ps": "I volunteer as the person who asks, 'Are we eating first?' before any adventure. Somebody has to be responsible."
@@ -149,20 +149,20 @@
       "title": "For the girl on 3% battery",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "Even this boy can sit quietly beside you. For a while.",
+      "preview": "A cup of chai, half a story and somewhere to close your eyes.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Habibiii, if you're reading this after a long day, please don't feel like you need to be interesting for another five minutes.",
-        "I know that feeling when even deciding what to eat sounds like a difficult exam. Very unfair. Food should come with fewer questions.",
-        "If I were there, I'd ask one question. 'Shall I talk rubbish for five minutes or shall I just sit here?' You could point at the chair. I'd understand.",
-        "I wish I could bring you a warm cup of chai and silently put a snack beside it. I would even let you have the good cushion. See how generous I am?",
-        "And if somebody calls 'Amma' just as you sit down, I wish I could say, 'One minute, let her finish her tea while it's hot.'",
-        "If you want music, there is music. If you want silence, even the whale has been told to stop talking. That's a rare achievement.",
-        "You matter to me when you've got absolutely nothing left to give anybody, Maha. Especially then. Go rest, Habibiii. I'll be quiet now. Yes, really."
+        "Habibiii, if I asked you “Had food?” now and you said “Hmm,” I’d have one small doubt. Does that mean yes, or does it mean “Boy, I’m too tired to answer questions”?",
+        "Okay, no more questions. Come, sit down. Let me tell you how I’d take care of you this evening if I could.",
+        "First I’d make you a cup of chai. I’d bring it to wherever you’ve already sat down. I know the disappointment of getting comfortable and hearing “Come and take it.”",
+        "Then I’d sit nearby with my cup and a very important piece of news that I’d been saving up to tell you all day.",
+        "And if you closed your eyes halfway through, I’d lower my voice, quietly take your cup out of your hand and save the rest of the story for some other time.",
+        "You know, I’d be quite happy with an evening like that, Maha. Two cups in the sink, half a story left, and you finally getting a little rest.",
+        "So leave this page whenever your eyes get heavy, okay? I hope tonight you fall asleep before you even remember to worry about tomorrow. Goodnight, Habibiii. ♡"
       ],
-      "ps": "The whale also requests a nap. I said yes. He's been awake for fourteen imaginary hours."
+      "ps": "The cups are my problem. And yes, madam, I’ll wash the little strainer too."
     },
     {
       "id": "when-miss-home",
@@ -462,7 +462,7 @@
           "yesLabel": "Ask me",
           "curiousLabel": "Have you eaten, boy?",
           "yesLines": [
-            "Did you get to sit down and enjoy it, Maha? Or were you up and down getting everybody else what they needed before you’d even taken a bite?"
+            "Did you enjoy it, Maha? I’d love to hear a very detailed review. Especially if it was good enough to make you say, “Boy, you have to try this.”"
           ],
           "curiousLines": [
             "See, this. Being asked the same silly little question back. I miss how lovely it felt to be on the receiving end of your care."
@@ -521,7 +521,7 @@
         "Maha, I was about to start this with “Habibiii, listen to me once.” Then I thought, how many times must you have wanted to say exactly that to me?",
         "So, okay. You first. Even if the first thing you want to say is “Boy, please keep quiet. Let me finish.”",
         "I can get so busy trying to tell you what I meant that I miss what you’re actually telling me. You’re saying, “It hurt me.” And there I am explaining the sentence that hurt you.",
-        "I’m sorry for the times I did that, Maha. It must have felt very lonely having to explain your hurt to the same person you thought would understand it first.",
+        "I’m sorry for the times I did that, Maha. I think the person who knows you well should be the first to put his explanation aside and listen.",
         "I wish I could sit beside you and ask, “Which part stayed with you after we stopped talking?” And then have the sense to wait. Even if it takes a while. Especially then.",
         "If we ever have that conversation, I want to hear you all the way through. And if you’ve already told me what you need me to change, it’s my turn to do something about it.",
         "I care about you when you’re laughing with me. I care about you just as much when you’re furious with me. I should have made that easier for you to feel, Maha."
@@ -543,7 +543,7 @@
         "Maybe something I thought was sweet felt like too much. Maybe you said enough and I thought one last joke would make it all right. You knew when you’d had enough. I should trust you on that.",
         "You knew me so well. I loved being understood by you. I think sometimes I enjoyed that so much I forgot to ask myself how well I was understanding you.",
         "I don’t want to pull out our nicest memories today and use them to win an argument with how you feel about me now. Those memories are dear to me. I’ll leave them where they are.",
-        "If you want a little less of me in your day, I can respect that. I can care about you and know when to stop talking. Even this boy can learn.",
+        "If you’d rather have a little space, I’ll respect that, Maha. I won’t keep knocking just because I have one more thing to say.",
         "And one thing, Maha. You’ve never had to be sweet to me to deserve kindness from me. I hope I remember that best on the days it matters most."
       ],
       "ps": "I’ll keep this little goodbye simple too. Take good care of yourself, Maha."
@@ -602,7 +602,7 @@
         "Something good would happen and, before I’d even finished enjoying it, there you were in my head. “I’ll tell Maha.” Just like that. As much a part of the good news as the news itself.",
         "And if it was a bad day, sometimes I wanted to hear you talk about yours first. There was something about hearing your voice go on about a completely different problem that brought me back to myself.",
         "I found you beautiful, Habibiii. I think I’ve tried to hide that inside enough silly lines. Let me say it once without a joke at the end.",
-        "I loved the woman with her own opinions, her own plans, and that very particular way of making me feel cared for while simultaneously telling me off.",
+        "I loved your curiosity, your very definite opinions, and that particular way you could tell me off and still make me feel cared for in the very same breath.",
         "What we were to each other has changed. I know that. I can still be grateful that, for a part of my life, the person I had so much love for was also my best friend.",
         "And if you’re wondering why I made you all this, it’s quite simple. I had a little happiness to share and my first thought was still, “I’ll tell Maha.” ♡"
       ],
@@ -634,16 +634,16 @@
       "kind": "typed",
       "section": "occasion",
       "occasion": "christmas",
-      "preview": "A Christmas star, a prayer for your family and one very grateful boy.",
+      "preview": "A Christmas star, a prayer for you and one very grateful boy.",
       "unlock": {
         "type": "festival",
         "name": "christmas"
       },
       "pages": [
         "Merry Christmas, Habibiii! If I could send you one thing from Kerala tonight, it would be that first glimpse of a Christmas star glowing outside a house on the way home.",
-        "I keep thinking about the first Christmas. A baby asleep, a mother watching Him, and God choosing to come so close that somebody could actually hold Him.",
-        "Maybe it's because I'm writing to you, but this year I keep thinking of Mary as a mum too. I wonder how long she sat there just looking at His face.",
-        "My prayer this Christmas is that Jesus fills your home with peace, looks after your family and holds close the people you wish were sitting beside you today.",
+        "I keep thinking about that night in Bethlehem. Of all the ways Jesus could have come into this world, He came small enough for Mary to hold Him close.",
+        "There’s something about that part of Christmas I find so lovely, Maha. When I ask God to be near you, that’s the kind of nearness I mean.",
+        "My prayer this Christmas is that Jesus fills your home with peace and holds close the people you wish were sitting beside you today.",
         "And Maha, somewhere between the calls and getting everything ready for everybody, I hope somebody puts a plate in your hand and says, 'You sit. I'll do this.'",
         "If I were there I'd volunteer for the dishes. Yes, absolutely. Why are you looking at me like that? Okay, I might have a small piece of plum cake first.",
         "Merry Christmas, Maha. I'm grateful to God that our paths crossed. Out of all the lovely things I could write to you today, that's the one I mean most. With love. ♡"
@@ -666,9 +666,9 @@
         "Do you know the part of the Easter story I keep thinking about? Mary standing by the tomb, crying, until Jesus calls her by her name.",
         "Just her name. I love that. In the middle of something that big, there was still this one very personal moment for somebody who was hurting.",
         "So this morning, when I say a little prayer for you, I'm saying your name, Maha. May the risen Lord bring hope to the places in your heart that need it most.",
-        "May there be good news in your family, health for the people you love and a little more peace about the things you can't quite see a way through yet.",
+        "May there be good news for you, good health for the people you love and a little more peace about the things you can't quite see a way through yet.",
         "And if there's a big Easter lunch today, I hope you're sitting at the table laughing with everybody while the food is still hot. I'm very particular about this, madam.",
-        "Happy Easter to you and your family, Maha. May the joy of this morning stay with you long after the good clothes are put away and Monday comes knocking. ♡"
+        "Happy Easter to you and the people you love, Maha. May the joy of this morning stay with you long after the good clothes are put away and Monday comes knocking. ♡"
       ],
       "ps": "If you're wondering how I got from the Gospel to whether you've eaten in two pages, Habibiii, you should know this boy by now."
     },
@@ -677,23 +677,23 @@
       "title": "Seven July. The day is yours.",
       "kind": "openWhen",
       "section": "occasion",
-      "preview": "Happy birthday, Habibiii. I saved a proper wish for today.",
+      "preview": "Seven pages for the seventh of July, and one wish I’ll leave to you.",
       "unlock": {
         "type": "annual",
         "month": 7,
         "day": 7
       },
       "pages": [
-        "Happy birthday, Habibiii. Seven July! I sat down to write a normal birthday message, and somehow ended up with seven pages again. At this point, calling me dramatic is completely fair. But listen, boy has something to say.",
-        "I know a lot of people get to call you by different names. Doctor. Amma. And then there's this fellow stretching 'Habibiii' until his keyboard gives up. Today I just want to say, Maha, I'm so happy you were born.",
-        "If I were nearby, I'd probably be trying to find a cake you actually like, then worrying whether the flowers were the right ones. I know. Too much thinking for a cake and some petals. But when someone matters to you, even small details start to feel important.",
-        "I wish I could wrap up the things you really deserve: easy laughter after a tiring day, a good night's sleep, people who make you feel comfortable being yourself, and moments that turn out better than you expected. The sort of gifts nobody can quite fit into a box.",
-        "And please, save a little room for adventures. New streets, beautiful skies, food that becomes a story, and something that makes you say, 'Boy, you will not believe what happened.' I'd be ready for the whole story, including all the unnecessary details.",
-        "My prayer for this year is that God keeps you and your family safe, and that some of the things you quietly ask Him for when nobody else is listening find their way to you.",
-        "I could fill another seven pages trying to explain what you mean to me. Let me keep it simple for once. I love having you in my life, Maha. Happy birthday, Habibiii. With love. ♡"
+        "Happy birthday, Habibiii. Seven July. I’ve always liked how a date that looks so ordinary to somebody else can make me smile just because it’s yours.",
+        "I’m sitting here wondering how to say this without making a very long speech. Maha, I’m so happy you were born. And I’m so happy I got to know you.",
+        "If I could be there for five minutes today, I’d want the five just before you cut the cake. I’d love to watch you deciding what to wish for.",
+        "I’d probably be trying to get a decent picture of you. And then you’d look straight at me and laugh, and I’d forget to take it. That’s the picture I’d want, actually.",
+        "I hope this year takes you somewhere you’ve been wanting to go. Somewhere so beautiful that for once you forget about your camera too.",
+        "I’ve said a little prayer for you, Maha. I asked God to keep you safe, to be close to the people you love, and to remember that one wish you kept to yourself before you cut the cake.",
+        "There are so many lovely things I could wish for you. But today I mostly want to say thank you. Being your best friend was one of the happiest parts of my life. Happy birthday, Maha. With love. ♡"
       ],
       "occasion": "birthday",
-      "ps": "The whale rehearsed a birthday song. The neighbours have requested that the performance never happen again. I support the neighbours."
+      "ps": "Seven pages for the seventh of July. I’d love to tell you I planned that from the beginning. Of course I did, madam. ♡"
     },
     {
       "id": "onam-for-maha",
@@ -735,92 +735,52 @@
         "I've been thinking about the people I'm grateful I got to carry into another year. Your name came very quickly, Maha. I thought you should know that.",
         "I hope you also find something new that surprises you in a lovely way. A place. A friendship. A skill. A quiet kind of confidence.",
         "If last year was complicated, you don't have to wrap it up in a perfect lesson. Some chapters are just chapters, and turning the page is enough.",
-        "May God look after you and your family this year. I hope you get good news on an ordinary morning and say, 'Boy, guess what!' before I even finish saying hello.",
+        "May God look after you and the people you love this year. I hope you get good news on an ordinary morning and say, 'Boy, guess what!' before I even finish saying hello.",
         "And on the first difficult day of the year, please remember what I'm saying on the first happy one. I'm in your corner, Habibiii. Happy New Year. Take good care of yourself for me. ♡"
       ],
       "ps": "My New Year's resolution is to stop writing unnecessarily long letters. As you can see, progress is slow."
-    },
-    {
-      "id": "when-mum",
-      "title": "When you wonder if you’re doing enough as a mum",
-      "kind": "openWhen",
-      "section": "openWhen",
-      "preview": "For the nights you remember the one thing you wish you’d done differently.",
-      "unlock": {
-        "type": "always"
-      },
-      "pages": [
-        "Maha, did the house finally get quiet and now you're sitting there thinking, 'I should have been a little more patient today'?",
-        "I wish I could sit opposite you for a minute. Because I have a feeling you're going to tell me about the five minutes you wish you could do over.",
-        "And if I ask you what happened in the other twenty-three hours and fifty-five minutes, you'll probably say, 'Nothing, boy. Just the usual.'",
-        "That usual, Habibiii. The remembering, checking, listening, worrying, finding a way even when you're tired. That's the part I wish you could see from here.",
-        "If there's a sorry you want to say, there's love in going back and saying it. There's love in trying again tomorrow too.",
-        "I admire the mother in you, Maha. And sometimes I worry about the woman who waits until everybody else is okay before she even asks herself how she's doing.",
-        "So I'm asking her now. How are you, really? Come, sit here for a bit. You can be tired and still be a wonderful mum. Both are true. ♡"
-      ],
-      "ps": "If you were telling me all this about another mum, I know how gently you'd speak about her. Please say it that way to yourself tonight."
-    },
-    {
-      "id": "when-lonely",
-      "title": "When you wish somebody would stay a little longer",
-      "kind": "openWhen",
-      "section": "openWhen",
-      "preview": "For the quiet after the last call of the day.",
-      "unlock": {
-        "type": "always"
-      },
-      "pages": [
-        "Hey, Habibiii. You know that feeling when a call is about to end and you start looking for one more completely useless thing to talk about?",
-        "'By the way, did I tell you…' And you know very well you already told them. You just liked having somebody there.",
-        "I get that. There are days when even a whole room full of people can't quite give you the company you're missing.",
-        "If I were on the other end, I'd probably start telling you a story, forget the point halfway through and ask you what I was talking about.",
-        "You'd say, 'How will I know, boy?' And there. We've managed another five minutes. Very clever of us, actually.",
-        "On a serious note, Maha, I enjoy your company very much. Even the bits when we're both quiet and there's nothing particularly interesting to say.",
-        "I wish I could stretch this last page a little longer for you. So before I say bye, one more completely useless thing. Did I tell you I'm glad you're here?"
-      ],
-      "ps": "By the way, Habibiii… yes, I did tell you. I just wanted another minute too."
     },
     {
       "id": "when-prayer",
       "title": "When you’d like someone to pray for you",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "If you can’t find the words today, you can borrow mine.",
+      "preview": "You can keep the part that’s hard to say between you and Jesus.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Habibiii, sometimes I want to ask if you're okay and then I think, what if she's too tired to explain the whole thing? So today I'll just pray for you.",
-        "Dear Jesus, please be close to Maha today. You know what happened before she opened this letter and what she needs when she closes it.",
-        "Please look after the people she loves. You know the names that come to her mind even before she thinks of asking for anything for herself.",
-        "If she's waiting for news, please be with her in the waiting. If she has a hard decision to make, give her clarity and someone kind to talk it through with.",
-        "And Lord, if there's something she's been carrying so quietly that nobody has thought to ask about it, please meet her there too.",
-        "Give her a reason to laugh today. You know the laugh I mean. The one where she tries to finish a sentence and has to start again. I love that one.",
-        "Keep her safe, give her a peaceful night and let her wake up knowing how dearly she is loved. In Jesus' name, Amen."
+        "Habibiii, come. I’ll pray for you today. You can tell Jesus the part I don’t know, quietly, while I say the rest.",
+        "Dear Jesus, it’s Maha I want to talk to You about. You know her day right from the minute she opened her eyes. I only know how much I want her to be okay.",
+        "Please be with her in that little pause before she answers when somebody asks how she is. You know everything she might leave out of her answer.",
+        "If she’s waiting to hear something, sit with her while she waits. If she’s wondering what to do next, help her see which way to go.",
+        "Please take care of the people whose names came to her mind just now. And Jesus, let somebody remember to ask about her too.",
+        "Give her one of those laughs today, please. You know which one. The one where she has to start the whole sentence again. I love that laugh so much.",
+        "Thank You for letting me know her. Keep her safe on her way home and give her a peaceful sleep tonight. In Your name I pray. Amen. ♡"
       ],
-      "ps": "You can come back to these words as often as you like, Maha. Some days all we manage is 'Lord, help me.' He hears that too."
+      "ps": "When I say “God bless you, Maha,” sometimes this whole letter is what I mean."
     },
     {
       "id": "womens-day-for-maha",
       "title": "Happy Women’s Day, Maha",
       "kind": "typed",
       "section": "occasion",
-      "preview": "I’d like to hear more about the things you want for yourself.",
+      "preview": "A few things I’ve always admired about you, over a cup of chai.",
       "unlock": {
         "type": "annual",
         "month": 3,
         "day": 8
       },
       "pages": [
-        "Happy Women’s Day, Habibiii. I was thinking about what to wish you today and I kept coming back to that first vlog of yours. The one I’d love to see you make.",
-        "I can imagine you saying, “Boy, what will I even talk about?” Maha, take the camera somewhere you love and show me the one thing there that caught your eye. That’s the part I want to see.",
-        "I love the way the very same place can become a different place when you’re the one telling me about it. I think more people should get to see a little of the world through your eyes.",
-        "And maybe by the time you read this you’ve changed your mind about the vlog completely. In that case, please bring me up to date, madam. What’s exciting you these days?",
-        "That’s my wish for you. Time that belongs to you, money you can spend on a plan of your own, and people who take you seriously the very first time you say, “I want to do this.”",
-        "Maha, I admire the way you care for the people you love. I’m just as fond of the woman who has somewhere she wants to go, something she wants to try and a very definite opinion about how it should be done.",
-        "I hope you get to surprise yourself this year. And on the day you look at something you made and say, “I did that,” I hope you let yourself be every bit as proud of you as I am. Happy Women’s Day. ♡"
+        "Happy Women’s Day, Maha. I was trying to pick one thing I admire about you. Then I realised I’d already started a second page. So much for one thing.",
+        "I love how curious you are. I’d love to walk down a street with you, then go back and see the same street through your camera. I have a feeling I’d miss half the things you’d notice.",
+        "And I like that you have a mind of your own. Sometimes I’d be halfway through explaining my brilliant idea and think, “Aiyyo, she’s going to ask me the one question I haven’t thought of.”",
+        "You made me think a little harder. You made me laugh at myself too. I don’t think I ever told you how much I liked having both those things in a best friend.",
+        "If I could ask you one thing over chai today, I’d ask, “Maha, what would you really love to do next?” Then I’d sit there trying very hard to keep my suggestions to myself.",
+        "Maybe it’s that vlog. Maybe it’s a place you want to go, or something I know absolutely nothing about yet. Whatever it is, I hope you have the time and the freedom to give it a proper chance.",
+        "I’m proud of you, Habibiii. There’s so much I admire about the woman you are, and I’m very glad I got to know her. Happy Women’s Day. With love. ♡"
       ],
-      "ps": "If you do press record, leave the laugh in. That would be my favourite part. With love. ♡",
+      "ps": "And if the answer over chai is “Boy, I’d like to finish this in peace,” I will understand. I’ll even order the second cup.",
       "occasion": "womensday"
     },
     {
@@ -840,7 +800,7 @@
         "I was thinking of the door you walk through at the end of a long day. Of all the things you might still be thinking about as you turn the key.",
         "My prayer is that the same gentle King comes into your home and brings His peace into every room, especially the one where you finally sit down.",
         "May you have time this Holy Week to be with Him in whatever way is dear to you, even if it's a few quiet minutes before the rest of the house wakes up.",
-        "Hosanna, Habibiii. May God bless you and keep your family close, wherever each of you happens to be this Sunday."
+        "Hosanna, Habibiii. May God bless you and keep the people you love close, wherever each of you happens to be this Sunday."
       ],
       "ps": "If a slightly bent palm leaf turns up, please be kind to the postman. It's his first Holy Week on the job.",
       "occasion": "palmsunday"

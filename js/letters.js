@@ -15,12 +15,12 @@ function paragraphs(lines){return (Array.isArray(lines)?lines:[lines]).map(s=>`<
 function bookmark(state,id){return Array.isArray(state)&&state.includes(id);}
 function renderAvatar(){return `<span class="sender-avatar" aria-hidden="true"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="20" fill="#f0d4a8" stroke="#b97d5b"/><path d="M9 28Q13 20 18 25M24 25Q30 21 34 29" fill="none" stroke="#754c3c" stroke-width="1.8"/><path d="M13 16q2-3 6 0m6 0q2-3 5 0" stroke="#754c3c" stroke-width="2" fill="none"/><path d="M17 24q4 5 9-1" fill="none" stroke="#a9644e" stroke-width="2"/><path d="M6 11q8-15 25-6M10 5q15-6 26 6" fill="none" stroke="#7e8b67" stroke-width="2.4" stroke-linecap="round"/></svg></span>`;}
 function envelopeIcon(sealed){return `<span class="mail-envelope ${sealed?'with-seal':''}" aria-hidden="true"><span class="mail-flap"></span><span class="mail-insert"></span><span class="mail-front"></span>${sealed?'<span class="mail-wax">✶</span>':''}</span>`;}
-const moodNames={mum:'For Amma',lonely:'Company',prayer:'A prayer',tired:'Running on empty','miss-home':'Missing home','great-news':'Something wonderful','nervous':'A big day ahead','cant-sleep':'Wide awake',overthinking:'Too many thoughts',laugh:'Need a laugh',stuck:'Feeling stuck','finished-big':'You did the thing',raining:'Rainy day','change-scene':'A different view','first-vlog':'Your first vlog','forgot-yourself':'A little unsure'};
+const moodNames={prayer:'A prayer',tired:'Running on empty','miss-home':'Missing home','great-news':'Something wonderful','nervous':'A big day ahead','cant-sleep':'Wide awake',overthinking:'Too many thoughts',laugh:'Need a laugh',stuck:'Feeling stuck','finished-big':'You did the thing',raining:'Rainy day','change-scene':'A different view','first-vlog':'Your first vlog','forgot-yourself':'A little unsure'};
 /* Letters have three distinct moods so the postbox feels curated,
    with the quieter pages kept separate from the playful ones. */
 const personalLetters=['when-missing-me','when-angry-with-me','when-dont-like-me','when-best-friend','when-tell-me','when-what-i-meant'];
 const playfulLetters=new Set(['hello-from-here','five-visits','when-great-news','when-laugh','when-finished-big','when-first-vlog','when-birthday']);
-const quietLetters=new Set(['when-mum','when-prayer','when-lonely',...personalLetters,'handwritten-thirty','when-tired','when-miss-home','when-nervous','when-cant-sleep','when-overthinking','when-stuck','when-forgot-yourself','for-a-big-day']);
+const quietLetters=new Set(['when-prayer',...personalLetters,'handwritten-thirty','when-tired','when-miss-home','when-nervous','when-cant-sleep','when-overthinking','when-stuck','when-forgot-yourself','for-a-big-day']);
 const letterVoice=l=>playfulLetters.has(l.id)?'smile':quietLetters.has(l.id)?'soft':'wander';
 
 export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=()=>{},onExit=()=>{}}={}){
@@ -146,15 +146,14 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
   const items=list().filter(l=>l.section==='openWhen');
   // Personal letters are opened deliberately and stay outside the mood picker.
   const shelves=[
-   {name:'When you think of me',hint:'For the days you miss me, the days you’re angry with me, and all the days in between.',ids:personalLetters},
-   {name:'For the slower days',hint:'When the day calls for a softer minute.',ids:['when-tired','when-miss-home','when-nervous','when-cant-sleep','when-overthinking','when-stuck','when-forgot-yourself']},
-   {name:'When you need someone beside you',hint:'A little company, a prayer, or a note just for Amma.',ids:['when-mum','when-lonely','when-prayer']},
-   {name:'For the days with stories',hint:'Little wins, odd moments, big smiles and everything between.',ids:['when-great-news','when-laugh','when-finished-big','when-raining','when-change-scene','when-first-vlog']}
+   {name:'For the slower days',hint:'Come, sit with me for a minute. I’ll do the talking.',ids:['when-tired','when-miss-home','when-prayer','when-nervous','when-cant-sleep','when-overthinking','when-stuck','when-forgot-yourself']},
+   {name:'For the days with stories',hint:'Start wherever you like, Habibiii. I want the long version.',ids:['when-great-news','when-laugh','when-finished-big','when-raining','when-change-scene','when-first-vlog']},
+   {name:'When you think of me',hint:'For the days you miss me, the days you’re angry with me, and all the days in between.',ids:personalLetters}
   ];
   const used=new Set(shelves.flatMap(s=>s.ids));
-  shelves[1].ids.push(...items.filter(l=>!used.has(l.id)).map(l=>l.id));
-  const section=(name,hint,group,index)=>`<section class="when-shelf" aria-label="${esc(name)}"><div class="when-shelf-heading"><div><span class="postroom-section-kicker">THE MOMENT SHELF / ${String(index).padStart(2,'0')}</span><h3>${esc(name)}</h3><p>${esc(hint)}</p></div><span class="when-shelf-flourish" aria-hidden="true">✳</span></div><div class="when-bundle">${group.map((l,i)=>`<div class="when-clip"><span class="when-symbol" aria-hidden="true">${String(i+1).padStart(2,'0')}</span>${itemMarkup(l)}</div>`).join('')}</div></section>`;
-  return `<section class="when-collection" aria-label="Letters for different moments"><div class="mail-section-caption"><div><span class="postroom-section-kicker">OPEN WHEN…</span><h2>For a day <em>like this.</em></h2><p>No right mood. No right order. Pick whatever feels like today.</p></div></div><div class="postroom-surprise"><span><b>Can't decide, Habibiii?</b> Tell me how the day feels first. No guessing, no wrong kind of letter.</span><button type="button" data-pick-letter>Pick one for me ✳</button></div>${shelves.map((s,i)=>section(s.name,s.hint,s.ids.map(id=>items.find(l=>l.id===id)).filter(Boolean),i+1)).join('')}<p class="mail-draft-note">These are yours to open whenever you like.</p></section>`;
+  shelves[0].ids.push(...items.filter(l=>!used.has(l.id)).map(l=>l.id));
+  const section=(name,hint,group)=>`<section class="when-shelf" aria-label="${esc(name)}"><div class="when-shelf-heading"><div><h3>${esc(name)}</h3><p>${esc(hint)}</p></div><span class="when-shelf-flourish" aria-hidden="true">✳</span></div><div class="when-bundle">${group.map((l,i)=>`<div class="when-clip"><span class="when-symbol" aria-hidden="true">${String(i+1).padStart(2,'0')}</span>${itemMarkup(l)}</div>`).join('')}</div></section>`;
+  return `<section class="when-collection" aria-label="Letters for different moments"><div class="mail-section-caption"><div><span class="postroom-section-kicker">OPEN WHEN…</span><h2>For a day <em>like this.</em></h2><p>No right mood. No right order. Pick whatever feels like today.</p></div></div><div class="postroom-surprise"><span><b>Can't decide, Habibiii?</b> Tell me how the day feels first. No guessing, no wrong kind of letter.</span><button type="button" data-pick-letter>Pick one for me ✳</button></div>${shelves.map(s=>section(s.name,s.hint,s.ids.map(id=>items.find(l=>l.id===id)).filter(Boolean))).join('')}<p class="mail-draft-note">These are yours to open whenever you like.</p></section>`;
  }
  function keepsakes(){
   const selected=list().filter(l=>bookmark(allKept(),l.id));
