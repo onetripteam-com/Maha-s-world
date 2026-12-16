@@ -24,10 +24,10 @@ test('occasion shelf appears near the actual date in Kuwait',()=>{
  assert.equal(unlockStatus({type:'festival',name:'onam'},{},now('2027-09-11T21:01:00Z')).open,true);
  assert.equal(unlockStatus({type:'annual',month:1,day:1},{},now('2026-12-31T21:01:00Z')).open,true);
 });
-test('the ten dated occasions are separate from the everyday shelf',()=>{
+test('the seven dated occasions are separate from the everyday shelf',()=>{
  const p=JSON.parse(readFileSync(new URL('../content/letters.json',import.meta.url),'utf8'));
- assert.equal(p.letters.length,35);
- assert.deepEqual(p.letters.filter(l=>l.section==='occasion').map(l=>l.occasion),['christmas','easter','birthday','onam','newyear','mothersday','palmsunday','maundythursday','goodfriday','pentecost']);
+ assert.equal(p.letters.length,37);
+ assert.deepEqual(p.letters.filter(l=>l.section==='occasion').map(l=>l.occasion),['christmas','easter','birthday','onam','newyear','womensday','palmsunday']);
  for(const l of p.letters.filter(l=>l.section==='occasion'))assert.ok(l.pages.length>=2);
 });
 test('mobile gets a real visual treatment and icon buttons remain accessible',()=>{
@@ -42,15 +42,15 @@ test('mobile gets a real visual treatment and icon buttons remain accessible',()
  assert.match(home,/aria-label="Adjust room lighting"/);
 });
 
-test('Holy Week, Pentecost and both Mother’s Day dates use Kuwait midnight',()=>{
- for(const [name,day] of [
-  ['palmsunday','2027-03-21'],['maundythursday','2027-03-25'],['goodfriday','2027-03-26'],
-  ['pentecost','2027-05-16'],['mothersday','2027-03-21'],['mothersday','2027-05-09'],
-  ['mothersday','2028-05-14'],['goodfriday','2028-04-14'],['pentecost','2028-06-04']
- ]){
-  const start=Date.parse(day+'T00:00:00+03:00'),rule={type:'festival',name};
-  assert.equal(unlockStatus(rule,{},new Date(start-1)).open,false,name);
-  assert.equal(unlockStatus(rule,{},new Date(start)).open,true,name);
-  assert.equal(unlockStatus(rule,{},new Date(start+11*86400000)).open,false,name);
+test('March wishes use Kuwait midnight and removed festivals have no opening dates',()=>{
+ for(const event of ['maundythursday','goodfriday','pentecost','mothersday'])assert.equal(festivalDay(event,2027),null);
+ assert.equal(festivalDay('palmsunday',2028),'2028-04-09');
+ const womens={type:'annual',month:3,day:8};
+ assert.match(unlockStatus(womens,{},now('2027-03-07T20:59:59Z')).label,/International Women’s Day/);
+ for(const [rule,day] of [[{type:'festival',name:'palmsunday'},'2027-03-21'],[womens,'2027-03-08'],[womens,'2028-03-08']]){
+  const start=Date.parse(day+'T00:00:00+03:00');
+  assert.equal(unlockStatus(rule,{},new Date(start-1)).open,false);
+  assert.equal(unlockStatus(rule,{},new Date(start)).open,true);
+  assert.equal(unlockStatus(rule,{},new Date(start+11*86400000)).open,false);
  }
 });

@@ -4,7 +4,28 @@
 import {occasionDates,dayNumber,kuwaitDay} from './letter-unlocks.js';
 const shortDate=ymd=>new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(ymd+'T12:00:00Z'));
 const occasionNames={christmas:'Christmas',easter:'Easter',birthday:"Maha's birthday",onam:'Onam',newyear:'New Year',
- mothersday:'Mother’s Day',palmsunday:'Palm Sunday',maundythursday:'Maundy Thursday',goodfriday:'Good Friday',pentecost:'Pentecost'};
+ womensday:'International Women’s Day',palmsunday:'Palm Sunday'};
+
+// Date a saved greeting by its most recent opening, even in early January.
+// Keep page contents and pinned lines intact while renewing the greeting.
+export function seasonalGreeting(letter,now=new Date()){
+ if(!['christmas','newyear'].includes(letter.occasion))return null;
+ const today=kuwaitDay(now);
+ const date=occasionDates(letter.unlock,now).filter(d=>d<=today).at(-1);
+ if(!date)return null;
+ const year=date.slice(0,4);
+ const christmas=[
+  'Christmas '+year+' · One star in the window, one prayer for you, Maha.',
+  'Christmas '+year+' · I saw a star light up and thought of you, Habibiii.',
+  'Christmas '+year+' · A little light from home, all the way to you.'
+ ];
+ const january=[
+  'Hello, '+year+'. Please be good to my dear friend Maha.',
+  'My first little wish for '+year+' has your name on it, Habibiii.',
+  'Happy '+year+', Maha. I hope this is the year you surprise yourself.'
+ ];
+ return {date,preview:(letter.occasion==='christmas'?christmas:january)[Number(year)%3]};
+}
 // Surface today's letters first, including coincident dates, then the next openings.
 export function calendarShelf(letters,now=new Date()){
  const today=dayNumber(kuwaitDay(now));

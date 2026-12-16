@@ -69,7 +69,7 @@ const moments = [
     "yes": "Just a little one.",
     "refusals": [
       "Thirty seconds are up 😂",
-      "No, Sanjay.",
+      "No, boy.",
       "The chai is enough."
     ],
     "accepted": "A little hug, then. Go at your own pace, Habibiii. There's no race happening in this room.",

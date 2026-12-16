@@ -25,11 +25,12 @@ test('fixed future date and major festival rules remain untouched',()=>{
 });
 test('open when has gentle and playful shelves, and keeps the personal question separate',()=>{
  const js=read('js/letters.js');
- assert.equal(letters.filter(l=>l.section==='openWhen').length,17);
- const names=[...js.matchAll(/'when-(?:tired|miss-home|nervous|cant-sleep|overthinking|stuck|forgot-yourself|mum|prayer|lonely|great-news|laugh|finished-big|raining|change-scene|first-vlog|missing-me)'/g)].map(m=>m[0].slice(1,-1));
- assert.equal(new Set(names).size,17);
- assert.match(js,/One very cheeky envelope/);
- assert.match(js,/No answer expected/);
+ assert.equal(letters.filter(l=>l.section==='openWhen').length,22);
+ const names=[...js.matchAll(/'when-(?:tired|miss-home|nervous|cant-sleep|overthinking|stuck|forgot-yourself|mum|prayer|lonely|great-news|laugh|finished-big|raining|change-scene|first-vlog|missing-me|angry-with-me|dont-like-me|best-friend|tell-me|what-i-meant)'/g)].map(m=>m[0].slice(1,-1));
+ assert.equal(new Set(names).size,22);
+ assert.match(js,/When you think of me/);
+ assert.doesNotMatch(js+JSON.stringify(letters),/Sanjay|one very cheeky envelope/i);
+ assert.match(js,/alt="Maha, with love"/);
  assert.match(js,/openMoodPicker/);
  assert.ok(!letters.some(l=>l.section==='openWhen'&&l.id==='when-birthday'));
  assert.deepEqual(letters.find(l=>l.id==='when-birthday').unlock,{type:'annual',month:7,day:7});

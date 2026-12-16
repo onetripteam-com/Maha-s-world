@@ -44,6 +44,7 @@ async function capture(page,engine,w,h,screen){
    const selectors=[
     ['header','.app-header > :is(button,a,.header-actions,.header-brand,.identity,.brand)'],
     ['tabs','.mail-tabs button'],
+    ['postroom','.postroom-title-copy,.love-stamp,.post-courier,.postroom-side-top,.postroom-side-bottom'],
     ['portal-top','.portal-back, .portal-content'],
     ['letter-pages','.reader-bottom > button, .reader-pagination > button'],
     ['moods','.postroom-mood-choices button'],
@@ -163,6 +164,23 @@ async function audit(engine,launcher,w,h){
     await page.locator('#portal-screen[data-place="'+scene+'"].portal-arrived').waitFor({state:'visible',timeout:12000});
     await capture(page,engine,w,h,({music:'radio',movies:'movies',games:'arcade'})[scene]||scene);
     if(scene==='letters'){
+     await page.locator('.love-stamp').waitFor();
+     await page.locator('.love-stamp,.post-courier:visible img').evaluateAll(images=>Promise.all(images.map(i=>i.decode())));
+     const art=await page.evaluate(()=>{
+      const box=selector=>{
+       const node=[...document.querySelectorAll(selector)].find(e=>e.getBoundingClientRect().width>0);
+       const {x,y,width,height,right,bottom}=node.getBoundingClientRect();
+       return {x,y,width,height,right,bottom};
+      };
+      return {bird:box('.post-courier'),seal:box('.love-stamp'),title:box('.postroom-title-copy')};
+     });
+     const {bird,seal,title}=art;
+     if(bird.right>title.x+1||title.right>seal.x+1||bird.x<0||seal.right>w+1||
+        Math.abs(seal.width-seal.height)>2||Math.min(bird.width,seal.width)<42||
+        Math.abs(seal.y+seal.height/2-title.y-title.height/2)>4||
+        (w<760&&Math.abs(bird.y+bird.height/2-title.y-title.height/2)>4))
+      push(engine,view,'letters','postroom-alignment',art);
+     console.log('POSTROOM_LAYOUT',engine,view,JSON.stringify(art));
      await page.locator('[data-tab="openWhen"]').click();
      await capture(page,engine,w,h,'open-when');
      await page.locator('[data-pick-letter]').click();

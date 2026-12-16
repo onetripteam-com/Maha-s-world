@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {postboxCalendarHighlight} from '../js/postroom-calendar.js';
+import {postboxCalendarHighlight,calendarShelf,seasonalGreeting} from '../js/postroom-calendar.js';
 const letters=JSON.parse(readFileSync(new URL('../content/letters.json',import.meta.url),'utf8')).letters;
 const at=s=>new Date(s);
 test('the upcoming postbox letter follows Kuwait calendar, not device clock',()=>{
@@ -35,12 +35,28 @@ test('no invented calendar dates for unsupported future Onam years',()=>{
  assert.equal(result.name,"Maha's birthday");
 });
 
-test('both letters appear on a shared day and the newest Holy Week date takes priority',()=>{
- const atMidnight=postboxCalendarHighlight(letters,at('2027-03-20T21:00:00Z'));
- assert.deepEqual(atMidnight.choices.map(c=>c.id),['mothers-day-for-maha','palm-sunday-for-maha']);
- assert.equal(postboxCalendarHighlight(letters,at('2027-03-25T11:00:00Z')).name,'Maundy Thursday');
- assert.equal(postboxCalendarHighlight(letters,at('2027-03-26T11:00:00Z')).name,'Good Friday');
- assert.equal(postboxCalendarHighlight(letters,at('2027-03-28T11:00:00Z')).name,'Easter');
- assert.equal(postboxCalendarHighlight(letters,at('2027-05-09T11:00:00Z')).name,'Mother’s Day');
- assert.equal(postboxCalendarHighlight(letters,at('2027-05-16T11:00:00Z')).name,'Pentecost');
+test('March highlights only the selected days, and May has no Mother’s Day',()=>{
+ const highlight=day=>postboxCalendarHighlight(letters,at(day+'T00:00:00+03:00'));
+ assert.equal(highlight('2027-03-08').name,'International Women’s Day');
+ assert.deepEqual(highlight('2027-03-21').choices.map(c=>c.id),['palm-sunday-for-maha']);
+ assert.equal(highlight('2027-03-28').name,'Easter');
+ assert.equal(highlight('2027-05-09').name,"Maha's birthday");
+ assert.equal(highlight('2027-05-09').ready,false);
+});
+test('shelf renews each wish after its own window and dates saved greetings by the last opening',()=>{
+ const event=(key,day)=>calendarShelf(letters,at(day+'T00:00:00+03:00')).find(e=>e.letter.occasion===key);
+ for(const y of [2026,2027,2028,2030]){
+  const jan=y+1;
+  assert.equal(event('christmas',jan+'-01-04').date,y+'-12-25');
+  assert.equal(event('christmas',jan+'-01-05').date,jan+'-12-25');
+  assert.equal(event('newyear',jan+'-01-11').date,jan+'-01-01');
+  assert.equal(event('newyear',jan+'-01-12').date,(jan+1)+'-01-01');
+  for(const key of ['christmas','newyear']){
+   const l=letters.find(l=>l.occasion===key);
+   const first=seasonalGreeting(l,at(jan+'-01-01T00:00:00+03:00'));
+   assert.ok(first.preview.includes(String(key==='christmas'?y:jan)));
+   assert.equal(first.date,event(key,jan+'-01-01').date);
+   assert.notEqual(first.preview,seasonalGreeting(l,at((jan+1)+'-01-01T00:00:00+03:00')).preview);
+  }
+ }
 });

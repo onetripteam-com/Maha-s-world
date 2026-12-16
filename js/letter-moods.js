@@ -1,6 +1,6 @@
 /** Maha chooses how the day feels before a letter is suggested.
  * No mood is guessed or saved. Every choice maps to a fixed, compatible note.
- * A personal "Do you miss me?" letter is NEVER offered automatically.
+ * The six personal letters are never offered automatically.
  */
 export const MOOD_CHOICES=Object.freeze([
  {id:'rough',label:'It has been a rough day',hint:'Something soft. No cheering required.',symbol:'☁',letterId:'when-tired'},

@@ -6,20 +6,20 @@ const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const notes=JSON.parse(read('content/letters.json')).letters;
 const at=s=>new Date(s);
 test('every existing typed letter has seven different readable pages',()=>{
- assert.equal(notes.length,35);
+ assert.equal(notes.length,37);
  for(const l of notes){
   assert.equal(l.pages.length,7,l.id);
   assert.equal(new Set(l.pages).size,7,l.id);
   assert.ok(l.pages.every(p=>typeof p==='string'&&p.length>=40),l.id);
  }
 });
-test('birthday is only in Special days, and Open when keeps seventeen notes',()=>{
+test('birthday is only in Special days, and Open when keeps twenty-two notes',()=>{
  const b=notes.find(l=>l.id==='when-birthday');
  assert.equal(b.section,'occasion');
  assert.equal(b.occasion,'birthday');
  assert.deepEqual(b.unlock,{type:'annual',month:7,day:7});
- assert.equal(notes.filter(l=>l.section==='openWhen').length,17);
- assert.equal(notes.filter(l=>l.section==='occasion').length,10);
+ assert.equal(notes.filter(l=>l.section==='openWhen').length,22);
+ assert.equal(notes.filter(l=>l.section==='occasion').length,7);
  assert.equal(notes.filter(l=>l.section==='inbox').length,7);
 });
 test('July 7 unlock uses Kuwait midnight and repeats annually',()=>{
@@ -40,12 +40,12 @@ test('Christmas remains unlocked across New Year until ten days after',()=>{
  assert.equal(unlockStatus(rule,{},at('2027-01-04T21:01:00Z')).open,false);
  assert.equal(festivalVisible('christmas',at('2027-01-03T12:00:00Z')),true);
 });
-test('Do you miss me remains a deliberate seven-page note with working reader progress',()=>{
+test('When you miss me remains a deliberate seven-page note with working reader progress',()=>{
  const l=notes.find(l=>l.id==='when-missing-me');
- assert.equal(l.title,'Do you miss me?');
- assert.match(l.pages.join(' '),/This is a letter, not a test/);
- assert.match(l.secret.yesLines.join(' '),/Bye-bye, take care/);
- assert.match(l.secret.curiousLines.join(' '),/Just kidding, Habibiii/);
+ assert.equal(l.title,'When you miss me');
+ assert.match(l.pages.join(' '),/I miss you, Maha/);
+ assert.match(l.secret.yesLines.join(' '),/Take care of yourself/);
+ assert.match(l.secret.curiousLines.join(' '),/Sleep well, Habibiii/);
  const ui=read('js/letters.js');
  assert.match(ui,/readerProgress/);
  assert.match(ui,/specialDays\(\)/);

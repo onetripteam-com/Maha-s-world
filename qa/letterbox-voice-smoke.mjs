@@ -25,7 +25,8 @@ async function check(name,engine,viewport){
   await page.locator('[data-door="letters"]').first().click();
   await page.locator('#portal-screen.portal-arrived[data-place="letters"]').waitFor();
   await page.locator('.love-stamp').waitFor();
-  assert.match(await page.locator('.love-stamp').textContent(),/MAHA[\s\S]*with love/);
+  assert.equal(await page.locator('.love-stamp').getAttribute('alt'),'Maha, with love');
+  await page.locator('.love-stamp').evaluate(img=>img.decode());
   const courier=page.locator('.post-courier:visible img');
   await courier.evaluate(img=>img.decode());
   assert.equal(await courier.count(),1);
@@ -99,11 +100,18 @@ async function check(name,engine,viewport){
    await page.locator('.postroom-reader[data-letter-id="when-'+mood+'"]').waitFor();
    await page.locator('[data-back-letters]').click();
   }
-  // The intimate envelope is only opened when she explicitly taps it.
+  const shelf=page.locator('.when-shelf[aria-label="When you think of me"]');
+  assert.equal(await shelf.locator('[data-open-letter]').count(),6);
+  for(const id of ['angry-with-me','dont-like-me','best-friend','tell-me','what-i-meant']){
+   await shelf.locator('[data-open-letter="when-'+id+'"]').click();
+   await page.locator('.postroom-reader[data-letter-id="when-'+id+'"]').waitFor();
+   assert.equal(await page.locator('.reader-progress').getAttribute('aria-valuemax'),'7');
+   await page.locator('[data-back-letters]').click();
+  }
   await page.locator('[data-open-letter="when-missing-me"]').click();
   await page.locator('.postroom-reader').waitFor();
-  assert.equal(await page.locator('.postroom-reader h1').innerText(),'Do you miss me?');
-  assert.match(await page.locator('.reader-page').innerText(),/In your dreams, boy/i);
+  assert.equal(await page.locator('.postroom-reader h1').innerText(),'When you miss me');
+  assert.match(await page.locator('.reader-page').innerText(),/I miss you, Maha/i);
   for(let n=1;n<=7;n++){
    const expected=pageSecrets[n-1];
    assert.equal(await page.locator('.reader-progress').getAttribute('aria-valuenow'),String(n));
@@ -135,23 +143,32 @@ async function check(name,engine,viewport){
   await page.locator('[data-next-page]').click();
   await page.waitForFunction(()=>document.querySelector('.reader-progress')?.getAttribute('aria-valuenow')==='7');
   assert.equal(await page.locator('.reader-miss-reveal').isHidden(),true,'Final secret is sealed again');
-  assert.match(await page.locator('.reader-postscript').innerText(),/whale/i);
+  assert.match(await page.locator('.reader-postscript').innerText(),/Hiii, Habibiii/i);
   assert.deepEqual(await page.evaluate(()=>Object.keys(localStorage).filter(k=>/missChoice|missAnswer|missingReply/i.test(k))),[],
    'No private answer should be saved');
   await page.locator('[data-back-letters]').click();
   await page.locator('[data-tab="specialDays"]').click();
-  assert.equal(await page.locator('.postroom-special-wrap').count(),10);
+  assert.equal(await page.locator('.postroom-special-wrap').count(),7);
   await page.locator('.postroom-date-spotlight').waitFor();
   assert.match(await page.locator('.postroom-date-spotlight').innerText(),/Kuwait/i);
   const spotlight=await page.locator('.postroom-date-spotlight').boundingBox();
   assert.ok(spotlight&&spotlight.x>=0&&spotlight.width<=viewport.width+2,'The date spotlight fits a phone');
-  await page.clock.setFixedTime(new Date('2027-03-20T21:00:00Z'));
-  await page.locator('[data-tab="inbox"]').click();
-  await page.locator('[data-tab="specialDays"]').click();
-  assert.equal(await page.locator('[data-open-occasion]').count(),2);
-  for(const id of ['mothers-day-for-maha','palm-sunday-for-maha']){
+  for(const [instant,id] of [
+   ['2027-03-07T21:00:00Z','womens-day-for-maha'],
+   ['2027-03-20T21:00:00Z','palm-sunday-for-maha'],
+   ['2027-12-24T21:00:00Z','christmas-for-maha'],
+   ['2027-12-31T21:00:00Z','new-year-for-maha']
+  ]){
+   await page.clock.setFixedTime(new Date(instant));
+   await page.locator('[data-tab="inbox"]').click();
+   await page.locator('[data-tab="specialDays"]').click();
+   assert.equal(await page.locator('[data-open-occasion]').count(),1);
    await page.locator('[data-open-occasion="'+id+'"]').click();
    await page.locator('.postroom-reader[data-letter-id="'+id+'"]').waitFor();
+   if(id==='christmas-for-maha'||id==='new-year-for-maha'){
+    const year=id==='christmas-for-maha'?'2027':'2028';
+    assert.ok((await page.locator('.reader-deck').innerText()).includes(year));
+   }
    await page.locator('[data-back-letters]').click();
   }
   assert.deepEqual(errors,[],name+': page errors '+errors.join('; '));

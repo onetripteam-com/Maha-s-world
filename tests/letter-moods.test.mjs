@@ -23,27 +23,25 @@ test('a hard day cannot be matched to a celebratory or personal letter',()=>{
  assert.equal(letterForMood('laugh',letters)?.id,'when-laugh');
  assert.equal(letterForMood('wander',letters)?.id,'when-change-scene');
 });
-test('the Do you miss me letter is a warm seven-page choice, never a mood prediction',()=>{
- const letter=letters.find(x=>x.id==='when-missing-me');
- assert.equal(letter.title,'Do you miss me?');
- assert.equal(letter.pages.length,7);
- assert.ok(letter.pages.every(p=>p.length>125));
- assert.match(letter.pages[0],/In your dreams, boy/);
- assert.match(letter.pages[6],/Bye-bye, take care/);
- assert.match(letter.pages.join(' '),/This is a letter, not a test/);
- assert.doesNotMatch(letter.pages.join(' '),/you must|you have to miss|you owe me|come back to me/i);
- assert.match(letter.ps,/whale/i);
- assert.match(letter.preview,/Only open if you miss this boy/i);
+test('six personal letters are deliberately opened and never picked for a mood',()=>{
+ const ids=['missing-me','angry-with-me','dont-like-me','best-friend','tell-me','what-i-meant'].map(k=>'when-'+k);
+ for(const id of ids){
+  const note=letters.find(l=>l.id===id);
+  assert.equal(note.section,'openWhen');
+  assert.equal(note.unlock.type,'always');
+  assert.ok(!MOOD_CHOICES.some(x=>x.letterId===id));
+  assert.doesNotMatch(note.pages.join(' '),/you owe me|come back to me|prove it|forgive me|you must/i);
+ }
+ const letter=letters.find(x=>x.id===ids[0]);
+ assert.equal(letter.title,'When you miss me');
+ assert.match(letter.pages[0],/I miss you, Maha/);
+ assert.match(letter.pages.join(' '),/best friend/);
  assert.equal(letter.secret.yesLines.length,4);
  assert.equal(letter.secret.curiousLines.length,3);
- assert.match(letter.secret.yesLines.join(' '),/Are you my favourite bookmark/);
- assert.match(letter.secret.yesLines.join(' '),/close your eyes/i);
- assert.match(letter.secret.curiousLines.join(' '),/You came to see how badly/i);
- assert.match(letter.secret.prompt,/No answers leave this page/);
- assert.doesNotMatch(letter.secret.yesLines.join(' '),/you must|prove it|promise me|reply to me/i);
+ assert.doesNotMatch(JSON.stringify(letter),/roast me|bookmark|pickup line|in your dreams/i);
 });
 
-test('all seven pages have a distinct opt-in P.S. secret and the original finale stays intact',()=>{
+test('all seven pages have a distinct opt-in P.S. secret with two private options',()=>{
  const letter=letters.find(x=>x.id==='when-missing-me');
  const secrets=[...letter.pageSecrets,letter.secret];
  assert.equal(secrets.length,letter.pages.length);

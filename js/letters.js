@@ -2,7 +2,7 @@
 import {store} from './store.js';
 import {soundEffect,startSound} from './audio.js';
 import {unlockStatus,unlocks,newlyUnlocked,quietLetterState,kuwaitDay,occasionVisible} from './letter-unlocks.js';
-import {calendarShelf,postboxCalendarHighlight} from './postroom-calendar.js';
+import {calendarShelf,postboxCalendarHighlight,seasonalGreeting} from './postroom-calendar.js';
 import {MOOD_CHOICES,letterForMood} from './letter-moods.js';
 const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const byId=(letters,id)=>letters.find(l=>l.id===id);
@@ -15,11 +15,12 @@ function paragraphs(lines){return (Array.isArray(lines)?lines:[lines]).map(s=>`<
 function bookmark(state,id){return Array.isArray(state)&&state.includes(id);}
 function renderAvatar(){return `<span class="sender-avatar" aria-hidden="true"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="20" fill="#f0d4a8" stroke="#b97d5b"/><path d="M9 28Q13 20 18 25M24 25Q30 21 34 29" fill="none" stroke="#754c3c" stroke-width="1.8"/><path d="M13 16q2-3 6 0m6 0q2-3 5 0" stroke="#754c3c" stroke-width="2" fill="none"/><path d="M17 24q4 5 9-1" fill="none" stroke="#a9644e" stroke-width="2"/><path d="M6 11q8-15 25-6M10 5q15-6 26 6" fill="none" stroke="#7e8b67" stroke-width="2.4" stroke-linecap="round"/></svg></span>`;}
 function envelopeIcon(sealed){return `<span class="mail-envelope ${sealed?'with-seal':''}" aria-hidden="true"><span class="mail-flap"></span><span class="mail-insert"></span><span class="mail-front"></span>${sealed?'<span class="mail-wax">✶</span>':''}</span>`;}
-const moodNames={mum:'For Amma',lonely:'Company',prayer:'A prayer',tired:'Running on empty','miss-home':'Missing home','great-news':'Something wonderful','nervous':'A big day ahead','cant-sleep':'Wide awake',overthinking:'Too many thoughts',laugh:'Need a laugh',stuck:'Feeling stuck','finished-big':'You did the thing',raining:'Rainy day','change-scene':'A different view','first-vlog':'Your first vlog','forgot-yourself':'A little unsure','missing-me':'Just a cheeky question'};
+const moodNames={mum:'For Amma',lonely:'Company',prayer:'A prayer',tired:'Running on empty','miss-home':'Missing home','great-news':'Something wonderful','nervous':'A big day ahead','cant-sleep':'Wide awake',overthinking:'Too many thoughts',laugh:'Need a laugh',stuck:'Feeling stuck','finished-big':'You did the thing',raining:'Rainy day','change-scene':'A different view','first-vlog':'Your first vlog','forgot-yourself':'A little unsure'};
 /* Letters have three distinct moods so the postbox feels curated,
    with the quieter pages kept separate from the playful ones. */
-const playfulLetters=new Set(['hello-from-here','five-visits','when-great-news','when-laugh','when-finished-big','when-first-vlog','when-missing-me','when-birthday']);
-const quietLetters=new Set(['when-mum','when-prayer','when-lonely','good-friday-for-maha','maundy-thursday-for-maha','handwritten-thirty','when-tired','when-miss-home','when-nervous','when-cant-sleep','when-overthinking','when-stuck','when-forgot-yourself','for-a-big-day']);
+const personalLetters=['when-missing-me','when-angry-with-me','when-dont-like-me','when-best-friend','when-tell-me','when-what-i-meant'];
+const playfulLetters=new Set(['hello-from-here','five-visits','when-great-news','when-laugh','when-finished-big','when-first-vlog','when-birthday']);
+const quietLetters=new Set(['when-mum','when-prayer','when-lonely',...personalLetters,'handwritten-thirty','when-tired','when-miss-home','when-nervous','when-cant-sleep','when-overthinking','when-stuck','when-forgot-yourself','for-a-big-day']);
 const letterVoice=l=>playfulLetters.has(l.id)?'smile':quietLetters.has(l.id)?'soft':'wander';
 
 export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=()=>{},onExit=()=>{}}={}){
@@ -28,6 +29,19 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
  if(!['inbox','openWhen','specialDays','keepsakes'].includes(activeTab))activeTab='inbox';
  const asState=()=>({visits,firstVisitAt:store.get('firstVisitAt',null),games:store.get('gameCompletions',{})});
  const now=()=>new Date();
+ let dateTimer;
+ function watchCalendar(){
+  clearTimeout(dateTimer);
+  if(activeTab!=='specialDays'||disposed)return;
+  // Kuwait is UTC+3 year round. Renew an open shelf just after local midnight.
+  const day=86400000;
+  dateTimer=setTimeout(()=>{
+   if(!disposed&&!current&&activeTab==='specialDays'){
+    tabScroll.specialDays=host.querySelector('#mail-scroll')?.scrollTop||0;
+    renderList();
+   }
+  },day-(Date.now()+3*3600000)%day+50);
+ }
  host.innerHTML=`<div class="mail-loading" role="status">Sorting very important stationery…</div>`;
  const list=()=>quietVariant(letters,config,now());
  const allKept=()=>store.get('keptLetters',[]);
@@ -79,17 +93,7 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
    <div class="mail-header-row">
     <span class="postroom-pocket-scene" aria-hidden="true">${courier()}</span>
     <div class="postroom-title-copy"><h1>Maha, <em>you’ve got post.</em></h1><p>I thought of you, Habibiii. So I wrote it down.</p></div>
-    <span class="love-stamp" aria-hidden="true">
-     <span class="love-stamp-paper"><b>MAHA</b>
-      <svg viewBox="0 0 80 50" fill="none" stroke-linecap="round" stroke-linejoin="round">
-       <path d="M4 41Q22 43 27 20M76 41Q58 43 53 20" stroke="#99b59a" stroke-width="1.6"/>
-       <g fill="#bdd0ab"><path d="M14 40Q13 30 5 30Q7 38 14 40M20 36Q21 25 13 22Q12 32 20 36M12 42Q17 48 25 42Z M66 40Q67 30 75 30Q73 38 66 40M60 36Q59 25 67 22Q68 32 60 36M68 42Q63 48 55 42Z"/></g>
-       <g fill="#e8b470"><path d="m40 1 2 6 5 2-5 1-2 6-2-6-5-1 5-2Z"/><circle cx="10" cy="17" r="2"/><circle cx="70" cy="17" r="2"/></g>
-       <path d="M40 44C34 38 21 32 23 22Q27 11 40 21Q53 11 57 22C59 32 46 38 40 44Z" fill="#df8272" stroke="#ffe3b5" stroke-width="1.5"/>
-       <path d="M28 25Q29 20 34 21" stroke="#ffe0b0" stroke-width="2"/>
-      </svg><i>with love</i>
-     </span>
-    </span>
+    <img class="love-stamp" alt="Maha, with love" src="./assets/letters/maha-seal.webp" width="412" height="412">
    </div></header>`;
  }
  function tabs(){
@@ -98,14 +102,14 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
   return `<nav class="mail-tabs" aria-label="Choose a letter shelf">${options.map(([id,label,count,icon])=>`<button type="button" data-tab="${id}" ${activeTab===id?'aria-current="page"':''} aria-label="${esc(label)}${count===null?'':', '+count}">${postIcon(icon)}<span class="postroom-tab-name">${label}</span>${count===null?'':`<span class="postroom-tab-count" aria-hidden="true">${count}</span>`}</button>`).join('')}</nav>`;
  }
  function itemMarkup(l){
-  const state=asState(),read=store.get('readLetter:'+l.id,false),isKept=bookmark(allKept(),l.id);const status=(l.section==='occasion'&&(isKept||Object.hasOwn(keptLines(),l.id)))?{open:true,label:'Ready to open'}:unlockStatus(l.unlock,state,now()),open=status.open;
+  const state=asState(),read=store.get('readLetter:'+l.id,false)&&(!['christmas','newyear'].includes(l.occasion)||store.get('lastGreeting:'+l.id,null)===seasonalGreeting(l,now())?.date),isKept=bookmark(allKept(),l.id);const status=(l.section==='occasion'&&(isKept||Object.hasOwn(keptLines(),l.id)))?{open:true,label:'Ready to open'}:unlockStatus(l.unlock,state,now()),open=status.open;
   const number=String(Math.max(1,list().findIndex(x=>x.id===l.id)+1)).padStart(2,'0');
   const label=open?(read?'Read':'New'):'Sealed';
   const mood=l.section==='openWhen'?moodNames[l.id.replace('when-','')]:null;
   return `<button class="mail-row postroom-letter ${open?'is-available':'is-sealed'} ${read?'is-read':''}" data-letter-voice="${letterVoice(l)}" data-open-letter="${esc(l.id)}" type="button" aria-label="${esc(l.title)}. ${open?(read?'Already read':'Ready to open'):status.label}">
     <span class="postroom-letter-index" aria-hidden="true">NO. ${number}</span>
     ${envelopeIcon(!open)}
-    <span class="mail-row-words"><span class="mail-sender">${l.section==='occasion'?'A SMALL WISH FOR THE DAY':l.id==='when-missing-me'?'A SILLY QUESTION · NO ANSWER NEEDED':mood?'FOR A DAY LIKE THIS':'A LITTLE NOTE, JUST FOR YOU'}</span>
+    <span class="mail-row-words"><span class="mail-sender">${l.section==='occasion'?'A SMALL WISH FOR THE DAY':personalLetters.includes(l.id)?'BETWEEN YOU AND ME':mood?'FOR A DAY LIKE THIS':'A LITTLE NOTE, JUST FOR YOU'}</span>
       <strong class="mail-subject">${esc(l.title)}</strong><span class="mail-preview">${esc(l.preview||'A little note, just for you.')}</span>
       <span class="mail-status ${open?read?'status-read':'status-new':'status-locked'}">${open?(read?'Opened before':'<i class="marigold-dot"></i> Ready to open'):'<span aria-hidden="true">✳</span> '+esc(status.label)}</span>
     </span><span class="mail-row-edge" aria-hidden="true">${isKept?'SAVED':'↗'}</span>
@@ -134,24 +138,23 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
   return `<section class="mail-inbox-list postroom-special-days" aria-label="Letters for special days">
    <div class="mail-section-caption"><div><span class="postroom-section-kicker">SPECIAL DAYS</span><h2>A day <em>of its own.</em></h2><p>Each letter opens at midnight in Kuwait. Save it to read again whenever you like.</p></div></div>
    ${spotlight}<div class="postroom-special-date-grid">
-   ${events.map(({letter:l,name,when})=>`<div class="postroom-special-wrap ${occasionVisible(l.unlock,date)?'is-near':''}" data-occasion="${esc(l.occasion)}">
-    <span class="postroom-special-date">${esc(name)} · ${esc(when)}${l.occasion==='mothersday'?' · '+(when.includes('Mar')?'Kuwait':'India'):''}</span>${itemMarkup(l)}</div>`).join('')}
+   ${events.map(({letter:l,name,when,date:opening})=>`<div class="postroom-special-wrap ${occasionVisible(l.unlock,date)?'is-near':''}" data-occasion="${esc(l.occasion)}">
+    <span class="postroom-special-date">${esc(name)} · ${esc(when)}${opening?' '+esc(opening.slice(0,4)):''}</span>${itemMarkup(l)}</div>`).join('')}
    </div></section>`;
  }
  function openWhen(){
   const items=list().filter(l=>l.section==='openWhen');
-  // Curated by moment; the deeply personal question remains separate,
-  // and will never be automatically offered by a mood selection.
+  // Personal letters are opened deliberately and stay outside the mood picker.
   const shelves=[
+   {name:'When you think of me',hint:'For the days you miss me, the days you’re angry with me, and all the days in between.',ids:personalLetters},
    {name:'For the slower days',hint:'When the day calls for a softer minute.',ids:['when-tired','when-miss-home','when-nervous','when-cant-sleep','when-overthinking','when-stuck','when-forgot-yourself']},
    {name:'When you need someone beside you',hint:'A little company, a prayer, or a note just for Amma.',ids:['when-mum','when-lonely','when-prayer']},
    {name:'For the days with stories',hint:'Little wins, odd moments, big smiles and everything between.',ids:['when-great-news','when-laugh','when-finished-big','when-raining','when-change-scene','when-first-vlog']}
   ];
   const used=new Set(shelves.flatMap(s=>s.ids));
-  const extras=items.filter(l=>l.id==='when-missing-me');
-  shelves[0].ids.push(...items.filter(l=>!used.has(l.id)&&l.id!=='when-missing-me').map(l=>l.id));
+  shelves[1].ids.push(...items.filter(l=>!used.has(l.id)).map(l=>l.id));
   const section=(name,hint,group,index)=>`<section class="when-shelf" aria-label="${esc(name)}"><div class="when-shelf-heading"><div><span class="postroom-section-kicker">THE MOMENT SHELF / ${String(index).padStart(2,'0')}</span><h3>${esc(name)}</h3><p>${esc(hint)}</p></div><span class="when-shelf-flourish" aria-hidden="true">✳</span></div><div class="when-bundle">${group.map((l,i)=>`<div class="when-clip"><span class="when-symbol" aria-hidden="true">${String(i+1).padStart(2,'0')}</span>${itemMarkup(l)}</div>`).join('')}</div></section>`;
-  return `<section class="when-collection" aria-label="Letters for different moments"><div class="mail-section-caption"><div><span class="postroom-section-kicker">OPEN WHEN…</span><h2>For a day <em>like this.</em></h2><p>No right mood. No right order. Pick whatever feels like today.</p></div></div><div class="postroom-surprise"><span><b>Can't decide, Habibiii?</b> Tell me how the day feels first. No guessing, no wrong kind of letter.</span><button type="button" data-pick-letter>Pick one for me ✳</button></div>${shelves.map((s,i)=>section(s.name,s.hint,s.ids.map(id=>items.find(l=>l.id===id)).filter(Boolean),i+1)).join('')}${extras.length?section('One very cheeky envelope','Open this only if you want to roll your eyes at this boy. No answer expected.',extras,shelves.length+1):''}<p class="mail-draft-note">These are yours to open whenever you like.</p></section>`;
+  return `<section class="when-collection" aria-label="Letters for different moments"><div class="mail-section-caption"><div><span class="postroom-section-kicker">OPEN WHEN…</span><h2>For a day <em>like this.</em></h2><p>No right mood. No right order. Pick whatever feels like today.</p></div></div><div class="postroom-surprise"><span><b>Can't decide, Habibiii?</b> Tell me how the day feels first. No guessing, no wrong kind of letter.</span><button type="button" data-pick-letter>Pick one for me ✳</button></div>${shelves.map((s,i)=>section(s.name,s.hint,s.ids.map(id=>items.find(l=>l.id===id)).filter(Boolean),i+1)).join('')}<p class="mail-draft-note">These are yours to open whenever you like.</p></section>`;
  }
  function keepsakes(){
   const selected=list().filter(l=>bookmark(allKept(),l.id));
@@ -171,10 +174,11 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
   current=null;
   const savedPosition=tabScroll[activeTab]||0;
   host.innerHTML=`<div class="letterbox-app postroom" data-shelf="${activeTab}">
-   <aside class="postroom-side" aria-hidden="true"><div class="postroom-side-top"><span class="postroom-side-num">A LITTLE ESCAPE</span><span class="postroom-side-spark">✳</span></div><div class="postroom-side-art"><span class="postroom-side-halo"></span>${courier()}</div><div class="postroom-side-bottom"><span class="postroom-side-title">A small pile of<br><i>things I wanted to tell you.</i></span><p>For chai days, tired days, big laughs, tiny wins, and the ordinary things I didn’t want to forget.</p><span class="postroom-side-rule"></span><span class="postroom-side-foot">WITH LOVE, SANJAY</span></div></aside>
+   <aside class="postroom-side" aria-hidden="true"><div class="postroom-side-top"><span class="postroom-side-num">A LITTLE ESCAPE</span><span class="postroom-side-spark">✳</span></div><div class="postroom-side-art"><span class="postroom-side-halo"></span>${courier()}</div><div class="postroom-side-bottom"><span class="postroom-side-title">A small pile of<br><i>things I wanted to tell you.</i></span><p>For chai days, tired days, big laughs, tiny wins, and the ordinary things I didn’t want to forget.</p><span class="postroom-side-rule"></span><span class="postroom-side-foot">WITH LOVE</span></div></aside>
    <section class="postroom-library" aria-label="Maha's letters">${header()}${tabs()}<div class="mail-scroll" id="mail-scroll">${activeTab==='inbox'?inbox():activeTab==='openWhen'?openWhen():activeTab==='specialDays'?specialDays():keepsakes()}</div>${footer()}</section>
   </div>`;
   bindList();
+  watchCalendar();
   deliver();
   const scroll=host.querySelector('#mail-scroll');if(scroll)scroll.scrollTop=savedPosition;
  }
@@ -233,7 +237,9 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
   window.location.href=`mailto:${encodeURIComponent(config.senderEmail)}?subject=${subject}`;
  }
  async function openEnvelope(id,button){
-  const l=byId(list(),id);if(!l)return;
+  const original=byId(list(),id);if(!original)return;
+  const greeting=seasonalGreeting(original,now());
+  const l=greeting?{...original,...greeting}:original;
   const status=(l.section==='occasion'&&(bookmark(allKept(),l.id)||Object.hasOwn(keptLines(),l.id)))?{open:true}:unlockStatus(l.unlock,asState(),now());
   if(!status.open){
    button.classList.remove('mail-shake');void button.offsetWidth;button.classList.add('mail-shake');
@@ -241,6 +247,10 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
   }
   if(current||disposed)return;
   tabScroll[activeTab]=host.querySelector('#mail-scroll')?.scrollTop||0;
+  if(greeting&&store.get('lastGreeting:'+id,null)!==greeting.date){
+   if(!button.hasAttribute('data-open-pinned'))store.set('letterPage:'+id,0);
+   store.set('lastGreeting:'+id,greeting.date);
+  }
   current=l;page=Math.max(0,Math.min((l.kind==='handwritten'?(l.images?.length||1):(l.pages?.length||1))-1,Number(store.get('letterPage:'+l.id,0))||0));asText=false;zoom=1;store.set('readLetter:'+l.id,true);soundEffect('paper');
   button.classList.add('mail-opening');
   await new Promise(r=>setTimeout(r,window.matchMedia('(prefers-reduced-motion: reduce)').matches?65:590));
@@ -260,7 +270,7 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
  function renderReader(){
   if(!current)return;
   const kept=bookmark(allKept(),current.id),last=page===totalPages()-1;
-  // Each page has its own optional, local P.S.; keep the original finale.
+  // Every reveal stays local and resets on page turn.
   const missSecret=current.id==='when-missing-me'?(last?current.secret:current.pageSecrets?.[page]):null;
   host.innerHTML=`<div class="letter-reader postroom-reader" data-letter-id="${esc(current.id)}" data-letter-voice="${letterVoice(current)}" data-first-page="${page===0}" data-last-page="${last}">
    <div class="reader-navigation"><button type="button" data-back-letters><span aria-hidden="true">←</span> Back to letters</button><span class="reader-privacy">A NOTE, ONLY FOR MAHA <span aria-hidden="true">✳</span></span></div>
@@ -270,7 +280,7 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
     ${readerProgress()}<div class="reader-page" id="reader-page" aria-live="polite" aria-label="Letter page ${page+1} of ${totalPages()}">${readerPage()}</div>
     ${missSecret?`<section class="reader-miss-secret" aria-label="P.S. secret note for page ${page+1}, only if you want one">
       <span class="reader-miss-seal" aria-hidden="true">♡</span>
-      <span class="reader-miss-kicker">P.S. · A TINY SEALED SECRET</span>
+      <span class="reader-miss-kicker">P.S. · JUST BETWEEN US</span>
       <p class="reader-miss-prompt">${esc(missSecret.prompt)}</p>
       <div class="reader-miss-actions">
        <button type="button" data-miss-choice="yes" aria-pressed="false" aria-controls="reader-miss-reveal">${esc(missSecret.yesLabel)}</button>
@@ -349,5 +359,5 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
   fetch(new URL('../content/letters.json',import.meta.url)).then(r=>{if(!r.ok)throw Error('letters.json unavailable');return r.json();}),
   fetch(new URL('../content/config.json',import.meta.url)).then(r=>{if(!r.ok)throw Error('config.json unavailable');return r.json();})
  ]).then(([payload,cfg])=>{if(disposed)return;letters=Array.isArray(payload.letters)?payload.letters:[];config={...config,...cfg};renderList();}).catch(err=>{if(disposed)return;console.error('Post office loading error',err);host.innerHTML='<div class="mail-loading">The post has gone astray. Refresh to try again.</div>';});
- return ()=>{disposed=true;};
+ return ()=>{disposed=true;clearTimeout(dateTimer);};
 }
