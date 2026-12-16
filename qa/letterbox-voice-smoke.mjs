@@ -64,8 +64,16 @@ async function check(name,engine,viewport){
   await page.locator('[data-open-pinned="hello-from-here"]').click();
   await page.locator('.postroom-reader').waitFor();
   assert.equal(await page.locator('.reader-progress').getAttribute('aria-valuenow'),'7');
+  await page.locator('[data-select-note="1"]').click();
+  await page.locator('[data-keep-line]').click();
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('maha.escape.v1.keptLetterLines'))['hello-from-here']),[1,6],
+   'Keeping a second standalone letter must not overwrite the first one');
   await page.locator('[data-back-letters]').click();
-  await page.locator('[data-remove-pinned="hello-from-here"]').click();
+  assert.equal(await page.locator('[data-pinned-letter="hello-from-here"]').count(),2);
+  await page.locator('[data-remove-pinned="hello-from-here"][data-remove-pinned-index="6"]').click();
+  assert.equal(await page.locator('[data-pinned-letter="hello-from-here"]').count(),1);
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('maha.escape.v1.keptLetterLines'))['hello-from-here']),1);
+  await page.locator('[data-remove-pinned="hello-from-here"][data-remove-pinned-index="1"]').click();
   assert.equal(await page.locator('[data-pinned-letter="hello-from-here"]').count(),0);
   await page.locator('[data-tab="openWhen"]').click();
   assert.deepEqual(await page.locator('.when-shelf-heading h3').allTextContents(),['For the slower days','For the days with stories','When you think of me']);
@@ -180,6 +188,21 @@ async function check(name,engine,viewport){
    }
    await page.locator('[data-back-letters]').click();
   }
+  // A saved page from the previous seven-page version of a Special Day
+  // must remain discoverable after that occasion becomes a single letter.
+  await page.evaluate(()=>{
+   const key='maha.escape.v1.keptLetterLines',pins=JSON.parse(localStorage.getItem(key)||'{}');
+   pins['new-year-for-maha']=6;localStorage.setItem(key,JSON.stringify(pins));
+  });
+  await page.locator('[data-tab="keepsakes"]').click();
+  await page.locator('[data-pinned-letter="new-year-for-maha"]').waitFor();
+  await page.locator('[data-open-pinned="new-year-for-maha"]').click();
+  await page.locator('.postroom-reader[data-letter-id="new-year-for-maha"]').waitFor();
+  assert.equal(await page.locator('.reader-progress').count(),0);
+  assert.equal(await page.locator('[data-keep-line]').getAttribute('aria-pressed'),'true');
+  await page.locator('[data-keep-line]').click();
+  await page.locator('[data-back-letters]').click();
+  assert.equal(await page.locator('[data-pinned-letter="new-year-for-maha"]').count(),0);
   assert.deepEqual(errors,[],name+': page errors '+errors.join('; '));
   console.log(name+': independent note choices, personal P.S., saved progress and special days PASS');
   await context.close();
