@@ -95,7 +95,7 @@ function welcome(){
  form.addEventListener('submit',event=>{
   event.preventDefault();
   const answer=input.value.trim().toLowerCase();
-  if(answer==='habibiii'){
+  if(answer==='habibi'||answer==='habibiii'){
    store.set('welcomeAnswered',true);
    form.querySelector('button').disabled=true;
    reply.textContent='There you are, Habibiii. ♡';
