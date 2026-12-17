@@ -69,7 +69,44 @@ async function init(){
    else window.addEventListener('load',registerOfflineShell,{once:true});
  }
 }
-init().catch(err=>{
+function start(){
+ init().catch(err=>{
  console.error('MAHA could not initialize:',err);
  frame.dataset.scene='error';root.innerHTML=`<section class="scene" style="padding:25%;text-align:center"><h1 style="font:32px Georgia">Oops, a page went missing.</h1><p style="line-height:1.5">Open this site from GitHub Pages, Cloudflare Pages, or a local HTTP server. It won’t run directly from a file.</p><button class="button button-primary" onclick="location.reload()">Try again</button></section>`;
-});
+ });
+}
+
+function welcome(){
+ if(store.get('welcomeAnswered')===true||store.get('completed')===true){start();return;}
+ frame.dataset.scene='welcome';
+ root.innerHTML=`<section class="maha-welcome" aria-labelledby="welcome-title">
+  <form class="maha-welcome-card">
+   <h1 id="welcome-title">May I know your name?</h1>
+   <p>This little place is meant for one person. Before I open the door, let me make sure it’s you.</p>
+   <label for="welcome-name">Your name</label>
+   <input id="welcome-name" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required aria-describedby="welcome-reply">
+   <button class="button button-primary" type="submit">Let me in</button>
+   <p id="welcome-reply" role="status"></p>
+  </form>
+ </section>`;
+ const form=root.querySelector('form');
+ const input=form.querySelector('input');
+ const reply=form.querySelector('[role="status"]');
+ form.addEventListener('submit',event=>{
+  event.preventDefault();
+  const answer=input.value.trim().toLowerCase();
+  if(answer==='habibiii'){
+   store.set('welcomeAnswered',true);
+   form.querySelector('button').disabled=true;
+   reply.textContent='There you are, Habibiii. ♡';
+   start();
+   return;
+  }
+  reply.textContent=answer==='maha'
+   ? 'Maha. Right, right, right. But something’s missing. What do I call you?'
+   : 'Sorry, that’s not quite it. Try the nickname I call you.';
+  input.focus();
+  input.select();
+ });
+}
+welcome();

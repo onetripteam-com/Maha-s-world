@@ -1,4 +1,20 @@
 /* Seven little letters, independently complete: quiet, tactile stationery navigation. */
+.maha-welcome{
+ position:absolute;inset:0;display:grid;place-items:center;overflow:auto;
+ padding:72px 16px 24px;background:radial-gradient(ellipse at top,#526650,#1b3027);
+}
+.maha-welcome-card{
+ width:min(100%,420px);padding:clamp(20px,6vw,40px);border:1px solid #d6bea1;
+ border-radius:16px;background:#faf0df;color:#342d29;box-shadow:0 12px 36px #18241c70;
+}
+.maha-welcome-card h1{font:400 clamp(26px,6vw,38px)/1.1 Georgia,serif;margin:0 0 14px}
+.maha-welcome-card p{line-height:1.5;margin:0 0 16px}
+.maha-welcome-card label{display:block;margin-bottom:6px}
+.maha-welcome-card input{
+ display:block;width:100%;min-height:44px;margin-bottom:12px;padding:8px 12px;
+ border:1px solid #8e7465;border-radius:8px;background:#fffaf1;color:inherit;font:inherit;font-size:16px;
+}
+.maha-welcome-card [role="status"]{margin:12px 0 0;min-height:1.5em}
 #portal-screen[data-place="letters"] .portal-back{
  left:auto!important;right:clamp(11px,2vw,30px)!important;
  width:48px!important;min-width:48px!important;
