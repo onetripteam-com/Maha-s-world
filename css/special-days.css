@@ -1,0 +1,27 @@
+/* The extra scene is a quiet, one-day gift, not a new destination. */
+.cinematic-room .home-world-choices [data-world="special"] .theme-preview-art {
+ background-image:var(--special-day-photo)!important;background-size:cover!important;background-position:center!important;
+}
+.cinematic-room .home-world-choices [data-world="special"]:disabled{
+ opacity:.62;cursor:not-allowed;filter:saturate(.65);
+}
+.cinematic-room .home-world-choices [data-world="special"]:disabled .theme-preview-art{
+ background-image:linear-gradient(135deg,#dbbfa1,#647b70)!important;
+}
+.cinematic-room .home-world-choices [data-world="special"] small{display:block;font-size:11px;line-height:1.35;margin-top:4px}
+.cinematic-room[data-theme="special"] .photographed-vase-flowers{display:none!important}
+.cinematic-room[data-theme="special"] .living-photo-plane::before{display:none!important}
+@media(prefers-reduced-motion:reduce){
+ .cinematic-room .home-world-choices [data-world="special"]{transition:none}
+}
+
+/* The supplied 2047×936 photos retain their natural width; never squash
+   the room or alter its working portals to accommodate a seasonal image. */
+.cinematic-room[data-theme="special"] .living-photo-plane{
+ width:max(100%,218.7svh)!important;
+}
+@media(max-width:759px){
+ .cinematic-room[data-theme="special"][data-peek="0"]{--room-pan-shift:calc((max(100vw,218.7svh) - 100vw)/2)}
+ .cinematic-room[data-theme="special"][data-peek="1"]{--room-pan-shift:0px}
+ .cinematic-room[data-theme="special"][data-peek="2"]{--room-pan-shift:calc((100vw - max(100vw,218.7svh))/2)}
+}

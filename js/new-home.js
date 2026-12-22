@@ -1,6 +1,7 @@
 import {mountExploreTrail} from './explore-trail.js';
 import {store} from './store.js';
 import {kuwaitParts} from './time.js';
+import {specialRoomDay,specialRoomImage} from './special-days.js';
 import {copyForRoom,sceneMoment,LIGHT_CHOICES,automaticLight} from './room-moments.js';
 import {makePortalSystem} from './portal.js';
 import {mountAtelierLife} from './atelier-life.js';
@@ -15,7 +16,10 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const worlds=[['story','Kuwait'],['kerala','Kerala'],['bengaluru','Bangalore']];
 const objects=[['letters','Letters','A little post for any day'],['music','Habibii FM','Find your frequency'],['movies','Cinema','One seat. All yours.'],['travel','Travel','Where shall we go?'],['games','Arcade','Highly unserious business'],['garden','Word garden','Let a thought grow'],['rest','Rest','No plans required']];
 export function mountRoom(root,{chosen,visits,lastVisit,onReplay,onNewBouquet}){
- let theme=store.get('roomTheme','story');if(!worlds.some(w=>w[0]===theme)){theme=theme==='monsoon'?'kerala':'story';store.set('roomTheme',theme)}
+ let specialDay=specialRoomDay(),lastKuwaitDate=kuwaitParts().date;
+ let theme=specialDay?'special':store.get('roomTheme','story');
+ if(theme!=='special'&&!worlds.some(w=>w[0]===theme)){theme=theme==='monsoon'?'kerala':'story';store.set('roomTheme',theme)}
+ if(theme==='special'&&!specialDay)theme='story';
  const context=copyForRoom(visits);
  let light=store.get('roomLight','auto');if(!LIGHT_CHOICES.some(x=>x.id===light))light='auto';
  const effectiveLight=()=>light==='auto'?automaticLight(kuwaitParts().hour):light;
@@ -30,7 +34,7 @@ export function mountRoom(root,{chosen,visits,lastVisit,onReplay,onNewBouquet}){
  <section class="room-margin"><span class="room-eyebrow">HOW SHALL WE SPEND A MOMENT?</span><div class="mood-actions"><button data-mood="games" data-line="No talent required. A little silliness will do.">Make me smile</button><button data-mood="rest" data-line="You can put everything down for a minute.">A softer moment</button><button data-mood="travel" data-line="A small detour? No packing required.">Somewhere else</button></div><p id="mood-line" role="status">No right order. No catching up. This place is yours.</p></section>
  <footer class="room-footer"><p>Same little home.<br><em>Whatever kind of day.</em></p><div><button id="little-wall-trigger" type="button">Memory Wall ✧</button><button id="little-escapes-trigger" type="button">Little escapes ☾</button><button id="little-jar-trigger" type="button">The Little Jar ♡</button><button id="memory-trigger">Your keepsakes & backups ↗</button><button id="replay-opening">Replay the beginning ↶</button><small>Saved on this browser. No account, no sending.</small></div></footer></dialog>
  <dialog id="room-light-overlay" class="home-picker room-light-picker"><form method="dialog"><button class="picker-close" aria-label="Close lighting menu">✕</button></form><span class="room-eyebrow">SET THE FEELING</span><h2>How should the light fall?</h2><div class="room-light-options" role="group" aria-label="Room lighting">${LIGHT_CHOICES.map(x=>`<button type="button" data-light-option="${x.id}" aria-pressed="${light===x.id}"><i aria-hidden="true"></i><strong>${x.name}</strong><small>${x.hint}</small></button>`).join('')}</div><p>These are lighting moods, not screen brightness controls.</p></dialog>
- <dialog id="home-world-overlay" class="home-picker"><form method="dialog"><button class="picker-close" aria-label="Close scenery selection">✕</button></form><span class="room-eyebrow">FAMILIAR THINGS. A DIFFERENT VIEW.</span><h2>Where are we today?</h2><div class="home-world-choices">${worlds.map(([id,name])=>`<button data-world="${id}" aria-pressed="${id===theme}"><span data-theme="${id}" class="theme-preview-art" aria-hidden="true"></span><strong>${name}</strong></button>`).join('')}</div></dialog></section>`;
+ <dialog id="home-world-overlay" class="home-picker"><form method="dialog"><button class="picker-close" aria-label="Close scenery selection">✕</button></form><span class="room-eyebrow">FAMILIAR THINGS. A DIFFERENT VIEW.</span><h2>Where are we today?</h2><div class="home-world-choices">${worlds.map(([id,name])=>`<button data-world="${id}" aria-pressed="${id===theme}"><span data-theme="${id}" class="theme-preview-art" aria-hidden="true"></span><strong>${name}</strong></button>`).join('')}<button type="button" data-world="special" aria-pressed="${theme==='special'}" ${specialDay?'':'disabled aria-disabled="true"'} style="${specialDay?'--special-day-photo:url(\''+specialRoomImage(specialDay)+'\')':''}"><span data-theme="special" class="theme-preview-art" aria-hidden="true"></span><strong>Special Day</strong><small>${specialDay?esc(specialDay.name):'Sealed until its day'}</small></button></div></dialog></section>`;
  const room=root.querySelector('.new-home');
  const menu=root.querySelector('#home-menu');root.querySelector('#home-menu-trigger').onclick=()=>menu.showModal();
  const jar=document.createElement('dialog');
@@ -143,7 +147,7 @@ root.querySelector('#room-traces').innerHTML=`${store.get('postcardPinned')?'<bu
    const moment=sceneMoment(now.period,theme);
    root.querySelector('.room-invitation').textContent=moment.invitation;
    root.querySelector('.cinematic-issue').textContent=moment.placeLine;
-   root.querySelector('#room-scene-label').textContent=({story:'KUWAIT',kerala:'KERALA',bengaluru:'BENGALURU'})[theme]||'KUWAIT';
+   root.querySelector('#room-scene-label').textContent=theme==='special'?(specialDay?.name.toUpperCase()||'KUWAIT'):({story:'KUWAIT',kerala:'KERALA',bengaluru:'BENGALURU'})[theme]||'KUWAIT';
    root.querySelector('#room-visit-label').textContent=now.label;
    root.querySelector('#room-welcome').textContent=now.heading;
    root.querySelector('#room-welcome-copy').textContent=now.body;
@@ -152,12 +156,28 @@ root.querySelector('#room-traces').innerHTML=`${store.get('postcardPinned')?'<bu
  };
  refreshMoments();
  const picker=root.querySelector('#home-world-overlay');root.querySelector('#theme-trigger').onclick=()=>picker.showModal();
- root.querySelectorAll('[data-world]').forEach(b=>b.onclick=()=>{theme=b.dataset.world;store.set('roomTheme',theme);room.dataset.theme=theme;refreshMoments();/* Update in place without resetting the bouquet. */root.querySelectorAll('[data-world]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));picker.close()});
+ root.querySelectorAll('[data-world]').forEach(b=>b.onclick=()=>{theme=b.dataset.world;if(theme==='special'&&!specialRoomDay())return;if(theme!=='special')store.set('roomTheme',theme);room.dataset.theme=theme;refreshMoments();/* Update in place without resetting the bouquet. */root.querySelectorAll('[data-world]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));picker.close()});
  // Group the scene and lighting controls beside Sound in the real header.
  const appHeader=document.querySelector(".app-header");
  const roomToolbar=room.querySelector(".room-top-controls");
  const soundButton=appHeader?.querySelector("#sound-toggle");
  if(appHeader&&roomToolbar&&soundButton)appHeader.insertBefore(roomToolbar,soundButton);
- const disposeKitchen=mountKitchen(root);const disposeLivingPhoto=mountLivingRoomPhoto(room,chosen);const disposeLife=mountAtelierLife(room);const disposeCinema=mountCinematicHome(room);const disposePeek=mountPocketPeek(room);const disposeOriginalArt=mountOriginalRoomArt(room);const disposeMemory=mountMemoryTools(root);const timer=setInterval(()=>{root.querySelector('#clock-value').textContent=kuwaitParts().clock;refreshMoments()},60000);
+ const disposeKitchen=mountKitchen(root);const disposeLivingPhoto=mountLivingRoomPhoto(room,chosen);const disposeLife=mountAtelierLife(room);const disposeCinema=mountCinematicHome(room);const disposePeek=mountPocketPeek(room);const disposeOriginalArt=mountOriginalRoomArt(room);const disposeMemory=mountMemoryTools(root);const timer=setInterval(()=>{
+ const currentDay=kuwaitParts().date;
+ if(currentDay!==lastKuwaitDate){
+  lastKuwaitDate=currentDay;const next=specialRoomDay();
+  if(theme==='special'&&!next)theme=store.get('roomTheme','story');
+  else if(next)theme='special';
+  specialDay=next;
+  room.dataset.theme=theme;
+  const option=root.querySelector('[data-world="special"]');
+  if(option){option.disabled=!next;option.setAttribute('aria-disabled',String(!next));
+   option.style.setProperty('--special-day-photo',next?'url("'+specialRoomImage(next)+'")':'none');
+   const label=option.querySelector('small');if(label)label.textContent=next?next.name:'Sealed until its day';
+  }
+  root.querySelectorAll('[data-world]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.world===theme)));
+ }
+ root.querySelector('#clock-value').textContent=kuwaitParts().clock;refreshMoments();
+},60000);
  return ()=>{clearInterval(timer);roomToolbar?.remove();disposeLivingPhoto();disposeOriginalArt();disposePeek();disposeCinema();disposeLife();disposeMemory();disposeKitchen();portal.destroy()};
 }
