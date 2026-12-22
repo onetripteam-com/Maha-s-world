@@ -76,37 +76,37 @@ function start(){
  });
 }
 
-function welcome(){
+async function welcome(){
  if(store.get('welcomeAnswered')===true||store.get('completed')===true){start();return;}
  frame.dataset.scene='welcome';
+ const fallback={"heading":"May I know your name?","description":"This little place is meant for one person. Before I open the door, let me make sure it’s you.","nameLabel":"Your name","button":"Let me in","success":"There you are, Habibiii. ♡","nameHint":"Maha. Right, right, right. But something’s missing. What do I call you?","wrongHint":"Sorry, that’s not quite it. Try the nickname I call you."};
+ // Fetch the greeting content before rendering so the Studio can edit all
+ // visible copy without touching the accepted nicknames or login behaviour.
+ let words=fallback;
+ try{const content=await getJSON('../content/welcome.json');words={...fallback,...content};}
+ catch(error){console.warn('Using built-in welcome copy:',error?.message||error);}
+ // Every value is inserted as text, never interpreted as HTML.
+ const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  root.innerHTML=`<section class="maha-welcome" aria-labelledby="welcome-title">
   <form class="maha-welcome-card">
-   <h1 id="welcome-title">May I know your name?</h1>
-   <p>This little place is meant for one person. Before I open the door, let me make sure it’s you.</p>
-   <label for="welcome-name">Your name</label>
+   <h1 id="welcome-title">${safe(words.heading)}</h1>
+   <p>${safe(words.description)}</p>
+   <label for="welcome-name">${safe(words.nameLabel)}</label>
    <input id="welcome-name" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required aria-describedby="welcome-reply">
-   <button class="button button-primary" type="submit">Let me in</button>
+   <button class="button button-primary" type="submit">${safe(words.button)}</button>
    <p id="welcome-reply" role="status"></p>
   </form>
  </section>`;
- const form=root.querySelector('form');
- const input=form.querySelector('input');
- const reply=form.querySelector('[role="status"]');
+ const form=root.querySelector('form'),input=form.querySelector('input'),reply=form.querySelector('[role="status"]');
  form.addEventListener('submit',event=>{
   event.preventDefault();
   const answer=input.value.trim().toLowerCase();
   if(answer==='habibi'||answer==='habibiii'){
-   store.set('welcomeAnswered',true);
-   form.querySelector('button').disabled=true;
-   reply.textContent='There you are, Habibiii. ♡';
-   start();
-   return;
+   store.set('welcomeAnswered',true);form.querySelector('button').disabled=true;
+   reply.textContent=words.success;start();return;
   }
-  reply.textContent=answer==='maha'
-   ? 'Maha. Right, right, right. But something’s missing. What do I call you?'
-   : 'Sorry, that’s not quite it. Try the nickname I call you.';
-  input.focus();
-  input.select();
+  reply.textContent=answer==='maha'?words.nameHint:words.wrongHint;
+  input.focus();input.select();
  });
 }
 welcome();

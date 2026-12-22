@@ -12,13 +12,14 @@ const collections={
  radio:{path:'content/radio.json',title:'Radio',description:'The five stations and their written introductions.',fields:['name','intro','description','caption','blurb']},
  movies:{path:'content/movies.json',title:'Cinema',description:'Four illustrated films and their poster descriptions.',fields:['title','description','tagline','synopsis']},
  comfort:{path:'content/comfort.json',title:'Rest & comforts',description:'Warm suggestions, optional voice captions and rain copy.',fields:[]},
- hug:{path:'content/hug.json',title:'Opening copy',description:'Words in the original welcome experience.',fields:[]},
+ hug:{path:'content/hug.json',title:'Opening letter',description:'The first envelope and virtual hug.',fields:[]},
+ welcome:{path:'content/welcome.json',title:'First-visit welcome',description:'Edit the nickname door text, without changing its accepted names.',fields:[]},
  config:{path:'content/config.json',title:'Site configuration',description:'Sender name, optional contact, and date settings.',fields:[]}
 };
 const $=selector=>document.querySelector(selector);
 const esc=x=>String(x??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const copy=x=>JSON.parse(JSON.stringify(x));
-const view={category:'today',data:new Map(),original:new Map(),dirty:new Set(),query:'',visibleCount:12,fieldMap:new Map(),activePreview:null,history:new Map()};
+const view={category:'letters',data:new Map(),original:new Map(),dirty:new Set(),query:'',visibleCount:12,fieldMap:new Map(),activePreview:null,history:new Map(),selectedEntry:0};
 const status=(s,isError=false)=>{const node=$('#studio-status');node.textContent=s;node.style.color=isError?'#a23d35':'#755c50';};
 const isObject=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const entriesFor=(kind,source)=>{
@@ -38,6 +39,13 @@ function validate(kind,doc){
  if(kind==='places'&&!Array.isArray(doc.places))throw Error('The place list is missing.');
  if(kind==='radio'&&!Array.isArray(doc.stations))throw Error('The radio stations are missing.');
  if(kind==='movies'&&!Array.isArray(doc.films))throw Error('The cinema films are missing.');
+ if(kind==='letters'){
+  for(const l of doc.letters){
+   if(!Array.isArray(l.pages)||!l.pages.every(p=>typeof p==='string'&&p.trim()))throw Error(l.id+': missing letter text.');
+   if(l.section==='occasion'&&l.pages.length!==1)throw Error(l.id+': Special Days need one letter.');
+   if(l.section!=='occasion'&&l.pages.length!==7)throw Error(l.id+': Keep all seven little letters.');
+  }
+ }
  const old=entriesFor(kind,view.original.get(kind));
  const now=entriesFor(kind,doc);
  if(Array.isArray(old)&&Array.isArray(now)){
@@ -103,7 +111,10 @@ function displayRows(){
   .filter(entry=>!query||[entry.title,entry.subtitle,...entry.fields.map(f=>f.value)].join(' ').toLocaleLowerCase().includes(query));
  $('#studio-count').textContent=found.length+' of '+groups.length+' entries';
  $('#studio-changed').textContent=countChanged(kind)+' text fields changed';
+ if(kind==='letters')$('#studio-entry-selected').textContent=doc.letters?.[view.selectedEntry]?.title||'Choose a letter';
  $('#studio-undo').disabled=!view.history.has(kind);
+ $('#studio-export-entry').hidden=kind!=='letters';
+ $('#studio-import-entry').hidden=kind!=='letters';
  view.fieldMap=new Map();
  if(!found.length){
   root.innerHTML='<p class="studio-entry">No matching entries. Try a different search.</p>';
@@ -122,7 +133,7 @@ function displayRows(){
     '<textarea id="'+id+'" data-edit-key="'+key+'"'+attr+' maxlength="12000" spellcheck="true" rows="'+(item.value.length>230?5:3)+'">'+esc(item.value)+'</textarea>';
   }).join('');
   const edits=entry.fields.filter(item=>valueAt(view.original.get(kind),item.path)!==item.value).length;
-  return '<details class="studio-entry" data-entry="'+entry.index+'" '+(visibleIndex===0?'open':'')+'>'+
+  return '<details class="studio-entry" data-entry="'+entry.index+'" '+(entry.index===view.selectedEntry?'data-selected="true" ':'')+(visibleIndex===0?'open':'')+'>'+
    '<summary><span><strong>'+esc(entry.title)+'</strong><small>'+esc(entry.subtitle)+'</small></span><span class="studio-entry-count" data-edit-count>'+edits+' changed</span></summary>'+
    '<div class="studio-entry-fields">'+fieldHTML+'</div></details>';
  }).join('');
@@ -134,6 +145,7 @@ function displayRows(){
 }
 function refreshEditor(){
  const kind=view.category,cfg=collections[kind],data=view.data.get(kind);
+ $('#studio-entry-note').hidden=kind!=='letters';
  $('#studio-title').textContent=cfg.title;$('#studio-description').textContent=cfg.description;
  const pathIndicator=$('#studio-target-path');if(pathIndicator)pathIndicator.textContent=cfg.path;
  $('#studio-json').value=JSON.stringify(data,null,2);
@@ -172,6 +184,7 @@ async function navigate(kind){
   if(ticket!==navigationTicket)return;
   view.query='';
   view.visibleCount=12;
+  view.selectedEntry=0;
   refreshEditor();
   $('#studio-export').disabled=false;
   $('#studio-reset').disabled=false;
@@ -183,7 +196,19 @@ async function navigate(kind){
  }
 }
 $('#studio-nav').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(b)navigate(b.dataset.category);});
+function selectEntry(index){
+ if(view.category!=='letters'||!Number.isInteger(index))return;
+ view.selectedEntry=index;
+ document.querySelectorAll('.studio-entry[data-entry]').forEach(el=>el.dataset.selected=String(Number(el.dataset.entry)===index));
+ const label=$('#studio-entry-selected');if(label)label.textContent=view.data.get('letters')?.letters?.[index]?.title||'Choose a letter';
+}
+$('#studio-entries').addEventListener('click',e=>{
+ const entry=e.target.closest('.studio-entry[data-entry]');
+ if(entry)selectEntry(Number(entry.dataset.entry));
+});
 $('#studio-entries').addEventListener('focusin',e=>{
+ const entry=e.target.closest('.studio-entry[data-entry]');
+ if(entry)selectEntry(Number(entry.dataset.entry));
  const key=e.target.dataset.editKey;
  if(key&&view.fieldMap.has(key)){view.activePreview=key;updatePreview();}
 });
@@ -233,6 +258,49 @@ $('#studio-reset').addEventListener('click',()=>{
  try{localStorage.removeItem('maha.studio.draft.'+kind);}catch{}
  refreshEditor();status('Local changes reverted. The deployed site was never modified.');
 });
+// Export one envelope, ask another AI to rewrite its text, import safely.
+function downloadJSON(data,name){
+ const blob=new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$('#studio-export-entry').addEventListener('click',()=>{
+ if(view.category!=='letters')return;
+ const l=view.data.get('letters').letters[view.selectedEntry];
+ if(!l){status('Select a letter first.',true);return;}
+ downloadJSON({letter:copy(l)},'maha-letter-'+l.id+'.json');
+ status('Letter exported. Ask your AI to rewrite only the text; keep its ID and JSON structure unchanged.');
+});
+$('#studio-import-entry').addEventListener('click',()=>$('#studio-entry-file').click());
+$('#studio-entry-file').addEventListener('change',async e=>{
+ const f=e.target.files?.[0];if(!f)return;
+ try{
+  if(f.size>200000)throw Error('Use a single-letter JSON file under 200 KB.');
+  const payload=JSON.parse(await f.text()),letter=payload?.letter||payload;
+  if(!isObject(letter)||typeof letter.id!=='string')throw Error('Expected a letter object or { "letter": { ... } }.');
+  const originals=view.original.get('letters').letters;
+  const at=originals.findIndex(l=>l.id===letter.id);
+  if(at<0)throw Error('This letter ID is not in the collection.');
+  assertContentShape(originals[at],letter,'letter');
+  if(letter.section!==originals[at].section||JSON.stringify(letter.unlock)!==JSON.stringify(originals[at].unlock))
+   throw Error('Letter shelf and unlock dates must stay unchanged.');
+  const next=copy(view.data.get('letters'));
+  // Only approved text is imported. Dates, IDs, secrets metadata and
+  // all unrelated letters stay intact.
+  const allowed=editableGroups('letters',{letters:[originals[at]]})[0].fields;
+  for(const item of allowed){
+   const relative=item.path.slice(2),value=valueAt(letter,relative);
+   if(typeof value==='string')updateTextAt(next,['letters',at,...relative],value);
+  }
+  validate('letters',next);rememberUndo('letters');
+  view.data.set('letters',next);view.selectedEntry=at;save('letters');
+  view.query='';view.visibleCount=Math.max(12,at+1);refreshEditor();
+  document.querySelector('.studio-entry[data-entry="'+at+'"]')?.scrollIntoView({block:'center'});
+  status('Imported '+letter.title+'. Other letters and every unlock remain untouched.');
+ }catch(err){status('Import rejected: '+err.message,true);}
+ finally{e.target.value='';}
+});
 $('#studio-import').addEventListener('click',()=>$('#studio-file').click());
 $('#studio-file').addEventListener('change',async e=>{
  const file=e.target.files?.[0];if(!file)return;
@@ -243,4 +311,4 @@ $('#studio-file').addEventListener('change',async e=>{
  }catch(err){status('Import rejected: '+err.message,true);}
  finally{e.target.value='';}
 });
-navigate('today');
+navigate('letters');

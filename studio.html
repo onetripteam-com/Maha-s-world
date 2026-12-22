@@ -21,7 +21,8 @@
     <button type="button" data-category="radio">♫ <span>Radio</span></button>
     <button type="button" data-category="movies">▣ <span>Cinema</span></button>
     <button type="button" data-category="comfort">☾ <span>Rest & comforts</span></button>
-    <button type="button" data-category="hug">♡ <span>Opening copy</span></button>
+    <button type="button" data-category="hug">♡ <span>Opening letter</span></button>
+    <button type="button" data-category="welcome">◇ <span>First-visit greeting</span></button>
     <button type="button" data-category="config">⚙ <span>Site configuration</span></button>
    </nav>
    <div class="studio-side-bottom">Local workspace only.<br>Nothing is published or uploaded from this editor.</div>
@@ -35,17 +36,20 @@
    <details class="studio-howto" open>
     <summary><span aria-hidden="true">✧</span> How do I use Content Studio?</summary>
     <ol>
-     <li><strong>Choose a section</strong> in the left menu, then edit the text.</li>
-     <li><strong>Export JSON</strong> when it looks right. Your local draft alone does not change MAHA.</li>
+     <li><strong>Choose Letters</strong>, then click any envelope to edit its seven complete little letters, headings, P.S. and optional private reveals.</li>
+     <li><strong>For another AI:</strong> Export selected letter → ask it to edit the text while preserving the JSON structure → Import rewritten letter. The other letters stay intact.</li>
+     <li><strong>For the first visit:</strong> Use First-visit greeting to edit the nickname screen, or Opening letter to edit the hug and envelope text.</li>
+     <li><strong>Export full JSON</strong> when it looks right. Your local draft alone does not change MAHA.</li>
      <li><strong>Replace <code id="studio-target-path">content/today.json</code></strong> in your private clone with the exported file, run <code>npm test</code>, and review before merging.</li>
     </ol>
-    <p>For a safe local preview, clone your private repository and run <code>npm run dev</code>. Nothing from this editor is uploaded automatically.</p>
+    <p><strong>Quick publishing:</strong> open your GitHub repository, locate the original path (shown below), choose Edit file, paste the exported JSON and commit. Recheck the site after deploying. You can also run <code>npm run dev</code> for a local preview. No GitHub password or API key is needed in this editor.</p>
    </details>
    <div class="studio-toolbar">
     <div><span class="studio-section-label">CURRENT COLLECTION</span><h2 id="studio-title">Daily notes</h2><p id="studio-description">Forty little reasons to return.</p></div>
-    <div class="studio-actions"><button id="studio-undo" type="button" disabled>↶ Undo session edits</button><button id="studio-reset" type="button">↺ Revert local edits</button><button id="studio-export" type="button" class="primary">↓ Export JSON</button></div>
+    <div class="studio-actions"><button id="studio-undo" type="button" disabled>↶ Undo session edits</button><button id="studio-reset" type="button">↺ Revert local edits</button><button id="studio-export-entry" type="button">↓ Export selected letter</button><button id="studio-import-entry" type="button">↑ Import rewritten letter</button><input type="file" id="studio-entry-file" accept=".json,application/json" hidden><button id="studio-export" type="button" class="primary">↓ Export full JSON</button></div>
    </div>
    <div class="studio-status" role="status" id="studio-status">Opening the collection…</div>
+   <p class="studio-entry-note" id="studio-entry-note"><strong>Selected letter: <span id="studio-entry-selected">Choose a letter</span>.</strong> Click any envelope below, edit its seven notes, headings and P.S., then export just that letter for Gemini or Claude. Import the rewritten letter here, review it and export the full <code>letters.json</code> for GitHub.</p>
    <section class="studio-editor">
      <div class="studio-editor-head"><label for="studio-search">Find an entry</label><input id="studio-search" type="search" placeholder="Search titles and content"><span id="studio-count"></span><span class="studio-change-count" id="studio-changed">0 text fields changed</span></div>
      <div id="studio-entries" class="studio-entries"></div>

@@ -35,3 +35,10 @@ Content Studio edits browser-local drafts and exports JSON; it does not automati
 Everything committed to a **public** GitHub repository can be viewed, copied, and archived by anyone, even if the webpage hides or locks certain letters. Review all letters, names, images, file metadata, links, and content before making this repository public.
 
 The former private repository remains unchanged and is not a deployment source.
+
+
+### Editing letters and the first-visit introduction
+
+Open [Content Atelier](./studio.html) on the deployed GitHub Pages site or through `npm run dev` locally. Select **Letters**, click an envelope and edit each of its seven separate notes, individual headings and P.S. The **Export selected letter** button produces a single-letter JSON file suitable for AI-assisted rewriting; **Import rewritten letter** verifies its original ID, structure and unlocks, importing only approved text. Finally use **Export full JSON** to download `letters.json` and replace `content/letters.json` in the repository.
+
+Select **First-visit greeting** for the nickname prompt (`content/welcome.json`) or **Opening letter** for the envelope/hug (`content/hug.json`). Other sections remain available, including Travel. No login or token is needed for drafting. **The studio does not publish edits**; they are browser-local until you export and commit the JSON. The Studio URL itself is publicly accessible: do not store secrets in drafts on shared devices. The nickname gate is only a playful welcome, not real access control; all files served by GitHub Pages are publicly retrievable.

@@ -46,3 +46,9 @@
 .studio-actions button:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:700px){.studio-preview-columns{grid-template-columns:1fr}.studio-entry>summary{padding:.85rem}.studio-entry-fields{padding:.8rem}.studio-change-count{width:100%;text-align:center}}
 @media(prefers-reduced-motion:reduce){.studio-entry>summary::before,.studio-entry-fields textarea{transition:none}}
+
+/* A small, clear authoring flow for AI-assisted one-envelope edits. */
+.studio-entry-note{background:#f8f0df;color:#563d35;border:1px solid #dfc9ae;border-radius:12px;padding:14px 18px;line-height:1.65;margin:15px 0}
+.studio-entry[data-selected="true"]{outline:2px solid #9f7257;outline-offset:2px}
+.studio-actions #studio-export-entry,.studio-actions #studio-import-entry{border-color:#b58d76}
+@media(max-width:650px){.studio-actions{flex-wrap:wrap}.studio-actions button{min-height:42px}.studio-entry-note{font-size:13px}}

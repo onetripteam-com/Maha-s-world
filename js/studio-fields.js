@@ -21,8 +21,19 @@ export function editableGroups(kind,doc){
    const base=['letters',i];
    const fields=[
     ...picks(doc,base,[['title','Envelope title'],['preview','Envelope preview']]),
-    ...arrayTexts(doc,[...base,'pages'],entry.pages,'Page')
+    ...arrayTexts(doc,[...base,'pages'],entry.pages,'Little letter'),
+    ...arrayTexts(doc,[...base,'noteTitles'],entry.noteTitles,'Little letter heading'),
+    ...arrayTexts(doc,[...base,'notePostscripts'],entry.notePostscripts,'Little letter P.S.'),
+    ...picks(doc,base,[['ps','Envelope P.S.'],['malayalam','Malayalam note']])
    ];
+   if(Array.isArray(entry.pageSecrets))entry.pageSecrets.forEach((secret,j)=>{
+    fields.push(...picks(doc,[...base,'pageSecrets',j],[['prompt','Secret '+(j+1)+' prompt'],['yesLabel','Secret '+(j+1)+' yes option'],['curiousLabel','Secret '+(j+1)+' curious option']]));
+    for(const key of ['yesLines','curiousLines'])fields.push(...arrayTexts(doc,[...base,'pageSecrets',j,key],secret[key],'Secret '+(j+1)+' '+key));
+   });
+   if(entry.secret){
+    fields.push(...picks(doc,[...base,'secret'],[['prompt','Final secret prompt'],['yesLabel','Final yes option'],['curiousLabel','Final curious option']]));
+    for(const key of ['yesLines','curiousLines'])fields.push(...arrayTexts(doc,[...base,'secret',key],entry.secret[key],'Final '+key));
+   }
    result.push(group(entry.title||'Letter '+(i+1),entry.section||'Letter',fields));
   });
  }else if(kind==='flowers'&&Array.isArray(doc)){
@@ -71,6 +82,12 @@ export function editableGroups(kind,doc){
   };
   const fields=picks(doc,[],Object.entries(labels));
   if(fields.length)result.push(group('Other welcome copy','Greeting & buttons',fields));
+ }else if(kind==='welcome'&&doc&&typeof doc==='object'){
+  result.push(group('First-visit welcome','Nickname door · copy only',picks(doc,[],[
+   ['heading','Welcome heading'],['description','Welcome explanation'],['nameLabel','Input label'],
+   ['button','Enter button'],['success','Correct nickname response'],
+   ['nameHint','If she types Maha'],['wrongHint','Other response']
+  ])));
  }else if(kind==='config'&&doc&&typeof doc==='object'){
   result.push(group('Site identity','Configuration',picks(doc,[],[
    ['senderName','Sender display name'],['writeBackSubject','Write-back subject']

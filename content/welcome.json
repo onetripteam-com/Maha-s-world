@@ -1,0 +1,9 @@
+{
+  "heading": "May I know your name?",
+  "description": "This little place is meant for one person. Before I open the door, let me make sure it’s you.",
+  "nameLabel": "Your name",
+  "button": "Let me in",
+  "success": "There you are, Habibiii. ♡",
+  "nameHint": "Maha. Right, right, right. But something’s missing. What do I call you?",
+  "wrongHint": "Sorry, that’s not quite it. Try the nickname I call you."
+}
