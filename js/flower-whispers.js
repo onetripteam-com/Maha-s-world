@@ -20,7 +20,7 @@ export function initFlowerWhispers(root){
   if(!current)return;
   node=document.createElement('p');
   node.className='f2-whisper';node.setAttribute('role','status');node.setAttribute('aria-live','polite');
-  node.hidden=true;current.querySelector('.f2-status-note')?.append(node);
+  node.hidden=true;current.querySelector('.f2-header')?.append(node);
  };
  const observer=new MutationObserver(find);
  observer.observe(root,{childList:true,subtree:true});find();
