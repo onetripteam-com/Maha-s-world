@@ -24,14 +24,22 @@ async function init(){
  function sceneRoom(chosen,arrivalNote=''){
   transition('room',()=>{unmount=mountRoom(root,{flowers:{today:todayLines},chosen,lastVisit:previousVisit,visits,onReplay:()=>sceneHug(true),onNewBouquet:sceneFlowers});});
   if(arrivalNote){
-   const header=root.querySelector('.room-heading');
-   if(header){
-    const note=document.createElement('div');note.className='bouquet-home-note';note.setAttribute('role','status');
-    const words=document.createElement('span');words.textContent='✿ '+arrivalNote;
-    const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label','Dismiss bouquet welcome');
-    close.addEventListener('click',()=>note.remove());
-    note.append(words,close);header.append(note);
-   }
+   const room=root.querySelector('.cinematic-room')||root.querySelector('.scene')||root;
+   const note=document.createElement('aside');
+   note.className='bouquet-home-note';
+   note.setAttribute('role','status');
+   note.setAttribute('aria-label','Your flowers are home');
+   const words=document.createElement('p');
+   words.className='bouquet-home-note-text';
+   words.textContent=arrivalNote;
+   const close=document.createElement('button');
+   close.type='button';
+   close.className='bouquet-home-note-close';
+   close.textContent='×';
+   close.setAttribute('aria-label','Close flower note');
+   close.addEventListener('click',()=>note.remove());
+   note.append(words,close);
+   room.append(note);
   }
   store.set('lastVisit',Date.now());
  }
