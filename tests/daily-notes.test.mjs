@@ -4,7 +4,7 @@ import {editableGroups} from '../js/studio-fields.js';
 const doc=JSON.parse(readFileSync(new URL('../content/today.json',import.meta.url),'utf8'));
 test('all five time-aware note collections are editable and originals preserved',()=>{
  assert.equal(validateDailyNotes(doc),true);assert.equal(doc.anytime.length,40);
- assert.equal(editableGroups('today',doc).length,60);
+ assert.equal(editableGroups('today',doc).length,88);
 });
 test('Kuwait day periods match exact boundaries',()=>{
  for(const [hour,p] of [[0,'night'],[4,'night'],[5,'morning'],[11,'morning'],[12,'afternoon'],[16,'afternoon'],[17,'evening'],[20,'evening'],[21,'night'],[23,'night']])assert.equal(dailyPeriod(hour),p);

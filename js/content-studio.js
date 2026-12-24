@@ -20,7 +20,7 @@ const collections={
 const $=selector=>document.querySelector(selector);
 const esc=x=>String(x??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const copy=x=>JSON.parse(JSON.stringify(x));
-const view={category:'letters',data:new Map(),original:new Map(),dirty:new Set(),query:'',visibleCount:12,fieldMap:new Map(),activePreview:null,history:new Map(),selectedEntry:0};
+const view={category:'today',data:new Map(),original:new Map(),dirty:new Set(),query:'',period:'morning',visibleCount:24,fieldMap:new Map(),activePreview:null,history:new Map(),selectedEntry:0};
 const status=(s,isError=false)=>{const node=$('#studio-status');node.textContent=s;node.style.color=isError?'#a23d35':'#755c50';};
 const isObject=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const entriesFor=(kind,source)=>{
@@ -115,7 +115,7 @@ function displayRows(){
  const groups=editableGroups(kind,doc);
  const query=view.query.trim().toLocaleLowerCase();
  const found=groups.map((entry,index)=>({...entry,index}))
-  .filter(entry=>!query||[entry.title,entry.subtitle,...entry.fields.map(f=>f.value)].join(' ').toLocaleLowerCase().includes(query));
+  .filter(entry=>(kind!=='today'||view.period==='all'||entry.subtitle.endsWith('· '+view.period))&&(!query||[entry.title,entry.subtitle,...entry.fields.map(f=>f.value)].join(' ').toLocaleLowerCase().includes(query)));
  $('#studio-count').textContent=found.length+' of '+groups.length+' entries';
  $('#studio-changed').textContent=countChanged(kind)+' text fields changed';
  if(kind==='letters')$('#studio-entry-selected').textContent=doc.letters?.[view.selectedEntry]?.title||'Choose a letter';
@@ -153,6 +153,8 @@ function displayRows(){
 function refreshEditor(){
  const kind=view.category,cfg=collections[kind],data=view.data.get(kind);
  $('#studio-entry-note').hidden=kind!=='letters';
+ $('#studio-period-filter').hidden=kind!=='today';
+ $('#studio-period-filter').value=view.period;
  $('#studio-daily-note').hidden=kind!=='today';
  $('#studio-title').textContent=cfg.title;$('#studio-description').textContent=cfg.description;
  const pathIndicator=$('#studio-target-path');if(pathIndicator)pathIndicator.textContent=cfg.path;
@@ -191,7 +193,7 @@ async function navigate(kind){
   // replace the editor, preventing stale collection content from appearing.
   if(ticket!==navigationTicket)return;
   view.query='';
-  view.visibleCount=12;
+  view.visibleCount=24;
   view.selectedEntry=0;
   refreshEditor();
   $('#studio-export').disabled=false;
@@ -238,7 +240,8 @@ $('#studio-entries').addEventListener('input',e=>{
  view.activePreview=key;updatePreview();
  status(durable?'Your draft is saved on this device. Export JSON when ready.':'Browser storage is unavailable. Export JSON now to avoid losing your changes.',!durable);
 });
-$('#studio-search').addEventListener('input',e=>{view.query=e.target.value;view.visibleCount=12;displayRows();});
+$('#studio-search').addEventListener('input',e=>{view.query=e.target.value;view.visibleCount=24;displayRows();});
+$('#studio-period-filter').addEventListener('change',e=>{view.period=e.target.value;view.visibleCount=24;displayRows();});
 $('#studio-show-more').addEventListener('click',()=>{view.visibleCount+=12;displayRows();});
 $('#studio-undo').addEventListener('click',()=>{
  const kind=view.category,previous=view.history.get(kind);
@@ -319,4 +322,4 @@ $('#studio-file').addEventListener('change',async e=>{
  }catch(err){status('Import rejected: '+err.message,true);}
  finally{e.target.value='';}
 });
-navigate('letters');
+navigate('today');
