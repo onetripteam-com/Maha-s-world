@@ -127,3 +127,29 @@
   transition:none!important;transform:none!important;
  }
 }
+/* A gentle choice before opening the more personal letters. */
+#portal-screen[data-place="letters"] .postroom-mood-dialog #postroom-personal-description{
+ margin:12px 0 14px;max-width:62ch;color:#765e51;
+ font:15px/1.65 Georgia,serif;
+}
+#portal-screen[data-place="letters"] .postroom-mood-dialog:has(#postroom-personal-title) p:not(#postroom-personal-description){
+ max-width:62ch;color:#765e51;font:15px/1.65 Georgia,serif;
+}
+#portal-screen[data-place="letters"] .postroom-personal-actions{
+ display:flex;flex-wrap:wrap;gap:11px;margin-top:23px;
+}
+#portal-screen[data-place="letters"] .postroom-personal-actions button{
+ min-height:46px;padding:12px 18px;border-radius:11px;
+ border:1px solid #bda68e;background:#fffaf0;color:#465f4e;
+ font:600 13px/1.35 system-ui,sans-serif;cursor:pointer;
+}
+#portal-screen[data-place="letters"] .postroom-personal-actions [data-continue-personal]{
+ background:#486956;border-color:#486956;color:#fffaf0;
+}
+#portal-screen[data-place="letters"] .postroom-personal-actions button:is(:hover,:focus-visible){
+ outline:2px solid #a87b69;outline-offset:2px;
+}
+@media(max-width:610px){
+ #portal-screen[data-place="letters"] .postroom-personal-actions{flex-direction:column}
+ #portal-screen[data-place="letters"] .postroom-personal-actions button{width:100%}
+}
