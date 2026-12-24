@@ -162,3 +162,73 @@
   top:calc(77px + env(safe-area-inset-top,0px))!important;
  }
 }
+
+/* Flower studio: reactions belong in the layout, never over the flowers or controls. */
+#app .f2-scene .f2-header>.f2-whisper{
+ position:relative!important;inset:auto!important;top:auto!important;left:auto!important;
+ right:auto!important;bottom:auto!important;transform:none!important;
+ z-index:3!important;display:block!important;box-sizing:border-box!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ margin:0!important;padding:8px 12px!important;
+ border:1px solid #d9c6a062!important;border-radius:10px!important;
+ background:#274639!important;color:#fff3dc!important;
+ font:italic clamp(12px,1.2vw,14px)/1.4 Georgia,serif!important;
+ text-align:left!important;white-space:normal!important;overflow-wrap:break-word!important;
+ box-shadow:none!important;opacity:1!important;animation:none!important;
+ pointer-events:none!important;
+}
+#app .f2-scene .f2-header>.f2-whisper[hidden]{display:none!important}
+@media(max-width:899px){
+ #app .f2-scene .f2-header>.f2-whisper{
+  padding:5px 9px!important;font-size:11px!important;line-height:1.3!important;
+ }
+}
+/* Once the bouquet is wrapped, give the keepsake and the note separate areas. */
+@media(min-width:900px){
+ #app .f2-scene.is-complete .f2-layout{
+  display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(340px,.9fr)!important;
+  grid-template-rows:minmax(0,1fr)!important;gap:clamp(16px,2vw,30px)!important;
+  padding:clamp(16px,2vw,30px)!important;
+ }
+ #app .f2-scene.is-complete .f2-preview{
+  grid-column:1!important;grid-row:1!important;max-width:none!important;
+ }
+ #app .f2-scene.is-complete .f2-final{
+  position:absolute!important;left:auto!important;right:clamp(16px,2vw,30px)!important;
+  top:50%!important;bottom:auto!important;transform:translateY(-50%);
+  width:calc(43% - 32px)!important;max-width:480px!important;
+  box-sizing:border-box!important;max-height:calc(100% - 44px)!important;
+  overflow-y:auto!important;
+ }
+}
+@media(max-width:899px){
+ #app .f2-scene.is-complete .f2-layout{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:minmax(0,51%) minmax(0,49%)!important;
+  height:100%!important;bottom:auto!important;inset:0!important;
+ }
+ #app .f2-scene.is-complete .f2-preview{
+  grid-column:1!important;grid-row:1!important;height:100%!important;
+ }
+ #app .f2-scene.is-complete .f2-final{
+  position:absolute!important;left:12px!important;right:12px!important;
+  top:auto!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;
+  width:auto!important;max-width:none!important;box-sizing:border-box!important;
+  max-height:calc(49% - 12px)!important;overflow-y:auto!important;
+  padding:clamp(12px,2.6vh,18px)!important;
+ }
+ #app .f2-scene.is-complete .f2-final h2{
+  font-size:clamp(20px,5vw,27px)!important;line-height:1.14!important;
+ }
+ #app .f2-scene.is-complete .f2-final .f2-personal-note{
+  max-height:none!important;overflow:visible!important;
+  font:italic clamp(12px,3.2vw,14px)/1.43 Georgia,serif!important;
+ }
+ #app .f2-scene.is-complete .f2-final-actions{
+  display:flex!important;flex-wrap:wrap!important;
+ }
+}
+@media(max-width:899px) and (max-height:650px){
+ #app .f2-scene.is-complete .f2-layout{grid-template-rows:minmax(0,42%) minmax(0,58%)!important}
+ #app .f2-scene.is-complete .f2-final{max-height:calc(58% - 12px)!important}
+}
