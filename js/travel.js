@@ -302,7 +302,7 @@ export function mountTravel(host,{onPostcard=()=>{}}={}){
  const travelScroller=host.closest('.portal-content');
  const onTravelScroll=()=>updateTravelScroll();
  host.addEventListener('click',click);host.addEventListener('submit',submit);travelScroller?.addEventListener('scroll',onTravelScroll,{passive:true});document.addEventListener('maha:mutechange',mute);
- fetch(new URL('../content/places.json?v=3',import.meta.url))
+ fetch(new URL('../content/places.json?v=4',import.meta.url))
   .then(r=>{if(!r.ok)throw Error('Places file unavailable');return r.json()})
   .then(data=>{if(disposed)return;places=Array.isArray(data.places)?data.places:[];render();})
   .catch(err=>{if(!disposed){console.error('Travel desk loading',err);host.innerHTML='<p class="atlas-error" role="alert">The travel desk could not open. Refresh to try again.</p>';}});
