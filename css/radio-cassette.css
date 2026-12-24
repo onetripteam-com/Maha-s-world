@@ -88,3 +88,11 @@
 #portal-screen .radio-host .cassette-no-results[hidden]{display:none!important}
 #portal-screen .radio-host .cassette-song-index{flex:0 0 24px}
 @media(max-width:480px){#portal-screen .radio-host .cassette-library-tools{grid-template-columns:minmax(0,1fr)}#portal-screen .radio-host .cassette-library-head{align-items:center}}
+
+/* Clear wayfinding between the two listening experiences. */
+#portal-screen .radio-host .fm-section-picker{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;max-width:480px;margin:18px auto 28px;padding:6px;border:1px solid #bca094;border-radius:999px;background:#f4e5d7dd}
+#portal-screen .radio-host .fm-section-picker button{flex:1 1 150px;min-width:0;min-height:42px;border:0;border-radius:999px;padding:10px 16px;background:transparent;color:#694b4e;cursor:pointer;font:600 13px/1.2 system-ui}
+#portal-screen .radio-host .fm-section-picker button[aria-current=location]{background:#704659;color:#fff4e9;box-shadow:0 2px 7px #3d1e2e26}
+#portal-screen .radio-host .fm-section-picker button:focus-visible{outline:3px solid #b57280;outline-offset:2px}
+#portal-screen .radio-host .radio-cassette-mount{scroll-margin-top:18px}
+@media(max-width:520px){#portal-screen .radio-host .fm-section-picker{border-radius:15px;padding:4px;gap:4px}#portal-screen .radio-host .fm-section-picker button{flex:1 1 120px;padding:9px 10px;font-size:12px}}
