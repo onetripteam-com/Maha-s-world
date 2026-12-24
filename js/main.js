@@ -91,7 +91,7 @@ async function welcome(){
  // Fetch the greeting content before rendering so the Studio can edit all
  // visible copy without touching the accepted nicknames or login behaviour.
  let words=fallback;
- try{const content=await getJSON('../content/welcome.json?v=4');words={...fallback,...content};}
+ try{const content=await getJSON('../content/welcome.json?v=5');words={...fallback,...content};}
  catch(error){console.warn('Using built-in welcome copy:',error?.message||error);}
  // Every value is inserted as text, never interpreted as HTML.
  const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -115,20 +115,41 @@ async function welcome(){
   </div>
  </section>`;
  const form=root.querySelector('form'),input=form.querySelector('input'),reply=form.querySelector('[role="status"]');
+ const heading=root.querySelector('#welcome-title'),description=root.querySelector('.welcome-description');
+ const label=form.querySelector('label[for="welcome-name"]'),submit=form.querySelector('button[type="submit"]');
+ const footnote=form.querySelector('.welcome-footnote');
+ let checkingMaha=false;
+ const openDoor=()=>{
+  store.set('welcomeAnswered',true);
+  submit.disabled=true;input.disabled=true;
+  reply.textContent=words.success;
+  root.querySelector('.maha-welcome')?.classList.add('is-opening');
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.setTimeout(start,reduced?150:1150);
+ };
  form.addEventListener('submit',event=>{
   event.preventDefault();
   const answer=input.value.trim().toLowerCase().replace(/[\s.♡♥!]+/g,'');
-  if(answer==='maha'||/^habibi+$/.test(answer)){
-   store.set('welcomeAnswered',true);
-   const submit=form.querySelector('button[type="submit"]');
-   submit.disabled=true;input.disabled=true;
-   reply.textContent=words.success;
-   root.querySelector('.maha-welcome')?.classList.add('is-opening');
-   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-   window.setTimeout(start,reduced?150:1150);return;
+  if(/^habibi+$/.test(answer)){openDoor();return;}
+  if(answer==='maha'&&!checkingMaha){
+   checkingMaha=true;
+   heading.textContent=words.mahaChallengeHeading||'Maha, you say? Hmm… ♡';
+   description.textContent=words.mahaChallengeDescription||"That's exactly what someone pretending to be Maha would say. One more tiny question.";
+   label.textContent=words.mahaChallengeLabel||"What does this boy call you when he's being extra affectionate?";
+   submit.lastChild.textContent=' '+(words.mahaChallengeButton||'Okay, now open up ♡');
+   footnote.textContent=words.mahaChallengeFootnote||'The door is very dramatic. The boy behind it is worse.';
+   input.value='';input.placeholder='Your secret nickname…';
+   reply.textContent='';
+   root.querySelector('.maha-welcome')?.classList.add('is-checking');
+   input.focus();return;
   }
-  reply.textContent=words.wrongHint;
+  if(answer==='maha'&&checkingMaha){
+   reply.textContent=words.mahaChallengeWrong||'Almost! Try the nickname I always use for you. ♡';
+  }else{
+   reply.textContent=checkingMaha?(words.mahaChallengeWrong||words.wrongHint):words.wrongHint;
+  }
   input.focus();input.select();
  });
+
 }
 welcome();
