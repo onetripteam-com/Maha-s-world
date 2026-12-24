@@ -18,7 +18,7 @@ function envelopeIcon(sealed){return `<span class="mail-envelope ${sealed?'with-
 const moodNames={prayer:'A prayer',tired:'Running on empty','miss-home':'Missing home','great-news':'Something wonderful','nervous':'A big day ahead','cant-sleep':'Wide awake',overthinking:'Too many thoughts',laugh:'Need a laugh',stuck:'Feeling stuck','finished-big':'You did the thing',raining:'Rainy day','change-scene':'A different view','first-vlog':'Your first vlog','forgot-yourself':'A little unsure'};
 /* Letters have three distinct moods so the postbox feels curated,
    with the quieter pages kept separate from the playful ones. */
-const personalLetters=['when-missing-me','when-angry-with-me','when-dont-like-me','when-best-friend','when-tell-me','when-what-i-meant','when-pickup-lines'];
+const personalLetters=['when-missing-me','when-angry-with-me','when-dont-like-me','when-best-friend','when-tell-me','when-pickup-lines','when-what-i-meant'];
 const playfulLetters=new Set(['hello-from-here','five-visits','when-great-news','when-laugh','when-pickup-lines','when-finished-big','when-first-vlog','when-birthday']);
 const quietLetters=new Set(['when-prayer',...personalLetters,'handwritten-thirty','when-tired','when-miss-home','when-nervous','when-cant-sleep','when-overthinking','when-stuck','when-forgot-yourself','for-a-big-day']);
 const letterVoice=l=>playfulLetters.has(l.id)?'smile':quietLetters.has(l.id)?'soft':'wander';
@@ -164,7 +164,7 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
   // Personal letters are opened deliberately and stay outside the mood picker.
   const shelves=[
    {name:'When the day feels heavy',hint:'Come sit down, Habibiii. Nothing to prove and nothing to finish.',ids:['when-tired','when-miss-home','when-prayer','when-nervous','when-cant-sleep','when-overthinking','when-stuck','when-forgot-yourself']},
-   {name:"When you've got a story",hint:'Good news, ridiculous moments, rainy afternoons—I want every detail.',ids:['when-great-news','when-laugh','when-finished-big','when-raining','when-change-scene','when-first-vlog']},
+   {name:"When you've got a story",hint:'Good news, ridiculous moments, rainy afternoons—I want every detail.',ids:['when-great-news','when-finished-big','when-raining','when-change-scene','when-first-vlog','when-laugh']},
    {name:'A little space between you and me',hint:'A little love, a little teasing, and the things I would say if you were here, Habibiii.',ids:personalLetters}
   ];
   const used=new Set(shelves.flatMap(s=>s.ids));
@@ -386,7 +386,7 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
   const controller=new AbortController();
   const timeout=setTimeout(()=>controller.abort(),14000);
   try {
-   const response=await fetch(new URL('../content/letters.json?v=14',import.meta.url),{cache:'no-store',signal:controller.signal});
+   const response=await fetch(new URL('../content/letters.json?v=15',import.meta.url),{cache:'no-store',signal:controller.signal});
    if(!response.ok)throw new Error('Letters file returned HTTP '+response.status);
    const payload=await response.json();
    if(!Array.isArray(payload?.letters)||!payload.letters.length)throw new Error('Letters file has no envelopes');
