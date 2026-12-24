@@ -4,7 +4,7 @@ import {kuwaitParts} from './time.js';
 import {noteForReturn,dailyPeriod} from './daily-notes.js';
 import {specialRoomDay,specialRoomImage} from './special-days.js';
 import {copyForRoom,sceneMoment,LIGHT_CHOICES,automaticLight} from './room-moments.js';
-import {makePortalSystem} from './portal.js?v=8';
+import {makePortalSystem} from './portal.js?v=9';
 import {mountAtelierLife} from './atelier-life.js';
 import {mountCinematicHome} from './cinematic-home.js';
 import {mountPocketPeek} from './pocket-peek.js';
