@@ -1,7 +1,7 @@
 import {mountExploreTrail} from './explore-trail.js';
 import {store} from './store.js';
 import {kuwaitParts} from './time.js';
-import {noteForTime} from './daily-notes.js';
+import {noteForReturn,dailyPeriod} from './daily-notes.js';
 import {specialRoomDay,specialRoomImage} from './special-days.js';
 import {copyForRoom,sceneMoment,LIGHT_CHOICES,automaticLight} from './room-moments.js';
 import {makePortalSystem} from './portal.js';
@@ -22,7 +22,13 @@ export function mountRoom(root,{chosen,visits,lastVisit,onReplay,onNewBouquet,fl
  if(theme!=='special'&&!worlds.some(w=>w[0]===theme)){theme=theme==='monsoon'?'kerala':'story';store.set('roomTheme',theme)}
  if(theme==='special'&&!specialDay)theme='story';
  const context=copyForRoom(visits);
- const todayNote=()=>noteForTime(flowers?.today);
+ let currentNote=noteForReturn(flowers?.today);
+ let noteSlot=kuwaitParts().date+':'+dailyPeriod(kuwaitParts().hour);
+ const todayNote=()=>{
+  const parts=kuwaitParts(),slot=parts.date+':'+dailyPeriod(parts.hour);
+  if(slot!==noteSlot){noteSlot=slot;currentNote=noteForReturn(flowers?.today);}
+  return currentNote;
+ };
  let light=store.get('roomLight','auto');if(!LIGHT_CHOICES.some(x=>x.id===light))light='auto';
  const effectiveLight=()=>light==='auto'?automaticLight(kuwaitParts().hour):light;
  const flowerWhispers=['A few flowers, just because.','A little colour for today.','Some days simply need flowers.','No occasion necessary.','A fresh bunch, a fresh little moment.'];

@@ -15,8 +15,8 @@ const group=(title,subtitle,fields)=>({title:String(title||'Entry'),subtitle:Str
 export function editableGroups(kind,doc){
  const result=[];
  if(kind==='today'&&doc&&!Array.isArray(doc)){
-  for(const [period,title] of [['morning','Morning · 5 AM–noon'],['afternoon','Afternoon · noon–5 PM'],['evening','Evening · 5–9 PM'],['night','Night · 9 PM–5 AM'],['anytime','Anytime · backup notes']]){
-   (doc[period]||[]).forEach((value,i)=>result.push(group(title+' · '+String(i+1).padStart(2,'0'),'Kuwait time · '+period,[field(doc,[period,i],'Message')])));
+  for(const [period,title] of [['morning','Morning · 5 AM–noon'],['afternoon','Afternoon · noon–5 PM'],['evening','Evening · 5–9 PM'],['night','Night · 9 PM–5 AM'],['anytime','Anytime · categorized return-visit notes']]){
+   (doc[period]||[]).forEach((value,i)=>result.push(group(title+' · '+String(i+1).padStart(2,'0'),'Kuwait time · '+(period==='anytime'?(doc.anytimeTags?.[i]||'universal'):period),[field(doc,[period,i],'Message')])));
   }
  }else if(kind==='today'&&Array.isArray(doc)){
   doc.forEach((value,i)=>result.push(group('Daily note '+String(i+1).padStart(2,'0'),'Message '+(i+1),[field(doc,[i],'Message')])));

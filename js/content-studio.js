@@ -6,7 +6,7 @@ import {validateDailyNotes} from './daily-notes.js';
  * Export the validated JSON and deploy it through the existing reviewed workflow.
  */
 const collections={
- today:{path:'content/today.json',title:'Daily notes by time',description:'Morning, Afternoon, Evening, Night and Anytime. All times follow Kuwait time.',fields:[]},
+ today:{path:'content/today.json',title:'Daily notes & return visits',description:'First visit: time-specific note. Return after 15 minutes: a matching Anytime surprise. Kuwait time.',fields:[]},
  letters:{path:'content/letters.json',title:'Letters',description:'The letter box, moods and special days.',fields:['title','preview','ps','malayalam']},
  flowers:{path:'content/flowers.json',title:'Flowers',description:'All thirteen original flower species and their meanings.',fields:['name','meaning','wittyMeaning','description','malayalam']},
  places:{path:'content/places.json',title:'Travel places',description:'Travel cards, postcards and dream destinations.',fields:['name','intro','phrase','translation','prompt']},
@@ -52,6 +52,7 @@ function validate(kind,doc){
   const baseline=view.original.get(kind);
   for(const key of ['morning','afternoon','evening','night','anytime'])
    if(doc[key].length!==baseline[key].length)throw Error('Keep the original '+key+' note count; edit wording instead.');
+  if(JSON.stringify(doc.anytimeTags)!==JSON.stringify(baseline.anytimeTags))throw Error('Time tags are protected in Studio; edit the messages, not their tags.');
  }
  const old=entriesFor(kind,view.original.get(kind));
  const now=entriesFor(kind,doc);
@@ -115,7 +116,7 @@ function displayRows(){
  const groups=editableGroups(kind,doc);
  const query=view.query.trim().toLocaleLowerCase();
  const found=groups.map((entry,index)=>({...entry,index}))
-  .filter(entry=>(kind!=='today'||view.period==='all'||entry.subtitle.endsWith('· '+view.period))&&(!query||[entry.title,entry.subtitle,...entry.fields.map(f=>f.value)].join(' ').toLocaleLowerCase().includes(query)));
+  .filter(entry=>(kind!=='today'||view.period==='all'||(view.period==='anytime'?entry.title.startsWith('Anytime ·'):view.period.startsWith('extra-')?entry.title.startsWith('Anytime ·')&&entry.subtitle.endsWith('· '+view.period.slice(6)):entry.subtitle.endsWith('· '+view.period)))&&(!query||[entry.title,entry.subtitle,...entry.fields.map(f=>f.value)].join(' ').toLocaleLowerCase().includes(query)));
  $('#studio-count').textContent=found.length+' of '+groups.length+' entries';
  $('#studio-changed').textContent=countChanged(kind)+' text fields changed';
  if(kind==='letters')$('#studio-entry-selected').textContent=doc.letters?.[view.selectedEntry]?.title||'Choose a letter';

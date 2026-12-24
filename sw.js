@@ -1,5 +1,5 @@
 /* MAHA offline shell. Network-first for code/content prevents stale design after a deploy; local cache remains available offline. */
-const VERSION='maha-worlds-v22.22.0';
+const VERSION='maha-worlds-v22.23.0';
 const BASE=new URL('./',self.location.href).href;
 const FILES=[
  './js/daily-notes.js',
