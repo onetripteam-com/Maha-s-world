@@ -434,3 +434,66 @@
   grid-template-columns:minmax(0,1fr)!important;
  }
 }
+
+/* Compact bouquet finish: the flowers lead, actions stay reachable. */
+@media(max-width:899px){
+ #app .f2-scene.is-complete .f2-layout{
+  grid-template-rows:minmax(0,60%) minmax(0,40%)!important;
+ }
+ #app .f2-scene.is-complete .f2-preview{
+  padding:5px 8px 0!important;
+ }
+ #app .f2-scene.is-complete .f2-intro .eyebrow{font-size:8px!important}
+ #app .f2-scene.is-complete .f2-intro h1{
+  font-size:clamp(19px,5vw,24px)!important;margin:0!important;
+ }
+ #app .f2-scene.is-complete .f2-bouquet>.bouquet-svg{
+  transform:translate(-50%,-50%) scale(1.05)!important;
+ }
+ #app .f2-scene.is-complete .f2-final{
+  display:flex!important;flex-direction:column!important;
+  padding:11px 14px calc(8px + env(safe-area-inset-bottom,0px))!important;
+  border-radius:14px 14px 0 0!important;
+ }
+ #app .f2-scene.is-complete .f2-final[hidden]{display:none!important}
+ #app .f2-scene.is-complete .f2-final .eyebrow{
+  font-size:8px!important;line-height:1.2!important;
+ }
+ #app .f2-scene.is-complete .f2-final h2{
+  font-size:clamp(19px,5.1vw,24px)!important;
+  line-height:1.1!important;margin:3px 0 6px!important;
+ }
+ #app .f2-scene.is-complete .f2-final>p.f2-personal-note{
+  font:400 clamp(12px,3.25vw,14px)/1.38 Georgia,serif!important;
+  margin:0 0 8px!important;flex:1 1 auto!important;
+  min-height:0!important;overflow-y:auto!important;
+ }
+ #app .f2-scene.is-complete .f2-final-actions{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  gap:7px!important;flex:none!important;margin-top:auto!important;
+ }
+ #app .f2-scene.is-complete .f2-final-actions button{
+  width:100%!important;min-width:0!important;min-height:40px!important;
+  padding:7px 5px!important;font:650 11px/1.2 system-ui,sans-serif!important;
+  border-radius:10px!important;white-space:nowrap!important;
+ }
+ #app .f2-scene.is-complete .f2-export-hint{
+  flex:none!important;font-size:10px!important;margin:4px 0 0!important;
+ }
+}
+@media(max-width:899px) and (max-height:700px){
+ #app .f2-scene.is-complete .f2-layout{
+  grid-template-rows:minmax(0,54%) minmax(0,46%)!important;
+ }
+}
+@media(max-width:899px) and (max-height:560px){
+ #app .f2-scene.is-complete .f2-layout{
+  grid-template-rows:minmax(0,48%) minmax(0,52%)!important;
+ }
+}
+@media(max-width:899px) and (prefers-reduced-motion:no-preference){
+ #app .f2-scene.is-complete .f2-preview,
+ #app .f2-scene.is-complete .f2-final{
+  animation:none!important;transition:none!important;
+ }
+}
