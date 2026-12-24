@@ -70,7 +70,38 @@
     <div id="live-region" class="sr-only" role="status" aria-live="polite"></div>
   </div>
   <!-- Transitions run with native Web Animations; no third-party script request. -->
-  <script type="module" src="./js/main.js?v=13"></script>
+  <script>
+  /* A broken module or stalled startup must never leave Maha on a spinner forever. */
+  (() => {
+    const root = document.getElementById('scene-root');
+    const app = document.getElementById('app');
+    let lastError = '';
+    let retried = false;
+    const isLoading = () => Boolean(root?.querySelector(':scope > .loading'));
+    const escapeText = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    function showRecovery() {
+      if (!isLoading()) return;
+      app.dataset.scene = 'startup-recovery';
+      root.innerHTML = '<section class="scene" style="display:grid;place-items:center;padding:24px;min-height:65vh;text-align:center;background:#f6f0e6;color:#234a3b"><div style="max-width:440px"><div style="font-size:40px" aria-hidden="true">✿</div><h1 style="font:normal clamp(27px,6vw,38px)/1.2 Georgia,serif;margin:12px 0">Just a moment, Magaa.</h1><p style="font:15px/1.6 system-ui,sans-serif;margin:0 0 22px">The room is taking longer than it should. Tap below and I will try opening it again.</p><button type="button" id="maha-retry" style="min-height:48px;border:0;border-radius:12px;background:#245a42;color:white;font:600 15px system-ui,sans-serif;padding:12px 26px;cursor:pointer">Try opening again</button><p id="maha-error-detail" style="margin:18px 0 0;font:12px/1.5 system-ui,sans-serif;opacity:.7"></p></div></section>';
+      const detail = root.querySelector('#maha-error-detail');
+      if (lastError) detail.textContent = 'Loading issue: ' + lastError.slice(0,180);
+      root.querySelector('#maha-retry').addEventListener('click', () => location.reload());
+    }
+    window.addEventListener('error', event => {
+      if (isLoading()) { lastError = event.message || 'A required file could not load'; showRecovery(); }
+    });
+    window.addEventListener('unhandledrejection', event => {
+      if (isLoading()) { lastError = event.reason?.message || 'A required file could not load'; showRecovery(); }
+    });
+    const start = () => import('./js/main.js?v=14').catch(error => {
+      lastError = error?.message || 'The app could not start';
+      if (isLoading()) showRecovery();
+      else console.error('MAHA startup error:', error);
+    });
+    start();
+    setTimeout(() => { if (isLoading()) { lastError ||= 'Startup took too long'; showRecovery(); } }, 12000);
+  })();
+  </script>
   <script type="module" src="./js/director.js"></script>
 </body>
 </html>
