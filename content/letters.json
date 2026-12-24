@@ -272,10 +272,10 @@
     },
     {
       "id": "when-tired",
-      "title": "For the girl on 3% battery",
+      "title": "When Doctor Maha is out of battery",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "No pep talk, Doctor. Just a chair, something warm, and somebody taking your side.",
+      "preview": "Your day has asked enough of you. Here's a little quiet company, no assignment attached.",
       "unlock": {
         "type": "always"
       },
@@ -288,7 +288,7 @@
         "Magaaa, if today's been irritating, I hope you get to complain about it to someone without having to finish with a moral lesson. You can say, 'This was ridiculous,' and have somebody answer, 'Aiyyo, it really was.' If I were sitting nearby, I'd listen first and make tea second. Or perhaps tea first. You know my priorities. I hope the day loses its grip on you tonight.",
         "Goodnight, Habibiii. That's the whole occasion. No grand advice, no 'tomorrow will change everything.' I only hope that when you put this phone down, you have something comfortable to sleep in, a quiet room, and enough rest for your body to feel cared for. I'll say a little prayer for your peace. You are very dear to me, Maha."
       ],
-      "ps": "Put the phone on silent tonight. Whatever needs an answer will still be there in the morning, and it’ll be much easier to answer after sleep.",
+      "ps": "You can leave this halfway through and sleep. I would count that as a very successful letter.",
       "noteTitles": [
         "Come, sit for a minute",
         "The plate I would bring",
@@ -348,10 +348,10 @@
     },
     {
       "id": "when-great-news",
-      "title": "Wait. Something GOOD happened?",
+      "title": "WAIT. You have good news?",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "Excuse me. You have GOOD NEWS and you're telling me this calmly?",
+      "preview": "Start from the beginning, Magaa. I'm already celebrating much too loudly.",
       "unlock": {
         "type": "always"
       },
@@ -500,10 +500,10 @@
     },
     {
       "id": "when-laugh",
-      "title": "A pigeon stole my boarding pass",
+      "title": "The pigeon who ran the airport",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "A completely unreliable pigeon, an airport, and one terrible idea after another.",
+      "preview": "A completely invented airport disaster. Don't ask why the pigeon has a clipboard.",
       "unlock": {
         "type": "always"
       },
@@ -516,15 +516,15 @@
         "Dr. Maha, I have invented a training course called 'How to Be Cool in Front of Maha.' Lesson one: walk normally. I trip over absolutely nothing. Lesson two: say something clever. I forget the English language. Lesson three: keep eye contact. I look at the ceiling like it contains exam answers. At this point the course director advises me to go home and eat. Excellent advice, actually.",
         "Maha jiii, I don't know what your day has been like, so I won't demand a big laugh. Maybe all I can manage is one small snort at a terrible joke, or that little smile you try not to give when somebody is being ridiculous. I'd be delighted with either. The world can be serious enough. I hope something unexpected makes you laugh today, Habibiii, even if only for a second."
       ],
-      "ps": "If a pigeon ever steals anything of yours, you have my full permission to examine him and issue a stern warning.",
+      "ps": "If you laughed at any part of this, please don't tell the pigeon. He's already unbearable.",
       "noteTitles": [
-        "The pigeon with a job title",
-        "The disastrous romantic line",
-        "The very serious chai competition",
-        "The restaurant with no menu",
-        "The message sent to the wrong person",
-        "How to be effortlessly cool",
-        "A tiny smile is enough"
+        "The new airport manager",
+        "Boarding-pass inspection",
+        "Security has feathers",
+        "The delayed flight",
+        "The pigeon has demands",
+        "Official complaint desk",
+        "A final announcement"
       ],
       "notePostscripts": [
         "The pigeon has requested a promotion to regional manager.",
@@ -728,10 +728,10 @@
     },
     {
       "id": "when-forgot-yourself",
-      "title": "When you don’t quite feel like yourself",
+      "title": "When you don't feel quite like yourself",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "For the days when you feel a little unfamiliar to yourself. No fixing required.",
+      "preview": "No fixing speech. I'll sit with the version of you who showed up today.",
       "unlock": {
         "type": "always"
       },
@@ -785,86 +785,98 @@
       "ps": "If you only opened this because you were curious, hi, curious girl. If you really missed me even for a second… well, now I'm smiling like an idiot.",
       "pageSecrets": [
         {
-          "prompt": "One thing I nearly left out of that first line…",
-          "yesLabel": "Tell me, boy",
+          "prompt": "One more question… may I say something embarrassing?",
+          "yesLabel": "Say it, boy",
           "curiousLabel": "Just a hello",
           "yesLines": [
-            "I typed “I miss you, Maha” and deleted it five times. The sixth time I closed my eyes and let it stay. Very brave. Almost heroic. Please don’t ask how long it took."
+            "If you did miss me, even a little, I would probably read those words three times and lose all ability to sound cool.",
+            "There would be an extremely pleased boy at the other end, trying very hard to act normal."
           ],
           "curiousLines": [
-            "Hiii, Habibiii. That long “iii” is how my face reacts when I see your name. It starts small and then takes over the entire expression."
+            "Hiii, Maha jiii. Curiosity is a perfectly good reason to open a letter.",
+            "I'm glad you stopped by. No quiz, no required answer."
           ]
         },
         {
-          "prompt": "Do you want the part that made me smile?",
-          "yesLabel": "Your smile",
-          "curiousLabel": "My smile",
+          "prompt": "What if you really said, 'I missed you'?",
+          "yesLabel": "What would you do?",
+          "curiousLabel": "Would you tease me?",
           "yesLines": [
-            "Your smile is the thing I’d choose to see first, if I could only have one. Everything else can wait until afterwards. Even food. Yes, even food."
+            "First I'd smile. Then go quiet for about two seconds. Then ask the completely ridiculous question, 'Really, Magaa?'",
+            "Not because I doubt you. Because hearing it would mean more than I could fit into a sensible reply."
           ],
           "curiousLines": [
-            "Mine happens when I imagine you rolling your eyes at me. It happens a lot, usually in queues, and strangers have started to worry."
+            "Would I tease you? A tiny bit. 'Ohhh, madam remembered the boy!'",
+            "Then I'd stop teasing and tell you I was genuinely happy you thought of me."
           ]
         },
         {
-          "prompt": "If I could keep one second a little longer…",
-          "yesLabel": "Which second?",
-          "curiousLabel": "Where would we be?",
+          "prompt": "The little thing I would want back for one minute…",
+          "yesLabel": "Tell me",
+          "curiousLabel": "Let me guess",
           "yesLines": [
-            "The one where you look up and see me before I’ve said a word. I’d stretch that second out until it got embarrassing. For me. You’d be fine."
+            "One of those conversations where we begin with a serious question and end up arguing about snacks.",
+            "I miss how easily talking to you could turn an ordinary minute into a favourite one."
           ],
           "curiousLines": [
-            "Anywhere with two seats side by side. A bench, a bus, a boat. I’d choose the one next to you even if the other had a better view. Especially then."
+            "If you guessed 'your ridiculous food questions,' that is an unfairly accurate answer.",
+            "But also your laugh. Especially that."
           ]
         },
         {
-          "prompt": "There was always another question after “Had food?”",
-          "yesLabel": "Ask me",
-          "curiousLabel": "Have you eaten, boy?",
+          "prompt": "If your name appeared on my phone…",
+          "yesLabel": "Pick up, boy",
+          "curiousLabel": "What comes first?",
           "yesLines": [
-            "Was it nice? Was it good enough to make you say, “Boy, you have to try this”? I want a detailed review, with stars, and complaints about the salt."
+            "Hiii, Habibiii. And then, because I'm predictable, 'Had food?'",
+            "I would be so happy to hear your voice that I'd probably forget my own story."
           ],
           "curiousLines": [
-            "Ha. See? Being asked back is lovely. It means somebody is minding me too. I’ll be honest: I have eaten. I’m only hoping you can say the same."
+            "The first question? Had food, obviously.",
+            "The second question is whether your day was kind to you. That one's just as important."
           ]
         },
         {
-          "prompt": "I saved you a place for a little while.",
+          "prompt": "Which seat would I choose?",
           "yesLabel": "By the window",
-          "curiousLabel": "Right here",
+          "curiousLabel": "Next to me?",
           "yesLines": [
-            "You take the window. I’ll sit opposite and pretend to watch the rain too. You’ll catch me looking at you in about three seconds. I’ll look completely innocent."
+            "I'd let you have the better view. Then accidentally keep looking at you instead of the view.",
+            "Yes, it's embarrassing. No, I'm not taking it back."
           ],
           "curiousLines": [
-            "All right. Right here, then. I’ll be quiet for a minute. Yes, I know. A historic occasion. Please enjoy it, because it may not repeat."
+            "Next to you, if you were comfortable with it.",
+            "Close enough to hear you laugh at my terrible observations about the weather."
           ]
         },
         {
-          "prompt": "Two things I loved about being your friend.",
-          "yesLabel": "The long stories",
-          "curiousLabel": "The quiet bits",
+          "prompt": "There's one thing I won't make you do.",
+          "yesLabel": "What is it?",
+          "curiousLabel": "Can I just read?",
           "yesLines": [
-            "The long ones, with the sudden “wait, I forgot to say” in the middle. I’d happily listen to the extended version, with deleted scenes."
+            "You don't have to prove that you miss me, give me a reason, or decide what it means.",
+            "I can be delighted you came here without asking anything from you."
           ],
           "curiousLines": [
-            "Being halfway through a thought and not having to finish it neatly. You made it easy to be unpolished. I think that’s one of the kindest things one person can do for another."
+            "Of course, Magaa. You can read the letters and leave whenever you like.",
+            "The postbox isn't keeping an attendance sheet."
           ]
         }
       ],
       "secret": {
-        "prompt": "One last little fold. Which side shall I open for you?",
-        "yesLabel": "A hug in words ♡",
+        "prompt": "Last little fold: what should I send you?",
+        "yesLabel": "A hug, boy ♡",
         "curiousLabel": "A soft goodnight",
         "yesLines": [
-          "Come here, Habibiii.",
-          "If a hug would feel good today, this is the one I’d give. One hand on your back, the other around your shoulder, and no hurry about letting go. I’d count to ten and then pretend I lost count.",
-          "I’d probably say, “Take care of my best friend, okay?” and then realise I’m asking you to take care of yourself.",
-          "So I’ll just say it plainly. Take care of yourself, Maha. You’re so dear to me. ♡"
+          "Come here, Habibiii—only if you want to.",
+          "I'd give you the warm, unhurried sort of hug that doesn't make you talk about anything before you're ready.",
+          "And if you really did miss me today, know that just imagining you thought of me made this boy smile like a fool.",
+          "Take care of yourself, Magaa. You're so, so dear to me."
         ],
         "curiousLines": [
-          "Goodnight, Maha. I hope your pillow is on its cool side and there’s no early alarm waiting for you.",
-          "I’m saying a small prayer for you before I sleep. Lord, please look after her, and especially the things she carries quietly.",
-          "Sleep well, Habibiii."
+          "Goodnight, Maha jiii. Whatever brought you here today, I'm glad there was a moment for a little hello.",
+          "I hope you have something warm, a comfortable pillow, and a quieter morning.",
+          "Rest well, Habibiii."
         ]
       },
       "noteTitles": [
@@ -888,48 +900,48 @@
     },
     {
       "id": "when-angry-with-me",
-      "title": "When you’re angry with me",
+      "title": "When you're upset with me",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "If I hurt you, you deserve to be heard, not talked out of your feelings.",
+      "preview": "I'll listen before I explain. Your feelings matter more than getting the last word.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Maha, if you're upset with me, please don't read this as an argument disguised as stationery. I don't know the exact thing that hurt you, and I'm not going to invent an excuse for myself. If I said something careless, it matters. If you need quiet, I'll respect it. If you want to tell me why, I want to listen without correcting every detail or rushing to feel forgiven. You don't need to be sweet to me for my comfort. I care about you, including on the days when my name is the last thing you want to hear.",
-        "Habibiii, I can't pretend to know exactly what hurt you, so I won't invent a scene or insist that I understand everything. But I can say I'm sorry for any hurt my words or choices have caused. There isn't a hidden request at the end of that sentence. I hope you are treated with gentleness, including by me. Your peace matters more than my perfect closing line.",
-        "Maha jiii, you can be annoyed with me. You can think I talk too much, worry too much, or make one silly joke at exactly the wrong moment. I won't try to charm your feelings into changing. If I were near you, the respectful thing might be to step back and let you have a peaceful evening. I hope you get one, with good food and no more nonsense.",
-        "Dr. Maha, I keep thinking about how easy it is to hear somebody's words while mentally preparing your own reply. I'd rather become better at listening. If you ever choose to share how something felt, I'd want to understand before explaining anything. And if you never choose that conversation, your decision deserves respect too. This note is a promise about how I want to behave, not a demand on you.",
-        "Magaaa, sometimes kindness looks less like a message and more like giving someone space. If that's what you want from me, I hope I have the grace to offer it without making the moment about my feelings. You're free to feel differently about me on different days. My wish for your happiness doesn't depend on where I stand in your life.",
-        "Habibiii, I know humour isn't the answer to every uncomfortable feeling. If you're upset, a clever line from me might be the last thing you need. So here's a letter with no trick to make you laugh: I take your feelings seriously. I respect you. I hope you have people around you who make it easy to say what's on your mind without being talked over.",
-        "Maha, whatever you're feeling about me when you find this note, I hope the rest of your evening is gentle. May you have time to rest, eat something comforting, and spend your attention on whatever makes you feel safe and calm. I'm not asking you to set aside your anger for my sake. I'm just wishing you well, with the same sincere affection that brought me here to write."
+        "Maha, if you're angry with me, I'm not going to say, 'But listen to my side' before hearing yours. I'd rather know what actually hurt. Maybe I missed something important, maybe I spoke carelessly, maybe I let you down. I won't pretend I already understand. If you want to tell me, I'll listen. If you don't, I respect that too. You shouldn't have to become gentle just so I can feel better about myself.",
+        "I'm sorry for the ways I've hurt you, Maha, even if I didn't mean to. Intention isn't the only thing that matters when someone is left upset. I don't want to make a pretty apology and then expect the feeling to disappear. If there is something I can own and do differently, I should. You deserve more than me saying the right words for one minute. You deserve care that shows up in how I behave.",
+        "Habibiii—actually, I'll keep this simple. If you need time away from my messages, jokes, or questions, that space belongs to you. I won't fill the silence with dramatic apologies or ask you to reassure me. I can care about you and still step back. Sometimes that's the only respectful thing to do, even when I'd rather talk.",
+        "You know what I would try to do differently if you were telling me why you're upset? Not jump in halfway. Not explain why I said it. Not correct the small details because I'm uncomfortable. Just listen to the whole story and ask, 'Is there something I haven't understood yet?' I might not get it right the first time, but I want to be the sort of person who tries, instead of the sort who just waits for his turn to speak.",
+        "Maha jiii, you don't owe me instant forgiveness because I wrote a thoughtful paragraph. That's not how feelings work. I can't ask you to skip being hurt just to restore an easy conversation. If there's a way to make something right, it starts with taking responsibility, not asking you to hurry. So there's no timer on this page. Take whatever space you need.",
+        "Even people who care about one another can get things wrong. I'd like us to be able to disagree without making either person's feelings small. That means speaking with care, hearing each other properly, and knowing when to leave a conversation alone for a while. I'm not going to tease you out of being upset. I like making you laugh, but some moments call for a different kind of kindness.",
+        "Whatever you decide to feel about me, Maha, I want good things for you. A calm evening. A proper meal. A conversation in which you don't have to defend every sentence. A little lightness after a difficult day. I can't ask to be the person who gives you that, especially when I'm the one you're upset with. I can only take your feelings seriously and wish you peace."
       ],
-      "ps": "If this letter annoyed you even more, you can say “Boy, shut up” out loud to the screen. I’d much rather have that than politeness.",
+      "ps": "If you want space, you can close this now. I'm not going to make an apology another thing you have to take care of.",
       "noteTitles": [
-        "I won't argue with the feeling",
-        "The apology that doesn't negotiate",
-        "A day you're allowed to be annoyed",
-        "Listening properly",
-        "A quiet distance",
-        "When my jokes aren't funny",
-        "Wishing you a gentle evening"
+        "No defence, just listening",
+        "A real apology",
+        "You can take your space",
+        "The part I need to hear",
+        "No deadline to forgive",
+        "A gentler way to disagree",
+        "Whatever you decide"
       ],
       "notePostscripts": [
-        "For once, the boy is choosing not to interrupt.",
-        "No 'but' after the apology. I've confiscated it.",
-        "The boy has placed himself on a strict no-extra-jokes schedule.",
-        "My mouth has been advised to wait for its turn.",
-        "No dramatic exit. The door closes gently.",
-        "I have hidden the pun in a drawer and thrown away the key.",
-        "I hope the tea is exactly the way you like it."
+        "I will let you finish. Even the hard parts.",
+        "There is no 'but' after I'm sorry.",
+        "I don't get to decide how long a feeling lasts.",
+        "Please tell it in your words, not the version easiest for me.",
+        "I'm putting the clever jokes away.",
+        "Being kind is more important than winning.",
+        "I hope the rest of your day is peaceful, even if I'm not part of it."
       ]
     },
     {
       "id": "when-dont-like-me",
-      "title": "When you don’t like me very much",
+      "title": "For the days I'm being too much",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "No extra 'iii' today. I know when to give you some room.",
+      "preview": "Not every day needs my jokes, my questions, or even my voice. Fair enough, madam.",
       "unlock": {
         "type": "always"
       },
@@ -942,15 +954,15 @@
         "Maha, feelings can be mixed. Someone can have mattered deeply and still be difficult to think about now. I won't try to tidy that up for you with a reassuring quote. Whatever you feel today is yours. I hope you can set this letter down and return to a day that feels like your own, with no pressure to come to a conclusion about me.",
         "Dr. Maha, even if this is a day when you would prefer not to hear from me, I can still wish you a lovely evening from the other side of a page. Good food. A comfortable bed. A laugh from somebody you enjoy. Something simple that makes tomorrow feel easier. You don't have to like this letter for me to mean those wishes."
       ],
-      "ps": "I read this four times to make sure it wasn’t secretly trying to win you over. It isn’t. If anything charming slipped in by accident, I apologise.",
+      "ps": "I'm not using a cute P.S. to get the last word. I only hope your day is a good one.",
       "noteTitles": [
         "Just Maha today",
-        "The boy is a lot",
-        "No charm offensive",
-        "A little space",
-        "The imaginary argument",
-        "You don't have to decide",
-        "A quiet wish"
+        "Officially too much",
+        "No attempt to win you over",
+        "I'll give you room",
+        "The dessert argument",
+        "You can feel differently",
+        "One quiet wish"
       ],
       "notePostscripts": [
         "I am attempting to be dignified. Please appreciate the effort.",
@@ -1002,10 +1014,10 @@
     },
     {
       "id": "when-tell-me",
-      "title": "When you nearly tell me something",
+      "title": "That thing you almost told me",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "For the message you nearly sent, and the silence you don't have to explain.",
+      "preview": "For the tiny story, the big thought, or the message you started and changed your mind about.",
       "unlock": {
         "type": "always"
       },
@@ -1018,15 +1030,15 @@
         "Magaaa, imagine a long drive with gentle music and no deadline. Halfway through you remember something you've been meaning to tell somebody. I would turn the music down and listen. I love the idea of being trusted with the winding, slightly chaotic version of a story. But even if this is only an imaginary drive, I hope your real days give you people who listen like that.",
         "Maha jiii, if you nearly told me something today, you can leave the thought exactly where it is. I won't turn this letter into a reminder to reach out. I simply want you to know how much I valued hearing your voice and your everyday stories when that was part of our lives. I hope your life now is full of listeners who make you feel safe and delighted to talk."
       ],
-      "ps": "If the story turned out to be a long one, I hope somebody brought you a cup of tea halfway through. Stories like that are thirsty work.",
+      "ps": "The story doesn't have to reach me to matter. If it made you laugh or helped you understand your day, it already mattered.",
       "noteTitles": [
-        "The almost-message",
-        "The funny thing at work",
-        "When the news is wonderful",
-        "A small complaint",
-        "The thing that didn't fit into words",
-        "A story for the long drive",
-        "The choice is yours"
+        "The message you didn't send",
+        "That ridiculous thing at work",
+        "The news I would celebrate",
+        "Aiyyo, what a day",
+        "Words that aren't ready",
+        "The long-drive story",
+        "It's still your choice"
       ],
       "notePostscripts": [
         "The unsent message has no overdue notice.",
@@ -1198,10 +1210,10 @@
     },
     {
       "id": "when-prayer",
-      "title": "When you’d like someone to pray for you",
+      "title": "When you'd like a little prayer",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "Some things are easier to carry in a prayer. You can leave them there.",
+      "preview": "A quiet prayer for what you're carrying, without asking you to explain it.",
       "unlock": {
         "type": "always"
       },
