@@ -272,7 +272,7 @@
     },
     {
       "id": "when-tired",
-      "title": "When Doctor Maha is out of battery",
+      "title": "When Doctor Maha needs to recharge",
       "kind": "openWhen",
       "section": "openWhen",
       "preview": "Habibiii, your day has already asked enough. Come sit down for a minute.",
@@ -386,10 +386,10 @@
     },
     {
       "id": "when-nervous",
-      "title": "For the night before the big thing",
+      "title": "Before the big thing",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "Habibiii, for the night before that important thing. One quiet thought at a time.",
+      "preview": "Habibiii, whether it's tomorrow or five minutes from now, one steady breath at a time.",
       "unlock": {
         "type": "always"
       },
@@ -402,7 +402,7 @@
         "Dr. Maha, sometimes people see a capable woman and forget that she can be nervous too. I hope there's room in your day for both: the professional who knows her work and the human being whose stomach may be doing somersaults. I admire your courage, but I care about your comfort just as much. If you're nervous, you don't have to hide it from the entire universe.",
         "Habibiii, maybe tomorrow will be wonderful. Maybe it will be messy. I hope you know neither outcome changes the affection with which I'm wishing you well tonight. Your value to people who care about you isn't a score at the end of a day. Go do the thing as best you can, Dr. Maha. And please be kind to yourself afterward."
       ],
-      "ps": "A lucky biscuit is on its way. I can’t promise it’s lucky, but I can promise it’s edible, which is more than I can say for most luck.",
+      "ps": "I would offer you a lucky biscuit, but I think your own preparation deserves most of the credit. The biscuit can be there for moral support.",
       "noteTitles": [
         "Tomorrow has a name",
         "The waiting room",
@@ -427,7 +427,7 @@
       "title": "Hello, midnight thinker",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "Still awake, Maha jiii? I'll tell you the most unimportant story I know.",
+      "preview": "Still awake, Maha jiii? A little company for the hours when your thoughts won't settle.",
       "unlock": {
         "type": "always"
       },
@@ -443,7 +443,7 @@
       "ps": "If sleep still doesn’t come, drink some water and look at something far away for a minute. Then, if you like, read this again. I promise to be exactly as boring as the first time.",
       "noteTitles": [
         "A little hello after midnight",
-        "The midnight snack committee",
+        "A tiny midnight check-in",
         "The light under the door",
         "The thoughts with terrible timing",
         "A prayer at bedtime",
@@ -541,7 +541,7 @@
       "title": "When the map stops making sense",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "You don't need the entire route tonight. Let's find the next turning.",
+      "preview": "If you're not sure what comes next, you don't have to work out the whole route today.",
       "unlock": {
         "type": "always"
       },
@@ -1262,7 +1262,7 @@
         "Habibiii, maybe there's a decision ahead and you don't know how it will turn out. May I say a prayer? Lord, give Maha a clear mind and a gentle heart. Open the right doors, help her recognise them, and grant her patience with the things she can't settle tonight. Let her sleep without trying to control every tomorrow. Amen.",
         "Habibiii, today I want to pray without asking for a hundred things. Lord Jesus, thank You for Maha—her lively mind, her warmth, her humour, and the life she's making. Help her recognise the good in herself even on days when she's exhausted. Let her meet people who are gentle with her heart. Bless the things she hopes for, the work she gives herself to, and the quiet hours when nobody is watching. And help me care for her in ways that honour her freedom and bring her peace. Amen.",
         "Maha jiii, if you are holding something difficult tonight, you don't need to put it into words for me. Lord Jesus, please be near her in the things she keeps private. Bring comfort where there's hurt, wisdom where there's confusion, and rest where her mind won't slow down. Please surround her with people who are gentle and trustworthy. Let tomorrow have a little more light. Amen.",
-        "Habibiii, no special day and no particular reason. I just want to wish you something lovely. May God bless your mornings with strength, your afternoons with little reasons to smile, and your nights with peaceful sleep. May there be good food, kind company, meaningful work, and unexpected joy. Whatever happens between these letters, I'll still be grateful that our paths crossed. Amen."
+        "Habibiii, no special day and no particular reason. I just want to wish you something lovely. May God bless your mornings with strength, your afternoons with little reasons to smile, and your nights with peaceful sleep. May there be kind company, meaningful work, comforting meals, and unexpected joy. I thank God for the person you are, Maha jiii, and I pray that the days ahead are gentle with your heart. Amen."
       ],
       "ps": "If you’d like, make it your own prayer, or close this and speak to Him in your own words. He hears both perfectly. I’m just the postman here.",
       "noteTitles": [
