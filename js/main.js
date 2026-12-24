@@ -87,35 +87,45 @@ function start(){
 async function welcome(){
  if(store.get('welcomeAnswered')===true||store.get('completed')===true){start();return;}
  frame.dataset.scene='welcome';
- const fallback={"heading":"Psst… someone's at the door. ♡","description":"I was told someone very special might find this little place. I may have made a few things for her. Okay, more than a few. But first…","nameLabel":"Who's knocking?","button":"It's me! Open up ♡","success":"Habibiii! I knew it was you. Come in, Maha jiii. I have things to show you. ♡","wrongHint":"Hmm… I don't think that's what this boy calls you. One more try? ♡"};
+ const fallback={"heading":"Ahem. Who's there? ♡","description":"This little door has been waiting for someone. Behind it? A few things I made, a few things I couldn't help writing… and possibly a boy who's a little too excited.","nameLabel":"Tell me who's at the door","button":"Knock, knock ♡","success":"Habibiii! There you are. I was trying to act normal about this. Come in, Maha jiii. ♡","wrongHint":"Oho, a mystery visitor? I was expecting someone I call by a very special name. Try again? ♡"};
  // Fetch the greeting content before rendering so the Studio can edit all
  // visible copy without touching the accepted nicknames or login behaviour.
  let words=fallback;
- try{const content=await getJSON('../content/welcome.json?v=3');words={...fallback,...content};}
+ try{const content=await getJSON('../content/welcome.json?v=4');words={...fallback,...content};}
  catch(error){console.warn('Using built-in welcome copy:',error?.message||error);}
  // Every value is inserted as text, never interpreted as HTML.
  const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  root.innerHTML=`<section class="maha-welcome" aria-labelledby="welcome-title">
   <div class="welcome-atmosphere" aria-hidden="true"><span class="welcome-star welcome-star-one">✳</span><span class="welcome-star welcome-star-two">✦</span><span class="welcome-star welcome-star-three">✳</span></div>
-  <form class="maha-welcome-card">
-   <span class="welcome-seal" aria-hidden="true">✿</span>
-   <p class="welcome-eyebrow">A LITTLE SOMETHING, JUST FOR YOU ♡</p>
-   <h1 id="welcome-title">${safe(words.heading)}</h1>
-   <p class="welcome-description">${safe(words.description)}</p>
-   <label for="welcome-name">${safe(words.nameLabel)}</label>
-   <input id="welcome-name" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" placeholder="Your answer…" required aria-describedby="welcome-reply">
-   <button class="button button-primary" type="submit">${safe(words.button)}</button>
-   <p id="welcome-reply" role="status" aria-live="polite"></p>
-   <p class="welcome-footnote">A tiny question. A whole little world on the other side. ♡</p>
-  </form>
+  <div class="welcome-stage">
+   <div class="welcome-door-scene" aria-hidden="true">
+    <span class="welcome-door-arch"><span class="welcome-door"><span class="welcome-door-flower">✿</span><span class="welcome-door-knob"></span><span class="welcome-door-bottom">a little world inside</span></span></span>
+    <span class="welcome-door-mat">MADE WITH ♡</span>
+   </div>
+   <form class="maha-welcome-card">
+    <p class="welcome-eyebrow">A LITTLE SURPRISE, FOR ONE VERY SPECIAL GIRL</p>
+    <h1 id="welcome-title">${safe(words.heading)}</h1>
+    <p class="welcome-description">${safe(words.description)}</p>
+    <label for="welcome-name">${safe(words.nameLabel)}</label>
+    <input id="welcome-name" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" placeholder="Your name, please…" required aria-describedby="welcome-reply">
+    <button class="button button-primary" type="submit"><span class="welcome-button-icon" aria-hidden="true">✳</span> ${safe(words.button)}</button>
+    <p id="welcome-reply" role="status" aria-live="polite"></p>
+    <p class="welcome-footnote">One little knock, then the adventure begins.</p>
+   </form>
+  </div>
  </section>`;
  const form=root.querySelector('form'),input=form.querySelector('input'),reply=form.querySelector('[role="status"]');
  form.addEventListener('submit',event=>{
   event.preventDefault();
   const answer=input.value.trim().toLowerCase().replace(/[\s.♡♥!]+/g,'');
   if(answer==='maha'||/^habibi+$/.test(answer)){
-   store.set('welcomeAnswered',true);form.querySelector('button').disabled=true;
-   reply.textContent=words.success;start();return;
+   store.set('welcomeAnswered',true);
+   const submit=form.querySelector('button[type="submit"]');
+   submit.disabled=true;input.disabled=true;
+   reply.textContent=words.success;
+   root.querySelector('.maha-welcome')?.classList.add('is-opening');
+   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+   window.setTimeout(start,reduced?150:1150);return;
   }
   reply.textContent=words.wrongHint;
   input.focus();input.select();
