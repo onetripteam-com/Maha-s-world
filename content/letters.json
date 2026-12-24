@@ -6,7 +6,7 @@
       "title": "I made you a postbox. Obviously.",
       "kind": "typed",
       "section": "inbox",
-      "preview": "A hello that got completely out of hand, and the reason it did.",
+      "preview": "I only meant to say hello. Somehow you ended up with an entire postbox.",
       "unlock": {
         "type": "always"
       },
@@ -44,7 +44,7 @@
       "title": "Tell me the unimportant part too",
       "kind": "typed",
       "section": "inbox",
-      "preview": "You said “nothing much.” I’d still like the whole story.",
+      "preview": "Tell me about the tea, the traffic and the tiny drama. I want the unedited version.",
       "unlock": {
         "type": "always"
       },
@@ -82,7 +82,7 @@
       "title": "Five visits? Hello, madam inspector.",
       "kind": "typed",
       "section": "inbox",
-      "preview": "You’ve checked this little place five times. Suspicious. Very suspicious.",
+      "preview": "Madam inspector has returned. Please ignore the builder looking suspiciously proud.",
       "unlock": {
         "type": "visits",
         "n": 5
@@ -121,7 +121,7 @@
       "title": "A small note, a month later",
       "kind": "typed",
       "section": "inbox",
-      "preview": "Thirty days, one cup of chai I can’t actually send, and three small questions.",
+      "preview": "A month of ordinary moments. I wish I could ask which one you kept.",
       "unlock": {
         "type": "daysAfterFirstVisit",
         "n": 30
@@ -160,7 +160,7 @@
       "title": "Hello from your very nosy past",
       "kind": "typed",
       "section": "inbox",
-      "preview": "A letter that waited until July 2027 just to ask you a few questions.",
+      "preview": "A letter from an earlier year, with questions for future Maha.",
       "unlock": {
         "type": "date",
         "on": "2027-07-07"
@@ -199,7 +199,7 @@
       "title": "Leave your laugh in the video",
       "kind": "typed",
       "section": "inbox",
-      "preview": "My favourite two seconds are probably the ones you’d edit out.",
+      "preview": "The shaky footage, the accidental laugh, the bit that feels most like you.",
       "unlock": {
         "type": "always"
       },
@@ -237,7 +237,7 @@
       "title": "What if you just tried it?",
       "kind": "typed",
       "section": "inbox",
-      "preview": "For the little idea that keeps standing at the door of your mind.",
+      "preview": "For that little idea you keep coming back to, even when you pretend you haven't.",
       "unlock": {
         "type": "always"
       },
@@ -275,7 +275,7 @@
       "title": "For the girl on 3% battery",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "No questions. Just a cup of chai that doesn’t exist yet and permission to stop.",
+      "preview": "No pep talk, Doctor. Just a chair, something warm, and somebody taking your side.",
       "unlock": {
         "type": "always"
       },
@@ -313,7 +313,7 @@
       "title": "For the days Kerala feels far away",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "The small sounds, smells and familiar things a map can’t carry.",
+      "preview": "Kerala can feel very far from Kuwait on a day like this.",
       "unlock": {
         "type": "always"
       },
@@ -351,7 +351,7 @@
       "title": "Wait. Something GOOD happened?",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "I have questions, but first: look at you!",
+      "preview": "Excuse me. You have GOOD NEWS and you're telling me this calmly?",
       "unlock": {
         "type": "always"
       },
@@ -389,7 +389,7 @@
       "title": "For the night before the big thing",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "If tomorrow feels loud, here’s one quiet page to rest on.",
+      "preview": "Before tomorrow begins, here are a few quieter things to hold on to.",
       "unlock": {
         "type": "always"
       },
@@ -427,7 +427,7 @@
       "title": "Hello, midnight thinker",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "Your brain called a meeting. I brought the most boring agenda I could find.",
+      "preview": "For the hours when even the ceiling seems wide awake.",
       "unlock": {
         "type": "always"
       },
@@ -465,7 +465,7 @@
       "title": "Please close tab number 47",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "For the thoughts that keep inviting more thoughts.",
+      "preview": "One of those forty-seven imaginary tabs is playing music. We'll find it eventually.",
       "unlock": {
         "type": "always"
       },
@@ -503,7 +503,7 @@
       "title": "A pigeon stole my boarding pass",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "A completely true story. Every single word of it is false.",
+      "preview": "A completely unreliable pigeon, an airport, and one terrible idea after another.",
       "unlock": {
         "type": "always"
       },
@@ -541,7 +541,7 @@
       "title": "When the map stops making sense",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "You don’t have to work out the whole road today.",
+      "preview": "You don't need the entire route tonight. Let's find the next turning.",
       "unlock": {
         "type": "always"
       },
@@ -579,7 +579,7 @@
       "title": "YOU DID IT. Sorry, was that loud?",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "I brought confetti. The celebration is very real.",
+      "preview": "I'm trying not to make a scene. I'm doing a terrible job.",
       "unlock": {
         "type": "always"
       },
@@ -617,7 +617,7 @@
       "title": "Rain on the window, chai on the table",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "For an afternoon when the clouds are doing all the talking.",
+      "preview": "An imaginary afternoon, two cups of chai, and absolutely no urgent plans.",
       "unlock": {
         "type": "always"
       },
@@ -655,7 +655,7 @@
       "title": "Let’s go somewhere for no reason",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "An imaginary ticket to a lovely little detour.",
+      "preview": "What if we took the long road and stopped wherever the tea smelled good?",
       "unlock": {
         "type": "always"
       },
@@ -693,7 +693,7 @@
       "title": "Roll camera. Hello, superstar.",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "I’ve got a front-row seat and absolutely no plan to stay quiet.",
+      "preview": "Please keep the part where you laugh at the camera. That's my favourite bit.",
       "unlock": {
         "type": "always"
       },
@@ -731,7 +731,7 @@
       "title": "When you don’t quite feel like yourself",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "No fixing speech. Just a little kindness for this version of you.",
+      "preview": "For the days when you feel a little unfamiliar to yourself. No fixing required.",
       "unlock": {
         "type": "always"
       },
@@ -769,7 +769,7 @@
       "title": "When you miss me",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "I was going to ask you something. Let me go first instead.",
+      "preview": "There's something I want to say first. The little folded notes are optional.",
       "unlock": {
         "type": "always"
       },
@@ -891,7 +891,7 @@
       "title": "When you’re angry with me",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "No defence. No speech. Just room for whatever you’re feeling.",
+      "preview": "If I hurt you, you deserve to be heard, not talked out of your feelings.",
       "unlock": {
         "type": "always"
       },
@@ -929,7 +929,7 @@
       "title": "When you don’t like me very much",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "For the days when even “Habibiii” might be a bit much.",
+      "preview": "No extra 'iii' today. I know when to give you some room.",
       "unlock": {
         "type": "always"
       },
@@ -967,7 +967,7 @@
       "title": "When you miss your best friend",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "For the part of the story that was always just ordinary, and wonderful.",
+      "preview": "The ordinary jokes and long stories were the part I held closest.",
       "unlock": {
         "type": "always"
       },
@@ -1005,7 +1005,7 @@
       "title": "When you nearly tell me something",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "For that second when your thumb hovers over the phone.",
+      "preview": "For the message you nearly sent, and the silence you don't have to explain.",
       "unlock": {
         "type": "always"
       },
@@ -1043,7 +1043,7 @@
       "title": "When you wonder what you mean to me",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "Past and present, said as honestly as I can.",
+      "preview": "Not a request. Just an honest answer about why you're so dear to me.",
       "unlock": {
         "type": "always"
       },
@@ -1081,7 +1081,7 @@
       "title": "Just a minute before your big day",
       "kind": "typed",
       "section": "quiet",
-      "preview": "One steady thought, no speeches, no pressure.",
+      "preview": "Just before you walk through that door, a little steadiness from me.",
       "unlock": {
         "type": "always"
       },
@@ -1120,7 +1120,7 @@
       "kind": "typed",
       "section": "occasion",
       "occasion": "christmas",
-      "preview": "a prayer, warm wishes, and an imaginary extra slice of plum cake.",
+      "preview": "Christmas wishes, familiar carols, a small prayer, and imaginary plum cake.",
       "unlock": {
         "type": "festival",
         "name": "christmas"
@@ -1136,7 +1136,7 @@
       "kind": "typed",
       "section": "occasion",
       "occasion": "easter",
-      "preview": "An Easter morning wish, a gentle prayer, and a little smile for Maha.",
+      "preview": "A quiet Easter greeting, with hope and a prayer made just for you.",
       "unlock": {
         "type": "festival",
         "name": "easter"
@@ -1151,7 +1151,7 @@
       "title": "Seven July. The day is yours.",
       "kind": "openWhen",
       "section": "occasion",
-      "preview": "For July 7: one especially loving letter, a prayer, and the birthday wish closest to my heart.",
+      "preview": "July 7 belongs to you, Maha. I hope the day treats you beautifully.",
       "unlock": {
         "type": "annual",
         "month": 7,
@@ -1169,7 +1169,7 @@
       "kind": "typed",
       "section": "occasion",
       "occasion": "onam",
-      "preview": "A little Kerala, a warm Onam wish, and the world's most serious payasam question.",
+      "preview": "A little Kerala warmth in Kuwait. And yes, I'm asking about payasam.",
       "unlock": {
         "type": "festival",
         "name": "onam"
@@ -1185,7 +1185,7 @@
       "kind": "typed",
       "section": "occasion",
       "occasion": "newyear",
-      "preview": "more peace, more laughter, and no resolution checklist.",
+      "preview": "No resolutions from me. Just a few hopes for a gentler, happier year.",
       "unlock": {
         "type": "annual",
         "month": 1,
@@ -1201,7 +1201,7 @@
       "title": "When you’d like someone to pray for you",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "You can keep the part that’s hard to say between you and Jesus.",
+      "preview": "Some things are easier to carry in a prayer. You can leave them there.",
       "unlock": {
         "type": "always"
       },
@@ -1239,7 +1239,7 @@
       "title": "Happy Women’s Day, Maha",
       "kind": "typed",
       "section": "occasion",
-      "preview": "For the person beyond the white coat: admiration, affection, and a proper wish for rest.",
+      "preview": "For the whole person you are, not just the work everybody sees.",
       "unlock": {
         "type": "annual",
         "month": 3,
@@ -1256,7 +1256,7 @@
       "title": "A palm leaf for you, Habibiii",
       "kind": "typed",
       "section": "occasion",
-      "preview": "A Palm Sunday blessing, a little palm leaf, and one gentle prayer for her.",
+      "preview": "A gentle Sunday blessing, with the hope of Palm Sunday in it.",
       "unlock": {
         "type": "festival",
         "name": "palmsunday"
