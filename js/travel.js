@@ -26,7 +26,7 @@ const pageArt=p=>{
 };
 
 export function mountTravel(host,{onPostcard=()=>{}}={}){
- let disposed=false,places=[],passportPage=0,passportOpen=matchMedia('(min-width: 760px)').matches,zoomed=false,clip=null,selected=null,modalFocus=null;
+ let disposed=false,places=[],postcardIndex=0,postcardTimer=null,passportPage=0,passportOpen=matchMedia('(min-width: 760px)').matches,zoomed=false,clip=null,selected=null,modalFocus=null;
  const seen=()=>{const v=store.get('visitedPlaces',[]);return Array.isArray(v)?v:[]};
  const stamps=()=>{const v=store.get('passportStamps',[]);return Array.isArray(v)?v:[]};
  const dreams=()=>{const v=store.get('dreamPins',[]);return (Array.isArray(v)?v:[]).filter(x=>x&&typeof x.name==='string'&&Number.isFinite(x.x)&&Number.isFinite(x.y)).slice(0,25)};
@@ -104,9 +104,29 @@ export function mountTravel(host,{onPostcard=()=>{}}={}){
   const tags=[...chapters.map(c=>({place:c.id,name:findPlace(c.id)?.name||c.id,note:c.ticket})),{place:'',name:'Somewhere next',note:'Destination yet to be decided'}];
   return '<div class="travel-ticket-pocket"><span class="travel-pocket-label">THE TICKET POCKET</span><div class="travel-tickets">'+tags.map((t,i)=>'<button type="button" class="travel-ticket" '+(t.place?'data-place="'+t.place+'"':'data-add-pin')+'><span>✈ A LITTLE ESCAPE</span><strong>'+esc(t.name)+'</strong><small>'+esc(t.note)+'</small><span class="travel-ticket-notch" aria-hidden="true">··········</span></button>').join('')+'</div><div class="travel-pocket-front" aria-hidden="true"><span>✳ ADMIT CURIOSITY</span></div></div>';
  }
+ function postcardOrder(){
+  // Alternate familiar chapters with new daydreams; visit order changes each round.
+  const order=['kerala','ladakh','nepal','jaipur','bangalore','munnar','kuwait','manali','alleppey','mysore'];
+  return order.map(findPlace).filter(Boolean);
+ }
+ function postcardFaces(){
+  const all=postcardOrder();
+  if(!all.length)return '';
+  return Array.from({length:Math.min(3,all.length)},(_,i)=>{
+   const p=all[(postcardIndex+i)%all.length];
+   return '<button type="button" data-place="'+esc(p.id)+'" class="travel-postcard-small travel-postcard-small-'+i+'" aria-label="Read the '+esc(p.name)+' postcard"><span>'+pageArt(p)+'</span><small>'+esc(p.name)+' · FLIP TO READ ↗</small></button>';
+  }).join('');
+ }
+ function rotatePostcards(){
+  if(disposed||!places.length)return;
+  postcardIndex=(postcardIndex+1)%postcardOrder().length;
+  const stack=host.querySelector('[data-rotating-postcards]');
+  if(stack)stack.innerHTML=postcardFaces();
+  const count=host.querySelector('[data-postcard-count]');
+  if(count)count.textContent=String(postcardIndex+1)+' / '+postcardOrder().length;
+ }
  function postcards(){
-  const primary=chapters.map(c=>findPlace(c.id)).filter(Boolean);
-  return '<section id="travel-postcards" class="travel-keepsakes" aria-labelledby="travel-postcards-title"><div class="travel-heading"><div><span class="travel-section-kicker">04 / PAPER THINGS</span><h2 id="travel-postcards-title">A postcard <em>from this boy.</em></h2><p>Turn one over for a little note from me. Or pick a ticket for somewhere next.</p></div></div><div class="travel-ephemera"><div class="travel-postcard-stack">'+primary.map((p,i)=>'<button type="button" data-place="'+esc(p.id)+'" class="travel-postcard-small travel-postcard-small-'+i+'" aria-label="Read the '+esc(p.name)+' postcard"><span>'+pageArt(p)+'</span><small>'+esc(p.name)+' · FLIP TO READ ↗</small></button>').join('')+'<span class="travel-stack-note">The best souvenirs are the stories.</span></div>'+tickets()+'</div></section>';
+  return '<section id="travel-postcards" class="travel-keepsakes" aria-labelledby="travel-postcards-title"><div class="travel-heading"><div><span class="travel-section-kicker">04 / PAPER THINGS</span><h2 id="travel-postcards-title">A postcard <em>from this boy.</em></h2><p>A different little hello from somewhere new. Turn a postcard over to read my note.</p></div></div><div class="travel-ephemera"><div class="travel-postcard-stack"><div class="travel-rotating-faces" data-rotating-postcards>'+postcardFaces()+'</div><div class="travel-postcard-controls"><span class="travel-stack-note">The best souvenirs are the stories.</span><button type="button" data-next-postcards aria-label="Show the next places">Next postcards ↗</button><small data-postcard-count aria-live="off">'+(postcardIndex+1)+' / '+postcardOrder().length+'</small></div></div>'+tickets()+'</div></section>';
  }
  function dreamsSection(){
   const all=dreams();
@@ -262,6 +282,7 @@ export function mountTravel(host,{onPostcard=()=>{}}={}){
    if(trigger){trigger.setAttribute('aria-expanded','false');trigger.focus({preventScroll:true});}
    return;
   }
+  if(button.matches('[data-next-postcards]')){rotatePostcards();soundEffect('paper');return;}
   if(button.matches('[data-place]')){openPostcard(findPlace(button.dataset.place),button);return;}
   if(button.matches('[data-dream]')){openDream(Number(button.dataset.dream),button);return;}
   if(button.matches('[data-add-pin]')){dreamForm(null,button);return;}
@@ -302,9 +323,17 @@ export function mountTravel(host,{onPostcard=()=>{}}={}){
  const travelScroller=host.closest('.portal-content');
  const onTravelScroll=()=>updateTravelScroll();
  host.addEventListener('click',click);host.addEventListener('submit',submit);travelScroller?.addEventListener('scroll',onTravelScroll,{passive:true});document.addEventListener('maha:mutechange',mute);
- fetch(new URL('../content/places.json?v=4',import.meta.url))
+ fetch(new URL('../content/places.json?v=5',import.meta.url))
   .then(r=>{if(!r.ok)throw Error('Places file unavailable');return r.json()})
-  .then(data=>{if(disposed)return;places=Array.isArray(data.places)?data.places:[];render();})
+  .then(data=>{if(disposed)return;places=Array.isArray(data.places)?data.places:[];render();
+   postcardTimer=window.setInterval(()=>{
+    const stack=host.querySelector('[data-rotating-postcards]');
+    if(!stack||document.hidden||reduced()||host.querySelector('[data-travel-dialog]')?.open||stack.matches(':hover')||stack.contains(document.activeElement))return;
+    const box=stack.getBoundingClientRect();
+    if(box.bottom<=0||box.top>=window.innerHeight)return;
+    rotatePostcards();
+   },9000);
+  })
   .catch(err=>{if(!disposed){console.error('Travel desk loading',err);host.innerHTML='<p class="atlas-error" role="alert">The travel desk could not open. Refresh to try again.</p>';}});
- return ()=>{disposed=true;stopClip();host.removeEventListener('click',click);host.removeEventListener('submit',submit);travelScroller?.removeEventListener('scroll',onTravelScroll);document.removeEventListener('maha:mutechange',mute);host.querySelector('[data-travel-dialog]')?.close();host.innerHTML='';host.classList.remove('travel-host');};
+ return ()=>{disposed=true;if(postcardTimer!==null)window.clearInterval(postcardTimer);stopClip();host.removeEventListener('click',click);host.removeEventListener('submit',submit);travelScroller?.removeEventListener('scroll',onTravelScroll);document.removeEventListener('maha:mutechange',mute);host.querySelector('[data-travel-dialog]')?.close();host.innerHTML='';host.classList.remove('travel-host');};
 }
