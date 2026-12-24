@@ -106,10 +106,10 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
   video.play().catch(rest);
  }
  function header(){
-  return `<header class="mail-heading"><div class="mail-postmark"><span class="postroom-mark" aria-hidden="true">✳</span> A SMALL COLLECTION OF LETTERS</div>
+  return `<header class="mail-heading"><div class="mail-postmark"><span class="postroom-mark" aria-hidden="true">✳</span> THINGS I WANTED TO TELL YOU</div>
    <div class="mail-header-row">
     <span class="postroom-pocket-scene" aria-hidden="true">${courier()}</span>
-    <div class="postroom-title-copy"><h1>Maha, <em>you’ve got post.</em></h1><p>I thought of you, Habibiii. So I wrote it down.</p></div>
+    <div class="postroom-title-copy"><h1>Maha, <em>you’ve got post.</em></h1><p>Some things are easier to say when I imagine you sitting across from me.</p></div>
     <img class="love-stamp" alt="To Maha, with love" src="./assets/letters/maha-seal.webp" width="412" height="412">
    </div></header>`;
  }
@@ -142,7 +142,7 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
 
  function inbox(){
   const items=list().filter(l=>l.section==='inbox');
-  return `<section class="mail-inbox-list" aria-label="Letters waiting for Maha">${awayShelf()}<div class="mail-section-caption"><div><span class="postroom-section-kicker">THE LETTER SHELF / 01</span><h2>Little notes, <em>big or small.</em></h2><p>Pick whichever letter feels right today. I'll be right here.</p></div><span class="postroom-section-count">${items.length} letters</span></div><div class="postroom-letter-grid">${items.map(itemMarkup).join('')}</div></section>`;
+  return `<section class="mail-inbox-list" aria-label="Letters waiting for Maha">${awayShelf()}<div class="mail-section-caption"><div><span class="postroom-section-kicker">THE LETTER SHELF / 01</span><h2>A little post, <em>just for you.</em></h2><p>Silly stories, ordinary days, and a few things I never want you to forget.</p></div><span class="postroom-section-count">${items.length} letters</span></div><div class="postroom-letter-grid">${items.map(itemMarkup).join('')}</div></section>`;
  }
  function specialDays(){
   const notes=list().filter(l=>l.section==='occasion');
@@ -153,7 +153,7 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
     ${next.ready?`<div class="occasion-actions">${next.choices.map(c=>`<button type="button" data-open-occasion="${esc(c.id)}">Open ${esc(c.name)} ↗</button>`).join('')}</div>`:`<span class="postroom-spotlight-wait">✉ Sealed for ${esc(next.when)}</span>`}
    </aside>`:'';
   return `<section class="mail-inbox-list postroom-special-days" aria-label="Letters for special days">
-   <div class="mail-section-caption"><div><span class="postroom-section-kicker">SPECIAL DAYS</span><h2>A day <em>of its own.</em></h2><p>One complete letter for each special day, opening at midnight in Kuwait. Save it whenever you like.</p></div></div>
+   <div class="mail-section-caption"><div><span class="postroom-section-kicker">SPECIAL DAYS</span><h2>Days worth <em>remembering.</em></h2><p>Birthdays, celebrations, and quiet blessings. Each letter opens on its day, in Kuwait time.</p></div></div>
    ${spotlight}<div class="postroom-special-date-grid">
    ${events.map(({letter:l,name,when,date:opening})=>`<div class="postroom-special-wrap ${occasionVisible(l.unlock,date)?'is-near':''}" data-occasion="${esc(l.occasion)}">
     <span class="postroom-special-date">${esc(name)} · ${esc(when)}${opening?' '+esc(opening.slice(0,4)):''}</span>${itemMarkup(l)}</div>`).join('')}
@@ -163,14 +163,14 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
   const items=list().filter(l=>l.section==='openWhen');
   // Personal letters are opened deliberately and stay outside the mood picker.
   const shelves=[
-   {name:'For the slower days',hint:'Come, sit with me for a minute. I’ll do the talking.',ids:['when-tired','when-miss-home','when-prayer','when-nervous','when-cant-sleep','when-overthinking','when-stuck','when-forgot-yourself']},
-   {name:'For the days with stories',hint:'Start wherever you like, Habibiii. I want the long version.',ids:['when-great-news','when-laugh','when-finished-big','when-raining','when-change-scene','when-first-vlog']},
-   {name:'When you think of me',hint:'For the days you miss me, the days you’re angry with me, and all the days in between.',ids:personalLetters}
+   {name:'When the day feels heavy',hint:'Come sit down, Magaa. Nothing to prove and nothing to finish.',ids:['when-tired','when-miss-home','when-prayer','when-nervous','when-cant-sleep','when-overthinking','when-stuck','when-forgot-yourself']},
+   {name:'When you've got a story',hint:'Good news, ridiculous moments, rainy afternoons—I want every detail.',ids:['when-great-news','when-laugh','when-finished-big','when-raining','when-change-scene','when-first-vlog']},
+   {name:'A little space between you and me',hint:'Some letters tease. Some tell the truth quietly. Open only what feels right.',ids:personalLetters}
   ];
   const used=new Set(shelves.flatMap(s=>s.ids));
   shelves[0].ids.push(...items.filter(l=>!used.has(l.id)).map(l=>l.id));
   const section=(name,hint,group)=>`<section class="when-shelf" aria-label="${esc(name)}"><div class="when-shelf-heading"><div><h3>${esc(name)}</h3><p>${esc(hint)}</p></div><span class="when-shelf-flourish" aria-hidden="true">✳</span></div><div class="when-bundle">${group.map((l,i)=>`<div class="when-clip"><span class="when-symbol" aria-hidden="true">${String(i+1).padStart(2,'0')}</span>${itemMarkup(l)}</div>`).join('')}</div></section>`;
-  return `<section class="when-collection" aria-label="Letters for different moments"><div class="mail-section-caption"><div><span class="postroom-section-kicker">OPEN WHEN…</span><h2>For a day <em>like this.</em></h2><p>No right mood. No right order. Pick a letter for today. There is no right order.</p></div></div><div class="postroom-surprise"><span><b>Can't decide, Habibiii?</b> Tell me how the day feels first. No guessing, no wrong kind of letter.</span><button type="button" data-pick-letter>Pick one for me ✳</button></div>${shelves.map(s=>section(s.name,s.hint,s.ids.map(id=>items.find(l=>l.id===id)).filter(Boolean))).join('')}<p class="mail-draft-note">These are yours to open whenever you like.</p></section>`;
+  return `<section class="when-collection" aria-label="Letters for different moments"><div class="mail-section-caption"><div><span class="postroom-section-kicker">OPEN WHEN…</span><h2>Whatever kind of <em>day it is.</em></h2><p>Some days need a laugh. Some days need quiet. Choose your kind of company.</p></div></div><div class="postroom-surprise"><span><b>What kind of day is it, Magaa?</b> Choose a feeling and I'll find you a letter. The personal ones are yours to open deliberately.</span><button type="button" data-pick-letter>Pick one for me ✳</button></div>${shelves.map(s=>section(s.name,s.hint,s.ids.map(id=>items.find(l=>l.id===id)).filter(Boolean))).join('')}<p class="mail-draft-note">These are yours to open whenever you like.</p></section>`;
  }
  function keepsakes(){
   const selected=list().filter(l=>bookmark(allKept(),l.id));
@@ -285,7 +285,7 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
  function readerPage(){return current.kind==='handwritten'?handwrittenPage():`<article class="letter-verse">${paragraphs([current.pages?.[page]||''])}</article>`;}
  function notePicker(){
   if(current.kind==='handwritten'||totalPages()<=1)return '';
-  return `<section class="reader-note-picker" aria-label="Choose an individual letter"><p>OPEN ANY NOTE · ANY ORDER, ANY DAY</p><nav aria-label="Choose a complete little letter">${current.pages.map((_,i)=>`<button type="button" data-select-note="${i}" aria-current="${i===page?'true':'false'}" aria-label="Letter ${i+1}: ${esc(current.noteTitles?.[i]||'A little note')}"><span>${String(i+1).padStart(2,'0')}</span><small>${esc(current.noteTitles?.[i]||'A little note')}</small></button>`).join('')}</nav></section>`;
+  return `<section class="reader-note-picker" aria-label="Choose an individual letter"><p>PICK A PAGE · STAY A WHILE</p><nav aria-label="Choose a complete little letter">${current.pages.map((_,i)=>`<button type="button" data-select-note="${i}" aria-current="${i===page?'true':'false'}" aria-label="Letter ${i+1}: ${esc(current.noteTitles?.[i]||'A little note')}"><span>${String(i+1).padStart(2,'0')}</span><small>${esc(current.noteTitles?.[i]||'A little note')}</small></button>`).join('')}</nav></section>`;
  }
  function readerFoot(){if(totalPages()===1)return `<div class="reader-pagination reader-one-letter"><span>One complete little letter, just for today. ♡</span></div>`;const last=page===totalPages()-1;return `<div class="reader-pagination"><button data-prev-page type="button" ${page===0?'disabled':''} aria-label="Previous little letter">← Another letter</button><span class="reader-page-index">${page+1} of ${totalPages()}</span><button data-next-page type="button" ${last?'disabled':''} aria-label="Next little letter">Another letter →</button></div>`;}
  function readerProgress(){if(totalPages()===1)return '';return `<div class="reader-progress" role="progressbar" aria-label="Selected little letter" aria-valuemin="1" aria-valuemax="${totalPages()}" aria-valuenow="${page+1}"><span class="reader-progress-label">LETTER ${String(page+1).padStart(2,'0')} / ${String(totalPages()).padStart(2,'0')}</span><span class="reader-progress-bars" aria-hidden="true">${Array.from({length:totalPages()},(_,i)=>`<i class="${i===page?'is-read':''}"></i>`).join('')}</span></div>`;}
@@ -300,7 +300,7 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
    <div class="reader-navigation"><button type="button" data-back-letters aria-label="Back to letters" title="Back to letters"><span aria-hidden="true">←</span></button><span class="reader-privacy">A NOTE, ONLY FOR MAHA <span aria-hidden="true">✳</span></span></div>
    <div class="postroom-reader-stage"><div class="postroom-paper-shadow" aria-hidden="true"></div>
    <div class="reader-paper" tabindex="0" aria-label="Letter paper. Use left and right arrow keys to choose another little letter."><span class="reader-tape" aria-hidden="true"></span><span class="reader-wax-stamp" aria-hidden="true">M</span>
-    <div class="reader-intro"><span class="reader-dateline">${current.date?esc(niceDate(current.date))+' · ':''}${totalPages()>1?'A NOTE, JUST FOR MAHA':'A SPECIAL DAY WISH FOR MAHA'}</span><h1>${esc(current.title)}</h1>${totalPages()>1?`<h2 class="reader-note-title">${esc(current.noteTitles?.[page]||`Little letter ${page+1}`)}</h2>`:''}<p class="reader-deck">${esc(current.preview||'A little note from me to you.')}</p>${current.draft?'<span class="reader-draft">A LETTER STILL BEING WRITTEN</span>':''}</div>
+    <div class="reader-intro"><span class="reader-dateline">${current.date?esc(niceDate(current.date))+' · ':''}${totalPages()>1?'A NOTE, FOR YOU':'A SPECIAL DAY WISH FOR MAHA'}</span><h1>${esc(current.title)}</h1>${totalPages()>1?`<h2 class="reader-note-title">${esc(current.noteTitles?.[page]||`Little letter ${page+1}`)}</h2>`:''}<p class="reader-deck">${esc(current.preview||'A little note from me to you.')}</p>${current.draft?'<span class="reader-draft">A LETTER STILL BEING WRITTEN</span>':''}</div>
     ${notePicker()}${readerProgress()}<div class="reader-page" id="reader-page" aria-live="polite" aria-label="${totalPages()>1?'Complete little letter '+(page+1)+' of '+totalPages():'A complete special-day letter'}">${readerPage()}</div>
     ${missSecret?`<section class="reader-miss-secret" aria-label="P.S. secret note for page ${page+1}, only if you want one">
       <span class="reader-miss-seal" aria-hidden="true">♡</span>
