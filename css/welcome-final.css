@@ -867,3 +867,22 @@
  .app-frame[data-scene="welcome"] .welcome-door{transition:none!important}
  .app-frame[data-scene="welcome"] .maha-welcome-card{animation:none!important}
 }
+
+/* Second beat: the door playfully checks Maha's nickname. */
+.app-frame[data-scene="welcome"] .maha-welcome.is-checking .welcome-door-flower{
+ animation:welcome-curious .7s ease-in-out 1;
+}
+.app-frame[data-scene="welcome"] .maha-welcome.is-checking .maha-welcome-card{
+ border-color:#d9ad84!important;
+}
+.app-frame[data-scene="welcome"] .maha-welcome.is-checking .welcome-door-knob{
+ box-shadow:0 0 0 5px #f4d9a331,0 2px 5px #33251c88;
+}
+@keyframes welcome-curious{
+ 0%,100%{transform:rotate(0)}
+ 30%{transform:rotate(-13deg)}
+ 70%{transform:rotate(12deg)}
+}
+@media(prefers-reduced-motion:reduce){
+ .app-frame[data-scene="welcome"] .maha-welcome.is-checking .welcome-door-flower{animation:none!important}
+}
