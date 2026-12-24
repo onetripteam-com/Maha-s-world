@@ -51,7 +51,7 @@
   <link rel="stylesheet" href="./css/postroom-encore.css">
   <link rel="stylesheet" href="./css/postroom-moods.css?v=2">
   <link rel="stylesheet" href="./css/letter-miss-secret.css">
-  <link rel="stylesheet" href="./css/ui-integrity.css">
+  <link rel="stylesheet" href="./css/ui-integrity.css?v=2">
   <link rel="stylesheet" href="./css/kitchen-corner.css">
   <link rel="stylesheet" href="./css/letters-seven-notes.css">
   <link rel="stylesheet" href="./css/special-days.css">
@@ -92,7 +92,7 @@
     window.addEventListener('unhandledrejection', event => {
       if (isLoading()) { lastError = event.reason?.message || 'A required file could not load'; showRecovery(); }
     });
-    const start = () => import('./js/main.js?v=33').catch(error => {
+    const start = () => import('./js/main.js?v=34').catch(error => {
       lastError = error?.message || 'The app could not start';
       if (isLoading()) showRecovery();
       else console.error('MAHA startup error:', error);
