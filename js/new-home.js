@@ -30,170 +30,170 @@ const welcomeWhisper=(visits,date)=>welcomeWhispers[(Math.max(1,Number(visits)||
 const welcomeMoments={
  "morning": [
   [
-   "Mahaa ji, the sun is taking attendance.",
-   "Your blanket has requested one more holiday."
+   "Morning, Habibiii. Finally awake?",
+   "I nearly asked the sun to come back later. Madam has her own timings, apparently."
   ],
   [
-   "Habibiii, the kettle has breaking news.",
-   "Apparently chai is now a perfectly valid breakfast plan."
+   "Mahaa ji, good morning.",
+   "Did you sleep well, or did you negotiate with your alarm again?"
   ],
   [
-   "Doctor, your morning appointment is here.",
-   "Patient: one extremely dramatic houseplant."
+   "Hey, Magaa. Come here a second.",
+   "Before the day starts asking things of you, how are you doing?"
   ],
   [
-   "Magaa, the curtains are showing off again.",
-   "They insist this sunlight was arranged especially for you."
+   "Good morning, Doctor.",
+   "Today's first appointment: you, a cup of chai, and absolutely no paperwork."
   ],
   [
-   "Hello, sleepy superstar.",
-   "The birds rehearsed all night and still missed their cue."
+   "Oh, look who decided to join the morning!",
+   "I told the flowers to behave. They've been showing off ever since."
   ],
   [
-   "Maha, a fresh page has opened.",
-   "No instructions. You get to write the interesting bits."
+   "Morning, Maha.",
+   "I hope you woke up feeling lighter. And if not, we can start slowly."
   ],
   [
-   "An official morning announcement!",
-   "The sofa has declared today a no-judgement zone."
+   "Habibiii, I've got a serious question.",
+   "Breakfast first, or are we pretending coffee counts as a complete plan?"
   ],
   [
-   "Guess who the flowers were waiting for?",
-   "They refuse to start the day without their favourite visitor."
+   "Hey, sleepyhead.",
+   "I kept the nicest bit of sunshine for you. Don't ask how I managed that."
   ],
   [
-   "Good morning from your tiny universe.",
-   "Somewhere between the first sip and first smile, magic happens."
+   "Magaa, you know what?",
+   "I like these ordinary mornings. Especially the part where you turn up."
   ],
   [
-   "Oi, early bird—or ambitious night owl?",
-   "The imaginary bakery saved you the best croissant."
+   "Good morning, you.",
+   "No grand plans from me. Tell me what kind of day you want and we'll start there."
   ]
  ],
  "afternoon": [
   [
-   "Dr. Maha, an urgent consultation!",
-   "The biscuits are disappearing under mysterious circumstances."
+   "Ah, there you are, Magaa.",
+   "Come sit. Tell me everything, or tell me absolutely nothing. Both are fine."
   ],
   [
-   "Habibiii, plot twist at lunchtime.",
-   "The clock says work. The music says absolutely not."
+   "Habibiii, have you eaten?",
+   "Yes, I'm asking. And yes, I'll ask again if you dodge the question."
   ],
   [
-   "Magaa, you have a visitor.",
-   "It is five minutes of peace, arriving without an appointment."
+   "Doctor, quick check-up.",
+   "Have you smiled today? No? Right, I'll have to be extra ridiculous."
   ],
   [
-   "Breaking news from the living room.",
-   "The flowers have elected you president of doing whatever you like."
+   "Maha, how's the day treating you?",
+   "Should I be nice to it, or do we have complaints to file?"
   ],
   [
-   "Hello, chief mischief officer.",
-   "Your afternoon has been cleared for one ridiculous adventure."
+   "Mahaa ji, permission to interrupt?",
+   "Just checking whether you've remembered to take a break."
   ],
   [
-   "Mahaa ji, the sun is getting dramatic.",
-   "Someone please tell it this is not a film audition."
+   "Hey, you made it back.",
+   "I was saving a silly story for you. It has absolutely no useful ending."
   ],
   [
-   "Psst. The radio knows something.",
-   "There is a song with your name written all over its mood."
+   "Magaa, important afternoon business.",
+   "Tea, music, or a five-minute escape? You get the deciding vote."
   ],
   [
-   "Welcome to the unofficial tea committee.",
-   "Attendance: you. Agenda: absolutely confidential."
+   "Habibiii, don't give me that look.",
+   "I know you have things to do. I'm only stealing one tiny smile."
   ],
   [
-   "Doctor, take a look at this diagnosis.",
-   "A severe shortage of nonsense. Treatment: explore one door."
+   "Hello, Maha.",
+   "If today has been a lot, you don't have to make it sound easier here."
   ],
   [
-   "There you are, Magaa!",
-   "The room was pretending not to check the clock."
+   "Oi, busy person.",
+   "The world can borrow you again in a minute. I want to hear how you're doing."
   ]
  ],
  "dusk": [
   [
-   "Mahaa ji, the sky is being theatrical.",
-   "It has spent all day preparing this grand finale."
+   "Hey, Maha. You're back.",
+   "Come see the sky. It's being dramatic again, and I need your opinion."
   ],
   [
-   "Habibiii, the lamps have a secret.",
-   "They switch on early whenever they hear you are coming."
+   "Evening, Habibiii.",
+   "How was your day? Start with the funniest part. Or the annoying part. I'm listening."
   ],
   [
-   "Magaa, the evening committee has voted.",
-   "Motion passed: shoes off, shoulders down, music on."
+   "Magaa, look at the time.",
+   "Even the sun has clocked out. You're allowed to stop being productive too."
   ],
   [
-   "A golden-hour invitation for Maha.",
-   "Come see what the windows have been painting."
+   "Mahaa ji, welcome home.",
+   "I left the lights warm. It just felt nicer that way."
   ],
   [
-   "Doctor, evening rounds are starting.",
-   "First patient: a sofa with an incurable case of cosiness."
+   "There you are, Doctor.",
+   "Long day? I'll make the imaginary chai. You handle the storytelling."
   ],
   [
-   "Your sunset has arrived, madam.",
-   "No tickets needed. Front-row seat reserved."
+   "Hey, you.",
+   "No need to be cheerful for me. Just come in as you are."
   ],
   [
-   "Hey, you made it to the pretty part.",
-   "The day may have been chaotic; the sky still remembered colour."
+   "Habibiii, quick question.",
+   "Do we put on music, or do we sit and judge the sunset like experts?"
   ],
   [
-   "The room has dimmed the spotlight.",
-   "Not everything wonderful needs an audience."
+   "Maha, I saved you this moment.",
+   "Nothing extraordinary. Just a quiet evening I thought you'd like."
   ],
   [
-   "Habibiii, someone left the radio on.",
-   "It seems to be auditioning for your evening soundtrack."
+   "Magaa, the cushions missed you.",
+   "I told them not to be dramatic. They clearly didn't listen."
   ],
   [
-   "Maha, the city is changing gears.",
-   "Here, you can take the scenic route instead."
+   "Oh, good. You're here.",
+   "Now this evening feels a little more like itself. What shall we do?"
   ]
  ],
  "night": [
   [
-   "Mahaa ji, the moon has a complaint.",
-   "Apparently you are stealing all the sparkle."
+   "Still awake, Habibiii?",
+   "I was going to tell you to sleep, but look who's talking."
   ],
   [
-   "Habibiii, the house is whispering.",
-   "It promises not to tell anyone you are still awake."
+   "Good night, Mahaa ji.",
+   "Whatever today was, you've done enough for one day. Come rest."
   ],
   [
-   "Doctor, the night shift has begun.",
-   "Your only patient is a pillow demanding attention."
+   "Magaa, one last question.",
+   "Did anything make you laugh today? I want to hear about it."
   ],
   [
-   "Magaa, the stars have taken their seats.",
-   "The performance is silent, but the view is spectacular."
+   "Hey, Maha.",
+   "If your mind is still busy, you can leave some of those thoughts here for a while."
   ],
   [
-   "Hello, midnight explorer.",
-   "Some doors are more interesting when the world goes quiet."
+   "Doctor, your night shift is cancelled.",
+   "Official orders: get comfortable and stop arguing with your pillow."
   ],
   [
-   "Maha, the city has lowered its voice.",
-   "You do not have to solve anything tonight."
+   "Habibiii, don't stay up too late.",
+   "And before you say anything, yes, I know I'm being annoying."
   ],
   [
-   "A secret note from the moon.",
-   "It says you can leave unfinished things for tomorrow."
+   "Maha, look outside.",
+   "The whole world seems quieter now. We don't have to fill the silence."
   ],
   [
-   "Habibiii, your blanket has sent a reminder.",
-   "It would like to know why the reunion is taking so long."
+   "Hey, night owl.",
+   "Want one more song before bed? I'll pretend this is the last one."
   ],
   [
-   "The night radio is on your side.",
-   "One song, one memory, and no need to explain either."
+   "Magaa, come in.",
+   "You don't owe this room a good mood. I just like having you here."
   ],
   [
-   "Magaa, the constellations are gossiping.",
-   "I am fairly sure one of them mentioned your name."
+   "Good night, you.",
+   "Sleep when you're ready. This place will still be here tomorrow."
   ]
  ]
 };
