@@ -5,3 +5,15 @@
 .cinematic-room .cinematic-note{display:none!important}
 @media(max-width:759px){.cinematic-room .room-heading.simple-welcome{left:16px!important;right:auto!important;top:calc(90px + env(safe-area-inset-top,0px))!important;width:min(265px,calc(100vw - 32px))!important;max-width:calc(100vw - 32px)!important;transform:none!important;padding:0!important;background:transparent!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important}.cinematic-room .room-heading.simple-welcome h1{font-size:clamp(27px,7.5vw,36px)!important;line-height:1.12!important;margin:0 0 5px!important}.cinematic-room .room-heading.simple-welcome #room-welcome-copy{font:400 11px/1.35 system-ui,sans-serif!important;max-width:245px!important}}
 @media(max-width:759px) and (max-height:650px){.cinematic-room .room-heading.simple-welcome{top:calc(76px + env(safe-area-inset-top,0px))!important}}
+
+/* Final positioning: quiet, non-interactive writing in the upper-left of the room. */
+.cinematic-room .room-heading.simple-welcome,.cinematic-room .room-heading.simple-welcome *{pointer-events:none!important;cursor:default!important}
+.cinematic-room .room-heading.simple-welcome{top:clamp(118px,18vh,178px)!important;left:clamp(20px,3vw,40px)!important;width:min(345px,34vw)!important;background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+.cinematic-room .room-heading.simple-welcome h1{font-size:clamp(29px,3.8vw,49px)!important;max-width:100%!important}
+.cinematic-room .room-heading.simple-welcome #room-welcome-copy{font-size:clamp(11px,.95vw,13px)!important;line-height:1.38!important;max-width:300px!important;letter-spacing:0!important}
+@media(max-width:759px){
+ .cinematic-room .room-heading.simple-welcome{top:calc(112px + env(safe-area-inset-top,0px))!important;left:16px!important;right:auto!important;width:min(245px,66vw)!important;max-width:min(245px,66vw)!important;transform:none!important}
+ .cinematic-room .room-heading.simple-welcome h1{font-size:clamp(25px,6.8vw,32px)!important;line-height:1.12!important;margin:0 0 5px!important}
+ .cinematic-room .room-heading.simple-welcome #room-welcome-copy{font-size:10px!important;line-height:1.36!important;max-width:225px!important}
+}
+@media(max-width:759px) and (max-height:650px){.cinematic-room .room-heading.simple-welcome{top:calc(91px + env(safe-area-inset-top,0px))!important}}
