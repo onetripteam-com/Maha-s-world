@@ -1060,3 +1060,54 @@
   margin:13px 0 0!important;font-size:11px!important;
  }
 }
+
+/* A changing handful of postcards, not a fixed three-place stack. */
+#portal-screen[data-place="travel"] .travel-desk-v4 .travel-rotating-faces{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ align-items:start!important;gap:clamp(8px,1.8vw,17px)!important;
+ width:100%!important;min-width:0!important;
+}
+#portal-screen[data-place="travel"] .travel-desk-v4 .travel-rotating-faces .travel-postcard-small{
+ position:relative!important;inset:auto!important;
+ display:flex!important;flex-direction:column!important;
+ width:100%!important;min-width:0!important;max-width:100%!important;
+ height:auto!important;margin:0!important;
+ transform:none!important;box-sizing:border-box!important;
+ border-radius:3px!important;overflow:hidden!important;
+}
+#portal-screen[data-place="travel"] .travel-desk-v4 .travel-rotating-faces .travel-postcard-small>span{
+ display:block!important;width:100%!important;min-width:0!important;
+ aspect-ratio:3 / 2!important;overflow:hidden!important;
+}
+#portal-screen[data-place="travel"] .travel-desk-v4 .travel-rotating-faces .travel-postcard-small>span img{
+ width:100%!important;height:100%!important;object-fit:cover!important;
+}
+#portal-screen[data-place="travel"] .travel-desk-v4 .travel-rotating-faces .travel-postcard-small small{
+ display:block!important;white-space:normal!important;
+ margin-top:8px!important;line-height:1.35!important;
+}
+#portal-screen[data-place="travel"] .travel-desk-v4 .travel-postcard-controls{
+ display:flex!important;align-items:center!important;flex-wrap:wrap!important;
+ gap:12px!important;justify-content:space-between!important;
+ margin-top:18px!important;
+}
+#portal-screen[data-place="travel"] .travel-desk-v4 .travel-postcard-controls button{
+ appearance:none;border:1px solid #dfb88a!important;
+ border-radius:99px!important;background:#f7e5c8!important;
+ color:#57372c!important;padding:10px 16px!important;
+ font:600 12px/1.2 Georgia,serif!important;cursor:pointer;
+}
+#portal-screen[data-place="travel"] .travel-desk-v4 .travel-postcard-controls button:focus-visible{
+ outline:3px solid #f6d394!important;outline-offset:3px!important;
+}
+#portal-screen[data-place="travel"] .travel-desk-v4 .travel-postcard-controls small{
+ color:#f6dfbf!important;font:12px Georgia,serif!important;
+}
+@media(max-width:620px){
+ #portal-screen[data-place="travel"] .travel-desk-v4 .travel-rotating-faces{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ }
+ #portal-screen[data-place="travel"] .travel-desk-v4 .travel-rotating-faces .travel-postcard-small:nth-child(3){
+  display:none!important;
+ }
+}
