@@ -255,14 +255,19 @@ $('#studio-apply').addEventListener('click',()=>{
  catch(err){status('Could not apply JSON: '+err.message,true);}
 });
 $('#studio-export').addEventListener('click',()=>{
+ const kind=view.category,doc=view.data.get(kind);
+ if(!doc){status('The collection has not loaded yet. Select it again and retry.',true);return;}
+ let warning='';
+ try{validate(kind,doc);}catch(err){warning=err.message;}
  try{
-  const kind=view.category,doc=view.data.get(kind);validate(kind,doc);
+  // Always allow a backup of the user's own draft. Validation protects
+  // publishing/importing, but must never trap someone's edits in the browser.
   const blob=new Blob([JSON.stringify(doc,null,2)+'\n'],{type:'application/json'});
   const url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download=collections[kind].path.split('/').pop();document.body.append(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
-  status('Validated JSON exported. Review the file before replacing the original in a private, tested deployment.');
- }catch(err){status('Export blocked: '+err.message,true);}
+  status(warning?'Draft downloaded, but it needs a correction before publishing: '+warning:'JSON downloaded successfully. Send the file here when ready.',!!warning);
+ }catch(err){status('Download failed: '+err.message+'. You can still copy the JSON from the Advanced editor.',true);}
 });
 $('#studio-reset').addEventListener('click',()=>{
  if(!confirm('Discard the local changes to '+collections[view.category].title+' and restore the repository version?'))return;
