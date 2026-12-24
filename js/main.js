@@ -87,11 +87,11 @@ function start(){
 async function welcome(){
  if(store.get('welcomeAnswered')===true||store.get('completed')===true){start();return;}
  frame.dataset.scene='welcome';
- const fallback={"heading":"Wait, wait… is that you, Habibiii?","description":"I heard a very special girl might be stopping by. Her name is Maha, and somehow she makes ordinary days feel a little brighter. Before you look around, one tiny question…","nameLabel":"What does this boy call you?","button":"That's me! Let me in ♡","success":"There you are, Habibiii! ♡ Come on in, Maha jiii. Your little world is waiting.","wrongHint":"Hmm, that doesn't sound quite right. Try Maha or the nickname I call you. ♡"};
+ const fallback={"heading":"Psst… someone's at the door. ♡","description":"I was told someone very special might find this little place. I may have made a few things for her. Okay, more than a few. But first…","nameLabel":"Who's knocking?","button":"It's me! Open up ♡","success":"Habibiii! I knew it was you. Come in, Maha jiii. I have things to show you. ♡","wrongHint":"Hmm… I don't think that's what this boy calls you. One more try? ♡"};
  // Fetch the greeting content before rendering so the Studio can edit all
  // visible copy without touching the accepted nicknames or login behaviour.
  let words=fallback;
- try{const content=await getJSON('../content/welcome.json?v=2');words={...fallback,...content};}
+ try{const content=await getJSON('../content/welcome.json?v=3');words={...fallback,...content};}
  catch(error){console.warn('Using built-in welcome copy:',error?.message||error);}
  // Every value is inserted as text, never interpreted as HTML.
  const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -103,10 +103,10 @@ async function welcome(){
    <h1 id="welcome-title">${safe(words.heading)}</h1>
    <p class="welcome-description">${safe(words.description)}</p>
    <label for="welcome-name">${safe(words.nameLabel)}</label>
-   <input id="welcome-name" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" placeholder="A little hint: Maha or Habibi…" required aria-describedby="welcome-reply">
+   <input id="welcome-name" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" placeholder="Your answer…" required aria-describedby="welcome-reply">
    <button class="button button-primary" type="submit">${safe(words.button)}</button>
    <p id="welcome-reply" role="status" aria-live="polite"></p>
-   <p class="welcome-footnote">No real password here. Just a little hello before the surprises. ♡</p>
+   <p class="welcome-footnote">A tiny question. A whole little world on the other side. ♡</p>
   </form>
  </section>`;
  const form=root.querySelector('form'),input=form.querySelector('input'),reply=form.querySelector('[role="status"]');
