@@ -505,3 +505,175 @@
  #portal-screen[data-place="letters"] .mail-tabs button{min-width:0!important}
  #portal-screen[data-place="letters"] .mail-section-caption{gap:7px!important}
 }
+
+/* One-time arrival: a quiet, self-contained invitation, not a login screen.
+   Hide the normal room navigation until Maha enters; it has no role here. */
+.app-frame[data-scene="welcome"]{
+ background:#1d3830!important;
+}
+.app-frame[data-scene="welcome"] .app-header{
+ visibility:hidden!important;
+ pointer-events:none!important;
+}
+.app-frame[data-scene="welcome"] .scene-root{
+ position:relative;
+ min-height:calc(100dvh - 60px);
+}
+.app-frame[data-scene="welcome"] .maha-welcome{
+ position:relative;
+ isolation:isolate;
+ box-sizing:border-box;
+ display:grid;
+ place-items:center;
+ width:100%;
+ min-height:calc(100dvh - 60px);
+ padding:clamp(24px,5vh,64px) clamp(16px,4vw,48px) calc(35px + env(safe-area-inset-bottom,0px));
+ overflow:hidden;
+ background:
+  radial-gradient(ellipse at 78% 20%,#cda57d39,transparent 48%),
+  radial-gradient(ellipse at 15% 88%,#6f9a7a40,transparent 53%),
+  linear-gradient(148deg,#294c40 0%,#1c3831 52%,#172c29 100%);
+ color:#294739;
+}
+.app-frame[data-scene="welcome"] .maha-welcome:before{
+ content:"";position:absolute;inset:16px;z-index:-1;
+ border:1px solid #f5dcb12a;border-radius:20px;
+ pointer-events:none;
+}
+.app-frame[data-scene="welcome"] .welcome-atmosphere{
+ position:absolute;inset:0;pointer-events:none;overflow:hidden;
+}
+.app-frame[data-scene="welcome"] .welcome-star{
+ position:absolute;color:#e9c69c;opacity:.4;
+ font:normal clamp(30px,5vw,68px)/1 Georgia,serif;
+}
+.app-frame[data-scene="welcome"] .welcome-star-one{left:9%;top:19%;transform:rotate(-15deg)}
+.app-frame[data-scene="welcome"] .welcome-star-two{right:12%;top:27%;transform:rotate(12deg);opacity:.28}
+.app-frame[data-scene="welcome"] .welcome-star-three{right:19%;bottom:13%;font-size:30px;opacity:.22}
+.app-frame[data-scene="welcome"] .maha-welcome-card{
+ position:relative;
+ display:flex!important;flex-direction:column;align-items:stretch;
+ box-sizing:border-box;
+ width:min(100%,510px)!important;
+ max-width:510px!important;
+ margin:0 auto!important;
+ padding:clamp(25px,4vw,43px)!important;
+ border:1px solid #e1c9a7!important;
+ border-radius:22px!important;
+ background:linear-gradient(155deg,#fffaf0 0%,#f5eddf 100%)!important;
+ box-shadow:0 24px 70px #0a211b65,0 3px 0 #b7a68b30!important;
+ text-align:left!important;
+ overflow:visible!important;
+}
+.app-frame[data-scene="welcome"] .welcome-seal{
+ display:grid;place-items:center;align-self:center;
+ width:53px;height:53px;margin:0 0 14px;
+ border-radius:50%;border:1px solid #c79c82;
+ background:#e6c4a9;color:#81574b;
+ font:normal 32px/1 Georgia,serif;
+}
+.app-frame[data-scene="welcome"] .welcome-eyebrow{
+ margin:0 0 14px!important;
+ color:#8a6554!important;
+ font:700 10px/1.5 system-ui,sans-serif!important;
+ letter-spacing:.16em!important;text-align:center!important;
+}
+.app-frame[data-scene="welcome"] .maha-welcome-card h1{
+ margin:0 0 14px!important;
+ color:#25483b!important;
+ font:normal clamp(29px,4.4vw,43px)/1.13 Georgia,serif!important;
+ letter-spacing:-.035em!important;
+ text-align:center!important;
+ text-wrap:balance;
+}
+.app-frame[data-scene="welcome"] .welcome-description{
+ margin:0 0 24px!important;
+ color:#586458!important;
+ font:400 clamp(14px,1.4vw,16px)/1.62 system-ui,sans-serif!important;
+ text-align:center!important;
+ text-wrap:pretty;
+}
+.app-frame[data-scene="welcome"] .maha-welcome-card label{
+ display:block!important;
+ margin:0 0 8px!important;
+ color:#365446!important;
+ font:700 12px/1.4 system-ui,sans-serif!important;
+ letter-spacing:.02em;
+}
+.app-frame[data-scene="welcome"] #welcome-name{
+ display:block!important;
+ box-sizing:border-box!important;
+ width:100%!important;
+ min-width:0!important;
+ min-height:52px!important;
+ padding:12px 15px!important;
+ margin:0 0 13px!important;
+ border:1px solid #b8bda8!important;
+ border-radius:12px!important;
+ background:#fffef9!important;
+ color:#234337!important;
+ font:500 16px/1.3 system-ui,sans-serif!important;
+ box-shadow:none!important;
+}
+.app-frame[data-scene="welcome"] #welcome-name::placeholder{color:#8d9488;opacity:1}
+.app-frame[data-scene="welcome"] #welcome-name:focus-visible{
+ outline:3px solid #b8cdb8!important;outline-offset:2px!important;
+ border-color:#416d54!important;
+}
+.app-frame[data-scene="welcome"] .maha-welcome-card button[type="submit"]{
+ box-sizing:border-box!important;
+ width:100%!important;
+ min-height:52px!important;
+ margin:0!important;padding:12px 18px!important;
+ border:1px solid #234638!important;
+ border-radius:12px!important;
+ background:#295743!important;color:#fff8e8!important;
+ font:700 15px/1.4 system-ui,sans-serif!important;
+ letter-spacing:.01em!important;
+ box-shadow:0 5px 12px #214c372b!important;
+ cursor:pointer;
+}
+.app-frame[data-scene="welcome"] .maha-welcome-card button[type="submit"]:hover{
+ background:#376b50!important;
+}
+.app-frame[data-scene="welcome"] .maha-welcome-card button[type="submit"]:focus-visible{
+ outline:3px solid #b8cdb8;outline-offset:3px;
+}
+.app-frame[data-scene="welcome"] #welcome-reply{
+ min-height:0!important;
+ margin:0!important;
+ color:#85564e!important;
+ font:500 13px/1.5 system-ui,sans-serif!important;
+ text-align:center!important;
+}
+.app-frame[data-scene="welcome"] #welcome-reply:not(:empty){margin-top:13px!important}
+.app-frame[data-scene="welcome"] .welcome-footnote{
+ margin:17px 0 0!important;
+ color:#788276!important;
+ font:400 11px/1.5 system-ui,sans-serif!important;
+ text-align:center!important;
+}
+@media(max-width:600px){
+ .app-frame[data-scene="welcome"] .scene-root,
+ .app-frame[data-scene="welcome"] .maha-welcome{min-height:calc(100dvh - 52px)}
+ .app-frame[data-scene="welcome"] .maha-welcome{
+  padding:20px 15px calc(25px + env(safe-area-inset-bottom,0px));
+ }
+ .app-frame[data-scene="welcome"] .maha-welcome:before{inset:8px;border-radius:14px}
+ .app-frame[data-scene="welcome"] .maha-welcome-card{
+  padding:clamp(22px,6vw,31px)!important;border-radius:18px!important;
+ }
+ .app-frame[data-scene="welcome"] .welcome-seal{width:45px;height:45px;font-size:27px;margin-bottom:11px}
+ .app-frame[data-scene="welcome"] .welcome-description{margin-bottom:20px!important}
+ .app-frame[data-scene="welcome"] .welcome-star-one{left:4%;top:7%}
+ .app-frame[data-scene="welcome"] .welcome-star-two{right:3%;top:12%}
+}
+@media(max-height:650px){
+ .app-frame[data-scene="welcome"] .maha-welcome{padding-top:14px;padding-bottom:16px}
+ .app-frame[data-scene="welcome"] .maha-welcome-card{padding:19px 23px!important}
+ .app-frame[data-scene="welcome"] .welcome-seal{width:40px;height:40px;margin-bottom:8px;font-size:25px}
+ .app-frame[data-scene="welcome"] .welcome-description{margin-bottom:14px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .app-frame[data-scene="welcome"] .maha-welcome-card{animation:none!important}
+}
