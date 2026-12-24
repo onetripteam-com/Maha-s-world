@@ -272,10 +272,10 @@
     },
     {
       "id": "when-tired",
-      "title": "When Doctor Maha needs to recharge",
+      "title": "When you feel 2%",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "Habibiii, your day has already asked enough. Come sit down for a minute.",
+      "preview": "Habibiii, if your energy is almost gone, this one is for you. Nothing else needed today.",
       "unlock": {
         "type": "always"
       },
@@ -310,10 +310,10 @@
     },
     {
       "id": "when-miss-home",
-      "title": "For the days Kerala feels far away",
+      "title": "When you miss home",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "Habibiii, for the days when Kerala feels a little too far from where you are.",
+      "preview": "For the days Kerala feels far away, Habibiii. A little piece of home in a letter.",
       "unlock": {
         "type": "always"
       },
@@ -386,10 +386,10 @@
     },
     {
       "id": "when-nervous",
-      "title": "Before the big thing",
+      "title": "When you're afraid of what's ahead",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "Habibiii, whether it's tomorrow or five minutes from now, one steady breath at a time.",
+      "preview": "A big day tomorrow, a difficult moment coming up, or just a nervous heart. I'm cheering for you, Habibiii.",
       "unlock": {
         "type": "always"
       },
@@ -424,10 +424,10 @@
     },
     {
       "id": "when-cant-sleep",
-      "title": "Hello, midnight thinker",
+      "title": "When you can't sleep",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "Still awake, Maha jiii? A little company for the hours when your thoughts won't settle.",
+      "preview": "Still awake, Maha jiii? Here's a little company for the quiet hours.",
       "unlock": {
         "type": "always"
       },
@@ -462,10 +462,10 @@
     },
     {
       "id": "when-overthinking",
-      "title": "Please close tab number 47",
+      "title": "When you can't stop thinking",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "Maha jiii, one of those forty-seven imaginary tabs is playing music. We'll find it.",
+      "preview": "When your mind keeps replaying everything, you don't have to untangle it all tonight.",
       "unlock": {
         "type": "always"
       },
@@ -538,10 +538,10 @@
     },
     {
       "id": "when-stuck",
-      "title": "When the map stops making sense",
+      "title": "When you don't know what to do",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "If you're not sure what comes next, you don't have to work out the whole route today.",
+      "preview": "When you need a little help finding the next step, not a whole life plan.",
       "unlock": {
         "type": "always"
       },
@@ -728,10 +728,10 @@
     },
     {
       "id": "when-forgot-yourself",
-      "title": "When you don't feel quite like yourself",
+      "title": "When you feel low",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "Habibiii, you don't have to feel like your usual self to be welcome here.",
+      "preview": "For the days you don't feel quite like yourself, Habibiii. You don't have to pretend here.",
       "unlock": {
         "type": "always"
       },
@@ -1248,10 +1248,10 @@
     },
     {
       "id": "when-prayer",
-      "title": "When you'd like a little prayer",
+      "title": "When you need a little prayer",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "A gentle prayer for you, Habibiii. No need to explain what's on your mind.",
+      "preview": "A little prayer for whatever is on your heart today, Maha jiii. No explanations needed.",
       "unlock": {
         "type": "always"
       },
