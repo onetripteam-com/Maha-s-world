@@ -1,7 +1,7 @@
 import {store} from './store.js';
 import {flowerSVG,flowerHeadSVG,bouquetMarkup,downloadBouquet} from './botanical.js';
 import {soundEffect} from './audio.js';
-import {bouquetPresentation} from './bouquet-notes.js';
+import {bouquetPresentation} from './bouquet-notes.js?v=2';
 import {move,delay} from './animation.js';
 const esc=x=>String(x).replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
 const floristWords={
