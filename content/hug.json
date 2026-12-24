@@ -1,28 +1,28 @@
 {
   "opening": [
-    "Hey, Habibiii. You don't need an occasion, an excuse, or even a particularly interesting day to come through this door.",
-    "There's a cosy seat, a kettle that thinks it's very important, and a ridiculous whale who takes his courier duties far too seriously. Take the warm corner when things feel heavy; take the mischief when they don't.",
-    "Pick seven flowers, let the radio find you a song, wander into a little place, or do absolutely nothing. This little home is yours on random Tuesdays as much as bright, big days. No attendance, no expectations, and absolutely no need to write back."
+    "Habibiii, I wish I could hand you this letter myself. I'd probably be smiling like an idiot, trying to look calm, and failing rather spectacularly.",
+    "I can't always be right beside you, and a screen can't make a proper cup of chai or give you a real hug. So I made you a little virtual home instead. Somewhere you can come when you feel happy, tired, bored, homesick, or just in the mood to wander. Even if we haven't spoken, you don't need to explain why you're here.",
+    "There's music, a ridiculous whale delivering letters, butterflies with absolutely no sense of personal space, flowers you get to choose, and little corners waiting to be discovered. I hope this place feels a bit like someone pulling out a chair and saying, 'There you are, Maha jiii. Come sit.' No occasion needed. Just be you."
   ],
-  "yes": "Come here, Habibiii. A small, warm, very optional hug. The whale is politely pretending not to look.",
+  "yes": "Then come here, Habibiii. One soft virtual hug, with both arms and absolutely no awkward pat on the back. I hope you feel a little warmth from the boy who made this for you.",
   "no": [
-    "All right, Habibiii. No hug. The flowers are still waiting for you.",
-    "I'll save the hug in the envelope and let the whale carry on with his day.",
-    "Fair enough. The little room is yours, hug or no hug."
+    "No hug? Absolutely fine, Habibiii. Your little home isn't going anywhere.",
+    "Noted. The whale has been informed that hugs require permission. He is taking this very seriously.",
+    "Fair enough, Maha jiii. You can have the music, flowers, and cosy corners without a single hug."
   ],
-  "closing": "No hug this time. The room and the flowers are yours regardless.",
-  "next": "Your little home has a few more doors worth opening.",
-  "yesButton": "Hmm… okay, boy. One ♡",
-  "noButton": "Not today",
-  "flowerButton": "The flowers, please",
-  "hugPrompt": "No pressure, Habibiii. The flowers are yours either way.",
-  "eyebrow": "A LITTLE LETTER · FOR HABIBIII",
-  "heroFirst": "Some distances",
-  "heroSecond": "are just ",
-  "heroEmphasis": "rude.",
-  "illustrationCaption": "The whale arrived with an envelope and an excessive sense of importance.",
-  "actionQuestion": "I tucked a small hug into the envelope too. Want it, Habibiii? (The whale claims he can already hear 'nice try, boy.')",
-  "footnote": "Official courier. Unofficial biscuit thief.",
-  "finalQuestion": "A perfectly good answer.",
-  "lastNoButton": "Still no"
+  "closing": "No hug needed. The door stays open to you all the same.",
+  "next": "Whenever you feel like wandering, there's a little more waiting inside.",
+  "yesButton": "Okay, one little hug ♡",
+  "noButton": "No hug, thank you",
+  "flowerButton": "Take me to the flowers ✿",
+  "hugPrompt": "A hug is only an invitation, Habibiii. Your little home is yours either way.",
+  "eyebrow": "A LETTER FROM THIS BOY · FOR YOU",
+  "heroFirst": "A little home,",
+  "heroSecond": "made with ",
+  "heroEmphasis": "you in mind.",
+  "illustrationCaption": "Your whale courier insists this is an extremely important delivery.",
+  "actionQuestion": "Before you go in… can I send you a little virtual hug? You can absolutely say no. The whale will recover.",
+  "footnote": "Courier: whale. Emotional support: butterflies.",
+  "finalQuestion": "Your choice, always.",
+  "lastNoButton": "No hug for me"
 }
