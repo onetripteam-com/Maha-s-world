@@ -62,7 +62,7 @@ export function mountFlowers(root,flowers,onDone,onCancel=null){
     </div>
    </div>
   </div>
-  <div class="f2-final" id="bouquet-final" hidden><span class="eyebrow">SEVEN FLOWERS · MADE BY MAHA</span><h2>Look what you made, Magaa. <span aria-hidden="true">✳</span></h2><p class="f2-personal-note">There. Wait, let me fix the wrapping. Perfect. That's your bunch.</p><div class="f2-final-actions"><button class="button button-outline" id="save-bouquet">Save as picture ↓</button><button class="button button-primary" id="carry-bouquet">Take them home ↗</button></div><p class="f2-export-hint" id="export-hint"></p></div>
+  <div class="f2-final" id="bouquet-final" hidden><span class="eyebrow">SEVEN FLOWERS · MADE BY MAHA</span><h2>Look what you made, Magaa. <span aria-hidden="true">✳</span></h2><p class="f2-personal-note">There. Wait, let me fix the wrapping. Perfect. That's your bunch.</p><div class="f2-final-actions"><button class="button button-outline" id="save-bouquet">Save picture ↓</button><button class="button button-primary" id="carry-bouquet">Take them home ↗</button></div><p class="f2-export-hint" id="export-hint"></p></div>
  </section>`;
  // The finished note is a real grid panel alongside the bouquet, never a floating overlay.
  const finishedPanel=root.querySelector('#bouquet-final');
@@ -199,13 +199,13 @@ export function mountFlowers(root,flowers,onDone,onCancel=null){
   renderPlace.innerHTML=bouquetMarkup(chosen,{wrapped:false,stage:'gather'})+studioVaseMarkup();
   renderPlace.querySelectorAll(':scope > svg').forEach(svg=>svg.setAttribute('viewBox','40 80 420 500'));
   display.classList.add('f2-gathering');
-  await delay(650); if(disposed) return;
+  await delay(380); if(disposed) return;
   renderPlace.innerHTML=bouquetMarkup(chosen,{wrapped:true,stage:'final'});
   display.classList.remove('f2-gathering');
   display.classList.add('f2-wrapping');
   // The wrapping paper, ribbon and label arrive in sequence, not one flat pop.
   // CSS owns this gentle reveal and disables it when reduced motion is chosen.
-  await delay(matchMedia('(prefers-reduced-motion: reduce)').matches?80:1000); if(disposed) return;
+  await delay(matchMedia('(prefers-reduced-motion: reduce)').matches?60:520); if(disposed) return;
   updateInstruction('All seven, wrapped with a little extra care.');
   const note=bouquetPresentation(chosen);
   const finalText=root.querySelector('#bouquet-final');
@@ -216,18 +216,18 @@ export function mountFlowers(root,flowers,onDone,onCancel=null){
   root.querySelector('#bouquet-final').hidden=false;
   const finalPanel=root.querySelector('#bouquet-final');
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
-   await move(finalPanel,{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'translateY(0)'},460);
+   await move(finalPanel,{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'translateY(0)'},260);
  }
  root.querySelector('#save-bouquet').addEventListener('click',async(e)=>{
   const button=e.currentTarget; button.disabled=true; button.textContent='Making your picture…';
   try{await downloadBouquet(chosen); root.querySelector('#export-hint').textContent='Saved! On iPhone, if the picture opens instead, touch and hold it to save.';}
   catch{root.querySelector('#export-hint').textContent='PNG export was blocked by this browser. Try Safari or Chrome.';}
-  finally{if(!disposed){button.disabled=false;button.textContent='Save as picture ↓';}}
+  finally{if(!disposed){button.disabled=false;button.textContent='Save picture ↓';}}
  });
  root.querySelector('#carry-bouquet').addEventListener('click',async()=>{
   if(disposed) return;
   const b=root.querySelector('.f2-bouquet');
-  await move(b,{transform:'translate3d(0,0,0) scale(1)',opacity:1},{transform:'translate3d(37%, -30%, 0) scale(.28)',opacity:.25},740);
+  await move(b,{transform:'translate3d(0,0,0) scale(1)',opacity:1},{transform:'translate3d(37%, -30%, 0) scale(.28)',opacity:.25},360);
   if(!disposed){disposed=true; onDone(chosen,bouquetPresentation(chosen).arrival);} 
  });
  update();
