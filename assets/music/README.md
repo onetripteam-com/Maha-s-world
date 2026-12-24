@@ -1,11 +1,9 @@
-# Maha's World — Habibiii FM song uploads
+# Maha's World — Habibiii FM
 
-Upload your 45 songs into this folder as MP3 files with these exact filenames:
+The 46 uploaded MP3s retain their **original filenames**. No renaming is required.
 
-song-01.mp3, song-02.mp3, ... song-45.mp3
+The cassette reads its playlist from `content/mixtape.json`. Each `src` points to the exact filename in `assets/music/`, and the visible `title` is that filename without `.mp3`. Spaces, punctuation, and apostrophes are supported.
 
-The cassette playlist lives in `content/mixtape.json`. Each entry has a `src`, `title`, and `artist` field. Replace the placeholder titles with the real song names after upload, keeping the file paths unchanged. Song names and artists appear on the cassette and in the playlist.
+When adding songs later, upload the original MP3 into this folder and add a corresponding `tracks` entry in `content/mixtape.json`. The player provides play/pause, previous/next, shuffle, repeat-one, seek, volume and a scrollable tracklist. It never autoplays.
 
-Songs only start when Maha presses Play. Shuffle, next/previous, repeat-one, seek, and volume are available. The site never autoplays. Files are served by GitHub Pages, so prefer compressed MP3s rather than enormous WAVs.
-
-Note: GitHub's browser uploader has a 25 MiB per-file limit. Larger files need Git or compression. Only upload music you have the right to host publicly: a public GitHub Pages site makes these files accessible to anyone with their URLs.
+**Public hosting note:** GitHub Pages serves these files publicly. Only host music you have permission to distribute.
