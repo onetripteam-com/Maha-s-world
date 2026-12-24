@@ -1,276 +1,282 @@
 {
-  "version": 1,
-  "note": "Upload 45 MP3 files to assets/music using these exact filenames. Replace title and artist values with actual song metadata whenever ready.",
+  "version": 2,
+  "note": "Original uploaded filenames are preserved exactly. Display titles are derived from each filename. 46 files verified in assets/music on 2026-12-24.",
   "tracks": [
     {
-      "id": "song-01",
-      "title": "Song 01",
+      "id": "track-01",
+      "title": "Agar Tum Khao",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-01.mp3"
+      "src": "./assets/music/Agar Tum Khao.mp3"
     },
     {
-      "id": "song-02",
-      "title": "Song 02",
+      "id": "track-02",
+      "title": "Baby You're perfect",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-02.mp3"
+      "src": "./assets/music/Baby You're perfect.mp3"
     },
     {
-      "id": "song-03",
-      "title": "Song 03",
+      "id": "track-03",
+      "title": "Devathe",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-03.mp3"
+      "src": "./assets/music/Devathe.mp3"
     },
     {
-      "id": "song-04",
-      "title": "Song 04",
+      "id": "track-04",
+      "title": "Dilruba",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-04.mp3"
+      "src": "./assets/music/Dilruba.mp3"
     },
     {
-      "id": "song-05",
-      "title": "Song 05",
+      "id": "track-05",
+      "title": "Dream of",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-05.mp3"
+      "src": "./assets/music/Dream of.mp3"
     },
     {
-      "id": "song-06",
-      "title": "Song 06",
+      "id": "track-06",
+      "title": "Duniya se jeethake",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-06.mp3"
+      "src": "./assets/music/Duniya se jeethake.mp3"
     },
     {
-      "id": "song-07",
-      "title": "Song 07",
+      "id": "track-07",
+      "title": "Fallin in love",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-07.mp3"
+      "src": "./assets/music/Fallin in love.mp3"
     },
     {
-      "id": "song-08",
-      "title": "Song 08",
+      "id": "track-08",
+      "title": "Getting older",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-08.mp3"
+      "src": "./assets/music/Getting older.mp3"
     },
     {
-      "id": "song-09",
-      "title": "Song 09",
+      "id": "track-09",
+      "title": "Girl in my story",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-09.mp3"
+      "src": "./assets/music/Girl in my story.mp3"
     },
     {
-      "id": "song-10",
-      "title": "Song 10",
+      "id": "track-10",
+      "title": "Gonna be okay",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-10.mp3"
+      "src": "./assets/music/Gonna be okay.mp3"
     },
     {
-      "id": "song-11",
-      "title": "Song 11",
+      "id": "track-11",
+      "title": "Her",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-11.mp3"
+      "src": "./assets/music/Her.mp3"
     },
     {
-      "id": "song-12",
-      "title": "Song 12",
+      "id": "track-12",
+      "title": "Hope",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-12.mp3"
+      "src": "./assets/music/Hope.mp3"
     },
     {
-      "id": "song-13",
-      "title": "Song 13",
+      "id": "track-13",
+      "title": "I found a woman",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-13.mp3"
+      "src": "./assets/music/I found a woman.mp3"
     },
     {
-      "id": "song-14",
-      "title": "Song 14",
+      "id": "track-14",
+      "title": "Innu Bekagide",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-14.mp3"
+      "src": "./assets/music/Innu Bekagide.mp3"
     },
     {
-      "id": "song-15",
-      "title": "Song 15",
+      "id": "track-15",
+      "title": "Ishq Hai",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-15.mp3"
+      "src": "./assets/music/Ishq Hai.mp3"
     },
     {
-      "id": "song-16",
-      "title": "Song 16",
+      "id": "track-16",
+      "title": "Kadhaippoma",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-16.mp3"
+      "src": "./assets/music/Kadhaippoma.mp3"
     },
     {
-      "id": "song-17",
-      "title": "Song 17",
+      "id": "track-17",
+      "title": "Kalyani",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-17.mp3"
+      "src": "./assets/music/Kalyani.mp3"
     },
     {
-      "id": "song-18",
-      "title": "Song 18",
+      "id": "track-18",
+      "title": "Khat",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-18.mp3"
+      "src": "./assets/music/Khat.mp3"
     },
     {
-      "id": "song-19",
-      "title": "Song 19",
+      "id": "track-19",
+      "title": "Kiliye Kiliye",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-19.mp3"
+      "src": "./assets/music/Kiliye Kiliye.mp3"
     },
     {
-      "id": "song-20",
-      "title": "Song 20",
+      "id": "track-20",
+      "title": "Let me love",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-20.mp3"
+      "src": "./assets/music/Let me love.mp3"
     },
     {
-      "id": "song-21",
-      "title": "Song 21",
+      "id": "track-21",
+      "title": "Lifetime",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-21.mp3"
+      "src": "./assets/music/Lifetime.mp3"
     },
     {
-      "id": "song-22",
-      "title": "Song 22",
+      "id": "track-22",
+      "title": "Love me like",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-22.mp3"
+      "src": "./assets/music/Love me like.mp3"
     },
     {
-      "id": "song-23",
-      "title": "Song 23",
+      "id": "track-23",
+      "title": "Malare",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-23.mp3"
+      "src": "./assets/music/Malare.mp3"
     },
     {
-      "id": "song-24",
-      "title": "Song 24",
+      "id": "track-24",
+      "title": "Manam",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-24.mp3"
+      "src": "./assets/music/Manam.mp3"
     },
     {
-      "id": "song-25",
-      "title": "Song 25",
+      "id": "track-25",
+      "title": "Minnale",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-25.mp3"
+      "src": "./assets/music/Minnale.mp3"
     },
     {
-      "id": "song-26",
-      "title": "Song 26",
+      "id": "track-26",
+      "title": "Minnalvalaaa",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-26.mp3"
+      "src": "./assets/music/Minnalvalaaa.mp3"
     },
     {
-      "id": "song-27",
-      "title": "Song 27",
+      "id": "track-27",
+      "title": "Nee Kavithaigalaa",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-27.mp3"
+      "src": "./assets/music/Nee Kavithaigalaa.mp3"
     },
     {
-      "id": "song-28",
-      "title": "Song 28",
+      "id": "track-28",
+      "title": "Neene Beku",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-28.mp3"
+      "src": "./assets/music/Neene Beku.mp3"
     },
     {
-      "id": "song-29",
-      "title": "Song 29",
+      "id": "track-29",
+      "title": "Parayuvaan",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-29.mp3"
+      "src": "./assets/music/Parayuvaan.mp3"
     },
     {
-      "id": "song-30",
-      "title": "Song 30",
+      "id": "track-30",
+      "title": "Rab se laaya hu",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-30.mp3"
+      "src": "./assets/music/Rab se laaya hu.mp3"
     },
     {
-      "id": "song-31",
-      "title": "Song 31",
+      "id": "track-31",
+      "title": "Rewrite the stars",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-31.mp3"
+      "src": "./assets/music/Rewrite the stars.mp3"
     },
     {
-      "id": "song-32",
-      "title": "Song 32",
+      "id": "track-32",
+      "title": "Rosa poo",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-32.mp3"
+      "src": "./assets/music/Rosa poo.mp3"
     },
     {
-      "id": "song-33",
-      "title": "Song 33",
+      "id": "track-33",
+      "title": "Saansein",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-33.mp3"
+      "src": "./assets/music/Saansein.mp3"
     },
     {
-      "id": "song-34",
-      "title": "Song 34",
+      "id": "track-34",
+      "title": "Sakhi",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-34.mp3"
+      "src": "./assets/music/Sakhi.mp3"
     },
     {
-      "id": "song-35",
-      "title": "Song 35",
+      "id": "track-35",
+      "title": "Shayari",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-35.mp3"
+      "src": "./assets/music/Shayari.mp3"
     },
     {
-      "id": "song-36",
-      "title": "Song 36",
+      "id": "track-36",
+      "title": "So many things",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-36.mp3"
+      "src": "./assets/music/So many things.mp3"
     },
     {
-      "id": "song-37",
-      "title": "Song 37",
+      "id": "track-37",
+      "title": "Somebody to you",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-37.mp3"
+      "src": "./assets/music/Somebody to you.mp3"
     },
     {
-      "id": "song-38",
-      "title": "Song 38",
+      "id": "track-38",
+      "title": "Steal my Girl",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-38.mp3"
+      "src": "./assets/music/Steal my Girl.mp3"
     },
     {
-      "id": "song-39",
-      "title": "Song 39",
+      "id": "track-39",
+      "title": "Sun Zara",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-39.mp3"
+      "src": "./assets/music/Sun Zara.mp3"
     },
     {
-      "id": "song-40",
-      "title": "Song 40",
+      "id": "track-40",
+      "title": "Thousand more",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-40.mp3"
+      "src": "./assets/music/Thousand more.mp3"
     },
     {
-      "id": "song-41",
-      "title": "Song 41",
+      "id": "track-41",
+      "title": "Tu mera",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-41.mp3"
+      "src": "./assets/music/Tu mera.mp3"
     },
     {
-      "id": "song-42",
-      "title": "Song 42",
+      "id": "track-42",
+      "title": "Tu meri",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-42.mp3"
+      "src": "./assets/music/Tu meri.mp3"
     },
     {
-      "id": "song-43",
-      "title": "Song 43",
+      "id": "track-43",
+      "title": "Until I find you",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-43.mp3"
+      "src": "./assets/music/Until I find you.mp3"
     },
     {
-      "id": "song-44",
-      "title": "Song 44",
+      "id": "track-44",
+      "title": "Vaseegara",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-44.mp3"
+      "src": "./assets/music/Vaseegara.mp3"
     },
     {
-      "id": "song-45",
-      "title": "Song 45",
+      "id": "track-45",
+      "title": "Wanna be yours",
       "artist": "Maha's mixtape",
-      "src": "./assets/music/song-45.mp3"
+      "src": "./assets/music/Wanna be yours.mp3"
+    },
+    {
+      "id": "track-46",
+      "title": "You're Beautiful",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/You're Beautiful.mp3"
     }
   ]
 }
