@@ -500,10 +500,10 @@
     },
     {
       "id": "when-laugh",
-      "title": "Boy, I have a story for you",
+      "title": "Seven reasons to laugh at this boy",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "Seven tiny, very possible disasters involving this boy trying to act normal. You may laugh at my expense.",
+      "preview": "Voice-note disasters, terrible directions and a compliment that goes completely wrong. Laugh at me, Habibiii.",
       "unlock": {
         "type": "always"
       },
@@ -516,7 +516,7 @@
         "Maha jiii, one day I'd like to give you a compliment without making a complete mess of it. I'd say, 'You have such a beautiful smile.' Simple. Then you'd look at me, and my brain would add, 'I mean, obviously you know you have a face.' A face? Excellent work, boy. You'd be laughing before I could recover. But I'd still mean the first part, Habibiii. Sometimes I get silly precisely when I mean something sincerely.",
         "Okay, Habibiii, official complaint: you are extremely difficult to impress with my jokes. I deliver a masterpiece. You give me that look. I explain why it's funny, which makes it less funny. You say, 'Boy, please.' And then, when I've finally accepted defeat, you laugh at some completely accidental thing I said while defending myself. Unfair. Absolutely unfair. But if it made your day lighter for a minute, I would happily lose that argument every time."
       ],
-      "ps": "These are imagined little disasters, Habibiii. But the boy who would happily make himself ridiculous to hear you laugh? That part is real.",
+      "ps": "No pigeons, no dramatic plot. Just a boy who can make a perfectly ordinary moment ridiculous. I hope one of these makes you grin, Habibiii.",
       "noteTitles": [
         "The voice note I rehearsed",
         "One very confident order",
@@ -1090,41 +1090,41 @@
     },
     {
       "id": "when-pickup-lines",
-      "title": "Terrible pickup lines, sincerely yours",
+      "title": "Seven lines. One very shy boy.",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "Habibiii, seven attempts at being charming. Most of them end with you laughing at me.",
+      "preview": "Habibiii, I found some smooth lines. Then I remembered who has to say them to you.",
       "unlock": {
         "type": "always"
       },
       "noteTitles": [
-        "The medical emergency",
-        "My very bad geography",
-        "The camera problem",
-        "The coffee confession",
-        "A weather report",
-        "The impossible interview",
-        "One line without a joke"
+        "The Instagram line",
+        "A very serious diagnosis",
+        "One tiny notification",
+        "The camera test",
+        "An unfair smile",
+        "The conversation I would choose",
+        "No line this time"
       ],
       "pages": [
-        "Habibiii, are you a doctor? Because every time I try to be cool around you, I forget how to behave like a normal person. No, wait, that's not a medical condition. That's just me. You'd probably ask me to explain the diagnosis and I'd say, 'Doctor, please, I'm already embarrassed.' I was trying to flirt, Maha jiii. Kindly do not refer me to a specialist.",
-        "Maha jiii, are you a map? Because somehow every nice little thought I have takes a turn and ends up at you. That sounded much smoother in my head. In real life I'd probably say 'Are you Google Maps?' and then spend five minutes explaining that I don't mean you give directions. I mean you make ordinary places feel interesting. Aiyyo, Habibiii. This boy needs a scriptwriter.",
-        "Habibiii, are you a camera? Because when you smile, I forget what I was about to say. Actually, you'd probably tell me to stop staring and help with the framing. Fair. I'll hold the camera, you find the light, and I'll try to say something useful for once. I do think you look lovely, Maha jiii. See? That sentence worked. I should stop before I ruin it.",
-        "Maha jiii, are you coffee? Because you make an ordinary morning feel like it has something to look forward to. Wait, that's too cheesy. You're going to say, 'Boy, please.' Fine. Let me try the honest version: if I could spend an unhurried morning talking to you, I'd be happy even if the coffee was terrible. Although I'd still complain about the coffee. I'm affectionate, not unreasonable.",
-        "Habibiii, I checked the weather forecast and it said there was a very high chance of me smiling if I heard from you. I know, I know. That's not how weather works. You can tell me the joke is awful. I won't defend it. I'll just ask how your day has been and hope there's something nice in it. My flirting is questionable, but my interest in your day is very genuine.",
-        "Maha jiii, if you interviewed me for the position of 'boy who tries to make you laugh,' I'd fail the first question. Strengths? Too many jokes. Weaknesses? Also too many jokes. Relevant experience? Thinking of a perfect line and forgetting it the moment you look at me. You'd close the file and say, 'We'll let you know.' I'd say, 'Thank you, Doctor,' and immediately trip over my own confidence.",
-        "Okay, Habibiii. One last pickup line, and this time I won't try to be clever. I think you're beautiful. I admire the way your mind works, the way you care, and the lovely, funny person you are when you're simply yourself. I enjoy the thought of making you smile. There. No rhyming, no dramatic soundtrack, no clever trick. Just something I mean. Now please pretend I said it confidently, because I'm already looking at the floor."
+        "Habibiii, I saw a pickup line online and thought, 'Ah, this is easy.' The idea was that I'd tell you your smile deserves its own highlight reel. But then I pictured saying that to your face. I'd be standing there with the confidence of a movie hero for approximately two seconds, before looking at the floor. Maha jiii, your smile really is lovely. Unfortunately, the boy delivering this compliment has absolutely no training.",
+        "Doctor Maha, I need a second opinion. Symptoms: smiling at my phone for no reason, forgetting a perfectly rehearsed sentence, and becoming unusually stupid whenever I try to compliment you. Diagnosis? A serious case of Habibiii. Please don't ask me to explain that medically. I know you're the doctor here, and I have already failed the examination.",
+        "Habibiii, if my phone could choose its favourite notification, I think it would be the one with your name on it. Actually, that's unfair to the phone. It's me. I'm the one who'd smile before even opening it. There. A pickup line that was going beautifully until I confessed everything. You can tease me now, Maha jiii. I deserve it.",
+        "Maha jiii, they say the camera loves some people. I think the camera is just trying to keep up with you. But you know what I'd rather capture? The moment you forget somebody is filming and laugh at something completely silly. Not a perfect pose. Just you being happy. And yes, Habibiii, this was supposed to be a pickup line. It turned into me admiring you again.",
+        "Habibiii, I have a complaint. How is a boy supposed to finish a clever sentence when you have that smile? I practise the line. I remember every word. Then I imagine you raising an eyebrow and saying, 'Boy?' Gone. Everything gone. The only thing left is a very sincere 'You look beautiful, Maha jiii.' Perhaps that's the better line anyway.",
+        "I read somewhere that a good line should start a conversation. But if I got to choose, I'd skip the performance and ask, 'Habibiii, how was your day?' Then I'd want the long answer. The funny bit, the annoying bit, the thing that made you happy. Because here's my most embarrassingly honest attempt at flirting: talking to you has always interested me more than trying to impress you.",
+        "Okay, Maha jiii. Final attempt. No famous line, no borrowed quote, no pretending I'm smoother than I am. Habibiii, I think you're beautiful. I love your laugh, your mind, your stubborn little arguments, and the warmth you bring to ordinary moments. I would be happy if even one of these silly lines made you smile. And if you rolled your eyes at all seven? I'd probably laugh too. At least I tried, madam."
       ],
       "notePostscripts": [
-        "The patient is stable. His dignity isn't.",
-        "The destination was always a smile, apparently.",
-        "I promise to focus the camera before I start blushing.",
-        "I would still buy the second cup.",
-        "Forecast updated: one extremely shy boy.",
-        "Please consider my application on comedic grounds.",
-        "I meant it. Even the part I was shy to say."
+        "The highlight reel would need a whole folder for your laugh.",
+        "The patient has been advised to stop trying to sound cool.",
+        "Yes, I would reread the message and smile again.",
+        "My favourite part is the unplanned laughter.",
+        "Compliment delivered. Confidence missing.",
+        "I'd listen to the long version, always.",
+        "One sincere compliment, finally delivered without a pun."
       ],
-      "ps": "These are for a laugh, not an answer, Habibiii. If one made you smile, this boy has already won his imaginary award."
+      "ps": "I went looking for the cleverest lines, Habibiii. The ones I like best are the ones where I stop performing and simply tell you something lovely I mean."
     },
     {
       "id": "for-a-big-day",
