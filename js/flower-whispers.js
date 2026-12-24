@@ -2,14 +2,14 @@
  * The flower catalogue emits an event only after a selection is accepted.
  * User progress is never sent to a server. */
 const whispers=[
- 'The flowers are taking this very seriously. You absolutely do not have to.',
- 'One flower in. The vase is already feeling important.',
- 'Two flowers. This is becoming a suspiciously lovely situation.',
- 'Three! The butterflies have started applauding very quietly.',
- 'Four little blooms. Nobody tell the empty vase how excited it looks.',
- 'Five. The bouquet has officially become a tiny show-off.',
- 'Six! Even the sunflower is pretending not to be impressed.',
- 'Seven of seven, Habibiii! I think the vase has fallen a little bit in love with this bouquet. ♡'
+ 'Go on, Magaa. I want to see which one you reach for first.',
+ 'Ah, that one! I had a feeling you might like it.',
+ 'Two already? Right, I see you have a plan. Or a very good lack of one.',
+ 'Three flowers in. I am trying not to interfere with your artistic decisions.',
+ 'Four! Should I be taking notes, or are you keeping your method a secret?',
+ 'Five now, Habibiii. I think these flowers are getting along rather well.',
+ 'Six. One last choice, Maha. No pressure; the vase is being patient.',
+ 'Seven! There it is, Magaa. You made this bunch yours. Let me wrap it properly.'
 ];
 export function initFlowerWhispers(root){
  let scene=null,node=null,hideTimer=0;
@@ -20,7 +20,7 @@ export function initFlowerWhispers(root){
   if(!current)return;
   node=document.createElement('p');
   node.className='f2-whisper';node.setAttribute('role','status');node.setAttribute('aria-live','polite');
-  node.hidden=true;current.append(node);
+  node.hidden=true;current.querySelector('.f2-status-note')?.append(node);
  };
  const observer=new MutationObserver(find);
  observer.observe(root,{childList:true,subtree:true});find();
@@ -30,7 +30,7 @@ export function initFlowerWhispers(root){
   node.textContent=whispers[number];node.hidden=false;
   node.classList.remove('is-visible');void node.offsetWidth;node.classList.add('is-visible');
   if(hideTimer)clearTimeout(hideTimer);
-  hideTimer=setTimeout(()=>{if(node){node.hidden=true;node.classList.remove('is-visible');}},number===7?3400:2200);
+  hideTimer=setTimeout(()=>{if(node){node.hidden=true;node.classList.remove('is-visible');}},number===7?4500:3200);
  };
  document.addEventListener('maha:flower-added',onFlower);
  return ()=>{observer.disconnect();document.removeEventListener('maha:flower-added',onFlower);if(hideTimer)clearTimeout(hideTimer);};
