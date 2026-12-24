@@ -47,3 +47,7 @@ Select **First-visit greeting** for the nickname prompt (`content/welcome.json`)
 ### Time-aware daily notes
 
 The `content/today.json` file uses schemaVersion 2, with `morning` (05:00–11:59), `afternoon` (12:00–16:59), `evening` (17:00–20:59), `night` (21:00–04:59), and `anytime` arrays. All times use `Asia/Kuwait`, never the visitor's computer time zone. The same message is shown throughout each date/time period, rotating by Kuwait calendar date. The original 40 notes are preserved in `anytime`; the four periods have starter text you can rewrite in Studio. Studio exports a validated `today.json` that can be committed to `content/today.json`.
+
+### Context-aware return visits
+
+The daily notes JSON now uses schemaVersion 3 and `anytimeTags`, a parallel 40-entry array classifying each original Anytime note as `morning`, `afternoon`, `evening`, `night`, or `universal`. The first room visit in each Kuwait-time period shows a primary time-specific note. Returning at least 15 minutes later in that same period shows an appropriately tagged Anytime note, prioritizing time-specific extras then universal extras, without repeating extras within the Kuwait day until the pool is exhausted. Refreshes and quick re-entries within 15 minutes keep the same note. A new time period resets the primary-note slot; a new Kuwait date resets the extras history. The Studio allows editing every message and filtering extras by their assigned time tags. Classification metadata is protected from text-only edits.
