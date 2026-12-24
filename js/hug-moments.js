@@ -385,27 +385,28 @@ const moments = [
   }
 ];
 export const firstDelivery = {
-  "title": "A little place with your name on it.",
-  "opening": "Hey, Habibiii. I sat with this little idea for a while, trying to find a way to make an ordinary day feel just a bit softer.",
-  "second": "If I could, I'd put on the kettle, save you the comfiest spot, and leave a few flowers where you'd see them first. Since I can't quite pass a cup of chai through a screen, I made you this little place instead.",
-  "third": "Seven flowers for you to choose, music for the quiet minutes, tiny doors when you're in the mood to explore. Your little home, for whichever kind of day this turns out to be. No occasion and nothing you need to do in return.",
-  "question": "I tucked a small hug into the envelope too. Want it, Habibiii? (Yes, I can already hear 'nice try, boy.')",
-  "yes": "Hmm… okay, boy. One ♡",
+  "title": "A little home, made with you in mind.",
+  "opening": "Habibiii, I wish I could hand you this letter myself. I'd probably be smiling like an idiot, trying to look calm, and failing rather spectacularly.",
+  "second": "I can't always be right beside you, and a screen can't make a proper cup of chai or give you a real hug. So I made you a little virtual home instead. Somewhere you can come when you feel happy, tired, bored, homesick, or just in the mood to wander. Even if we haven't spoken, you don't need to explain why you're here.",
+  "third": "There's music, a ridiculous whale delivering letters, butterflies with absolutely no sense of personal space, flowers you get to choose, and little corners waiting to be discovered. I hope this place feels a bit like someone pulling out a chair and saying, 'There you are, Maha jiii. Come sit.' No occasion needed. Just be you.",
+  "question": "Before you go in… can I send you a little virtual hug? You can absolutely say no. The whale will recover.",
+  "yes": "Okay, one little hug ♡",
   "refusals": [
-    "Nice try, boy 🙄",
-    "In your dreams, mister 😂",
-    "What is this nonsense? 😂"
+    "Nice try, boy 😂",
+    "Not today, thank you",
+    "I'll take the flowers ✿"
   ],
-  "accepted": "Come here, Habibiii. Just one small, warm hug, and a wish that your day has something lovely waiting in it.",
+  "accepted": "Then come here, Habibiii. One soft virtual hug, with both arms and absolutely no awkward pat on the back. I hope you feel a little warmth from the boy who made this for you.",
   "declined": [
-    "All right, Habibiii. No hug. The flowers are still waiting for you.",
-    "I'll save the hug in the envelope and let the whale carry on with his day.",
-    "Fair enough. The little room is yours, hug or no hug."
+    "Ha! I had a feeling you'd say that. The whale will survive. Enjoy your little home, Habibiii.",
+    "Of course, Maha jiii. Nothing changes. This little place is yours.",
+    "Flowers it is. The whale is carrying your imaginary bouquet with great dignity."
   ],
   "contents": [
-    "A place to wander on ordinary days",
-    "Seven flowers that you get to choose",
-    "One tiny hug, only if you feel like it"
+    "A little room to come back to, whenever you like",
+    "Music, letters, tiny adventures, and a few silly surprises",
+    "Seven flowers you get to choose yourself",
+    "A virtual hug, only when you want one"
   ]
 };
 export function hugMoment(n){
@@ -416,7 +417,7 @@ export function hugMoment(n){
  const m=moments[i];
  return {...m,first:false,visit:count,
   // After 20 revisits the stories rotate, but the epilogue stays different.
-  note:round>1?m.note+' P.S. I found another small reason to leave a note, and that seemed reason enough.':m.note
+  note:m.note
  };
 }
 export const deliveryReceipts = [
