@@ -39,6 +39,8 @@ jobs:
         run: |
           npm install --no-save playwright@1.56.1
           npx playwright install --with-deps chromium webkit
+      - name: Confirm Letters opens on desktop and mobile Chromium/WebKit
+        run: node qa/letters-opening-smoke.mjs
       - name: Check main MAHA experience and Content Studio
         run: node qa/four-phase-smoke.mjs
       - name: Check the private localhost preview in both engines
