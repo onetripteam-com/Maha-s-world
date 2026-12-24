@@ -232,3 +232,77 @@
  #app .f2-scene.is-complete .f2-layout{grid-template-rows:minmax(0,42%) minmax(0,58%)!important}
  #app .f2-scene.is-complete .f2-final{max-height:calc(58% - 12px)!important}
 }
+
+/* Arrival note is a standalone, dismissible card, not part of the welcome text. */
+#app .cinematic-room>.bouquet-home-note,
+#app .scene>.bouquet-home-note,
+#app #scene-root>.bouquet-home-note{
+ position:absolute!important;z-index:120!important;
+ top:auto!important;bottom:clamp(82px,12vh,124px)!important;
+ right:clamp(16px,3vw,36px)!important;left:auto!important;
+ box-sizing:border-box!important;width:min(370px,calc(100% - 32px))!important;
+ max-width:calc(100% - 32px)!important;
+ display:grid!important;grid-template-columns:minmax(0,1fr) 36px!important;
+ align-items:start!important;gap:12px!important;
+ margin:0!important;padding:15px 13px 15px 17px!important;
+ border:1px solid #dfcda7!important;border-radius:16px!important;
+ background:#fff9ecf7!important;color:#354b3d!important;
+ box-shadow:0 14px 35px #171d1950!important;
+ pointer-events:auto!important;
+}
+#app .bouquet-home-note .bouquet-home-note-text{
+ margin:0!important;padding:0!important;min-width:0!important;
+ font:italic clamp(13px,1.15vw,15px)/1.5 Georgia,serif!important;
+ color:#354b3d!important;overflow-wrap:break-word!important;
+}
+#app .bouquet-home-note .bouquet-home-note-close{
+ position:static!important;justify-self:end!important;align-self:start!important;
+ display:grid!important;place-items:center!important;flex:none!important;
+ width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
+ margin:0!important;padding:0!important;line-height:1!important;
+ border:1px solid #d9c8ae!important;border-radius:50%!important;
+ background:#fff!important;color:#594638!important;
+ font:400 24px/1 system-ui,sans-serif!important;cursor:pointer!important;
+ touch-action:manipulation!important;pointer-events:auto!important;
+}
+#app .bouquet-home-note .bouquet-home-note-close:focus-visible{
+ outline:3px solid #3b7458!important;outline-offset:2px!important;
+}
+@media(max-width:899px){
+ #app .cinematic-room>.bouquet-home-note,
+ #app .scene>.bouquet-home-note,
+ #app #scene-root>.bouquet-home-note{
+  position:absolute!important;top:auto!important;
+  left:12px!important;right:12px!important;
+  bottom:calc(104px + env(safe-area-inset-bottom,0px))!important;
+  width:auto!important;max-width:none!important;
+  padding:12px 11px 12px 14px!important;gap:10px!important;
+  grid-template-columns:minmax(0,1fr) 36px!important;
+ }
+ #app .bouquet-home-note .bouquet-home-note-text{
+  font-size:13px!important;line-height:1.42!important;
+ }
+}
+/* Keep the completion note entirely in its lower mobile panel. */
+@media(max-width:899px){
+ #app .f2-scene.is-complete .f2-layout{
+  bottom:auto!important;height:100%!important;
+  grid-template-rows:minmax(0,49%) minmax(0,51%)!important;
+ }
+ #app .f2-scene.is-complete .f2-final{
+  bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;
+  max-height:calc(51% - 14px - env(safe-area-inset-bottom,0px))!important;
+  scrollbar-width:thin!important;
+ }
+ #app .f2-scene.is-complete .f2-final-actions button{
+  min-height:44px!important;white-space:normal!important;
+ }
+}
+@media(max-width:899px) and (max-height:650px){
+ #app .f2-scene.is-complete .f2-layout{
+  grid-template-rows:minmax(0,40%) minmax(0,60%)!important;
+ }
+ #app .f2-scene.is-complete .f2-final{
+  max-height:calc(60% - 14px - env(safe-area-inset-bottom,0px))!important;
+ }
+}
