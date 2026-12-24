@@ -611,3 +611,9 @@
  .cinematic-room .pocket-daily-note[open]{background:#15231de8;border:1px solid #f4dcb17d;border-radius:14px;padding:8px;box-shadow:0 10px 26px #0008}
  .cinematic-room .pocket-daily-note p{font:13px/1.5 system-ui,sans-serif!important;max-height:110px;overflow-y:auto;margin:10px 4px 4px!important;color:#fff6e7!important}
 }
+
+/* One immediate welcome: contextual greeting + the real daily message, on every device. */
+.cinematic-room .room-heading .room-personal-note{display:block!important;margin-top:12px!important;padding:12px 14px!important;border-left:2px solid #f2d6a5!important;border-radius:0 10px 10px 0!important;background:#16231dc9!important;color:#fff1dc!important;font:400 clamp(12px,1.05vw,15px)/1.55 system-ui,sans-serif!important;letter-spacing:0!important;max-width:min(480px,100%)!important;max-height:160px;overflow:auto}
+@media(max-width:759px){
+ .cinematic-room .room-heading .room-personal-note{font:400 12px/1.45 system-ui,sans-serif!important;max-width:min(260px,83vw)!important;max-height:110px!important;margin-top:8px!important;padding:8px 10px!important;background:#14231ddf!important}
+}

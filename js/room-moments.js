@@ -5,110 +5,110 @@ import {kuwaitParts} from './time.js';
 const lines={
  "morning": [
   [
-   "Good morning, Mahaa ji.",
-   "Come in, sleepyhead. Was the alarm being dramatic again? I've kept a little imaginary chaaya ready while you wake up.",
-   "Tell me how you slept. The rest of the day can wait a minute."
+   "Good morning, trouble.",
+   "The sun has clocked in. The blanket has filed a formal complaint.",
+   "A little chai, a little sunshine, and zero urgent decisions."
   ],
   [
-   "Morning, Habibiii.",
-   "There she is! I was about to ask the sun why it started without you. Sit with me before you rush anywhere.",
-   "Breakfast first, Doctor. Yes, I am going to be annoying about it."
+   "Morning, Dr. Maha.",
+   "The plants are all standing to attention. Nobody told them this isn't an exam.",
+   "The day looks better with a slow start, doesn't it?"
   ],
   [
-   "Good morning, Magaa.",
-   "If I were there, I'd hand you a warm cup and let you complain about mornings until you smiled.",
-   "You can be sleepy here. No need to impress anyone."
+   "Ah, the morning edition.",
+   "The kettle and the flowers are gossiping again. Don't ask for the minutes.",
+   "Today comes with your very own tiny plot twist."
   ],
   [
-   "Mahaa, look who's awake.",
-   "Come here a second. I want to hear the first ridiculous thought you had this morning.",
-   "And please don't tell me coffee counts as a complete breakfast."
+   "Look who's awake.",
+   "The curtains are showing off. You don't have to compete with them.",
+   "A perfectly ordinary morning, behaving rather beautifully."
   ],
   [
-   "Morning, my favourite visitor.",
-   "I saved you the quietest corner. Take your time getting ready; I'm in no hurry to send you into the world.",
-   "Whatever today brings, come back and tell me the story."
+   "Hey, sunshine. Don't roll your eyes.",
+   "The whole room has been practising its good-morning face.",
+   "Official forecast: possible chai and entirely unnecessary happiness."
   ]
  ],
  "afternoon": [
   [
-   "There you are, Dr. Mahaa.",
-   "How's the day treating you? And before you answer, did you actually have lunch? I know that look.",
-   "Come sit for five minutes. I'm listening."
+   "Afternoon, madam.",
+   "The sofa has prepared a very convincing argument for taking a break.",
+   "The clock votes for responsibilities. This room votes for chai."
   ],
   [
-   "Afternoon, Habibiii.",
-   "Escaped the busy world for a moment? Good. I'll pretend not to notice if you're hiding from your to-do list.",
-   "Tell me the funniest thing that's happened so far."
+   "Is that Dr. Maha escaping her duties?",
+   "We saw absolutely nothing. Even the plants signed an NDA.",
+   "Your afternoon deserves a tiny, ridiculous subplot."
   ],
   [
-   "Hey, Magaa. Come in.",
-   "You look like you could use a break. I've got imaginary biscuits and very real bad jokes.",
-   "No fixing everybody else's problems for the next five minutes, deal?"
+   "Emergency chai meeting?",
+   "The radio and the flower vase are fighting for your attention. Such drama.",
+   "Minutes of today's meeting: relax for a moment."
   ],
   [
-   "Mahaa ji, welcome back.",
-   "I was just wondering whether you remembered to drink water. Apparently I've become that person.",
-   "Sit. Tell me what your afternoon has been like."
+   "Hello, beautiful chaos.",
+   "Your ordinary afternoon has been upgraded to 'potentially delightful'.",
+   "No admission fee. The imaginary biscuits are on the house."
   ],
   [
-   "Hello, trouble.",
-   "Did the day behave itself, or do we need to have words with it?",
-   "Whatever happened, you've got a place to set it down here."
+   "Another day. Another tiny rebellion.",
+   "You are officially permitted to enjoy five gloriously unproductive minutes.",
+   "The whole room insists it's an excellent plan."
   ]
  ],
  "dusk": [
   [
-   "Evening, Mahaa ji.",
-   "Come in, leave the long day at the door. If I were there, I'd make chaaya and ask for the full, unedited version of your day.",
-   "Start with the part that made you laugh."
+   "Ah, golden-hour Maha.",
+   "The sky put on its prettiest colours. Honestly, a bit of a show-off.",
+   "The lamps are getting ready to take over."
   ],
   [
-   "Habibiii, you're home.",
-   "Shoes off, shoulders down. You don't have to be the responsible one for every single minute.",
-   "I'm here for the stories, the complaints, and the comfortable silence."
+   "Evening, explorer.",
+   "The cushions called a meeting. The outcome was: come sit down.",
+   "No deadlines. Just a room full of little possibilities."
   ],
   [
-   "There she is. Evening, Magaa.",
-   "I kept the warmest corner for you. The sky was showing off earlier; I thought you'd have liked it.",
-   "Did you get a moment for yourself today?"
+   "The sky is being dramatic again.",
+   "Meanwhile, the radio is auditioning to become your evening soundtrack.",
+   "There might even be a tiny surprise behind a door."
   ],
   [
-   "Good evening, Doctor.",
-   "Your shift might be over, but my extremely important question remains: what are we eating?",
-   "Come sit. Nobody needs anything from you in here."
+   "Well, hello, evening star.",
+   "The house has switched on its warmest lights. Very fancy behaviour.",
+   "Let the day loosen its shoelaces for a while."
   ],
   [
-   "Mahaa, come here.",
-   "Tell me one tiny thing about today. Not the impressive part. The ordinary part you'd normally forget.",
-   "I like hearing those bits too."
+   "Maha, your evening has arrived.",
+   "It brought golden light, a suspiciously cosy sofa, and no agenda whatsoever.",
+   "One small detour before the night gets serious."
   ]
  ],
  "night": [
   [
-   "Still awake, Habibiii?",
-   "Come in quietly. The day's finished asking things of you, and I'm not about to start.",
-   "Tell me what's on your mind, or don't. We can just sit."
+   "Up late, night owl?",
+   "The moon is conducting a surprise inspection. Your blanket passed.",
+   "The lamps have saved you the cosiest corner."
   ],
   [
-   "Good night, Mahaa ji.",
-   "If I were there, I'd remind you to put the phone down and then probably keep talking for another five minutes. Terrible influence, I know.",
-   "Rest well, Magaa. Tomorrow can wait."
+   "Hello from the tiny night shift.",
+   "Only the lamps are working overtime. Everyone else is excused.",
+   "Quiet hours. A little mischief is still allowed."
   ],
   [
-   "Doctor, it's late.",
-   "You've looked after enough people today. Let someone fuss over you for a change, even if it's only through these words.",
-   "Have some water, find the cool side of the pillow, and sleep."
+   "Maha, the moon called.",
+   "It suggested an early bedtime. Bold advice from somebody awake all night.",
+   "Meanwhile, the room has kept a little light on."
   ],
   [
-   "Hey, night owl.",
-   "Is your brain opening seventeen tabs again? Come sit. We don't have to solve any of them tonight.",
-   "I'm glad you stopped by before sleeping."
+   "Still awake, madam?",
+   "The city can carry on being busy. Your sofa has other plans.",
+   "A soft landing for whichever kind of day this was."
   ],
   [
-   "Mahaa, you're here.",
-   "No grand speech tonight. Just a quiet place, a little warmth, and me hoping you get the gentlest sleep.",
-   "Good night, Habibiii. No reply needed."
+   "The stars are doing overtime.",
+   "They have absolutely no idea what your schedule looks like. Lucky them.",
+   "One quiet thing, one tiny smile, and then whatever you like."
   ]
  ]
 };
@@ -122,7 +122,7 @@ export function copyForRoom(visits,date=new Date()){
  // rotate by visit and local day so the room does not go stale for years.
  const ix=n<=3?n-1:((n+day)%choices.length+choices.length)%choices.length;
  const [heading,body,aside]=choices[ix];
- const label=n===1?'COME IN, MAHAA ♡':n===2?'LOOK WHO IS BACK ♡':n===3?'I SAVED YOU A PLACE ♡':'ALWAYS HAPPY TO SEE YOU ♡';
+ const label=n===1?'A LITTLE PLACE WITH YOUR NAME ON IT':n===2?'LOOK WHO KNOWS THE WAY':n===3?'THIRD VISIT · ZERO PAPERWORK':'ANOTHER DAY · A TINY PLOT TWIST';
  return {period,heading,body,aside,label,clock:{hour,minute}};
 }
 export const LIGHT_CHOICES=[
