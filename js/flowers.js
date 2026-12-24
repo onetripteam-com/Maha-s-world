@@ -64,6 +64,9 @@ export function mountFlowers(root,flowers,onDone,onCancel=null){
   </div>
   <div class="f2-final" id="bouquet-final" hidden><span class="eyebrow">SEVEN FLOWERS · MADE BY MAHA</span><h2>Look what you made, Magaa. <span aria-hidden="true">✳</span></h2><p class="f2-personal-note">There. Wait, let me fix the wrapping. Perfect. That's your bunch.</p><div class="f2-final-actions"><button class="button button-outline" id="save-bouquet">Save as picture ↓</button><button class="button button-primary" id="carry-bouquet">Take them home ↗</button></div><p class="f2-export-hint" id="export-hint"></p></div>
  </section>`;
+ // The finished note is a real grid panel alongside the bouquet, never a floating overlay.
+ const finishedPanel=root.querySelector('#bouquet-final');
+ root.querySelector('.f2-layout').append(finishedPanel);
  const rail=root.querySelector('#flower-rail'),renderPlace=root.querySelector('#bouquet-growing'),display=root.querySelector('#bouquet-display');
  for(const f of flowers){
   const btn=document.createElement('button');btn.type='button';btn.className='f2-card';btn.dataset.flower=f.id;btn.setAttribute('aria-pressed','false');btn.setAttribute('aria-label',`${f.name}: ${f.meaning}`);
