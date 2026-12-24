@@ -22,7 +22,7 @@
         "longitude": 76.2711,
         "latitude": 9.9312
       },
-      "postcardBack": "Dear Maha, Habibiii, some places don't need directions. You remember them in the sound of rain, the way the trees move, or a familiar voice calling from another room. I don't know which little corner of Kerala comes to your mind first, but I hope this postcard takes you there for a moment. And if I were beside you, I'd probably be asking a hundred questions about all your favourite places."
+      "postcardBack": "Dear Maha, Habibiii, I keep wondering which part of Kerala you would show me first. Not the famous places, necessarily. Maybe a road you know by heart, a shop you always notice, or the sound of rain from somewhere you love. I would probably ask too many questions. You can tell me to be quiet, but I hope you'll tell me the stories too. I'd like to know the Kerala that feels like yours."
     },
     {
       "id": "kuwait",
@@ -44,7 +44,7 @@
         "longitude": 47.9783,
         "latitude": 29.3759
       },
-      "postcardBack": "Dear Maha, Habibiii, Kuwait is part of the story you're living right now. I wonder which view has become familiar to you, which street you could recognise without looking, and what little moments make an ordinary day feel good. I hope there are people who make you laugh and evenings that let you rest. And if you ever want a tiny change of scenery, this postcard is ready."
+      "postcardBack": "Dear Maha, Habibiii, I wonder what your evenings in Kuwait look like these days. Is there a familiar road, a view from the window, or a small routine that makes you smile? I hope today has been kind to you. If it hasn't, imagine this postcard arriving with one very ordinary question from me: have you had a moment to rest, Maha jiii? You don't have to answer. I just wanted to check in."
     },
     {
       "id": "bangalore",
@@ -66,7 +66,7 @@
         "longitude": 77.5946,
         "latitude": 12.9716
       },
-      "postcardBack": "Dear Maha, Maha jiii, I like imagining you in the middle of those student days: rushing somewhere, learning something difficult, laughing at something silly between all the serious things. I won't pretend I know every memory Bengaluru holds for you. But I love that there's a whole chapter of your life there, with stories only you can tell. If you ever feel like telling me one, I'd listen."
+      "postcardBack": "Dear Maha, Maha jiii, Bengaluru must have a hundred little stories that wouldn't make it into a travel guide. A place you went after a long day, a road you walked with friends, a moment when you laughed so much you forgot what was worrying you. I don't know those stories yet, and I won't make them up. But I'd love to hear one someday. Start anywhere. I'll be listening."
     },
     {
       "id": "munnar",
@@ -88,7 +88,7 @@
         "longitude": 77.0597,
         "latitude": 10.0889
       },
-      "postcardBack": "Dear Maha, Maha jiii, imagine the tea hills stretching out in every direction and the clouds arriving as if they have nowhere else to be. I think I'd spend the first five minutes saying, 'Look at that!' and you'd have every right to tell me to be quiet and just enjoy it. Fair enough. Let's sit and look."
+      "postcardBack": "Dear Maha, Habibiii, look at those tea hills. I have already decided we should stop at every viewpoint, which means we may travel approximately four kilometres in an entire afternoon. You can complain about my photography skills; I'll deserve it. Then we can find a quiet spot, watch the clouds move, and enjoy not having anywhere important to be. How does that sound, Maha jiii?"
     },
     {
       "id": "manali",
@@ -110,7 +110,7 @@
         "longitude": 77.1892,
         "latitude": 32.2432
       },
-      "postcardBack": "Dear Maha, Habibiii, picture a winding mountain road, cold air sneaking into your sleeves, and a view so lovely you forget what you were about to say. I'd probably insist we stop for a photograph, then take far too many. You can choose the playlist. I'll try not to complain about the temperature."
+      "postcardBack": "Dear Maha, Maha jiii, I have a very serious question: how many layers would you make me wear in Manali? Because I would arrive feeling brave and start shivering within five minutes. You'd get the mountain views; I'd be in charge of finding somewhere warm to sit. And when the sunlight catches the snowy peaks, I think even I would forget to complain. For a minute, at least."
     },
     {
       "id": "ladakh",
@@ -132,7 +132,7 @@
         "longitude": 77.5771,
         "latitude": 34.1526
       },
-      "postcardBack": "Dear Maha, Maha jiii, some landscapes make you want to speak softly. Ladakh looks like one of those places: mountains, open roads, and a sky that seems to go on forever. I would love to see what catches your eye first. Maybe we'd just stand there a minute and let the silence be enough."
+      "postcardBack": "Dear Maha, Habibiii, look how much sky there is in Ladakh. I imagine we'd stop by the water, look at the mountains, and both go quiet for a while. Not an awkward silence. Just the kind where nothing needs explaining. Then I'd probably break it by asking what you're thinking about. You can say, 'Nothing, just looking,' and I'll try to learn the art of doing exactly that."
     },
     {
       "id": "nepal",
@@ -154,7 +154,7 @@
         "longitude": 85.32396,
         "latitude": 27.7172
       },
-      "postcardBack": "Dear Maha, Habibiii, imagine waking up to a view of mountains that don't even fit into the camera frame. I can already hear myself saying, 'Just one more photo,' while taking seventeen. I hope you get to see something that makes you feel wonderfully small in the best way. No rush to get anywhere."
+      "postcardBack": "Dear Maha, Maha jiii, imagine sitting by the lake in Nepal while the mountains slowly appear through the morning haze. I'd say, 'One photo,' and you would immediately know that was a lie. We could take our time, watch the boats, and find somewhere to sit with a view. No grand adventure required. Sometimes I think a lovely day is simply one you wish would go a little slower."
     },
     {
       "id": "alleppey",
@@ -164,7 +164,7 @@
       "phrase": "ഇവിടെ നിൽക്കാം",
       "translation": "Let's stay here a little longer.",
       "prompt": "Film the water moving past a houseboat while everybody else argues over the best snack.",
-      "postcardBack": "Dear Maha, Maha jiii, here's an itinerary I can fully support: find a houseboat, watch the backwaters go by, and forget what time it is. We'd probably spend ages deciding where to sit, then discover every seat has a lovely view. Some days don't need an adventure. A little floating peace is plenty.",
+      "postcardBack": "Dear Maha, Habibiii, a houseboat in Alleppey seems like a wonderful excuse to do absolutely nothing in a beautiful place. We'd watch the palms go by, point out the little houses along the water, and probably argue about which side has the better view. You can have the winning side. I'll still peek over your shoulder. I hope you get days that feel this unhurried, wherever you are.",
       "colors": [
         "#477f72",
         "#e5c394"
@@ -186,7 +186,7 @@
       "phrase": "ಎಷ್ಟು ಸುಂದರ!",
       "translation": "How beautiful!",
       "prompt": "Film the palace at twilight and count how long it takes to say 'wow' without saying 'wow'.",
-      "postcardBack": "Dear Maha, Habibiii, I think you'd enjoy the moment Mysore Palace lights up and everybody stops to look. I'd be trying to take a picture that does it justice and failing because the real thing is better. Then I'd ask you which part you liked most. There is always something lovely about seeing a place through your eyes.",
+      "postcardBack": "Dear Maha, Maha jiii, imagine arriving at Mysore Palace just as the lights come on. I think I'd stop mid-sentence. You could enjoy the rare miracle of me having nothing to say. I'd take one photograph, then realise the camera missed the best part: the moment everything glowed at once. Tell me, would you look at the palace first, or at everybody looking up?",
       "colors": [
         "#b17868",
         "#f0cf94"
@@ -208,7 +208,7 @@
       "phrase": "चलो घूमने चलें",
       "translation": "Let's go exploring.",
       "prompt": "Find a perfectly framed window, then narrate why pink is a perfectly sensible citywide decision.",
-      "postcardBack": "Dear Maha, Maha jiii, imagine wandering past pink walls, beautiful windows, and corners that make you want to stop for another photograph. I'd be the one pointing at every doorway as though I'd discovered it personally. You can laugh at me. I'd still want to know which place you'd explore first.",
+      "postcardBack": "Dear Maha, Habibiii, Jaipur looks like the sort of place where every turn deserves another photograph. I'd point out an interesting window, then another doorway, then a pink wall, until you asked whether I planned to photograph the entire city. Possibly, Maha jiii. But I'd rather know which little corner caught your eye. We don't have to see everything. Just enough to have a story to tell.",
       "colors": [
         "#b56f72",
         "#f3c6ab"
