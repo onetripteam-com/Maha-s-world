@@ -1,23 +1,23 @@
 import {store} from './store.js';
 import {flowerSVG,flowerHeadSVG,bouquetMarkup,downloadBouquet} from './botanical.js';
 import {soundEffect} from './audio.js';
-import {bouquetPresentation} from './bouquet-notes.js?v=2';
+import {bouquetPresentation} from './bouquet-notes.js?v=3';
 import {move,delay} from './animation.js';
 const esc=x=>String(x).replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
 const floristWords={
- "rose": "A rose, Magaa? Classic choice. I was wondering when you'd pick it.",
- "peony": "Ah, the peony. You do appreciate a flower with a little drama.",
- "sunflower": "Of course the sunflower wants the best spot. Shall we let it?",
- "tulip": "That tulip is rather neat. I think it likes your arrangement.",
- "lily": "A lily. See? Sometimes the quiet ones catch your eye.",
- "orchid": "Oh, an orchid! Should I bring out the fancy wrapping paper?",
- "hibiscus": "That hibiscus reminds me of those bright Kerala afternoons.",
- "lotus": "A lotus. I like how you picked something so calm.",
- "jasmine": "Jasmine, Habibiii. Small flower, but what a lovely choice.",
- "frangipani": "Frangipani! Now I'm thinking of Kerala and one more chai.",
- "daisy": "A daisy. Simple, cheerful, and not trying too hard.",
- "lavender": "Lavender. Good choice. Shall we slow down a little?",
- "iris": "An iris? Interesting. Tell me what caught your eye."
+ "rose": "A rose? I thought you might go for that one. Go on, put it here.",
+ "peony": "Ohh, a peony. Madam likes a little drama, does she?",
+ "sunflower": "Habibiii, that sunflower is almost as loud as me. Almost.",
+ "tulip": "A tulip! Wait, hold it there. See how nice that looks?",
+ "lily": "That lily? Good choice, Magaa. It looks lovely next to the others.",
+ "orchid": "An orchid? Okay, fancy girl. Should I find our best wrapping paper?",
+ "hibiscus": "Hibiscus! Look at that colour. You couldn't walk past it, could you?",
+ "lotus": "A lotus. I like that one too. Shall we put it near the middle?",
+ "jasmine": "Jasmine, Magaa? Here, let me hold it carefully. It's so tiny.",
+ "frangipani": "Frangipani! Now you've got me thinking of Kerala. And chai.",
+ "daisy": "A daisy! Ahh, look at you choosing the cheerful little one.",
+ "lavender": "Lavender? Okay, that one makes the whole bunch feel calmer.",
+ "iris": "An iris? I didn't see that coming. What made you pick it?"
 };
 // The seven live SVG flowers remain selectable; this glass silhouette is
 // foreground occlusion for the preview, not a baked-in image or another bouquet.
@@ -39,7 +39,7 @@ export function mountFlowers(root,flowers,onDone,onCancel=null){
   <div class="f2-layout">
    <div class="f2-preview">
     <div class="f2-header">
-     <div class="f2-intro"><span class="eyebrow">MAHA / THE FLOWER STUDIO <span class="f2-edition">A LITTLE ESCAPE · VOL. 07</span></span><h1>Flowers for <em>today.</em></h1><p id="flower-subtitle">Seven little picks. Repeats very welcome.</p></div>
+     <div class="f2-intro"><span class="eyebrow">MAHA / THE FLOWER STUDIO <span class="f2-edition">A LITTLE ESCAPE · VOL. 07</span></span><h1>Come pick <em>some flowers.</em></h1><p id="flower-subtitle">You choose seven. I'll hold them for you.</p></div>
      <div class="f2-status">
       <div class="f2-counter" id="flower-counter" aria-live="polite"><strong>0 <span>of 7</span></strong><span class="f2-counter-caption">STEMS COLLECTED</span></div>
       <div class="f2-status-note"><span id="flower-instruction">Start with whatever catches your eye.</span><small>Seven is the only rule.</small></div>
@@ -62,7 +62,7 @@ export function mountFlowers(root,flowers,onDone,onCancel=null){
     </div>
    </div>
   </div>
-  <div class="f2-final" id="bouquet-final" hidden><span class="eyebrow">SEVEN FLOWERS · MADE BY MAHA</span><h2>Seven flowers, just for you. <span aria-hidden="true">✳</span></h2><p class="f2-personal-note">You picked them, Magaa. Let me wrap them up for you. ♡</p><div class="f2-final-actions"><button class="button button-outline" id="save-bouquet">Save as picture ↓</button><button class="button button-primary" id="carry-bouquet">Take them home ↗</button></div><p class="f2-export-hint" id="export-hint"></p></div>
+  <div class="f2-final" id="bouquet-final" hidden><span class="eyebrow">SEVEN FLOWERS · MADE BY MAHA</span><h2>Look what you made, Magaa. <span aria-hidden="true">✳</span></h2><p class="f2-personal-note">There. Wait, let me fix the wrapping. Perfect. That's your bunch.</p><div class="f2-final-actions"><button class="button button-outline" id="save-bouquet">Save as picture ↓</button><button class="button button-primary" id="carry-bouquet">Take them home ↗</button></div><p class="f2-export-hint" id="export-hint"></p></div>
  </section>`;
  const rail=root.querySelector('#flower-rail'),renderPlace=root.querySelector('#bouquet-growing'),display=root.querySelector('#bouquet-display');
  for(const f of flowers){
@@ -155,7 +155,7 @@ export function mountFlowers(root,flowers,onDone,onCancel=null){
  function pick(f,button){
   if(complete||chosen.length>=7) return;
   chosen.push(f.id);document.dispatchEvent(new CustomEvent('maha:flower-added',{detail:{count:chosen.length}})); root.querySelector("#flower-counter").classList.remove("f2-counter-pop"); void root.querySelector("#flower-counter").offsetWidth; root.querySelector("#flower-counter").classList.add("f2-counter-pop"); soundEffect('pick'); update(); const repeats=chosen.filter(id=>id===f.id).length;
-  root.querySelector('#meaning-line').textContent=`${String(chosen.length).padStart(2,'0')} / 07 — ${repeats>1?`Another ${f.name.toLowerCase()}, Magaa? All right, I can see you've found a favourite.`:floristWords[f.id]||f.meaning}`;
+  root.querySelector('#meaning-line').textContent=`${String(chosen.length).padStart(2,'0')} / 07 — ${repeats>1?`Another ${f.name.toLowerCase()}, Magaa? Okay, okay. The other flowers are starting to feel ignored.`:floristWords[f.id]||f.meaning}`;
   flyPick(f,button);
   if(button&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
    button.classList.remove('f2-card-pop');void button.offsetWidth;button.classList.add('f2-card-pop');
