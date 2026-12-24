@@ -1,0 +1,50 @@
+/* Habibiii FM · vintage cassette and two-part radio layout */
+#portal-screen .radio-host{min-width:0}
+#portal-screen .radio-host .fm-app{max-width:1080px;margin-inline:auto}
+#portal-screen .radio-host .fm-head{letter-spacing:.12em}
+#portal-screen .radio-host .fm-frequency strong{font-variant-numeric:tabular-nums}
+#portal-screen .radio-host .radio-cassette-mount{margin:clamp(28px,5vw,68px) auto 0;max-width:960px}
+#portal-screen .radio-host .cassette-app{box-sizing:border-box;padding:clamp(16px,4vw,42px);border:1px solid #caa989;border-radius:22px;background:radial-gradient(circle at 10% 0%,#fff4dc,transparent 50%),linear-gradient(140deg,#f6e9d0,#e6d2b6);box-shadow:0 16px 48px #2c1a1930;color:#3e2b30}
+#portal-screen .radio-host .cassette-heading{text-align:center;max-width:620px;margin:0 auto 24px}
+#portal-screen .radio-host .cassette-heading>span{font:700 11px/1.4 system-ui;letter-spacing:.18em;color:#835d5e}
+#portal-screen .radio-host .cassette-heading h2{font:normal clamp(32px,5vw,57px)/1.12 Georgia,serif;margin:8px 0 12px;color:#4e303e}
+#portal-screen .radio-host .cassette-heading h2 em{color:#9b5960}
+#portal-screen .radio-host .cassette-heading p{font:15px/1.6 Georgia,serif;margin:0;color:#675255}
+#portal-screen .radio-host .cassette-shell{position:relative;box-sizing:border-box;max-width:650px;margin:0 auto;padding:clamp(14px,3vw,26px);border:8px solid #39262c;border-radius:20px 20px 26px 26px;background:linear-gradient(155deg,#8c5263,#6b3a4b 45%,#4c2b39);box-shadow:0 16px 25px #28121a45,inset 0 0 0 3px #dcae97,inset 0 -13px 0 #311c29;overflow:hidden}
+#portal-screen .radio-host .cassette-shell:before,#portal-screen .radio-host .cassette-shell:after{content:'';position:absolute;bottom:12px;width:13px;height:13px;border-radius:50%;background:#2d1b27;border:2px solid #ad7d79}
+#portal-screen .radio-host .cassette-shell:before{left:16px}
+#portal-screen .radio-host .cassette-shell:after{right:16px}
+#portal-screen .radio-host .cassette-label{display:flex;flex-direction:column;gap:5px;align-items:center;min-height:102px;padding:13px 12px;border-radius:7px 7px 0 0;background:#f6e6c6;text-align:center;box-sizing:border-box}
+#portal-screen .radio-host .cassette-label span{font:700 10px/1.3 system-ui;letter-spacing:.2em;color:#955a61}
+#portal-screen .radio-host .cassette-label strong{font:normal clamp(19px,3vw,29px)/1.15 Georgia,serif;color:#472f3a;overflow-wrap:anywhere}
+#portal-screen .radio-host .cassette-label small{font:12px/1.4 Georgia,serif;color:#806368}
+#portal-screen .radio-host .cassette-window{position:relative;display:flex;align-items:center;justify-content:space-around;gap:10px;height:clamp(95px,18vw,152px);padding:12px 14%;border:8px solid #e2c4a3;border-top:0;border-radius:0 0 14px 14px;background:radial-gradient(ellipse at center,#322831,#211c25);overflow:hidden}
+#portal-screen .radio-host .cassette-reel{z-index:1;display:grid;place-items:center;flex:0 0 auto;width:clamp(68px,13vw,112px);aspect-ratio:1;border:12px solid #bd9e88;border-radius:50%;background:repeating-conic-gradient(#d8c7ad 0deg 21deg,#7c6971 21deg 43deg,#d8c7ad 43deg 60deg);box-shadow:0 0 0 6px #2e252c,inset 0 0 0 8px #6d5960}
+#portal-screen .radio-host .cassette-reel i{width:20%;aspect-ratio:1;border-radius:50%;background:#382b34;box-shadow:0 0 0 4px #dbc5a8}
+#portal-screen .radio-host .cassette-tape{position:absolute;inset:48% 10% auto;height:5px;background:#a47b68}
+#portal-screen .radio-host .is-cassette-playing .cassette-reel{animation:maha-reel-spin 2.4s linear infinite}
+@keyframes maha-reel-spin{to{transform:rotate(360deg)}}
+#portal-screen .radio-host .cassette-bottom{display:flex;justify-content:space-between;padding:14px 10px 4px;font:700 10px/1.3 system-ui;letter-spacing:.16em;color:#f1d8b6}
+#portal-screen .radio-host .cassette-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:22px 0 14px}
+#portal-screen .radio-host .cassette-controls button{width:auto;min-width:0;min-height:42px;padding:10px 13px;border:1px solid #ab8b83;border-radius:999px;background:#fff6e7;color:#563746;font:600 12px/1.2 system-ui;cursor:pointer}
+#portal-screen .radio-host .cassette-controls [data-cassette-play]{background:#623f4f;color:#fff5e4;border-color:#623f4f;min-width:93px}
+#portal-screen .radio-host .cassette-controls button[aria-pressed=true]{background:#ead0b8;border-color:#92576a}
+#portal-screen .radio-host .cassette-progress{display:flex;align-items:center;gap:12px;max-width:650px;margin:0 auto}
+#portal-screen .radio-host .cassette-progress input{flex:1;min-width:0;accent-color:#875363}
+#portal-screen .radio-host .cassette-progress span{font:12px system-ui;min-width:35px;font-variant-numeric:tabular-nums}
+#portal-screen .radio-host .cassette-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:650px;margin:12px auto}
+#portal-screen .radio-host .cassette-footer label{display:flex;align-items:center;gap:8px;font:12px system-ui}
+#portal-screen .radio-host .cassette-footer input{width:110px;accent-color:#875363}
+#portal-screen .radio-host .cassette-footer span{font:12px system-ui}
+#portal-screen .radio-host .cassette-status{text-align:center;font:13px/1.5 system-ui;color:#74595c;margin:12px auto 20px}
+#portal-screen .radio-host .cassette-tracklist{margin:22px auto 0;max-width:740px;border-top:1px solid #c8a98e;padding-top:18px}
+#portal-screen .radio-host .cassette-tracklist h3{font:normal 24px Georgia,serif;margin:0 0 12px}
+#portal-screen .radio-host [data-cassette-list]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:310px;overflow-y:auto;overscroll-behavior:contain}
+#portal-screen .radio-host [data-cassette-list] button{display:flex;align-items:center;text-align:left;gap:10px;min-width:0;padding:9px 11px;border:1px solid #dac3ac;border-radius:8px;background:#fff9ee;color:#4c3941;cursor:pointer}
+#portal-screen .radio-host [data-cassette-list] button[aria-current=true]{border-color:#915b6a;background:#f2dfd3}
+#portal-screen .radio-host [data-cassette-list] button span{font:11px system-ui;color:#947879}
+#portal-screen .radio-host [data-cassette-list] button strong{flex:1;min-width:0;overflow-wrap:anywhere;font:600 12px/1.3 system-ui}
+#portal-screen .radio-host [data-cassette-list] button small{display:none}
+#portal-screen .radio-host .cassette-app button:focus-visible{outline:3px solid #a36475;outline-offset:3px}
+@media(max-width:600px){#portal-screen .radio-host .cassette-app{padding:14px 10px}#portal-screen .radio-host .cassette-shell{border-width:5px}#portal-screen .radio-host .cassette-window{padding-inline:7%;border-width:5px}#portal-screen .radio-host .cassette-reel{border-width:7px;width:clamp(62px,20vw,94px)}#portal-screen .radio-host [data-cassette-list]{grid-template-columns:1fr}#portal-screen .radio-host .cassette-controls{gap:5px}#portal-screen .radio-host .cassette-controls button{padding:9px 10px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){#portal-screen .radio-host .is-cassette-playing .cassette-reel{animation:none}}
