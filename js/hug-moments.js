@@ -6,7 +6,7 @@ const moments = [
   {
     "title": "Look who found the hug button.",
     "opening": "Habibiii, there you are.",
-    "note": "I was going to write something clever, but honestly, I just hope you’ve had at least one proper laugh today. The kind that sneaks up on you and makes you forget what you were worrying about.",
+    "note": "Habibiii, you found the hug button again. I had a whole welcome speech planned, but the whale is blocking my notes. So: how are you, really? I hope there was something today that made you laugh without having to try.",
     "postscript": "P.S. If not, please imagine the whale attempting to fit through a letterbox.",
     "question": "Can I send you one small hug before you go exploring?",
     "yes": "Hmm. One, boy ♡",
@@ -25,7 +25,7 @@ const moments = [
   {
     "title": "A small note for a full day.",
     "opening": "Hey, you. Just a little note.",
-    "note": "If the day has been racing ahead of you, I hope you’ve found a moment to sit down and have something nice to eat. Yes, I'm being that person who checks. Some habits are just another way of caring.",
+    "note": "I don't know what your day has asked of you, Maha jiii. Maybe it was lovely, maybe it was exhausting, maybe both. Whatever it was, I'm glad you found a minute to drop by. This corner doesn't need your best energy.",
     "postscript": "The flower vase said I should mind my business. Absolutely rude.",
     "question": "Would a quick, quiet hug help, or shall I send the imaginary snacks instead?",
     "yes": "Okay, a quick one ♡",
@@ -44,7 +44,7 @@ const moments = [
   {
     "title": "Doctor Maha, a tiny prescription.",
     "opening": "Dear Dr. Maha, I have a completely unserious concern.",
-    "note": "I suspect the patient has been doing far too much and not enough sitting somewhere cosy with a good drink. I'm not qualified to diagnose anything, so please accept this as a badly drawn excuse to remind you to take it easy.",
+    "note": "Doctor Maha, I have a highly unscientific observation: you deserve more little moments where nobody needs anything from you. This is not medical advice. It's just a boy hoping you've had a chance to breathe and be looked after, too.",
     "postscript": "P.S. The patient is probably me. I keep making websites instead of sleeping.",
     "question": "Prescription for today: one imaginary hug, only with your approval?",
     "yes": "Approved. Tiny dose ♡",
@@ -63,7 +63,7 @@ const moments = [
   {
     "title": "When the day forgets to slow down.",
     "opening": "Habibiii, can I borrow thirty seconds of your day?",
-    "note": "Not to ask you for anything. I just wanted to leave you a thought: you don't have to make every hour impressive. A slow cup of chai, a song on repeat, or absolutely nothing can be a lovely way to spend some time.",
+    "note": "Some days disappear between errands, messages, and a hundred little responsibilities. If today was one of those, Habibiii, I hope you get a moment that's entirely yours. A favourite song counts. Looking out the window counts. Doing nothing counts too.",
     "postscript": "I hope something ordinary made you unexpectedly happy today.",
     "question": "Shall I add a little hug to that thought?",
     "yes": "Just a little one.",
@@ -82,7 +82,7 @@ const moments = [
   {
     "title": "For the girl who deserves the sunshine.",
     "opening": "Hey, Habibiii. I saw the light through an imaginary window and thought of you.",
-    "note": "I like the way a room changes when the sun comes in. Nothing important has happened, but somehow everything looks a little kinder. I hope a few moments like that find you, even on a busy day.",
+    "note": "I hope the sun found you today, even for a moment. And if it didn't, consider this a very small delivery of warmth from me. It isn't the same as sitting beside you, but I wanted something lovely waiting when you opened this.",
     "postscript": "The whale is trying to catch sunbeams. He's not very good at it.",
     "question": "May I sneak a tiny hug into this sunny afternoon?",
     "yes": "Fine. A sunny one ♡",
@@ -101,7 +101,7 @@ const moments = [
   {
     "title": "A note from the rainy window.",
     "opening": "Habibiii, imagine a little rain outside for a minute.",
-    "note": "You know those evenings when the window is doing all the talking and the best plan is a warm drink? I wanted this place to have that feeling. No big event, no reason. Just somewhere a little quieter to land.",
+    "note": "If it were raining outside, I'd want to sit with you by the window and let the weather do all the talking. Since this is our imaginary little room, you can have the best seat and all the quiet you need. I'll ask the whale not to splash.",
     "postscript": "P.S. I've officially reserved the cosy corner for you.",
     "question": "Can I send you a rain-day hug, or would you rather listen to the rain?",
     "yes": "One cosy hug ♡",
@@ -120,7 +120,7 @@ const moments = [
   {
     "title": "I saved you the good cushion.",
     "opening": "Hello, Habibiii. I have an extremely small confession.",
-    "note": "If we were sitting in a room with two cushions, I'd probably spend far too long deciding which one was softer, just so you could have it. Here I solved that problem by making every cushion yours.",
+    "note": "I made you a room where you don't have to ask for the good seat, Maha jiii. It's already yours. If you came here after a long day, I hope you can put everything down for a minute, even if it's just in your imagination.",
     "postscript": "The whale sat on one for quality control. The cushion survived.",
     "question": "Is there room for a tiny hug too, or have the cushions won?",
     "yes": "Okay, sit here ♡",
@@ -139,7 +139,7 @@ const moments = [
   {
     "title": "Chai first. Always.",
     "opening": "Habibiii, important question. Have you had something nice today?",
-    "note": "I wish I could put a properly hot cup of chai in front of you without making you get up. Since screens haven't figured that out yet, the little radio and the pretend kettle will have to do.",
+    "note": "I would love to hand you a warm cup of chai and ask what you've been up to, Habibiii. The screen is being uncooperative about the chai, so I'll settle for wondering whether anything funny or unexpectedly nice happened today. I hope it did.",
     "postscript": "P.S. Don't let the imaginary chai go cold. I'd be personally offended.",
     "question": "One tiny hug with the chai, or should I stop being extra?",
     "yes": "With chai. Obviously ♡",
@@ -158,7 +158,7 @@ const moments = [
   {
     "title": "Ten little hellos.",
     "opening": "Habibiii. Ten visits? I should probably say something profound.",
-    "note": "But I'd rather say the small thing I keep meaning: I hope you're eating well, sleeping enough, finding new songs and stumbling into silly reasons to laugh. I know life gets busy. I hope it treats you gently in between.",
+    "note": "Look at you, finding your way back here. I won't count visits like they mean you owe this place anything. I just like imagining that somewhere between your busy hours, you found a little corner that made you smile.",
     "postscript": "P.S. The whale counted the visits on his fins. We didn't correct him.",
     "question": "Would you like one little hug for the road?",
     "yes": "Okay, one for the road ♡",
@@ -177,7 +177,7 @@ const moments = [
   {
     "title": "One for the night owl.",
     "opening": "Hey, Habibiii. Still awake?",
-    "note": "I don't know what kind of day you've had, but I hope the evening gives you a softer ending than the afternoon. If your mind is full, maybe let the music play and leave the rest of the world alone for a few minutes.",
+    "note": "If it's late where you are, Maha jiii, I hope the day is finally letting you rest. I can't switch off all the thoughts in your head, but perhaps a quiet song and a few gentle words can keep you company for a minute. Goodnight whenever you're ready.",
     "postscript": "The lamp is on low. The whale has finally stopped talking.",
     "question": "A goodnight hug, just for a moment?",
     "yes": "A sleepy one ♡",
