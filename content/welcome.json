@@ -1,9 +1,8 @@
 {
-  "heading": "Wait, wait… is that you, Habibiii?",
-  "description": "I heard a very special girl might be stopping by. Her name is Maha, and somehow she makes ordinary days feel a little brighter. Before you look around, one tiny question…",
-  "nameLabel": "What does this boy call you?",
-  "button": "That's me! Let me in ♡",
-  "success": "There you are, Habibiii! ♡ Come on in, Maha jiii. Your little world is waiting.",
-  "nameHint": "Of course it's Maha jiii! And what's that little nickname I keep calling you? (Or just say Maha again. I know it's you. ♡)",
-  "wrongHint": "Hmm, that doesn't sound quite right. Try Maha or the nickname I call you. ♡"
+  "heading": "Psst… someone's at the door. ♡",
+  "description": "I was told someone very special might find this little place. I may have made a few things for her. Okay, more than a few. But first…",
+  "nameLabel": "Who's knocking?",
+  "button": "It's me! Open up ♡",
+  "success": "Habibiii! I knew it was you. Come in, Maha jiii. I have things to show you. ♡",
+  "wrongHint": "Hmm… I don't think that's what this boy calls you. One more try? ♡"
 }
