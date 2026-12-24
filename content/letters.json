@@ -769,7 +769,7 @@
       "title": "Wait… do you miss me?",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "Hold on, Maha. Did you really miss me, or did curiosity bring you here? Either way, come see.",
+      "preview": "Wait, you miss me? Really, Magaa? Or did you just come to inspect my letters again?",
       "unlock": {
         "type": "always"
       },
@@ -976,31 +976,31 @@
     },
     {
       "id": "when-best-friend",
-      "title": "When you miss your old partner in nonsense",
+      "title": "When you miss our little conversations",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "For the friendship side of us—the jokes, the endless stories, and the person I was lucky to be for you.",
+      "preview": "Those long, silly, ordinary chats where I could be your friend and you could be completely yourself.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Maha jiii, this one is about us as friends. Not about romance, not about a secret question. Just the boy you could tell an unimportant story to and know he'd treat it like breaking news. I liked being that person. The first person you wanted to tell about an annoying little thing, a funny misunderstanding, or a day that somehow went completely sideways. If you miss having that easy listener, I understand. I miss the ordinary conversations too.",
+        "Maha jiii, this one is about those conversations we could have without planning a single thing. You'd tell me something small, I'd ask far too many questions, and suddenly we'd have a whole story. I loved being your friend—the person who wanted the long version, not just the important part. If you ever open this because you miss chatting with that boy, I hope it brings you a little smile. And if we talk again someday, I'd still want to know what happened after the part where you said, 'Nothing much.'",
         "Doctor, we need to revisit the seriousness of our imaginary arguments. We'd disagree about the most harmless thing—what to order, which route is faster, whether my joke deserves any appreciation. I'd argue confidently for two minutes before discovering you were right. Again. And then I'd say, 'Fine, madam, you win,' like I had generously allowed it. Friendship is made of these ridiculous little negotiations as much as the big conversations.",
         "You know those stories that start with 'Nothing happened' and then take fifteen minutes? I loved those. The supporting cast, the wrong turn halfway through, the way you'd suddenly remember an important detail and begin again. I wouldn't need you to shorten anything. I'd pull up a chair and ask, 'Okay, wait. What happened before that?' To me, listening wasn't a favour. Your way of seeing the world made the whole thing interesting.",
         "I sometimes picture two friends doing absolutely nothing impressive. You're scrolling through something, I'm looking out the window, and every few minutes one of us says a sentence that makes the other laugh. That's it. No music swelling in the background. No important speech. Just the comfort of not having to fill every second. If I ever gave you that feeling, even once, I'm glad.",
         "If you were tired, I'd want to notice before you had to announce it. Not because I'm some heroic friend; because that's what it means to care about a person. I'd ask whether you wanted a distraction or quiet. If you chose quiet, I'd try very hard not to invent a topic. My personal best would probably be four minutes. Still, I would try, Maha. You deserve the kind of friendship that doesn't make you work to feel understood.",
         "There are days when I'd see something absurd and immediately think, 'Maha would have something to say about this.' Not a dramatic memory—just a signboard with a ridiculous spelling mistake, a very ambitious dessert, or someone delivering a speech about something entirely unimportant. I don't need to turn those moments into a message. I let them make me smile. It's a small way that friendship continues to mean something to me.",
-        "Habibiii, I was lucky to know the friendship side of you: the unfiltered stories, the teasing, the sincere worry, the quiet moments. If things aren't exactly the same now, I respect that. I'm not using this letter to ask for the old days back. I only wanted you to know I treasure them, and I still value you as the person at the centre of them. If you ever remember the boy who liked hearing your whole day, I hope the memory feels warm."
+        "Habibiii, I treasure the friendship we shared, and I still care so much about you now. I don't think of you as someone who belongs to an old chapter that I can just close. You're a real person whose happiness matters to me today. I won't pretend things have to be exactly as they were, or ask you to give me the same place in your life. I just wanted to say that being the boy who heard your unedited stories was a lovely thing. I'd listen with the same care now."
       ],
-      "ps": "If a silly story made you think of me, I hope you laughed at it anyway. I would have wanted that.",
+      "ps": "This envelope isn't about competing with anyone else or deciding who your best friend is. It's about how happy I was to be yours.",
       "noteTitles": [
-        "The person you told first",
-        "Our extremely serious debates",
-        "The full story, please",
-        "Your side of the sofa",
-        "The friend who notices",
-        "A very ordinary day",
-        "Still grateful for us"
+        "Tell me everything",
+        "The silly arguments",
+        "Your whole story, please",
+        "Two chairs, no plans",
+        "A friend who listens",
+        "That reminded me of you",
+        "A friendship I treasure"
       ],
       "notePostscripts": [
         "I will always demand the unnecessary details.",
@@ -1052,10 +1052,10 @@
     },
     {
       "id": "when-what-i-meant",
-      "title": "What you mean to me. Still.",
+      "title": "What you mean to me",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "Not only what you meant then, Magaa. What I feel, admire, and carry for you today.",
+      "preview": "The place you have in my heart isn't just a memory, Maha. It's real today.",
       "unlock": {
         "type": "always"
       },
@@ -1068,15 +1068,15 @@
         "Habibiii, I love you. In the present tense. I don't need to hide that behind a long poem or turn it into a dramatic announcement. It's a feeling that contains admiration, affection, longing, gratitude, and a very simple wish that life is kind to you. It doesn't mean I get to decide what you feel or what place I have in your life. Those things are yours. I just want to be truthful about my own heart. You are not someone I used to care about. You are someone I care about deeply, right now.",
         "If I were there, I think I'd run out of clever words at this point. I'd probably look at you and say, 'Magaa, do you know how much you mean to me?' And when you gave me that look—yes, that one—I'd smile and say, 'A lot. More than I'm managing to explain.' You are dear to me because you're you, not because of anything you do for me. I admire you. I'm proud of the person you are. And today, just as surely as yesterday, I love you. That's the line I wanted you to carry away from this page."
       ],
-      "ps": "I wish you could hear how softly I'd say this if I were sitting beside you: you mean the world to me, Maha. You still do.",
+      "ps": "If you were here, I'd probably be looking at the floor after saying all that. Then I'd look up, smile and ask, 'Had food, Magaa?' I can be serious for only so long.",
       "noteTitles": [
-        "Not just a memory",
-        "The way I see you",
-        "My favourite ordinary things",
-        "The beauty I mean",
-        "The care that stayed",
-        "Love, in the present tense",
-        "If I had one last line"
+        "You're here in my heart",
+        "The woman I admire",
+        "The little things I love",
+        "Beautiful to me",
+        "The everyday care",
+        "I love you, Maha",
+        "What I want you to know"
       ],
       "notePostscripts": [
         "I tried writing this casually. It didn't work.",
