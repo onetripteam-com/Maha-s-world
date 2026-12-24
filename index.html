@@ -92,7 +92,7 @@
     window.addEventListener('unhandledrejection', event => {
       if (isLoading()) { lastError = event.reason?.message || 'A required file could not load'; showRecovery(); }
     });
-    const start = () => import('./js/main.js?v=22').catch(error => {
+    const start = () => import('./js/main.js?v=23').catch(error => {
       lastError = error?.message || 'The app could not start';
       if (isLoading()) showRecovery();
       else console.error('MAHA startup error:', error);
