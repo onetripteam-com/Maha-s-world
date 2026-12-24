@@ -33,6 +33,9 @@ export function mountCassette(host){
  function advance(n,auto=false){if(!tracks.length)return;stop();position=(position+n+order.length)%order.length;$('[data-cassette-seek]').value='0';$('[data-elapsed]').textContent='0:00';$('[data-duration]').textContent='0:00';paint();if(auto)play()}
  function reorder(){
   const selected=current()?.id;order=tracks.map((_,i)=>i);
+  const sort=$('[data-song-sort]')?.value||'az';
+  if(!shuffle&&sort==='za')order.sort((a,b)=>tracks[b].title.localeCompare(tracks[a].title,undefined,{sensitivity:'base'}));
+  else if(!shuffle&&sort==='az')order.sort((a,b)=>tracks[a].title.localeCompare(tracks[b].title,undefined,{sensitivity:'base'}));
   if(shuffle){for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}}
   position=Math.max(0,order.findIndex(i=>tracks[i].id===selected));paint();paintLibrary();
  }
@@ -56,15 +59,16 @@ export function mountCassette(host){
   else if(b.matches('[data-cassette-repeat]')){repeat=!repeat;paint()}
   else if(b.matches('[data-track]')){const selected=order.indexOf(Number(b.dataset.track));if(selected<0)return;stop();position=selected;paint();play()}
  }
- const input=e=>{if(e.target.matches('[data-cassette-volume]')&&audio)audio.volume=Number(e.target.value)/100;if(e.target.matches('[data-cassette-seek]')&&audio&&Number.isFinite(audio.duration))audio.currentTime=audio.duration*Number(e.target.value)/1000;if(e.target.matches('[data-song-search],[data-song-sort]'))paintLibrary()};
+ const input=e=>{if(e.target.matches('[data-cassette-volume]')&&audio)audio.volume=Number(e.target.value)/100;if(e.target.matches('[data-cassette-seek]')&&audio&&Number.isFinite(audio.duration))audio.currentTime=audio.duration*Number(e.target.value)/1000;if(e.target.matches('[data-song-sort]'))reorder();else if(e.target.matches('[data-song-search]'))paintLibrary()};
  const mute=()=>{if(audio)audio.muted=isMediaMuted()};
  const pauseForRadio=()=>{if(audio){audio.pause();releaseMedia(audio);playing=false;paint();}};
- host.addEventListener('click',click);host.addEventListener('input',input);document.addEventListener('maha:mutechange',mute);host.addEventListener('maha:radio-play',pauseForRadio);
+ const sleepStop=()=>{stop();paint();status('Goodnight, Habibiii. The music is resting too.');};
+ host.addEventListener('click',click);host.addEventListener('input',input);document.addEventListener('maha:mutechange',mute);host.addEventListener('maha:radio-play',pauseForRadio);host.addEventListener('maha:radio-sleep',sleepStop);
  fetch('./content/mixtape.json?v=2').then(r=>{if(!r.ok)throw Error('Track list unavailable');return r.json()}).then(data=>{
   if(disposed)return;tracks=(data.tracks||[]).filter(t=>t&&typeof t.src==='string'&&t.src.startsWith('./assets/music/')&&/\.(mp3|m4a|ogg|wav)$/i.test(t.src)&&!t.src.includes('../')).slice(0,100);
   order=tracks.map((_,i)=>i);reorder();
   paintLibrary();
-  paint();status(tracks.length+' songs are ready. Press Play when ready.');
+  paint();status(isMediaMuted()?'Songs are loaded. Unmute the site using the music note above, then press Play.':tracks.length+' songs are ready. Press Play when ready.');
  }).catch(()=>status('The cassette track list could not be loaded.'));
- return ()=>{disposed=true;stop();host.removeEventListener('click',click);host.removeEventListener('input',input);document.removeEventListener('maha:mutechange',mute);host.removeEventListener('maha:radio-play',pauseForRadio);host.innerHTML=''};
+ return ()=>{disposed=true;stop();host.removeEventListener('click',click);host.removeEventListener('input',input);document.removeEventListener('maha:mutechange',mute);host.removeEventListener('maha:radio-play',pauseForRadio);host.removeEventListener('maha:radio-sleep',sleepStop);host.innerHTML=''};
 }
