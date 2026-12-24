@@ -115,13 +115,13 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
  }
  function tabs(){
   const saved=list().filter(l=>bookmark(allKept(),l.id)).length;
-  const options=[['inbox','Letters',list().filter(l=>l.section==='inbox').length,'letters'],['openWhen','Open when…',null,'when'],['specialDays','Special days',null,'day'],['keepsakes','Saved',saved,'saved']];
+  const options=[['inbox','Letters',null,'letters'],['openWhen','Open when…',null,'when'],['specialDays','Special days',null,'day'],['keepsakes','Saved',null,'saved']];
   return `<nav class="mail-tabs" aria-label="Choose a letter shelf">${options.map(([id,label,count,icon])=>`<button type="button" data-tab="${id}" ${activeTab===id?'aria-current="page"':''} aria-label="${esc(label)}${count===null?'':', '+count}">${postIcon(icon)}<span class="postroom-tab-name">${label}</span>${count===null?'':`<span class="postroom-tab-count" aria-hidden="true">${count}</span>`}</button>`).join('')}</nav>`;
  }
  function itemMarkup(l){
   const state=asState(),read=store.get('readLetter:'+l.id,false)&&(!['christmas','newyear'].includes(l.occasion)||store.get('lastGreeting:'+l.id,null)===seasonalGreeting(l,now())?.date),isKept=bookmark(allKept(),l.id);const status=(l.section==='occasion'&&(isKept||Object.hasOwn(keptLines(),l.id)))?{open:true,label:'Ready to open'}:unlockStatus(l.unlock,state,now()),open=status.open;
   const number=String(Math.max(1,list().findIndex(x=>x.id===l.id)+1)).padStart(2,'0');
-  const label=open?(read?'Read':'New'):'Sealed';const volume=l.section==='occasion'?'ONE COMPLETE LETTER':'SEVEN LITTLE LETTERS';
+  const label=open?(read?'Read':'New'):'Sealed';const volume=l.section==='occasion'?'A LETTER FOR TODAY':'A NOTE FROM ME';
   const mood=l.section==='openWhen'?moodNames[l.id.replace('when-','')]:null;
   return `<button class="mail-row postroom-letter ${open?'is-available':'is-sealed'} ${read?'is-read':''}" data-letter-voice="${letterVoice(l)}" data-open-letter="${esc(l.id)}" type="button" aria-label="${esc(l.title)}. ${open?(read?'Already read':'Ready to open'):status.label}">
     <span class="postroom-letter-index" aria-hidden="true">NO. ${number}</span>
@@ -142,7 +142,7 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
 
  function inbox(){
   const items=list().filter(l=>l.section==='inbox');
-  return `<section class="mail-inbox-list" aria-label="Letters waiting for Maha">${awayShelf()}<div class="mail-section-caption"><div><span class="postroom-section-kicker">THE LETTER SHELF / 01</span><h2>Little notes, <em>big or small.</em></h2><p>Seven separate letters in every envelope. Read one now, save another for a different day.</p></div><span class="postroom-section-count">${items.length} letters</span></div><div class="postroom-letter-grid">${items.map(itemMarkup).join('')}</div></section>`;
+  return `<section class="mail-inbox-list" aria-label="Letters waiting for Maha">${awayShelf()}<div class="mail-section-caption"><div><span class="postroom-section-kicker">THE LETTER SHELF / 01</span><h2>Little notes, <em>big or small.</em></h2><p>Pick whichever letter feels right today. I'll be right here.</p></div><span class="postroom-section-count">${items.length} letters</span></div><div class="postroom-letter-grid">${items.map(itemMarkup).join('')}</div></section>`;
  }
  function specialDays(){
   const notes=list().filter(l=>l.section==='occasion');
@@ -170,7 +170,7 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
   const used=new Set(shelves.flatMap(s=>s.ids));
   shelves[0].ids.push(...items.filter(l=>!used.has(l.id)).map(l=>l.id));
   const section=(name,hint,group)=>`<section class="when-shelf" aria-label="${esc(name)}"><div class="when-shelf-heading"><div><h3>${esc(name)}</h3><p>${esc(hint)}</p></div><span class="when-shelf-flourish" aria-hidden="true">✳</span></div><div class="when-bundle">${group.map((l,i)=>`<div class="when-clip"><span class="when-symbol" aria-hidden="true">${String(i+1).padStart(2,'0')}</span>${itemMarkup(l)}</div>`).join('')}</div></section>`;
-  return `<section class="when-collection" aria-label="Letters for different moments"><div class="mail-section-caption"><div><span class="postroom-section-kicker">OPEN WHEN…</span><h2>For a day <em>like this.</em></h2><p>No right mood. No right order. Each envelope has seven different little letters; choose one for today.</p></div></div><div class="postroom-surprise"><span><b>Can't decide, Habibiii?</b> Tell me how the day feels first. No guessing, no wrong kind of letter.</span><button type="button" data-pick-letter>Pick one for me ✳</button></div>${shelves.map(s=>section(s.name,s.hint,s.ids.map(id=>items.find(l=>l.id===id)).filter(Boolean))).join('')}<p class="mail-draft-note">These are yours to open whenever you like.</p></section>`;
+  return `<section class="when-collection" aria-label="Letters for different moments"><div class="mail-section-caption"><div><span class="postroom-section-kicker">OPEN WHEN…</span><h2>For a day <em>like this.</em></h2><p>No right mood. No right order. Pick a letter for today. There is no right order.</p></div></div><div class="postroom-surprise"><span><b>Can't decide, Habibiii?</b> Tell me how the day feels first. No guessing, no wrong kind of letter.</span><button type="button" data-pick-letter>Pick one for me ✳</button></div>${shelves.map(s=>section(s.name,s.hint,s.ids.map(id=>items.find(l=>l.id===id)).filter(Boolean))).join('')}<p class="mail-draft-note">These are yours to open whenever you like.</p></section>`;
  }
  function keepsakes(){
   const selected=list().filter(l=>bookmark(allKept(),l.id));
