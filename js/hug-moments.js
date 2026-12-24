@@ -12,8 +12,8 @@ const moments = [
     "yes": "Hmm. One, boy ♡",
     "refusals": [
       "Nice try, boy 🙄",
-      "In your dreams, mister 😂",
-      "What even is this?"
+      "Not so fast, boy 😂",
+      "I'll just explore 😂"
     ],
     "accepted": "Come here, just for a second. That's all. I hope the next bit of your day feels a little lighter.",
     "declined": [
@@ -108,7 +108,7 @@ const moments = [
     "refusals": [
       "Rain only, boy.",
       "Nope. More chai.",
-      "Absolutely not, mister."
+      "No hugs this time."
     ],
     "accepted": "A quiet little hug. You can stay right here as long as you like, or wander off whenever you feel like it.",
     "declined": [
@@ -159,7 +159,7 @@ const moments = [
     "title": "Ten little hellos.",
     "opening": "Habibiii. Ten visits? I should probably say something profound.",
     "note": "Look at you, finding your way back here. I won't count visits like they mean you owe this place anything. I just like imagining that somewhere between your busy hours, you found a little corner that made you smile.",
-    "postscript": "P.S. The whale counted the visits on his fins. We didn't correct him.",
+    "postscript": "The whale says every visit is a special occasion. He is not in charge of the calendar.",
     "question": "Would you like one little hug for the road?",
     "yes": "Okay, one for the road ♡",
     "refusals": [
@@ -297,7 +297,7 @@ const moments = [
     "yes": "It might fit ♡",
     "refusals": [
       "Postcard only.",
-      "Go away, boy 😂",
+      "Just the postcard, boy 😂",
       "No, keep the stamp."
     ],
     "accepted": "It fits. One gentle hug, folded into the corner of an otherwise ordinary day.",
@@ -330,13 +330,13 @@ const moments = [
     "title": "A tiny reason to be silly.",
     "opening": "Hey, Habibiii. I had a very serious thought.",
     "note": "I know life can be serious, Maha jiii. Which is precisely why this website has a whale delivering envelopes with complete professional confidence. I hope you never have to outgrow the silly little things that make you laugh.",
-    "postscript": "P.S. The whale has a tiny hat now. I refuse to explain.",
+    "postscript": "The whale insists the tiny hat is part of his official uniform.",
     "question": "Can a small hug join today's nonsense?",
     "yes": "Fine, silly boy ♡",
     "refusals": [
       "Absolutely not 😂",
-      "I hate this nonsense.",
-      "Get a hobby, boy."
+      "Not my kind of nonsense 😂",
+      "You and that whale 😂"
     ],
     "accepted": "One wonderfully silly hug. If it makes you smile even a little, I count that as a good moment.",
     "declined": [
@@ -421,10 +421,10 @@ export function hugMoment(n){
  };
 }
 export const deliveryReceipts = [
-  "I folded that hug carefully. The whale merely carried the envelope.",
-  "Small note, big distance, one warm thought. That's the entire mystery.",
+  "I folded this hug into the tiniest envelope. The whale insisted on a bigger one.",
+  "The distance is real, Habibiii. So is the affection behind this silly little delivery.",
   "The butterflies kept trying to help. I told them to mind the flowers.",
   "If I could attach a cup of chai to this note, you know I would.",
-  "No dramatic finale. Just a little warmth, sent your way.",
+  "Nothing to prove, nothing to answer. Just a warm thought for you, Maha jiii.",
   "P.S. If you're smiling at the whale, he'll probably ask for applause."
 ];
