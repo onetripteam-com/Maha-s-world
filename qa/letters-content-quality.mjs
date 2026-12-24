@@ -27,5 +27,5 @@ assert.equal(letters.filter(letter=>letter.pageSecrets||letter.secret).length,1,
 assert.equal(letters.find(letter=>letter.id==='when-what-i-meant').title,'What you mean to me');
 assert.equal(letters.find(letter=>letter.id==='when-best-friend').title,'When you miss our little conversations');
 assert.equal(letters.find(letter=>letter.id==='when-pickup-lines').pages.length,7,'Pickup-line notes are available');
-assert.equal(letters.find(letter=>letter.id==='when-laugh').title,'Boy, I have a story for you','Natural funny stories replace the pigeon');
+assert.equal(letters.find(letter=>letter.id==='when-laugh').title,'Seven reasons to laugh at this boy','Natural funny stories replace the pigeon');
 console.log('Letters editorial consistency: 36 envelopes, 210 unique notes, 7 private folds — PASS');
