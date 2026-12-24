@@ -3,7 +3,7 @@ import {store} from './store.js';
 import {startSound,soundEffect,radioStatic} from './audio.js';
 import {takeMedia,releaseMedia,isMediaMuted} from './media-control.js';
 import {makeRadioAtmosphere} from './radio-ambience.js';
-import {mountCassette} from './cassette.js?v=3';
+import {mountCassette} from './cassette.js?v=4';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const legalURL=url=>{try{const p=new URL(url);return ['https:','http:'].includes(p.protocol)?p.href:null}catch{return null}};
 export function mountRadio(host){
