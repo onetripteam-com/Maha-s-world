@@ -617,3 +617,32 @@
 @media(max-width:759px){
  .cinematic-room .room-heading .room-personal-note{font:400 12px/1.45 system-ui,sans-serif!important;max-width:min(260px,83vw)!important;max-height:110px!important;margin-top:8px!important;padding:8px 10px!important;background:#14231ddf!important}
 }
+
+/* Arrival card: readable for a moment, then non-blocking in the top corner.
+   The room remains interactive throughout; returning to an open tab never replays. */
+.cinematic-room .room-heading.arrival-welcome,
+.cinematic-room .room-heading.welcome-compact{z-index:35!important;box-sizing:border-box!important;left:clamp(14px,3vw,44px)!important;top:clamp(92px,15vh,170px)!important;right:auto!important;width:min(480px,calc(100vw - 32px))!important;max-width:calc(100vw - 32px)!important;padding:18px 20px!important;border:1px solid #f4dfb68a!important;border-radius:18px!important;background:#13221de9!important;box-shadow:0 14px 38px #08100b88!important;backdrop-filter:blur(12px);transition:width .6s ease,top .6s ease,padding .6s ease,background .6s ease!important}
+.cinematic-room .room-heading.arrival-welcome h1{font-size:clamp(28px,3.4vw,46px)!important;line-height:1.1!important;margin:8px 0!important}
+.cinematic-room .room-heading.arrival-welcome #room-welcome-copy{font-size:clamp(14px,1.2vw,17px)!important;line-height:1.5!important;max-width:100%!important}
+.cinematic-room .room-heading .welcome-settle,.cinematic-room .room-heading .welcome-compact-toggle{cursor:pointer;color:#fff2dc;background:#344c3cb8;border:1px solid #f1d8ad82;border-radius:999px;padding:9px 13px;font:600 12px/1.3 system-ui,sans-serif;min-height:38px;margin-top:9px}
+.cinematic-room .room-heading .welcome-compact-toggle{display:none}
+.cinematic-room .room-heading.welcome-compact{top:clamp(76px,11vh,115px)!important;width:min(285px,calc(100vw - 32px))!important;padding:10px 13px!important;background:#15231dbb!important;box-shadow:0 6px 20px #08100b55!important}
+.cinematic-room .room-heading.welcome-compact .room-eyebrow{font-size:9px!important}
+.cinematic-room .room-heading.welcome-compact h1{font-size:clamp(18px,2vw,24px)!important;line-height:1.2!important;margin:4px 0!important}
+.cinematic-room .room-heading.welcome-compact #room-welcome-copy,
+.cinematic-room .room-heading.welcome-compact .room-personal-note,
+.cinematic-room .room-heading.welcome-compact .welcome-settle{display:none!important}
+.cinematic-room .room-heading.welcome-compact .welcome-compact-toggle{display:inline-block!important;margin-top:5px}
+.cinematic-room .room-heading.welcome-compact.welcome-expanded{width:min(370px,calc(100vw - 32px))!important;background:#14231df2!important}
+.cinematic-room .room-heading.welcome-compact.welcome-expanded #room-welcome-copy,
+.cinematic-room .room-heading.welcome-compact.welcome-expanded .room-personal-note{display:block!important;max-height:130px;overflow:auto}
+@media(max-width:759px){
+ .cinematic-room .room-heading.arrival-welcome,.cinematic-room .room-heading.welcome-compact{top:calc(68px + env(safe-area-inset-top,0px))!important;left:12px!important;right:auto!important;width:min(310px,calc(100vw - 24px))!important;max-width:calc(100vw - 24px)!important;padding:12px 14px!important;max-height:min(46dvh,350px)!important;overflow-y:auto!important}
+ .cinematic-room .room-heading.arrival-welcome h1{font-size:clamp(24px,6vw,32px)!important}
+ .cinematic-room .room-heading.arrival-welcome #room-welcome-copy{font-size:13px!important;line-height:1.4!important;max-width:100%!important}
+ .cinematic-room .room-heading.welcome-compact{width:min(230px,calc(100vw - 24px))!important;padding:9px 11px!important;max-height:145px!important}
+ .cinematic-room .room-heading.welcome-compact h1{font-size:18px!important}
+ .cinematic-room .room-heading.welcome-compact.welcome-expanded{width:min(310px,calc(100vw - 24px))!important;max-height:min(48dvh,370px)!important}
+ .cinematic-room .room-heading.arrival-welcome .room-personal-note{font-size:12px!important;max-width:100%!important;max-height:95px!important}
+}
+@media(prefers-reduced-motion:reduce){.cinematic-room .room-heading.arrival-welcome,.cinematic-room .room-heading.welcome-compact{transition:none!important}}

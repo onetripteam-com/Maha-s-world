@@ -33,7 +33,7 @@ export function mountRoom(root,{chosen,visits,lastVisit,onReplay,onNewBouquet,fl
  const effectiveLight=()=>light==='auto'?automaticLight(kuwaitParts().hour):light;
  const flowerWhispers=['A few flowers, just because.','A little colour for today.','Some days simply need flowers.','No occasion necessary.','A fresh bunch, a fresh little moment.'];
  const flowerWhisper=flowerWhispers[(Math.max(1,visits)-1)%flowerWhispers.length];
- root.innerHTML=`<section class="scene room-scene new-home remembering-home atelier-home cinematic-room" data-theme="${theme}" data-light="${effectiveLight()}" aria-label="Maha’s home"><div class="home-shell"><header class="room-heading"><div><span class="room-eyebrow" id="room-visit-label">${esc(context.label)}</span><h1 id="room-welcome">${esc(context.heading)}</h1><p id="room-welcome-copy">${esc(context.body)}</p><p class="room-personal-note" id="pocket-daily-note-copy">${esc(todayNote()?.text||context.aside)}</p></div></header>
+ root.innerHTML=`<section class="scene room-scene new-home remembering-home atelier-home cinematic-room" data-theme="${theme}" data-light="${effectiveLight()}" aria-label="Maha’s home"><div class="home-shell"><header class="room-heading arrival-welcome"><div><span class="room-eyebrow" id="room-visit-label">${esc(context.label)}</span><h1 id="room-welcome">${esc(context.heading)}</h1><p id="room-welcome-copy">${esc(context.body)}</p><p class="room-personal-note" id="pocket-daily-note-copy">${esc(todayNote()?.text||context.aside)}</p><button type="button" class="welcome-compact-toggle" aria-expanded="false" aria-label="Read your welcome">Read your note ♡</button><button type="button" class="welcome-settle" aria-label="Explore the home">Explore the home ↗</button></div></header>
  <div class="room-top-controls" role="group" aria-label="Room atmosphere"><button id="theme-trigger" type="button" aria-haspopup="dialog" aria-label="Choose a room scene" title="Scenes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="8.5" cy="9" r="1.5"/><path d="m5.5 17 5-5 3.2 3.1 2.8-2.6 3 3.5"/></svg></button><button id="room-light-trigger" type="button" aria-haspopup="dialog" aria-label="Adjust room lighting" title="Lighting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6m-5 3h4M8.1 14.9A6.5 6.5 0 1 1 15.9 15c-.9.7-1.4 1.7-1.5 2.4h-4.8c-.1-.8-.6-1.7-1.5-2.5Z"/><path d="M12 2v1M3.4 11H2M22 11h-1.4M5.1 4.5l1 1M18.9 4.5l-1 1"/></svg></button></div>
  <div class="inhabited-room"><div id="home-art" hidden aria-hidden="true"></div><div class="cinematic-photo" aria-hidden="true"></div><div class="cinematic-lens" aria-hidden="true"></div><div class="cinematic-grain" aria-hidden="true"></div><button type="button" id="room-window" class="window-whisper" aria-label="Change the view through the window" title="Try the window"><span>↺ the sky</span></button><nav class="room-pan-controls" aria-label="Explore the room"><button type="button" id="room-pan-left" aria-label="Look left">←</button><span id="room-pan-caption" aria-live="polite">SWIPE TO EXPLORE</span><button type="button" id="room-pan-right" aria-label="Look right">→</button></nav><span class="room-address">MAHA’S PLACE · <span id="clock-value">${kuwaitParts().clock}</span> KUWAIT TIME · <span id="room-scene-label">KUWAIT</span></span>
  ${objects.map(([id,name,sub])=>`<button type="button" class="room-object living-object object-${id}" data-place="${id}" data-door="${id}" aria-label="${name}: ${sub}"><span class="object-drawing">${physicalObjectMarkup(id)}</span><span class="object-label">${name} <i>↗</i></span></button>`).join('')}
@@ -43,6 +43,30 @@ export function mountRoom(root,{chosen,visits,lastVisit,onReplay,onNewBouquet,fl
  <footer class="room-footer"><p>Same little home.<br><em>Whatever kind of day.</em></p><div><button id="little-wall-trigger" type="button">Memory Wall ✧</button><button id="little-escapes-trigger" type="button">Little escapes ☾</button><button id="little-jar-trigger" type="button">The Little Jar ♡</button><button id="memory-trigger">Your keepsakes & backups ↗</button><button id="replay-opening">Replay the beginning ↶</button><small>Saved on this browser. No account, no sending.</small></div></footer></dialog>
  <dialog id="room-light-overlay" class="home-picker room-light-picker"><form method="dialog"><button class="picker-close" aria-label="Close lighting menu">✕</button></form><span class="room-eyebrow">SET THE FEELING</span><h2>How should the light fall?</h2><div class="room-light-options" role="group" aria-label="Room lighting">${LIGHT_CHOICES.map(x=>`<button type="button" data-light-option="${x.id}" aria-pressed="${light===x.id}"><i aria-hidden="true"></i><strong>${x.name}</strong><small>${x.hint}</small></button>`).join('')}</div><p>These are lighting moods, not screen brightness controls.</p></dialog>
  <dialog id="home-world-overlay" class="home-picker"><form method="dialog"><button class="picker-close" aria-label="Close scenery selection">✕</button></form><span class="room-eyebrow">FAMILIAR THINGS. A DIFFERENT VIEW.</span><h2>Where are we today?</h2><div class="home-world-choices">${worlds.map(([id,name])=>`<button data-world="${id}" aria-pressed="${id===theme}"><span data-theme="${id}" class="theme-preview-art" aria-hidden="true"></span><strong>${name}</strong></button>`).join('')}<button type="button" data-world="special" aria-pressed="${theme==='special'}" ${specialDay?'':'disabled aria-disabled="true"'} style="${specialDay?'--special-day-photo:url(\''+specialRoomImage(specialDay)+'\')':''}"><span data-theme="special" class="theme-preview-art" aria-hidden="true"></span><strong>Special Day</strong><small>${specialDay?esc(specialDay.name):'Sealed until its day'}</small></button></div></dialog></section>`;
+ const welcome=root.querySelector('.room-heading');
+ const welcomeToggle=welcome.querySelector('.welcome-compact-toggle');
+ const welcomeSettle=welcome.querySelector('.welcome-settle');
+ let arrivalTimer=null;
+ const settleWelcome=()=>{
+  if(arrivalTimer!==null){clearTimeout(arrivalTimer);arrivalTimer=null;}
+  welcome.classList.remove('arrival-welcome','welcome-expanded');
+  welcome.classList.add('welcome-compact');
+  welcomeToggle.setAttribute('aria-expanded','false');
+  welcomeToggle.textContent='Read your note ♡';
+ };
+ welcomeToggle.addEventListener('click',()=>{
+  const open=welcome.classList.toggle('welcome-expanded');
+  welcomeToggle.setAttribute('aria-expanded',String(open));
+  welcomeToggle.textContent=open?'Close note ×':'Read your note ♡';
+ });
+ welcomeSettle.addEventListener('click',settleWelcome);
+ // A browser tab returning to the foreground must not restart the welcome.
+ // A refresh in the same tab should not replay the arrival animation either.
+ const welcomeSessionKey='maha.welcome.arrival.v1';
+ let alreadyWelcomed=false;
+ try{alreadyWelcomed=sessionStorage.getItem(welcomeSessionKey)==='yes';sessionStorage.setItem(welcomeSessionKey,'yes');}catch{}
+ if(alreadyWelcomed||document.visibilityState==='hidden'||matchMedia('(prefers-reduced-motion: reduce)').matches){settleWelcome();}
+ else arrivalTimer=setTimeout(settleWelcome,4800);
  const room=root.querySelector('.new-home');
  const menu=root.querySelector('#home-menu');root.querySelector('#home-menu-trigger').onclick=()=>menu.showModal();
  const jar=document.createElement('dialog');
@@ -188,5 +212,5 @@ root.querySelector('#room-traces').innerHTML=`${store.get('postcardPinned')?'<bu
  }
  root.querySelector('#clock-value').textContent=kuwaitParts().clock;refreshMoments();
 },60000);
- return ()=>{clearInterval(timer);roomToolbar?.remove();disposeLivingPhoto();disposeOriginalArt();disposePeek();disposeCinema();disposeLife();disposeMemory();disposeKitchen();portal.destroy()};
+ return ()=>{if(arrivalTimer!==null)clearTimeout(arrivalTimer);clearInterval(timer);roomToolbar?.remove();disposeLivingPhoto();disposeOriginalArt();disposePeek();disposeCinema();disposeLife();disposeMemory();disposeKitchen();portal.destroy()};
 }
