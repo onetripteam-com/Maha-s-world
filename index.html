@@ -76,7 +76,6 @@
     const root = document.getElementById('scene-root');
     const app = document.getElementById('app');
     let lastError = '';
-    let retried = false;
     const isLoading = () => Boolean(root?.querySelector(':scope > .loading'));
     const escapeText = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     function showRecovery() {
@@ -98,7 +97,27 @@
       if (isLoading()) showRecovery();
       else console.error('MAHA startup error:', error);
     });
-    start();
+    // Repair older offline shells that can serve stale, broken ES modules.
+    // This is deliberately one-time per tab, never an endless reload loop.
+    (async () => {
+      if ('serviceWorker' in navigator && !sessionStorage.getItem('maha-clean-start-v3')) {
+        try {
+          const registrations = await navigator.serviceWorker.getRegistrations();
+          const ours = registrations.filter(reg => reg.scope.startsWith(new URL('./',location.href).href));
+          if (ours.length) {
+            sessionStorage.setItem('maha-clean-start-v3','1');
+            await Promise.all(ours.map(reg => reg.unregister()));
+            if ('caches' in window) {
+              const keys = await caches.keys();
+              await Promise.all(keys.filter(key => key.startsWith('maha-worlds-')).map(key => caches.delete(key)));
+            }
+            location.replace(new URL('./?fresh=3',location.href).href);
+            return;
+          }
+        } catch (error) { console.warn('Offline cache reset unavailable:',error); }
+      }
+      start();
+    })();
     setTimeout(() => { if (isLoading()) { lastError ||= 'Startup took too long'; showRecovery(); } }, 12000);
   })();
   </script>
