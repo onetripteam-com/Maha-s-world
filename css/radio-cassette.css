@@ -48,3 +48,28 @@
 #portal-screen .radio-host .cassette-app button:focus-visible{outline:3px solid #a36475;outline-offset:3px}
 @media(max-width:600px){#portal-screen .radio-host .cassette-app{padding:14px 10px}#portal-screen .radio-host .cassette-shell{border-width:5px}#portal-screen .radio-host .cassette-window{padding-inline:7%;border-width:5px}#portal-screen .radio-host .cassette-reel{border-width:7px;width:clamp(62px,20vw,94px)}#portal-screen .radio-host [data-cassette-list]{grid-template-columns:1fr}#portal-screen .radio-host .cassette-controls{gap:5px}#portal-screen .radio-host .cassette-controls button{padding:9px 10px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){#portal-screen .radio-host .is-cassette-playing .cassette-reel{animation:none}}
+
+/* Cassette refinement: clearer separation, calmer controls, responsive typography. */
+#portal-screen .radio-cassette-mount{clear:both;width:100%;min-width:0}
+#portal-screen .cassette-app{isolation:isolate}
+#portal-screen .cassette-heading h2{text-wrap:balance}
+#portal-screen .cassette-shell{width:100%;max-width:610px}
+#portal-screen .cassette-label strong{max-width:100%;overflow-wrap:anywhere;text-wrap:balance}
+#portal-screen .cassette-controls{max-width:650px;margin-inline:auto}
+#portal-screen .cassette-controls button{transition:transform .18s ease,background-color .18s ease}
+@media(hover:hover){#portal-screen .cassette-controls button:hover{transform:translateY(-2px)}}
+#portal-screen .cassette-tracklist{background:#fff8eb88;border:1px solid #d9bea3;border-radius:14px;padding:16px}
+#portal-screen .cassette-tracklist h3{margin-bottom:13px}
+#portal-screen [data-cassette-list] button{min-height:46px;transition:background-color .16s ease}
+#portal-screen [data-cassette-list] button strong{font-size:13px;line-height:1.4}
+#portal-screen [data-cassette-list] button[aria-current=true]{box-shadow:inset 3px 0 #905a6d}
+#portal-screen .cassette-progress input,#portal-screen .cassette-footer input{min-height:24px;cursor:pointer}
+#portal-screen .cassette-status{min-height:22px}
+@media(max-width:600px){
+ #portal-screen .radio-cassette-mount{margin-top:28px}
+ #portal-screen .cassette-tracklist{padding:11px}
+ #portal-screen .cassette-controls button{min-height:40px}
+ #portal-screen .cassette-footer{flex-wrap:wrap}
+ #portal-screen .cassette-heading p{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){#portal-screen .cassette-controls button{transition:none}}
