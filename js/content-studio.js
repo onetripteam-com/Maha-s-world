@@ -1,11 +1,12 @@
 import {editableGroups,valueAt,updateTextAt,assertContentShape} from './studio-fields.js';
+import {validateDailyNotes} from './daily-notes.js';
 /**
  * MAHA Content Atelier. Client-side authoring only:
  * no network writes, accounts, telemetry or publishing permissions.
  * Export the validated JSON and deploy it through the existing reviewed workflow.
  */
 const collections={
- today:{path:'content/today.json',title:'Daily notes',description:'Little notes for ordinary days.',fields:[]},
+ today:{path:'content/today.json',title:'Daily notes by time',description:'Morning, Afternoon, Evening, Night and Anytime. All times follow Kuwait time.',fields:[]},
  letters:{path:'content/letters.json',title:'Letters',description:'The letter box, moods and special days.',fields:['title','preview','ps','malayalam']},
  flowers:{path:'content/flowers.json',title:'Flowers',description:'All thirteen original flower species and their meanings.',fields:['name','meaning','wittyMeaning','description','malayalam']},
  places:{path:'content/places.json',title:'Travel places',description:'Travel cards, postcards and dream destinations.',fields:['name','intro','phrase','translation','prompt']},
@@ -23,7 +24,7 @@ const view={category:'letters',data:new Map(),original:new Map(),dirty:new Set()
 const status=(s,isError=false)=>{const node=$('#studio-status');node.textContent=s;node.style.color=isError?'#a23d35':'#755c50';};
 const isObject=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const entriesFor=(kind,source)=>{
- if(kind==='today')return source;
+ if(kind==='today')return null;
  if(kind==='letters')return source.letters;
  if(kind==='flowers'||kind==='hug')return source;
  if(kind==='places')return source.places;
@@ -33,7 +34,8 @@ const entriesFor=(kind,source)=>{
 };
 function validate(kind,doc){
  if(view.original.has(kind))assertContentShape(view.original.get(kind),doc);
- if(kind==='today' || kind==='flowers'){if(!Array.isArray(doc)||!doc.length)throw Error('This collection must remain a populated array.');}
+ if(kind==='today')validateDailyNotes(doc);
+ else if(kind==='flowers'){if(!Array.isArray(doc)||!doc.length)throw Error('This collection must remain a populated array.');}
  else if(!isObject(doc))throw Error('The collection must be a JSON object.');
  if(kind==='letters'&&!Array.isArray(doc.letters))throw Error('The letter list is missing.');
  if(kind==='places'&&!Array.isArray(doc.places))throw Error('The place list is missing.');
@@ -45,6 +47,11 @@ function validate(kind,doc){
    if(l.section==='occasion'&&l.pages.length!==1)throw Error(l.id+': Special Days need one letter.');
    if(l.section!=='occasion'&&l.pages.length!==7)throw Error(l.id+': Keep all seven little letters.');
   }
+ }
+ if(kind==='today'&&view.original.has(kind)){
+  const baseline=view.original.get(kind);
+  for(const key of ['morning','afternoon','evening','night','anytime'])
+   if(doc[key].length!==baseline[key].length)throw Error('Keep the original '+key+' note count; edit wording instead.');
  }
  const old=entriesFor(kind,view.original.get(kind));
  const now=entriesFor(kind,doc);
@@ -146,6 +153,7 @@ function displayRows(){
 function refreshEditor(){
  const kind=view.category,cfg=collections[kind],data=view.data.get(kind);
  $('#studio-entry-note').hidden=kind!=='letters';
+ $('#studio-daily-note').hidden=kind!=='today';
  $('#studio-title').textContent=cfg.title;$('#studio-description').textContent=cfg.description;
  const pathIndicator=$('#studio-target-path');if(pathIndicator)pathIndicator.textContent=cfg.path;
  $('#studio-json').value=JSON.stringify(data,null,2);

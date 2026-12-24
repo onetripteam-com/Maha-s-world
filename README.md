@@ -42,3 +42,8 @@ The former private repository remains unchanged and is not a deployment source.
 Open [Content Atelier](./studio.html) on the deployed GitHub Pages site or through `npm run dev` locally. Select **Letters**, click an envelope and edit each of its seven separate notes, individual headings and P.S. The **Export selected letter** button produces a single-letter JSON file suitable for AI-assisted rewriting; **Import rewritten letter** verifies its original ID, structure and unlocks, importing only approved text. Finally use **Export full JSON** to download `letters.json` and replace `content/letters.json` in the repository.
 
 Select **First-visit greeting** for the nickname prompt (`content/welcome.json`) or **Opening letter** for the envelope/hug (`content/hug.json`). Other sections remain available, including Travel. No login or token is needed for drafting. **The studio does not publish edits**; they are browser-local until you export and commit the JSON. The Studio URL itself is publicly accessible: do not store secrets in drafts on shared devices. The nickname gate is only a playful welcome, not real access control; all files served by GitHub Pages are publicly retrievable.
+
+
+### Time-aware daily notes
+
+The `content/today.json` file uses schemaVersion 2, with `morning` (05:00–11:59), `afternoon` (12:00–16:59), `evening` (17:00–20:59), `night` (21:00–04:59), and `anytime` arrays. All times use `Asia/Kuwait`, never the visitor's computer time zone. The same message is shown throughout each date/time period, rotating by Kuwait calendar date. The original 40 notes are preserved in `anytime`; the four periods have starter text you can rewrite in Studio. Studio exports a validated `today.json` that can be committed to `content/today.json`.

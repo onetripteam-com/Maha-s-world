@@ -14,7 +14,7 @@
    <a class="studio-brand" href="./index.html" aria-label="Return to MAHA home"><span class="studio-mark">✿</span><span><strong>MAHA</strong><small>CONTENT ATELIER</small></span></a>
    <p class="studio-side-label">THE COLLECTIONS</p>
    <nav aria-label="Content collections" id="studio-nav">
-    <button type="button" data-category="today" aria-current="page">☼ <span>Daily notes</span></button>
+    <button type="button" data-category="today" aria-current="page">☼ <span>Daily notes · by time</span></button>
     <button type="button" data-category="letters">✉ <span>Letters</span></button>
     <button type="button" data-category="flowers">✿ <span>Flowers</span></button>
     <button type="button" data-category="places">⌖ <span>Travel places</span></button>
@@ -36,6 +36,7 @@
    <details class="studio-howto" open>
     <summary><span aria-hidden="true">✧</span> How do I use Content Studio?</summary>
     <ol>
+     <li><strong>Daily notes:</strong> edit Morning (5 AM–noon), Afternoon (noon–5 PM), Evening (5–9 PM), Night (9 PM–5 AM) and Anytime. The room shows one consistent note per period per day, based on Kuwait time.</li>
      <li><strong>Choose Letters</strong>, then click any envelope to edit its seven complete little letters, headings, P.S. and optional private reveals.</li>
      <li><strong>For another AI:</strong> Export selected letter → ask it to edit the text while preserving the JSON structure → Import rewritten letter. The other letters stay intact.</li>
      <li><strong>For the first visit:</strong> Use First-visit greeting to edit the nickname screen, or Opening letter to edit the hug and envelope text.</li>
@@ -49,6 +50,7 @@
     <div class="studio-actions"><button id="studio-undo" type="button" disabled>↶ Undo session edits</button><button id="studio-reset" type="button">↺ Revert local edits</button><button id="studio-export-entry" type="button">↓ Export selected letter</button><button id="studio-import-entry" type="button">↑ Import rewritten letter</button><input type="file" id="studio-entry-file" accept=".json,application/json" hidden><button id="studio-export" type="button" class="primary">↓ Export full JSON</button></div>
    </div>
    <div class="studio-status" role="status" id="studio-status">Opening the collection…</div>
+   <p class="studio-entry-note" id="studio-daily-note" hidden><strong>Time-aware daily notes.</strong> All times follow Kuwait (UTC+3). Your original 40 notes are preserved in Anytime. Edit each time period, then export <code>today.json</code>.</p>
    <p class="studio-entry-note" id="studio-entry-note"><strong>Selected letter: <span id="studio-entry-selected">Choose a letter</span>.</strong> Click any envelope below, edit its seven notes, headings and P.S., then export just that letter for Gemini or Claude. Import the rewritten letter here, review it and export the full <code>letters.json</code> for GitHub.</p>
    <section class="studio-editor">
      <div class="studio-editor-head"><label for="studio-search">Find an entry</label><input id="studio-search" type="search" placeholder="Search titles and content"><span id="studio-count"></span><span class="studio-change-count" id="studio-changed">0 text fields changed</span></div>

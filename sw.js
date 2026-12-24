@@ -1,7 +1,8 @@
 /* MAHA offline shell. Network-first for code/content prevents stale design after a deploy; local cache remains available offline. */
-const VERSION='maha-worlds-v22.20.0';
+const VERSION='maha-worlds-v22.21.0';
 const BASE=new URL('./',self.location.href).href;
 const FILES=[
+ './js/daily-notes.js',
  './content/welcome.json',
  './js/special-days.js','./css/special-days.css',
  './assets/special-days/new-year.avif','./assets/special-days/womens-day.avif','./assets/special-days/palm-sunday.avif','./assets/special-days/easter.avif','./assets/special-days/birthday.avif','./assets/special-days/onam.avif','./assets/special-days/christmas.avif',
