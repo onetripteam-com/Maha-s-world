@@ -5,108 +5,108 @@ import {kuwaitParts} from './time.js';
 const lines={
  "morning": [
   [
-   "Good morning, trouble.",
+   "Good morning, Mahaa ji.",
    "The sun has clocked in. The blanket has filed a formal complaint.",
    "A little chai, a little sunshine, and zero urgent decisions."
   ],
   [
-   "Morning, Dr. Maha.",
+   "Morning, Habibiii.",
    "The plants are all standing to attention. Nobody told them this isn't an exam.",
    "The day looks better with a slow start, doesn't it?"
   ],
   [
-   "Ah, the morning edition.",
+   "Good morning, Doctor.",
    "The kettle and the flowers are gossiping again. Don't ask for the minutes.",
    "Today comes with your very own tiny plot twist."
   ],
   [
-   "Look who's awake.",
+   "Hey, sleepyhead.",
    "The curtains are showing off. You don't have to compete with them.",
    "A perfectly ordinary morning, behaving rather beautifully."
   ],
   [
-   "Hey, sunshine. Don't roll your eyes.",
+   "Morning, Magaa.",
    "The whole room has been practising its good-morning face.",
    "Official forecast: possible chai and entirely unnecessary happiness."
   ]
  ],
  "afternoon": [
   [
-   "Afternoon, madam.",
+   "Afternoon, Mahaa ji.",
    "The sofa has prepared a very convincing argument for taking a break.",
    "The clock votes for responsibilities. This room votes for chai."
   ],
   [
-   "Is that Dr. Maha escaping her duties?",
+   "Hey, Dr. Maha.",
    "We saw absolutely nothing. Even the plants signed an NDA.",
    "Your afternoon deserves a tiny, ridiculous subplot."
   ],
   [
-   "Emergency chai meeting?",
+   "There you are, Habibiii.",
    "The radio and the flower vase are fighting for your attention. Such drama.",
    "Minutes of today's meeting: relax for a moment."
   ],
   [
-   "Hello, beautiful chaos.",
+   "Hello, Magaa.",
    "Your ordinary afternoon has been upgraded to 'potentially delightful'.",
    "No admission fee. The imaginary biscuits are on the house."
   ],
   [
-   "Another day. Another tiny rebellion.",
+   "Afternoon, sunshine.",
    "You are officially permitted to enjoy five gloriously unproductive minutes.",
    "The whole room insists it's an excellent plan."
   ]
  ],
  "dusk": [
   [
-   "Ah, golden-hour Maha.",
+   "Evening, Mahaa ji.",
    "The sky put on its prettiest colours. Honestly, a bit of a show-off.",
    "The lamps are getting ready to take over."
   ],
   [
-   "Evening, explorer.",
+   "Welcome back, Habibiii.",
    "The cushions called a meeting. The outcome was: come sit down.",
    "No deadlines. Just a room full of little possibilities."
   ],
   [
-   "The sky is being dramatic again.",
+   "There you are, Doctor.",
    "Meanwhile, the radio is auditioning to become your evening soundtrack.",
    "There might even be a tiny surprise behind a door."
   ],
   [
-   "Well, hello, evening star.",
+   "Hey, Magaa.",
    "The house has switched on its warmest lights. Very fancy behaviour.",
    "Let the day loosen its shoelaces for a while."
   ],
   [
-   "Maha, your evening has arrived.",
+   "Good evening, Maha.",
    "It brought golden light, a suspiciously cosy sofa, and no agenda whatsoever.",
    "One small detour before the night gets serious."
   ]
  ],
  "night": [
   [
-   "Up late, night owl?",
+   "Good night, Mahaa ji.",
    "The moon is conducting a surprise inspection. Your blanket passed.",
    "The lamps have saved you the cosiest corner."
   ],
   [
-   "Hello from the tiny night shift.",
+   "Still awake, Habibiii?",
    "Only the lamps are working overtime. Everyone else is excused.",
    "Quiet hours. A little mischief is still allowed."
   ],
   [
-   "Maha, the moon called.",
+   "Hey, night owl.",
    "It suggested an early bedtime. Bold advice from somebody awake all night.",
    "Meanwhile, the room has kept a little light on."
   ],
   [
-   "Still awake, madam?",
+   "Evening, Magaa.",
    "The city can carry on being busy. Your sofa has other plans.",
    "A soft landing for whichever kind of day this was."
   ],
   [
-   "The stars are doing overtime.",
+   "Hello, Doctor.",
    "They have absolutely no idea what your schedule looks like. Lucky them.",
    "One quiet thing, one tiny smile, and then whatever you like."
   ]
