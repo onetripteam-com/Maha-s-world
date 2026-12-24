@@ -382,7 +382,7 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
  }
  function pageTurn(direction){if(!current)return;const next=page+direction;if(next<0||next>=totalPages())return;soundEffect('paper');const turn=host.querySelector('.reader-paper');turn?.classList.add(direction>0?'page-turn-forward':'page-turn-back');setTimeout(()=>{if(disposed||!current)return;page=next;store.set('letterPage:'+current.id,page);renderReader();},window.matchMedia('(prefers-reduced-motion: reduce)').matches?20:185);}
  Promise.all([
-  fetch(new URL('../content/letters.json?v=7',import.meta.url),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('letters.json unavailable');return r.json();}),
+  fetch(new URL('../content/letters.json?v=8',import.meta.url),{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('letters.json unavailable');return r.json();}),
   fetch(new URL('../content/config.json',import.meta.url)).then(r=>{if(!r.ok)throw Error('config.json unavailable');return r.json();})
  ]).then(([payload,cfg])=>{if(disposed)return;letters=Array.isArray(payload.letters)?payload.letters:[];config={...config,...cfg};renderList();}).catch(err=>{if(disposed)return;console.error('Post office loading error',err);host.innerHTML='<div class="mail-loading">The post has gone astray. Refresh to try again.</div>';});
  return ()=>{disposed=true;clearTimeout(dateTimer);};
