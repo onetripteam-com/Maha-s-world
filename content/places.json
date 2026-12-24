@@ -8,7 +8,7 @@
       "x": 71.19,
       "y": 51.94,
       "gate": "wood",
-      "intro": "The air smells like rain and something frying. Probably a good sign.",
+      "intro": "The rain knows the way home.",
       "phrase": "നമുക്ക് പോകാം",
       "translation": "Let's go.",
       "prompt": "Film 10 seconds of leaves moving after rain.",
@@ -22,7 +22,7 @@
         "longitude": 76.2711,
         "latitude": 9.9312
       },
-      "postcardBack": "Dear Maha, Kerala has a suspicious talent for turning a rainy afternoon into a core memory. The coconut trees are doing their best impression of a welcoming committee, and nobody has asked you to check your emails."
+      "postcardBack": "Dear Maha, Habibiii, some places don't need directions. You remember them in the sound of rain, the way the trees move, or a familiar voice calling from another room. I don't know which little corner of Kerala comes to your mind first, but I hope this postcard takes you there for a moment. And if I were beside you, I'd probably be asking a hundred questions about all your favourite places."
     },
     {
       "id": "kuwait",
@@ -30,7 +30,7 @@
       "x": 63.33,
       "y": 41.15,
       "gate": "stone",
-      "intro": "For an ordinary Kuwait evening that deserves to be remembered.",
+      "intro": "Your sky, right now.",
       "phrase": "സുഖമാണോ?",
       "translation": "How are you?",
       "prompt": "Film 10 seconds of the evening sky from your window.",
@@ -44,7 +44,7 @@
         "longitude": 47.9783,
         "latitude": 29.3759
       },
-      "postcardBack": "Dear Maha, the Kuwait Towers are standing very tall for a city that already has enough confidence. If the skyline could send a voice note, it would probably say: 'The sunsets here are surprisingly good. Bring snacks.'"
+      "postcardBack": "Dear Maha, Habibiii, Kuwait is part of the story you're living right now. I wonder which view has become familiar to you, which street you could recognise without looking, and what little moments make an ordinary day feel good. I hope there are people who make you laugh and evenings that let you rest. And if you ever want a tiny change of scenery, this postcard is ready."
     },
     {
       "id": "bangalore",
@@ -52,7 +52,7 @@
       "x": 71.55,
       "y": 50.25,
       "gate": "wood",
-      "intro": "The familiar chaos, with a very good snack somewhere nearby.",
+      "intro": "A chapter full of becoming.",
       "phrase": "പതുക്കെ പോകാം",
       "translation": "Let's take it slowly.",
       "prompt": "Film 10 seconds of a street corner with its own rhythm.",
@@ -66,7 +66,7 @@
         "longitude": 77.5946,
         "latitude": 12.9716
       },
-      "postcardBack": "Dear Maha, Bengaluru has a parliament building fit for royalty and traffic that insists everyone deserves a longer podcast. Keep the Vidhana Soudha photo; blur the part where you negotiated with an auto driver."
+      "postcardBack": "Dear Maha, Maha jiii, I like imagining you in the middle of those student days: rushing somewhere, learning something difficult, laughing at something silly between all the serious things. I won't pretend I know every memory Bengaluru holds for you. But I love that there's a whole chapter of your life there, with stories only you can tell. If you ever feel like telling me one, I'd listen."
     },
     {
       "id": "munnar",
@@ -74,7 +74,7 @@
       "x": 71.41,
       "y": 51.85,
       "gate": "wood",
-      "intro": "Clouds that behave like they own the tea estates.",
+      "intro": "The hills can do the talking.",
       "phrase": "എന്തൊരു ഭംഗി!",
       "translation": "How beautiful!",
       "prompt": "Film 10 seconds of cloud drifting across the hills.",
@@ -88,7 +88,7 @@
         "longitude": 77.0597,
         "latitude": 10.0889
       },
-      "postcardBack": "Dear Maha, the tea hills have arranged themselves in perfect lines, apparently without a single calendar invite. The clouds are refusing to leave the meeting, and for once that feels completely fine."
+      "postcardBack": "Dear Maha, Maha jiii, imagine the tea hills stretching out in every direction and the clouds arriving as if they have nowhere else to be. I think I'd spend the first five minutes saying, 'Look at that!' and you'd have every right to tell me to be quiet and just enjoy it. Fair enough. Let's sit and look."
     },
     {
       "id": "manali",
@@ -96,7 +96,7 @@
       "x": 71.44,
       "y": 39.56,
       "gate": "stone",
-      "intro": "A winding road. An excuse for another playlist.",
+      "intro": "A little cold, a lot of wonder.",
       "phrase": "നല്ല തണുപ്പ്",
       "translation": "Lovely and cold.",
       "prompt": "Film 10 seconds of a mountain road or rolling mist.",
@@ -110,7 +110,7 @@
         "longitude": 77.1892,
         "latitude": 32.2432
       },
-      "postcardBack": "Dear Maha, Manali ordered extra mountains and forgot to mention the cold. Your sweater gets the starring role, the hot chai wins Best Supporting Actor, and the snow refuses to follow the itinerary."
+      "postcardBack": "Dear Maha, Habibiii, picture a winding mountain road, cold air sneaking into your sleeves, and a view so lovely you forget what you were about to say. I'd probably insist we stop for a photograph, then take far too many. You can choose the playlist. I'll try not to complain about the temperature."
     },
     {
       "id": "ladakh",
@@ -118,7 +118,7 @@
       "x": 71.55,
       "y": 38.5,
       "gate": "stone",
-      "intro": "An enormous sky. A very small list of worries.",
+      "intro": "A sky big enough for quiet.",
       "phrase": "പോകാം",
       "translation": "Let's go.",
       "prompt": "Film 10 seconds of a wide sky and changing light.",
@@ -132,7 +132,7 @@
         "longitude": 77.5771,
         "latitude": 34.1526
       },
-      "postcardBack": "Dear Maha, the mountains here look as though someone crumpled the planet and forgot to smooth it out. Even your thoughts would need an extra layer and a little more breathing room."
+      "postcardBack": "Dear Maha, Maha jiii, some landscapes make you want to speak softly. Ladakh looks like one of those places: mountains, open roads, and a sky that seems to go on forever. I would love to see what catches your eye first. Maybe we'd just stand there a minute and let the silence be enough."
     },
     {
       "id": "nepal",
@@ -140,7 +140,7 @@
       "x": 73.7,
       "y": 42.07,
       "gate": "stone",
-      "intro": "A road bends around the mountain and makes you look up again. One day, perhaps, with a camera in your hand.",
+      "intro": "One mountain at a time.",
       "phrase": "നമുക്ക് മലകളിലേക്ക് പോകാം",
       "translation": "Let's go to the mountains.",
       "prompt": "Film 10 seconds of clouds drifting across a mountain view.",
@@ -154,17 +154,17 @@
         "longitude": 85.32396,
         "latitude": 27.7172
       },
-      "postcardBack": "Dear Maha, Nepal has mountains so tall they make everyday drama seem delightfully pocket-sized. Take one look at the Himalayas, then explain to your camera why it cannot possibly fit all of this into one frame."
+      "postcardBack": "Dear Maha, Habibiii, imagine waking up to a view of mountains that don't even fit into the camera frame. I can already hear myself saying, 'Just one more photo,' while taking seventeen. I hope you get to see something that makes you feel wonderfully small in the best way. No rush to get anywhere."
     },
     {
       "id": "alleppey",
       "name": "Alleppey",
       "gate": "wood",
-      "intro": "Where a houseboat is the most convincing argument for doing nothing at all.",
+      "intro": "A slow day on the water.",
       "phrase": "ഇവിടെ നിൽക്കാം",
       "translation": "Let's stay here a little longer.",
       "prompt": "Film the water moving past a houseboat while everybody else argues over the best snack.",
-      "postcardBack": "Dear Maha, Alleppey has a genius business model: put a roof on a boat and call doing absolutely nothing an itinerary. The backwaters do the sightseeing; you are officially appointed Chief Snack Inspector.",
+      "postcardBack": "Dear Maha, Maha jiii, here's an itinerary I can fully support: find a houseboat, watch the backwaters go by, and forget what time it is. We'd probably spend ages deciding where to sit, then discover every seat has a lovely view. Some days don't need an adventure. A little floating peace is plenty.",
       "colors": [
         "#477f72",
         "#e5c394"
@@ -182,11 +182,11 @@
       "id": "mysore",
       "name": "Mysore",
       "gate": "wood",
-      "intro": "A palace with more fairy lights than a wedding planner's wildest spreadsheet.",
+      "intro": "A palace after the lights come on.",
       "phrase": "ಎಷ್ಟು ಸುಂದರ!",
       "translation": "How beautiful!",
       "prompt": "Film the palace at twilight and count how long it takes to say 'wow' without saying 'wow'.",
-      "postcardBack": "Dear Maha, Mysore Palace lights up like it has an extremely ambitious electricity bill. Somewhere inside, even the chandeliers are probably saying, 'We do clean up rather nicely.'",
+      "postcardBack": "Dear Maha, Habibiii, I think you'd enjoy the moment Mysore Palace lights up and everybody stops to look. I'd be trying to take a picture that does it justice and failing because the real thing is better. Then I'd ask you which part you liked most. There is always something lovely about seeing a place through your eyes.",
       "colors": [
         "#b17868",
         "#f0cf94"
@@ -204,11 +204,11 @@
       "id": "jaipur",
       "name": "Jaipur",
       "gate": "stone",
-      "intro": "A pink city that makes an ordinary building feel underdressed.",
+      "intro": "Let's get a little lost in pink.",
       "phrase": "चलो घूमने चलें",
       "translation": "Let's go exploring.",
       "prompt": "Find a perfectly framed window, then narrate why pink is a perfectly sensible citywide decision.",
-      "postcardBack": "Dear Maha, Jaipur decided that one pink wall was simply not enough and turned the whole city into a mood board. Please ask the Hawa Mahal how it keeps 953 windows clean; this is urgent research.",
+      "postcardBack": "Dear Maha, Maha jiii, imagine wandering past pink walls, beautiful windows, and corners that make you want to stop for another photograph. I'd be the one pointing at every doorway as though I'd discovered it personally. You can laugh at me. I'd still want to know which place you'd explore first.",
       "colors": [
         "#b56f72",
         "#f3c6ab"
