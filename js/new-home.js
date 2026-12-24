@@ -26,17 +26,176 @@ const welcomeWhispers=[
 ];
 const welcomeWhisper=(visits,date)=>welcomeWhispers[(Math.max(1,Number(visits)||1)+Number(kuwaitParts(date).date.replaceAll('-','')))%welcomeWhispers.length];
 // Living welcome: rotate independently of visits, including on phones.
-const rotatingGreetings={
- morning:['Good morning, Mahaa ji.','Morning, Habibiii.','Rise and shine, Magaa.','A softer start, just for you.','Hello, morning sunshine.','Good morning, Doctor.'],
- afternoon:['Good afternoon, Mahaa ji.','A little afternoon hello.','There you are, Habibiii.','Afternoon, sunshine.','A tiny break, Magaa?','Hello again, Doctor.'],
- dusk:['Good evening, Mahaa ji.','The golden hour says hello.','Welcome back, Habibiii.','Evening, Magaa.','The lights are warm for you.','A gentle evening hello.'],
- night:['Good night, Mahaa ji.','Still awake, Habibiii?','A little moonlit hello.','Welcome, night owl.','The room saved you a soft corner.','Rest easy, Magaa.']
-};
-const rotatingTaglines={
- morning:['A little sunshine, just for you. ♡','Slow mornings belong here. ♡','Chai first. The world can wait. ♡','A fresh day, a familiar welcome. ♡','Something lovely may happen today. ♡'],
- afternoon:['Take five. This place is yours. ♡','A little pause in a busy day. ♡','You deserve a soft moment. ♡','No rush. Just a little joy. ♡','The afternoon saved you a smile. ♡'],
- dusk:['A warm light is waiting for you. ♡','Let the day settle softly. ♡','Golden skies and little comforts. ♡','You can leave the rush outside. ♡','A cosy corner, always yours. ♡'],
- night:['A quiet place beneath the stars. ♡','The world can wait until morning. ♡','Soft lights, softer thoughts. ♡','A little peace, just for you. ♡','Come as you are. Stay a while. ♡']
+// Each greeting has a distinct, deliberately paired follow-up.
+const welcomeMoments={
+ "morning": [
+  [
+   "Mahaa ji, the sun is taking attendance.",
+   "Your blanket has requested one more holiday."
+  ],
+  [
+   "Habibiii, the kettle has breaking news.",
+   "Apparently chai is now a perfectly valid breakfast plan."
+  ],
+  [
+   "Doctor, your morning appointment is here.",
+   "Patient: one extremely dramatic houseplant."
+  ],
+  [
+   "Magaa, the curtains are showing off again.",
+   "They insist this sunlight was arranged especially for you."
+  ],
+  [
+   "Hello, sleepy superstar.",
+   "The birds rehearsed all night and still missed their cue."
+  ],
+  [
+   "Maha, a fresh page has opened.",
+   "No instructions. You get to write the interesting bits."
+  ],
+  [
+   "An official morning announcement!",
+   "The sofa has declared today a no-judgement zone."
+  ],
+  [
+   "Guess who the flowers were waiting for?",
+   "They refuse to start the day without their favourite visitor."
+  ],
+  [
+   "Good morning from your tiny universe.",
+   "Somewhere between the first sip and first smile, magic happens."
+  ],
+  [
+   "Oi, early bird—or ambitious night owl?",
+   "The imaginary bakery saved you the best croissant."
+  ]
+ ],
+ "afternoon": [
+  [
+   "Dr. Maha, an urgent consultation!",
+   "The biscuits are disappearing under mysterious circumstances."
+  ],
+  [
+   "Habibiii, plot twist at lunchtime.",
+   "The clock says work. The music says absolutely not."
+  ],
+  [
+   "Magaa, you have a visitor.",
+   "It is five minutes of peace, arriving without an appointment."
+  ],
+  [
+   "Breaking news from the living room.",
+   "The flowers have elected you president of doing whatever you like."
+  ],
+  [
+   "Hello, chief mischief officer.",
+   "Your afternoon has been cleared for one ridiculous adventure."
+  ],
+  [
+   "Mahaa ji, the sun is getting dramatic.",
+   "Someone please tell it this is not a film audition."
+  ],
+  [
+   "Psst. The radio knows something.",
+   "There is a song with your name written all over its mood."
+  ],
+  [
+   "Welcome to the unofficial tea committee.",
+   "Attendance: you. Agenda: absolutely confidential."
+  ],
+  [
+   "Doctor, take a look at this diagnosis.",
+   "A severe shortage of nonsense. Treatment: explore one door."
+  ],
+  [
+   "There you are, Magaa!",
+   "The room was pretending not to check the clock."
+  ]
+ ],
+ "dusk": [
+  [
+   "Mahaa ji, the sky is being theatrical.",
+   "It has spent all day preparing this grand finale."
+  ],
+  [
+   "Habibiii, the lamps have a secret.",
+   "They switch on early whenever they hear you are coming."
+  ],
+  [
+   "Magaa, the evening committee has voted.",
+   "Motion passed: shoes off, shoulders down, music on."
+  ],
+  [
+   "A golden-hour invitation for Maha.",
+   "Come see what the windows have been painting."
+  ],
+  [
+   "Doctor, evening rounds are starting.",
+   "First patient: a sofa with an incurable case of cosiness."
+  ],
+  [
+   "Your sunset has arrived, madam.",
+   "No tickets needed. Front-row seat reserved."
+  ],
+  [
+   "Hey, you made it to the pretty part.",
+   "The day may have been chaotic; the sky still remembered colour."
+  ],
+  [
+   "The room has dimmed the spotlight.",
+   "Not everything wonderful needs an audience."
+  ],
+  [
+   "Habibiii, someone left the radio on.",
+   "It seems to be auditioning for your evening soundtrack."
+  ],
+  [
+   "Maha, the city is changing gears.",
+   "Here, you can take the scenic route instead."
+  ]
+ ],
+ "night": [
+  [
+   "Mahaa ji, the moon has a complaint.",
+   "Apparently you are stealing all the sparkle."
+  ],
+  [
+   "Habibiii, the house is whispering.",
+   "It promises not to tell anyone you are still awake."
+  ],
+  [
+   "Doctor, the night shift has begun.",
+   "Your only patient is a pillow demanding attention."
+  ],
+  [
+   "Magaa, the stars have taken their seats.",
+   "The performance is silent, but the view is spectacular."
+  ],
+  [
+   "Hello, midnight explorer.",
+   "Some doors are more interesting when the world goes quiet."
+  ],
+  [
+   "Maha, the city has lowered its voice.",
+   "You do not have to solve anything tonight."
+  ],
+  [
+   "A secret note from the moon.",
+   "It says you can leave unfinished things for tomorrow."
+  ],
+  [
+   "Habibiii, your blanket has sent a reminder.",
+   "It would like to know why the reunion is taking so long."
+  ],
+  [
+   "The night radio is on your side.",
+   "One song, one memory, and no need to explain either."
+  ],
+  [
+   "Magaa, the constellations are gossiping.",
+   "I am fairly sure one of them mentioned your name."
+  ]
+ ]
 };
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const worlds=[['story','Kuwait'],['kerala','Kerala'],['bengaluru','Bangalore']];
@@ -174,21 +333,31 @@ root.querySelector('#room-traces').innerHTML=`${store.get('postcardPinned')?'<bu
  root.querySelectorAll('[data-light-option]').forEach(b=>b.onclick=()=>{light=b.dataset.lightOption;store.set('roomLight',light);updateLight();lighting.close()});
  updateLight();
  let welcomePeriod=copyForRoom(visits).period;
+ let welcomeDate=kuwaitParts().date;
  let welcomeIndex=0;
+ const makeWelcomeOrder=()=>{
+  const list=welcomeMoments[welcomePeriod];
+  const day=Number(welcomeDate.replaceAll('-',''));
+  const offset=(day+Math.max(1,visits))%list.length;
+  // Step of 3 is coprime to ten: each message appears once per cycle.
+  return list.map((_,i)=>list[(offset+i*3)%list.length]);
+ };
+ let welcomeSequence=makeWelcomeOrder();
  const paintWelcome=()=>{
-  const greetings=rotatingGreetings[welcomePeriod]||rotatingGreetings.morning;
-  const taglines=rotatingTaglines[welcomePeriod]||rotatingTaglines.morning;
-  const heading=root.querySelector('#room-welcome'),tagline=root.querySelector('#room-welcome-copy');
-  if(heading)heading.textContent=greetings[welcomeIndex%greetings.length];
-  if(tagline)tagline.textContent=taglines[welcomeIndex%taglines.length];
+  const [greeting,tagline]=welcomeSequence[welcomeIndex%welcomeSequence.length];
+  const heading=root.querySelector('#room-welcome'),copy=root.querySelector('#room-welcome-copy');
+  if(heading)heading.textContent=greeting;
+  if(copy)copy.textContent=tagline;
  };
  paintWelcome();
  const welcomeTimer=setInterval(()=>{
   const nextPeriod=copyForRoom(visits).period;
-  if(nextPeriod!==welcomePeriod){welcomePeriod=nextPeriod;welcomeIndex=0;}
-  else welcomeIndex++;
+  const nextDate=kuwaitParts().date;
+  if(nextPeriod!==welcomePeriod||nextDate!==welcomeDate){
+   welcomePeriod=nextPeriod;welcomeDate=nextDate;welcomeIndex=0;welcomeSequence=makeWelcomeOrder();
+  }else welcomeIndex++;
   paintWelcome();
- },14000);
+ },18000);
  const refreshMoments=()=>{
    const month=Number(kuwaitParts().date.slice(5,7));
    room.dataset.season=month>=6&&month<=9?'monsoon':month===12||month<=2?'winter':month<=5?'spring':'autumn';
@@ -197,7 +366,7 @@ root.querySelector('#room-traces').innerHTML=`${store.get('postcardPinned')?'<bu
    root.querySelector('.room-invitation').textContent=moment.invitation;
    root.querySelector('.cinematic-issue').textContent=moment.placeLine;
    root.querySelector('#room-scene-label').textContent=theme==='special'?(specialDay?.name.toUpperCase()||'KUWAIT'):({story:'KUWAIT',kerala:'KERALA',bengaluru:'BENGALURU'})[theme]||'KUWAIT';
-   if(now.period!==welcomePeriod){welcomePeriod=now.period;welcomeIndex=0;paintWelcome();}
+   if(now.period!==welcomePeriod){welcomePeriod=now.period;welcomeDate=kuwaitParts().date;welcomeIndex=0;welcomeSequence=makeWelcomeOrder();paintWelcome();}
    root.querySelector('#room-aside-copy').textContent=now.aside;
    if(light==='auto')updateLight();
  };
