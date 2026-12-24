@@ -196,7 +196,7 @@ const moments = [
   {
     "title": "If today was a lot...",
     "opening": "Habibiii, this one is for the days when you don't feel like explaining.",
-    "note": "Some days are messy for no single reason. I wish I could make the annoying parts smaller, but I can at least leave a chair, a song, and a tiny bit of softness here for you. No need to make a story out of it.",
+    "note": "Habibiii, you don't have to turn a difficult day into a story for anyone here. You can be tired, annoyed, quiet, or not quite sure what you're feeling. This little virtual home has room for all of that, and for the good days too.",
     "postscript": "P.S. You don't even have to like the song. Skip it ruthlessly.",
     "question": "Would a little hug feel nice, or do you want some space?",
     "yes": "A little hug, please ♡",
@@ -215,7 +215,7 @@ const moments = [
   {
     "title": "An ordinary little victory.",
     "opening": "Hey, Habibiii. I hope you did something that made you smile.",
-    "note": "It doesn't have to be big. Maybe you found a good song, finished a long task, or remembered where you left something for once. I love those tiny wins. They deserve their own ridiculous applause.",
+    "note": "I hope something went your way today, even something nobody else would notice. A task finished, a good conversation, a brave little decision. I'm proud of the effort you put into your days, Maha jiii, including the parts that never get applause.",
     "postscript": "I've instructed the butterflies to clap very quietly. They're doing their best.",
     "question": "Can I sneak in a congratulatory hug?",
     "yes": "Okay, you may ♡",
@@ -234,7 +234,7 @@ const moments = [
   {
     "title": "The flowers told me something.",
     "opening": "Habibiii, I think the flowers have opinions.",
-    "note": "They wanted to know why I picked so many kinds, and I told them the obvious thing: I didn't want to choose your favourite for you. Picking is half the fun. Besides, the room looks more like yours when you decide.",
+    "note": "The flowers have started arguing about which one you'll choose. I told them that's entirely your business. That's what I like about this place: you get to make it yours, one small choice at a time. Even the bossy sunflower has to accept that.",
     "postscript": "The sunflower thinks it should always be first. Completely biased.",
     "question": "Another tiny hug, or shall I leave you to your flowers?",
     "yes": "One, and then flowers ♡",
@@ -253,7 +253,7 @@ const moments = [
   {
     "title": "For the restless afternoons.",
     "opening": "Habibiii, have you ever wanted to go somewhere for no reason at all?",
-    "note": "Sometimes the nicest thing is taking a small detour, finding a street you haven't noticed, or looking out at a place you've never been. I made a few doors here for the same reason: wandering doesn't have to be a big plan.",
+    "note": "Sometimes I wish I could say, 'Come on, let's go somewhere,' and we'd take a little detour with no plan. Until then, I made you a few places to wander through here. Take whichever door catches your eye, Habibiii.",
     "postscript": "P.S. If you get lost in the garden, blame the butterflies.",
     "question": "A little hug before you go exploring?",
     "yes": "Hug, then adventure ♡",
@@ -272,7 +272,7 @@ const moments = [
   {
     "title": "When the city turns golden.",
     "opening": "Hey, Habibiii. The sky is doing that beautiful thing again.",
-    "note": "You know the light that makes ordinary buildings look like they've been given a secret? I hope you catch it sometime this week, even if it's only for a second between everything else you've got going on.",
+    "note": "I hope you catch one of those beautiful bits of evening light soon, Maha jiii. The kind that makes you stop for a second without knowing why. If I were there, I'd probably point it out even if you'd noticed it first.",
     "postscript": "I'd absolutely point it out to you, even if you were already looking.",
     "question": "May I send you a golden-hour hug, or is the sunset enough?",
     "yes": "Okay. One warm hug ♡",
@@ -291,7 +291,7 @@ const moments = [
   {
     "title": "A postcard with no deadline.",
     "opening": "Habibiii, I almost wrote you a postcard today.",
-    "note": "It would have said something useless but important, like 'I saw a pretty sky and thought you would have liked it.' Maybe that's the whole point of postcards. They're just little ways of sharing an ordinary moment.",
+    "note": "Here's a postcard from nowhere in particular: 'Dear Habibiii, I saw something pretty and wished you could see it too.' That's it. No question hidden in the corner, no reply expected. Just one ordinary thought sent with affection.",
     "postscript": "P.S. No reply address required. The whale would only lose it.",
     "question": "Could a tiny hug fit beside the postcard?",
     "yes": "It might fit ♡",
@@ -310,7 +310,7 @@ const moments = [
   {
     "title": "A note for the tired parts.",
     "opening": "Habibiii, if you're tired, you don't have to entertain anyone in here.",
-    "note": "You can press nothing, listen to one song, stare at the flowers or leave after ten seconds. I made a little place, not another thing for you to finish. I hope it's one less place where you have to be anything but yourself.",
+    "note": "If you came here with almost no energy left, you don't have to do a single thing, Habibiii. Skip the hug, leave the music off, or just look at the little room. I made this to feel like a place to rest, not another task.",
     "postscript": "Even the whale has been asked to use his indoor voice.",
     "question": "Would a quiet hug help, or shall I leave the room peaceful?",
     "yes": "Just a quiet hug ♡",
@@ -329,7 +329,7 @@ const moments = [
   {
     "title": "A tiny reason to be silly.",
     "opening": "Hey, Habibiii. I had a very serious thought.",
-    "note": "Life is much better with a little nonsense in it. Not the stressful kind—just the kind where a whale is delivering an envelope and nobody stops him to ask whether that's a normal thing to do.",
+    "note": "I know life can be serious, Maha jiii. Which is precisely why this website has a whale delivering envelopes with complete professional confidence. I hope you never have to outgrow the silly little things that make you laugh.",
     "postscript": "P.S. The whale has a tiny hat now. I refuse to explain.",
     "question": "Can a small hug join today's nonsense?",
     "yes": "Fine, silly boy ♡",
@@ -348,7 +348,7 @@ const moments = [
   {
     "title": "A little kindness for today.",
     "opening": "Habibiii, here's something I'd tell you if we were having chai.",
-    "note": "Please be a little kind to yourself today. I know it's easy to remember what you didn't finish and forget everything you quietly managed. None of that needs grading. I hope there's something good waiting when you put your phone down.",
+    "note": "If I could tell you one thing over chai today, it would be this: please notice the effort you're making, not only the things left undone. I admire the way you keep showing up for your life, Habibiii. You deserve tenderness in the middle of it.",
     "postscript": "And yes, I'm very aware I sound like a concerned boy. I'll accept the teasing.",
     "question": "Can I send a small hug with that thought?",
     "yes": "Okay, concerned boy ♡",
@@ -367,7 +367,7 @@ const moments = [
   {
     "title": "Just because, Habibiii.",
     "opening": "Hey, Habibiii. Nothing special happened.",
-    "note": "I just thought of how nice it would be for you to open a little door and find something waiting—not a question, not a grand speech, just a small, ordinary bit of happiness. Sometimes 'just because' is the nicest reason.",
+    "note": "No occasion, no dramatic announcement. I just wanted you to open this little place and find a warm hello from me. That's all, Maha jiii. Sometimes caring about someone looks like leaving a light on in a room they can visit whenever they want.",
     "postscript": "P.S. I hope you find at least one reason to laugh today. Even if it's at me.",
     "question": "Would you like one tiny hug, Habibiii, just because?",
     "yes": "Just because ♡",
