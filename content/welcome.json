@@ -4,5 +4,11 @@
   "nameLabel": "Tell me who's at the door",
   "button": "Knock, knock ♡",
   "success": "Habibiii! There you are. I was trying to act normal about this. Come in, Maha jiii. ♡",
-  "wrongHint": "Oho, a mystery visitor? I was expecting someone I call by a very special name. Try again? ♡"
+  "wrongHint": "Oho, a mystery visitor? I was expecting someone I call by a very special name. Try again? ♡",
+  "mahaChallengeHeading": "Maha, you say? Hmm… 🤨 ♡",
+  "mahaChallengeDescription": "That's exactly what someone pretending to be Maha would say. I need one more tiny piece of evidence before I open this door.",
+  "mahaChallengeLabel": "What does this boy call you when he's being extra affectionate?",
+  "mahaChallengeButton": "Okay, now open up ♡",
+  "mahaChallengeWrong": "Oho, still suspicious! Think of that one nickname I keep using for you. ♡",
+  "mahaChallengeFootnote": "The door is very dramatic. The boy behind it is worse."
 }
