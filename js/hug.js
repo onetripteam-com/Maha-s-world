@@ -58,7 +58,7 @@ export function mountHug(root,data,onDone,{revisit=false}={}){
     <button type="button" id="hug-one-more" class="hug-receipt" hidden>One more tiny note from me ✦</button>
     <button type="button" id="next-flowers" class="hug-accept">${first?'There are flowers waiting →':'Back to my room →'}</button>
    </div>
-   <button type="button" id="hug-skip" class="hug-skip">${first?'I'd like to see the flowers →':'Back to my room, please →'}</button>
+   <button type="button" id="hug-skip" class="hug-skip">${first?"I'd like to see the flowers →":'Back to my room, please →'}</button>
   </div>
  </section>`;
  const envelope=select(root,'#hug-open');
