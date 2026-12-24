@@ -73,3 +73,18 @@
  #portal-screen .cassette-heading p{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){#portal-screen .cassette-controls button{transition:none}}
+
+/* The song shelf belongs to the cassette, not a developer-facing file list. */
+#portal-screen .radio-host .cassette-library-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:14px}
+#portal-screen .radio-host .cassette-library-head span{display:block;font:700 10px/1.3 system-ui;letter-spacing:.17em;color:#8f6268;margin-bottom:6px}
+#portal-screen .radio-host .cassette-library-head h3{margin:0;font:normal clamp(20px,3vw,27px)/1.1 Georgia,serif}
+#portal-screen .radio-host .cassette-library-head small{font:12px/1.3 system-ui;color:#7b5b61}
+#portal-screen .radio-host .cassette-library-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,180px);gap:12px;margin-bottom:13px}
+#portal-screen .radio-host .cassette-library-tools label{display:flex;flex-direction:column;gap:5px;min-width:0;font:600 11px/1.3 system-ui;color:#684a50}
+#portal-screen .radio-host .cassette-library-tools input,#portal-screen .radio-host .cassette-library-tools select{display:block;box-sizing:border-box;width:100%;min-width:0;min-height:42px;border:1px solid #ccb09a;border-radius:8px;background:#fffaf1;color:#473239;padding:9px 11px;font:13px system-ui}
+#portal-screen .radio-host .cassette-library-tools :is(input,select):focus-visible{outline:3px solid #a36475;outline-offset:2px}
+#portal-screen .radio-host [data-cassette-list] button small{display:block!important;color:#956a73;font-size:12px}
+#portal-screen .radio-host .cassette-no-results{margin:15px auto;text-align:center;font:italic 13px Georgia,serif}
+#portal-screen .radio-host .cassette-no-results[hidden]{display:none!important}
+#portal-screen .radio-host .cassette-song-index{flex:0 0 24px}
+@media(max-width:480px){#portal-screen .radio-host .cassette-library-tools{grid-template-columns:minmax(0,1fr)}#portal-screen .radio-host .cassette-library-head{align-items:center}}
