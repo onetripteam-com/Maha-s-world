@@ -164,7 +164,7 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
   // Personal letters are opened deliberately and stay outside the mood picker.
   const shelves=[
    {name:'When the day feels heavy',hint:'Come sit down, Magaa. Nothing to prove and nothing to finish.',ids:['when-tired','when-miss-home','when-prayer','when-nervous','when-cant-sleep','when-overthinking','when-stuck','when-forgot-yourself']},
-   {name:'When you've got a story',hint:'Good news, ridiculous moments, rainy afternoons—I want every detail.',ids:['when-great-news','when-laugh','when-finished-big','when-raining','when-change-scene','when-first-vlog']},
+   {name:"When you've got a story",hint:'Good news, ridiculous moments, rainy afternoons—I want every detail.',ids:['when-great-news','when-laugh','when-finished-big','when-raining','when-change-scene','when-first-vlog']},
    {name:'A little space between you and me',hint:'Some letters tease. Some tell the truth quietly. Open only what feels right.',ids:personalLetters}
   ];
   const used=new Set(shelves.flatMap(s=>s.ids));
