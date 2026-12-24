@@ -5,7 +5,19 @@ import {bouquetPresentation} from './bouquet-notes.js';
 import {move,delay} from './animation.js';
 const esc=x=>String(x).replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
 const floristWords={
- rose:'The classic. Yes, it earned that reputation.',peony:'A little dramatic. In the nicest possible way.',sunflower:'Bringing its own sunshine. Very efficient.',tulip:'All neat lines and quiet confidence.',lily:'The elegant one who never needs to announce it.',orchid:'A bit fancy. Completely allowed.',hibiscus:'A little Kerala sunshine has arrived.',lotus:'Taking its own time. Good idea.',jasmine:'Small flower. Entire room changed.',frangipani:'A Kerala afternoon in five little petals.',daisy:'The easy-going one. No big introduction.',lavender:'That is a very good excuse to slow down.',iris:'A little colour with opinions.'
+ "rose": "A rose, Magaa? Classic choice. I was wondering when you'd pick it.",
+ "peony": "Ah, the peony. You do appreciate a flower with a little drama.",
+ "sunflower": "Of course the sunflower wants the best spot. Shall we let it?",
+ "tulip": "That tulip is rather neat. I think it likes your arrangement.",
+ "lily": "A lily. See? Sometimes the quiet ones catch your eye.",
+ "orchid": "Oh, an orchid! Should I bring out the fancy wrapping paper?",
+ "hibiscus": "That hibiscus reminds me of those bright Kerala afternoons.",
+ "lotus": "A lotus. I like how you picked something so calm.",
+ "jasmine": "Jasmine, Habibiii. Small flower, but what a lovely choice.",
+ "frangipani": "Frangipani! Now I'm thinking of Kerala and one more chai.",
+ "daisy": "A daisy. Simple, cheerful, and not trying too hard.",
+ "lavender": "Lavender. Good choice. Shall we slow down a little?",
+ "iris": "An iris? Interesting. Tell me what caught your eye."
 };
 // The seven live SVG flowers remain selectable; this glass silhouette is
 // foreground occlusion for the preview, not a baked-in image or another bouquet.
@@ -45,12 +57,12 @@ export function mountFlowers(root,flowers,onDone,onCancel=null){
     <div class="f2-editor-head"><span><small>THE FLOWER BAR</small> Find your seven.</span><span class="f2-editor-hint">${flowers.length} BLOOMS · REPEATS WELCOME</span></div>
     <div class="f2-browser f2-browser-v2"><div id="flower-rail" class="f2-rail" role="group" aria-label="Thirteen different flowers. Tap more than once to add repeats."></div></div>
     <div class="f2-footer">
-     <div class="f2-note" id="meaning-line" aria-live="polite">Pick the ones you like. We'll worry about arranging them.</div>
+     <div class="f2-note" id="meaning-line" aria-live="polite">Pick whichever ones you like, Magaa. I'll hold the bunch.</div>
      <div class="f2-actions"><button type="button" class="f2-action" id="undo-flower" disabled>↶ Undo last</button><button type="button" class="f2-action" id="reset-flowers" disabled>Start over ↻</button><button type="button" class="f2-action f2-exit" id="cancel-flowers" ${store.get('completed')?'':'hidden'}>← Back to room</button></div>
     </div>
    </div>
   </div>
-  <div class="f2-final" id="bouquet-final" hidden><span class="eyebrow">SEVEN FLOWERS · MADE BY MAHA</span><h2>Seven flowers, just for you. <span aria-hidden="true">✳</span></h2><p class="f2-personal-note">You chose every flower. I just had the paper ready. ♡</p><div class="f2-final-actions"><button class="button button-outline" id="save-bouquet">Save as picture ↓</button><button class="button button-primary" id="carry-bouquet">Take them home ↗</button></div><p class="f2-export-hint" id="export-hint"></p></div>
+  <div class="f2-final" id="bouquet-final" hidden><span class="eyebrow">SEVEN FLOWERS · MADE BY MAHA</span><h2>Seven flowers, just for you. <span aria-hidden="true">✳</span></h2><p class="f2-personal-note">You picked them, Magaa. Let me wrap them up for you. ♡</p><div class="f2-final-actions"><button class="button button-outline" id="save-bouquet">Save as picture ↓</button><button class="button button-primary" id="carry-bouquet">Take them home ↗</button></div><p class="f2-export-hint" id="export-hint"></p></div>
  </section>`;
  const rail=root.querySelector('#flower-rail'),renderPlace=root.querySelector('#bouquet-growing'),display=root.querySelector('#bouquet-display');
  for(const f of flowers){
@@ -143,7 +155,7 @@ export function mountFlowers(root,flowers,onDone,onCancel=null){
  function pick(f,button){
   if(complete||chosen.length>=7) return;
   chosen.push(f.id);document.dispatchEvent(new CustomEvent('maha:flower-added',{detail:{count:chosen.length}})); root.querySelector("#flower-counter").classList.remove("f2-counter-pop"); void root.querySelector("#flower-counter").offsetWidth; root.querySelector("#flower-counter").classList.add("f2-counter-pop"); soundEffect('pick'); update(); const repeats=chosen.filter(id=>id===f.id).length;
-  root.querySelector('#meaning-line').textContent=`${String(chosen.length).padStart(2,'0')} / 07 — ${repeats>1?`Another ${f.name.toLowerCase()}? You've made your choice, and I respect it.`:floristWords[f.id]||f.meaning}`;
+  root.querySelector('#meaning-line').textContent=`${String(chosen.length).padStart(2,'0')} / 07 — ${repeats>1?`Another ${f.name.toLowerCase()}, Magaa? All right, I can see you've found a favourite.`:floristWords[f.id]||f.meaning}`;
   flyPick(f,button);
   if(button&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
    button.classList.remove('f2-card-pop');void button.offsetWidth;button.classList.add('f2-card-pop');
