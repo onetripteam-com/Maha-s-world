@@ -1,11 +1,11 @@
 {
-  "version": 2,
-  "notice": "Original local atmospheric synthesis; no third-party streaming or recorded voices are bundled.",
+  "version": 3,
+  "notice": "Five original mood stations and a separate cassette player for locally supplied song files.",
   "stations": [
     {
       "id": "rain",
       "name": "Rain Day",
-      "frequency": "88.3",
+      "frequency": "70.1",
       "tagline": "Let the afternoon take its time.",
       "introCaption": "Rain on the window. Nothing urgent on the agenda.",
       "introAudio": null,
@@ -20,7 +20,7 @@
     {
       "id": "road",
       "name": "Road Trip",
-      "frequency": "91.7",
+      "frequency": "70.2",
       "tagline": "The long route wins again.",
       "introCaption": "The road looks longer from here. That might be the point.",
       "introAudio": null,
@@ -35,7 +35,7 @@
     {
       "id": "malayalam",
       "name": "Malayalam Comfort",
-      "frequency": "94.5",
+      "frequency": "70.3",
       "tagline": "A little closer to home.",
       "introCaption": "Chaaya and an evening that somehow feels familiar.",
       "introAudio": null,
@@ -50,7 +50,7 @@
     {
       "id": "chai",
       "name": "Morning Chai",
-      "frequency": "97.2",
+      "frequency": "70.4",
       "tagline": "Tea before any major decisions.",
       "introCaption": "Good morning, Doctor. First we find the kettle.",
       "introAudio": null,
@@ -65,7 +65,7 @@
     {
       "id": "night",
       "name": "Late Night",
-      "frequency": "103.1",
+      "frequency": "70.5",
       "tagline": "For the hour between days.",
       "introCaption": "Nothing left to prove tonight. The streetlights have the shift.",
       "introAudio": null,
