@@ -1,8 +1,8 @@
 {
-  "heading": "Psst… someone's at the door. ♡",
-  "description": "I was told someone very special might find this little place. I may have made a few things for her. Okay, more than a few. But first…",
-  "nameLabel": "Who's knocking?",
-  "button": "It's me! Open up ♡",
-  "success": "Habibiii! I knew it was you. Come in, Maha jiii. I have things to show you. ♡",
-  "wrongHint": "Hmm… I don't think that's what this boy calls you. One more try? ♡"
+  "heading": "Ahem. Who's there? ♡",
+  "description": "This little door has been waiting for someone. Behind it? A few things I made, a few things I couldn't help writing… and possibly a boy who's a little too excited.",
+  "nameLabel": "Tell me who's at the door",
+  "button": "Knock, knock ♡",
+  "success": "Habibiii! There you are. I was trying to act normal about this. Come in, Maha jiii. ♡",
+  "wrongHint": "Oho, a mystery visitor? I was expecting someone I call by a very special name. Try again? ♡"
 }
