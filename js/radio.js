@@ -12,10 +12,10 @@ export function mountRadio(host){
  const cassetteHost=document.createElement('div');cassetteHost.className='radio-cassette-mount';
  let unmountCassette=null;
  host.classList.add('radio-host');
- const stop=()=>{atmosphere.stop();if(audio){releaseMedia(audio);audio.src='';audio.remove();audio=null}mode='';};
+ const stop=()=>{atmosphere.stop();const old=audio;audio=null;mode='';if(old){releaseMedia(old);old.removeAttribute('src');old.remove();}};
  const updateSleep=()=>{const left=sleepUntil?Math.max(1,Math.ceil((sleepUntil-Date.now())/60000)):0;const label=host.querySelector('[data-sleep-state]');if(label)label.textContent=sleepUntil?'Sounds will stop in about '+left+' minutes.':'Sleep timer off. No deadline for listening.';host.querySelectorAll('[data-sleep]').forEach(b=>b.setAttribute('aria-pressed',String((Number(b.dataset.sleep)||0)===(sleepUntil?Number(host.dataset.sleepMinutes||0):0))));};
  const setSleep=minutes=>{if(sleepTimer)clearTimeout(sleepTimer);sleepTimer=null;sleepUntil=minutes>0?Date.now()+minutes*60000:null;host.dataset.sleepMinutes=String(minutes);if(sleepUntil)sleepTimer=setTimeout(()=>{sleepTimer=null;sleepUntil=null;host.dataset.sleepMinutes='0';stop();updatePlayer();updateSleep();const status=host.querySelector('.radio-audio-state');if(status)status.textContent='The radio has gone quiet, just as you asked.';},minutes*60000);updateSleep();};
- const mute=()=>{if(audio)audio.muted=isMediaMuted();if(isMediaMuted()&&atmosphere.active){atmosphere.stop();mode='';updatePlayer();}};document.addEventListener('maha:mutechange',mute);
+ const mute=()=>{if(audio)audio.muted=isMediaMuted();if(isMediaMuted()&&atmosphere.active){atmosphere.stop();mode='';if(!disposed)updatePlayer();}};document.addEventListener('maha:mutechange',mute);
  function playLocal(src,type){if(!src)return;stop();const el=new Audio();el.preload='none';el.muted=isMediaMuted();el.src=src;el.loop=type==='ambient';audio=el;mode=type;takeMedia(el);el.play().then(()=>updatePlayer()).catch(()=>{stop();host.querySelector('.radio-audio-state').textContent='Audio unavailable. The voice caption is still here.';updatePlayer()});el.addEventListener('ended',()=>{if(audio===el){releaseMedia(el);audio=null;mode='';updatePlayer()}})}
  function updatePlayer(){const b=host.querySelector('[data-audio]');if(b)b.textContent=audio&&mode==='intro'?'Ⅱ Pause voice intro':(stations[index]?.introAudio?'▶ Hear my introduction':'◌ Voice caption only');const amb=host.querySelector('[data-ambience]');if(amb)amb.textContent=mode==='ambient'?'Ⅱ Stop atmosphere':(stations[index]?.ambientAudio?'▶ Play recorded atmosphere':'▶ Hear this place')}
  function switchStation(n){if(!stations.length)return;stop();index=(n+stations.length)%stations.length;store.set('radioLastStation',stations[index].id);startSound();radioStatic();soundEffect('tap');render()}
@@ -30,7 +30,7 @@ export function mountRadio(host){
      if(s.ambientAudio){playLocal(s.ambientAudio,'ambient');return;}
      stop();
      const ok=await atmosphere.start(s.id);
-     if(disposed)return;
+     if(disposed){atmosphere.stop();return;}
      mode=ok?'ambient':'';
      host.querySelector('.radio-audio-state').textContent=ok?'A little original ambience, made right here in your browser.':'This browser could not start its sound engine.';
      updatePlayer();
@@ -39,5 +39,5 @@ export function mountRadio(host){
  }
  unmountCassette=mountCassette(cassetteHost);
  fetch('./content/radio.json?v=3').then(r=>{if(!r.ok)throw Error('Manifest missing');return r.json()}).then(data=>{if(disposed)return;stations=data.stations||[];const remember=stations.findIndex(s=>s.id===store.get('radioLastStation'));index=remember>=0?remember:0;render()}).catch(()=>{if(!disposed)host.innerHTML='<p class="fm-error">The station list got lost in the static. Please reload.</p>'});
- return ()=>{disposed=true;unmountCassette?.();stop();if(sleepTimer)clearTimeout(sleepTimer);document.removeEventListener('maha:mutechange',mute);host.classList.remove('radio-host');host.innerHTML=''};
+ return ()=>{disposed=true;try{unmountCassette?.();}catch(error){console.error('Cassette cleanup failed',error);}stop();if(sleepTimer)clearTimeout(sleepTimer);document.removeEventListener('maha:mutechange',mute);host.classList.remove('radio-host');host.innerHTML=''};
 }
