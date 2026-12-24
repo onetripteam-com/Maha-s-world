@@ -12,7 +12,7 @@ const aside={
  lavender:'I like how the lavender softens everything.',
  jasmine:'That jasmine is tiny. I am glad you spotted it.',
  frangipani:'That frangipani makes me think of a warm afternoon.',
- hibiscus:'The hibiscus is impossible to ignore, isn't it?',
+ hibiscus:"The hibiscus is impossible to ignore, isn't it?",
  iris:'I would not have guessed the iris. Nice choice.',
  lotus:'The lotus looks so calm in the middle of all this.'
 };
