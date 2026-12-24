@@ -27,7 +27,7 @@ jobs:
         run: npm test
 
   browser:
-    needs: integrity
+    # Check desktop/mobile even when unrelated legacy content assertions fail.
     runs-on: ubuntu-24.04
     timeout-minutes: 16
     steps:
