@@ -96,19 +96,23 @@ async function welcome(){
  // Every value is inserted as text, never interpreted as HTML.
  const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  root.innerHTML=`<section class="maha-welcome" aria-labelledby="welcome-title">
+  <div class="welcome-atmosphere" aria-hidden="true"><span class="welcome-star welcome-star-one">✳</span><span class="welcome-star welcome-star-two">✦</span><span class="welcome-star welcome-star-three">✳</span></div>
   <form class="maha-welcome-card">
+   <span class="welcome-seal" aria-hidden="true">✿</span>
+   <p class="welcome-eyebrow">A LITTLE SOMETHING, JUST FOR YOU ♡</p>
    <h1 id="welcome-title">${safe(words.heading)}</h1>
-   <p>${safe(words.description)}</p>
+   <p class="welcome-description">${safe(words.description)}</p>
    <label for="welcome-name">${safe(words.nameLabel)}</label>
    <input id="welcome-name" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="40" placeholder="A little hint: Maha or Habibi…" required aria-describedby="welcome-reply">
    <button class="button button-primary" type="submit">${safe(words.button)}</button>
-   <p id="welcome-reply" role="status" aria-live="polite"></p>\n   <p class="welcome-footnote">No real password here. Just a little hello before the surprises. ♡</p>
+   <p id="welcome-reply" role="status" aria-live="polite"></p>
+   <p class="welcome-footnote">No real password here. Just a little hello before the surprises. ♡</p>
   </form>
  </section>`;
  const form=root.querySelector('form'),input=form.querySelector('input'),reply=form.querySelector('[role="status"]');
  form.addEventListener('submit',event=>{
   event.preventDefault();
-  const answer=input.value.trim().toLowerCase().replace(/[\\s.♡♥!]+/g,'');
+  const answer=input.value.trim().toLowerCase().replace(/[\s.♡♥!]+/g,'');
   if(answer==='maha'||/^habibi+$/.test(answer)){
    store.set('welcomeAnswered',true);form.querySelector('button').disabled=true;
    reply.textContent=words.success;start();return;
