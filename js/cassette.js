@@ -4,7 +4,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 export function mountCassette(host){
  let tracks=[],order=[],position=0,audio=null,playing=false,shuffle=false,repeat=false,disposed=false,loadedIndex=-1;
  const saved=store.get('cassetteShuffle',false);shuffle=saved===true;
- host.innerHTML='<section class="cassette-app" aria-label="Maha’s cassette mixtape"><div class="cassette-heading"><span>THE OTHER SIDE OF HABIBIII FM</span><h2>Our little <em>mixtape.</em></h2><p>A little collection of songs, picked for you. Play one, shuffle the rest, or stay here a while.</p></div><div class="cassette-shell"><div class="cassette-label"><span>MAHA’S MIXTAPE · SIDE A ♡</span><strong data-song-title>Waiting for your songs</strong><small data-song-artist>Songs for Maha</small></div><div class="cassette-window" aria-hidden="true"><span class="cassette-reel"><i></i></span><span class="cassette-tape"></span><span class="cassette-reel"><i></i></span></div><div class="cassette-bottom"><span>HABIBIII RECORDS</span><span>70 · ♡ · MAHA</span></div></div><div class="cassette-controls"><button type="button" data-cassette-shuffle aria-pressed="false" title="Shuffle songs">⇄ Shuffle</button><button type="button" data-cassette-prev aria-label="Previous song">⏮</button><button type="button" data-cassette-play aria-label="Play or pause">▶ Play</button><button type="button" data-cassette-next aria-label="Next song">⏭</button><button type="button" data-cassette-repeat aria-pressed="false" title="Repeat this song">↻ One</button></div><div class="cassette-progress"><span data-elapsed>0:00</span><input type="range" data-cassette-seek min="0" max="1000" value="0" aria-label="Seek within song"><span data-duration>0:00</span></div><div class="cassette-footer"><label>Volume <input type="range" data-cassette-volume min="0" max="100" value="70" aria-label="Cassette volume"></label><span data-cassette-counter>0 / 0</span></div><p class="cassette-status" role="status" data-cassette-status>Press Play when ready, Habibiii.</p><div class="cassette-tracklist"><h3>Inside this cassette</h3><div data-cassette-list></div></div></section>';
+ host.innerHTML='<section class="cassette-app" aria-label="Maha’s cassette mixtape"><div class="cassette-heading"><span>THE OTHER SIDE OF HABIBIII FM</span><h2>Our little <em>mixtape.</em></h2><p>A little collection of songs, picked for you. Play one, shuffle the rest, or stay here a while.</p></div><div class="cassette-shell"><div class="cassette-label"><span>MAHA’S MIXTAPE · SIDE A ♡</span><strong data-song-title>Waiting for your songs</strong><small data-song-artist>Songs for Maha</small></div><div class="cassette-window" aria-hidden="true"><span class="cassette-reel"><i></i></span><span class="cassette-tape"></span><span class="cassette-reel"><i></i></span></div><div class="cassette-bottom"><span>HABIBIII RECORDS</span><span>70 · ♡ · MAHA</span></div></div><div class="cassette-controls"><button type="button" data-cassette-shuffle aria-pressed="false" title="Shuffle songs">⇄ Shuffle</button><button type="button" data-cassette-prev aria-label="Previous song">⏮</button><button type="button" data-cassette-play aria-label="Play or pause">▶ Play</button><button type="button" data-cassette-next aria-label="Next song">⏭</button><button type="button" data-cassette-repeat aria-pressed="false" title="Repeat this song">↻ One</button></div><div class="cassette-progress"><span data-elapsed>0:00</span><input type="range" data-cassette-seek min="0" max="1000" value="0" aria-label="Seek within song"><span data-duration>0:00</span></div><div class="cassette-footer"><label>Volume <input type="range" data-cassette-volume min="0" max="100" value="70" aria-label="Cassette volume"></label><span data-cassette-counter>0 / 0</span></div><p class="cassette-status" role="status" data-cassette-status>Press Play when ready, Habibiii.</p><div class="cassette-tracklist"><div class="cassette-library-head"><div><span>THE SONG SHELF</span><h3>Inside this cassette</h3></div><small data-library-count></small></div><div class="cassette-library-tools"><label class="cassette-search-label">Find a song<input type="search" data-song-search autocomplete="off" placeholder="Search 46 songs..." aria-label="Search songs by name"></label><label class="cassette-sort-label">Arrange by<select data-song-sort aria-label="Sort cassette songs"><option value="az">Name A–Z</option><option value="za">Name Z–A</option><option value="original">Original upload list</option></select></label></div><div data-cassette-list></div><p class="cassette-no-results" data-no-results hidden>No songs match that search, Habibiii.</p></div></section>';
  const $=s=>host.querySelector(s);
  const format=t=>{if(!Number.isFinite(t))return '0:00';const v=Math.max(0,Math.floor(t));return Math.floor(v/60)+':'+String(v%60).padStart(2,'0')};
  const current=()=>tracks[order[position]]||null;
@@ -32,7 +32,19 @@ export function mountCassette(host){
  function reorder(){
   const selected=current()?.id;order=tracks.map((_,i)=>i);
   if(shuffle){for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}}
-  position=Math.max(0,order.findIndex(i=>tracks[i].id===selected));paint();
+  position=Math.max(0,order.findIndex(i=>tracks[i].id===selected));paint();paintLibrary();
+ }
+ function paintLibrary(){
+  if(disposed)return;
+  const list=$('[data-cassette-list]');if(!list)return;
+  const query=($('[data-song-search]')?.value||'').trim().toLocaleLowerCase();
+  const sort=$('[data-song-sort]')?.value||'az';
+  const entries=tracks.map((t,i)=>({t,i})).filter(({t})=>!query||String(t.title).toLocaleLowerCase().includes(query));
+  if(sort==='az')entries.sort((a,b)=>a.t.title.localeCompare(b.t.title,undefined,{sensitivity:'base'}));
+  else if(sort==='za')entries.sort((a,b)=>b.t.title.localeCompare(a.t.title,undefined,{sensitivity:'base'}));
+  list.innerHTML=entries.map(({t,i})=>'<button type="button" data-track="'+i+'" aria-current="'+(i===order[position])+'"><span class="cassette-song-index">'+String(i+1).padStart(2,'0')+'</span><strong>'+esc(t.title)+'</strong><small>▶</small></button>').join('');
+  const count=$('[data-library-count]');if(count)count.textContent=entries.length+' / '+tracks.length+' songs';
+  const empty=$('[data-no-results]');if(empty)empty.hidden=entries.length>0;
  }
  function click(e){const b=e.target.closest('button');if(!b||!host.contains(b))return;
   if(b.matches('[data-cassette-play]')){if(playing){audio?.pause();playing=false;paint()}else play()}
@@ -42,13 +54,13 @@ export function mountCassette(host){
   else if(b.matches('[data-cassette-repeat]')){repeat=!repeat;paint()}
   else if(b.matches('[data-track]')){const was=playing;stop();position=order.indexOf(Number(b.dataset.track));paint();if(was)play()}
  }
- const input=e=>{if(e.target.matches('[data-cassette-volume]')&&audio)audio.volume=Number(e.target.value)/100;if(e.target.matches('[data-cassette-seek]')&&audio&&Number.isFinite(audio.duration))audio.currentTime=audio.duration*Number(e.target.value)/1000};
+ const input=e=>{if(e.target.matches('[data-cassette-volume]')&&audio)audio.volume=Number(e.target.value)/100;if(e.target.matches('[data-cassette-seek]')&&audio&&Number.isFinite(audio.duration))audio.currentTime=audio.duration*Number(e.target.value)/1000;if(e.target.matches('[data-song-search],[data-song-sort]'))paintLibrary()};
  const mute=()=>{if(audio)audio.muted=isMediaMuted()};
  host.addEventListener('click',click);host.addEventListener('input',input);document.addEventListener('maha:mutechange',mute);
  fetch('./content/mixtape.json?v=2').then(r=>{if(!r.ok)throw Error('Track list unavailable');return r.json()}).then(data=>{
   if(disposed)return;tracks=(data.tracks||[]).filter(t=>t&&typeof t.src==='string'&&t.src.startsWith('./assets/music/')&&/\.(mp3|m4a|ogg|wav)$/i.test(t.src)&&!t.src.includes('../')).slice(0,100);
   order=tracks.map((_,i)=>i);reorder();
-  $('[data-cassette-list]').innerHTML=tracks.map((t,i)=>'<button type="button" data-track="'+i+'"><span>'+String(i+1).padStart(2,'0')+'</span><strong>'+esc(t.title)+'</strong><small>'+esc(t.artist)+'</small></button>').join('');
+  paintLibrary();
   paint();status(tracks.length+' songs are ready. Press Play when ready.');
  }).catch(()=>status('The cassette track list could not be loaded.'));
  return ()=>{disposed=true;stop();host.removeEventListener('click',click);host.removeEventListener('input',input);document.removeEventListener('maha:mutechange',mute);host.innerHTML=''};
