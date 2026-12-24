@@ -13,7 +13,7 @@
       "translation": "Let's go.",
       "prompt": "Film 10 seconds of leaves moving after rain.",
       "clip": null,
-      "still": null,
+      "still": "./assets/travel/kerala.webp",
       "colors": [
         "#476e5a",
         "#ddc999"
@@ -35,7 +35,7 @@
       "translation": "How are you?",
       "prompt": "Film 10 seconds of the evening sky from your window.",
       "clip": null,
-      "still": null,
+      "still": "./assets/travel/kuwait.webp",
       "colors": [
         "#b68572",
         "#efd3a4"
@@ -57,7 +57,7 @@
       "translation": "Let's take it slowly.",
       "prompt": "Film 10 seconds of a street corner with its own rhythm.",
       "clip": null,
-      "still": null,
+      "still": "./assets/travel/bangalore.webp",
       "colors": [
         "#667886",
         "#e6bba3"
@@ -79,7 +79,7 @@
       "translation": "How beautiful!",
       "prompt": "Film 10 seconds of cloud drifting across the hills.",
       "clip": null,
-      "still": null,
+      "still": "./assets/travel/munnar.webp",
       "colors": [
         "#54836e",
         "#d0dfa9"
@@ -101,7 +101,7 @@
       "translation": "Lovely and cold.",
       "prompt": "Film 10 seconds of a mountain road or rolling mist.",
       "clip": null,
-      "still": null,
+      "still": "./assets/travel/manali.webp",
       "colors": [
         "#6b8290",
         "#d6dde4"
@@ -123,7 +123,7 @@
       "translation": "Let's go.",
       "prompt": "Film 10 seconds of a wide sky and changing light.",
       "clip": null,
-      "still": null,
+      "still": "./assets/travel/ladakh.webp",
       "colors": [
         "#7b8290",
         "#e3c6a6"
@@ -145,7 +145,7 @@
       "translation": "Let's go to the mountains.",
       "prompt": "Film 10 seconds of clouds drifting across a mountain view.",
       "clip": null,
-      "still": null,
+      "still": "./assets/travel/nepal.webp",
       "colors": [
         "#617b86",
         "#e5d7b4"
@@ -170,7 +170,7 @@
         "#e5c394"
       ],
       "clip": null,
-      "still": null,
+      "still": "./assets/travel/alleppey.webp",
       "geo": {
         "longitude": 76.326,
         "latitude": 9.4981
@@ -192,7 +192,7 @@
         "#f0cf94"
       ],
       "clip": null,
-      "still": null,
+      "still": "./assets/travel/mysore.webp",
       "geo": {
         "longitude": 76.6394,
         "latitude": 12.2958
@@ -214,7 +214,7 @@
         "#f3c6ab"
       ],
       "clip": null,
-      "still": null,
+      "still": "./assets/travel/jaipur.webp",
       "geo": {
         "longitude": 75.7873,
         "latitude": 26.9124
