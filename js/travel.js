@@ -44,7 +44,7 @@ export function mountTravel(host,{onPostcard=()=>{}}={}){
  function navigation(){
   return '<nav class="atlas-tabs travel-index" aria-label="Travel desk sections">'+[
     ['passport','The passport','▧'],['map','The map','⌖'],['postcards','Postcards','✉'],['dreams','Next escapes','✦']
-  ].map(([id,label,icon])=>'<button type="button" data-tab="'+id+'" aria-label="Go to '+label+'"><span aria-hidden="true">'+icon+'</span>'+label+'</button>').join('')+'</nav>';
+  ].map(([id,label,icon])=>'<button type="button" data-tab="'+id+'" aria-label="Go to '+label+'"><span aria-hidden="true">'+icon+'</span>'+label+'</button>').join('')+'</nav><div class="travel-scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>';
  }
  function passportStamp(s){
   const id=s?.id||'',p=places.find(x=>'travel-'+x.id===id);
@@ -117,6 +117,7 @@ export function mountTravel(host,{onPostcard=()=>{}}={}){
   const scroller=host.closest('.portal-content'),oldScroll=scroller?.scrollTop||0;
   host.innerHTML='<div class="atlas-app travel-desk-v3 travel-desk-v4">'+navigation()+'<div class="atlas-stage">'+passport()+collections()+map()+postcards()+dreamsSection()+'</div><dialog class="travel-modal" aria-label="A travel desk note" data-travel-dialog></dialog></div>';
   if(scroller)scroller.scrollTop=oldScroll;
+  updateTravelScroll();
   setPassport(passportOpen);updatePassportButtons();
  }
  function setPassport(open){
@@ -153,6 +154,25 @@ export function mountTravel(host,{onPostcard=()=>{}}={}){
   if(next<0||next>=count)return;
   passportPage=next;redrawSpread();soundEffect('paper');
  }
+ function updateTravelScroll(){
+  const scroller=host.closest('.portal-content');
+  if(!scroller||!host.querySelector('.travel-index'))return;
+  const max=Math.max(1,scroller.scrollHeight-scroller.clientHeight);
+  const progress=Math.max(0,Math.min(100,scroller.scrollTop/max*100));
+  const bar=host.querySelector('[data-scroll-progress]');
+  if(bar)bar.style.width=progress+'%';
+  const nav=host.querySelector('.travel-index');
+  const threshold=scroller.getBoundingClientRect().top+(nav?.offsetHeight||0)+40;
+  let active='passport';
+  for(const id of ['passport','map','postcards','dreams']){
+   const section=host.querySelector('#travel-'+id);
+   if(section&&section.getBoundingClientRect().top<=threshold)active=id;
+  }
+  host.querySelectorAll('[data-tab]').forEach(button=>{
+   if(button.dataset.tab===active)button.setAttribute('aria-current','location');
+   else button.removeAttribute('aria-current');
+  });
+ }
  function scrollTo(id){
   const target=host.querySelector('#travel-'+id);
   const scroller=host.closest('.portal-content');
@@ -164,7 +184,7 @@ export function mountTravel(host,{onPostcard=()=>{}}={}){
   const offset=target.getBoundingClientRect().top-scroller.getBoundingClientRect().top;
   const top=Math.max(0,scroller.scrollTop+offset-(nav?.offsetHeight||0)-15);
   scroller.scrollTo({top,behavior:reduced()?'auto':'smooth'});
-  host.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-current',String(b.dataset.tab===id)));
+  updateTravelScroll();
  }
  function modal(content,focus){
   stopClip();modalFocus=focus||document.activeElement;
@@ -279,10 +299,12 @@ export function mountTravel(host,{onPostcard=()=>{}}={}){
  }
  const mute=()=>{if(clip)clip.muted=isMediaMuted()};
  host.classList.add('travel-host');host.innerHTML='<p class="atlas-error" role="status">Opening Maha’s travel desk…</p>';
- host.addEventListener('click',click);host.addEventListener('submit',submit);document.addEventListener('maha:mutechange',mute);
+ const travelScroller=host.closest('.portal-content');
+ const onTravelScroll=()=>updateTravelScroll();
+ host.addEventListener('click',click);host.addEventListener('submit',submit);travelScroller?.addEventListener('scroll',onTravelScroll,{passive:true});document.addEventListener('maha:mutechange',mute);
  fetch(new URL('../content/places.json?v=3',import.meta.url))
   .then(r=>{if(!r.ok)throw Error('Places file unavailable');return r.json()})
   .then(data=>{if(disposed)return;places=Array.isArray(data.places)?data.places:[];render();})
   .catch(err=>{if(!disposed){console.error('Travel desk loading',err);host.innerHTML='<p class="atlas-error" role="alert">The travel desk could not open. Refresh to try again.</p>';}});
- return ()=>{disposed=true;stopClip();host.removeEventListener('click',click);host.removeEventListener('submit',submit);document.removeEventListener('maha:mutechange',mute);host.querySelector('[data-travel-dialog]')?.close();host.innerHTML='';host.classList.remove('travel-host');};
+ return ()=>{disposed=true;stopClip();host.removeEventListener('click',click);host.removeEventListener('submit',submit);travelScroller?.removeEventListener('scroll',onTravelScroll);document.removeEventListener('maha:mutechange',mute);host.querySelector('[data-travel-dialog]')?.close();host.innerHTML='';host.classList.remove('travel-host');};
 }
