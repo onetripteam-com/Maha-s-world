@@ -54,7 +54,7 @@ export function mountCassette(host){
   else if(b.matches('[data-cassette-prev]')){const was=playing;advance(-1,was)}
   else if(b.matches('[data-cassette-shuffle]')){shuffle=!shuffle;store.set('cassetteShuffle',shuffle);reorder()}
   else if(b.matches('[data-cassette-repeat]')){repeat=!repeat;paint()}
-  else if(b.matches('[data-track]')){const was=playing;stop();position=order.indexOf(Number(b.dataset.track));paint();if(was)play()}
+  else if(b.matches('[data-track]')){const selected=order.indexOf(Number(b.dataset.track));if(selected<0)return;stop();position=selected;paint();play()}
  }
  const input=e=>{if(e.target.matches('[data-cassette-volume]')&&audio)audio.volume=Number(e.target.value)/100;if(e.target.matches('[data-cassette-seek]')&&audio&&Number.isFinite(audio.duration))audio.currentTime=audio.duration*Number(e.target.value)/1000;if(e.target.matches('[data-song-search],[data-song-sort]'))paintLibrary()};
  const mute=()=>{if(audio)audio.muted=isMediaMuted()};
