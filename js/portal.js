@@ -52,7 +52,14 @@ export function makePortalSystem({room,frame,visits,lastVisit,onReturn}){
   if(place.id==='letters'){
    const target=portal.querySelector('.portal-content');
    target.innerHTML='<div class="mail-loading">Delivering letters…</div>';
-   unmountPlace=module.mountLetters(target,{visits,lastVisit,onKeep:()=>onReturn?.('letters'),onPlay:()=>navigate('games')});
+   try {
+    if(typeof module?.mountLetters!=='function')throw new Error('Letters application was not available');
+    unmountPlace=module.mountLetters(target,{visits,lastVisit,onKeep:()=>onReturn?.('letters'),onPlay:()=>navigate('games')})||(()=>{});
+   } catch(error) {
+    console.error('MAHA letters could not start',error);
+    target.innerHTML='<div class="mail-loading" role="alert"><h2>These letters are having a little trouble opening.</h2><p>They are still here, Maha. Please try once more.</p><button type="button" class="button button-primary" data-retry-mail>Try opening the letters again</button></div>';
+    target.querySelector('[data-retry-mail]')?.addEventListener('click',()=>{void writeScreen(place,false);});
+   }
   } else if(place.id==='games'){
    const target=portal.querySelector('.portal-content');
    target.innerHTML='<div class="mail-loading">The arcade lights are warming up…</div>';
@@ -125,7 +132,12 @@ export function makePortalSystem({room,frame,visits,lastVisit,onReturn}){
   if(destroyed||busy||active||!PLACES[id]||!source)return;
   room.inert=true;busy=true;pendingClose=false;active=id;lastSource=source;lastFocus=document.activeElement;frame.dataset.portalOpen='true';
   const place=PLACES[id],locked=!isUnlocked(id,visits);
-  startSound();soundEffect('door');await writeScreen(place,locked);
+  startSound();soundEffect('door');
+  try { await writeScreen(place,locked); }
+  catch(error) {
+   console.error('MAHA portal setup failed',id,error);
+   surface.querySelector('.portal-content')?.replaceChildren(Object.assign(document.createElement('p'),{textContent:'This little room could not open. Please return and try again.'}));
+  }
   if(intent){const note=document.createElement('p');note.className='portal-intent';note.textContent=intent;surface.querySelector('.portal-place').prepend(note);}
   source.classList.add('portal-selected');
   const native=canView();
