@@ -766,23 +766,23 @@
     },
     {
       "id": "when-missing-me",
-      "title": "When you miss me",
+      "title": "Wait… do you miss me?",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "There's something I want to say first. The little folded notes are optional.",
+      "preview": "Hold on, Maha. Did you really miss me, or did curiosity bring you here? Either way, come see.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Habibiii, I miss you. There, I said it without hiding behind 'had food?' for once. I miss the thought of telling you something completely stupid and watching you decide whether to laugh or call me an idiot. I miss the easy parts of knowing you. You don't have to say you miss me back. I just wanted you to know there's tenderness on this side of the distance, and absolutely no bill to pay for it. If I were sitting beside you, I'd probably begin, 'Maha jiii, listen to what happened,' and you'd know before the first sentence that it was going to be a long story.",
-        "Maha jiii, if I could ask life for one small scene, it would be you smiling at something that made your day easier. Not a posed photograph, just the sudden smile you don't have to prepare. I've always found you lovely, Habibiii, and I still do. This note isn't asking you to smile for me. It's only wishing that something in your own day makes you smile for yourself.",
-        "Magaaa, imagine we happened to meet somewhere with two chairs and a quiet view. I think I'd notice the little pause before either of us knew what to say. I'd like to hold that peaceful second a little longer, without needing to change what life looks like now. Some people remain precious even when the shape of things changes. You're one of them to me, Maha.",
-        "Dr. Maha, do you know what I'd probably ask if your voice appeared at the other end of a call? 'Habibiii, had food?' All my grand sentences would disappear immediately. Then I'd want to know if your day was kind, whether you got a break, and what made you laugh. I don't expect that call. I just like remembering that my affection for you lives in such ordinary questions.",
-        "Maha jiii, I sometimes imagine the loveliest company is the kind where no one needs to perform. Two cups of tea, a comfortable silence, perhaps one completely unnecessary observation about the weather. I miss the possibility of that ease with you. If you feel like resting today, I hope you're somewhere that offers you the same unhurried comfort. You deserve it, Habibiii.",
-        "Maha, before anything else grew complicated, being your best friend was something I treasured deeply. I miss the warmth of thinking, 'I'd like to tell her that,' when an ordinary story crosses my mind. The friendship mattered. It still matters to the way I remember you. I'm not trying to reach into the present and claim a place there; I'm simply grateful for what was real.",
-        "Habibiii, if you ever open this envelope wanting a little closeness, imagine a hug you can accept or decline without explaining anything. If you'd like it, I'm sending the warmest one these words can carry: no hurry, no demands, just care. And if you'd rather choose a quiet goodnight, that's lovely too. I love you, Maha, and I want that love to feel gentle in your hands."
+        "Wait. Wait, Maha jiii. Did you come here because you miss me? Me? Or are you just inspecting the postbox again? Because there is a very big difference, madam, and I'd like the official report. I'm teasing you. You don't owe me an answer. But if you genuinely thought of me and wanted to find my words, I wouldn't know whether to laugh or go completely quiet for a second. I think I'd do both. I'd smile at my phone, read the same line twice, and say, 'Aiyyo, Magaa, you really thought of this boy?'",
+        "Habibiii, suppose you did say, 'I missed you.' I would try to reply normally. 'Oh, is that so?' Very casual, very mature. Total nonsense. Five seconds later I'd be asking when you started missing me, whether it was something I said, or whether a completely random thing reminded you of my silly face. Then I'd realise I'm interrogating the witness and apologise. Some things would make me ridiculously happy without needing a grand explanation. Hearing that I'm in one of your ordinary thoughts would be one of them.",
+        "Do you know what I would miss first, Maha? Probably the way a simple conversation with you could go in twelve directions. We could start with food, argue about a completely unnecessary detail, and end up laughing at something neither of us meant to say. I admire the serious, thoughtful woman you are, Doctor. But I also love that mischievous side that can make me forget what I was trying to explain. If you're missing that easy nonsense too, then hello from the other end of the same thought.",
+        "Imagine your name lighting up my screen. I'd pick up, say 'Hiii, Habibiii,' and immediately try not to sound too pleased. Then comes the important medical examination: 'Had food?' I know, I know. You call to talk, and I become the food department. But once you'd told me about your day, I would want the long version. Even the tiny annoyances. Especially the tiny annoyances, because you tell those stories in a way that makes them impossible not to care about.",
+        "If we had just one unhurried hour, I'd choose somewhere ordinary. Two chairs, a decent cup of chai, a window for you, and no schedule to chase us away. I would try to be charming and accidentally say something foolish. You'd catch it immediately. Then we could talk properly or sit quietly. I don't need an imaginary grand adventure every time I think of you. Sometimes the happiest picture in my head is just having enough time to ask how you are and actually hear the answer.",
+        "Magaa, underneath all these jokes, there is one simple thing. You matter to me, very much. Thinking that you might miss me would touch a part of my heart I don't know how to dress up in clever words. Not because it promises anything, and not because I expect you to do something with the feeling. Just because being remembered by you would be precious. And if you came here only to peek, that is perfectly all right too. You don't have to make this page into a confession.",
+        "Okay, last question, madam. Did you miss my terrible jokes, my endless 'had food?' questions, or the boy behind them? Actually, don't answer. I would probably be impossible to manage if you did. I only hope these words give you the feeling of sitting somewhere familiar, with someone who is delighted that you're here. Whether you're smiling, remembering, or just checking what I wrote, welcome, Habibiii. I left one little folded note below. You can choose whether to open it."
       ],
-      "ps": "I read this letter aloud to check how it sounded. Someone walked past the window and gave me a very strange look. Worth it.",
+      "ps": "If you only opened this because you were curious, hi, curious girl. If you really missed me even for a second… well, now I'm smiling like an idiot.",
       "pageSecrets": [
         {
           "prompt": "One thing I nearly left out of that first line…",
@@ -868,22 +868,22 @@
         ]
       },
       "noteTitles": [
-        "I'll say it first",
-        "Your smile, in my imagination",
-        "One second longer",
-        "The old question",
-        "A quiet kind of company",
-        "The best-friend part",
-        "A hug without a question"
+        "Am I hearing this right?",
+        "I would be ridiculous about it",
+        "What I would miss first",
+        "The call I'd imagine",
+        "If we had one hour",
+        "The words behind the teasing",
+        "A small secret, if you want it"
       ],
       "notePostscripts": [
-        "I typed this with a surprisingly brave face. It lasted four seconds.",
-        "If this letter gets an eye-roll instead, I'll accept the outcome gracefully.",
-        "The imaginary seat beside you has a very excellent view.",
-        "The heart is romantic. The mouth is apparently a food questionnaire.",
-        "Yes, the boy has learned to be quiet in imaginary situations.",
-        "The long version of any story will always have a soft spot in my heart.",
-        "The softest part of this note is that nothing is required of you."
+        "P.S. I'm pretending to be calm. The performance is not convincing.",
+        "P.S. You may roll your eyes. I am celebrating anyway.",
+        "P.S. Yes, I remember the way you say 'boy.' It's a whole sentence.",
+        "P.S. I would answer before the second ring. Please don't test my dignity.",
+        "P.S. I'm booking the window seat in this imaginary plan.",
+        "P.S. I won't ask you to prove a feeling to me.",
+        "P.S. There's a little fold below. Only open it if you feel like it."
       ]
     },
     {
@@ -964,40 +964,40 @@
     },
     {
       "id": "when-best-friend",
-      "title": "When you miss your best friend",
+      "title": "When you miss your old partner in nonsense",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "The ordinary jokes and long stories were the part I held closest.",
+      "preview": "For the friendship side of us—the jokes, the endless stories, and the person I was lucky to be for you.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Habibiii, the best-friend part of knowing you meant so much to me. Not because every conversation needed to be important, but because ordinary things could feel worth telling. A silly observation, a disappointing meal, a little win. I miss the ease of wanting to share those details with you. I don't need to turn that feeling into a request. I only wanted to remember how lovely friendship can be.",
-        "Maha jiii, I think one of the nicest kinds of friendship is being able to sit beside someone without trying to be interesting. You can be tired, distracted, or full of stories. Nobody is keeping score. I treasured that kind of closeness with you. Today I hope you have people who let you arrive exactly as you are, and who hand you tea before asking anything complicated.",
-        "Magaaa, I still sometimes notice something funny and think you would have appreciated the absurdity of it. It's a small thought, and I let it pass with a smile. But it reminds me that friendship can leave warmth behind even when life changes. I'm grateful for the way knowing you gave ordinary days a person I wanted to tell them to.",
-        "Dr. Maha, if I had one imaginary evening with my best friend, I'd want the version of a story that takes fifteen minutes to reach a two-minute conclusion. Every interruption. Every 'wait, that isn't the important part.' Every unnecessary detail. I wouldn't be impatient. I'd be delighted that you felt comfortable enough to tell it that way. I hope somebody gives your stories that sort of attention today.",
-        "Habibiii, good friendship isn't always perfect agreement. Sometimes it includes eye-rolls, teasing, and one person being extremely certain about something unimportant. I miss the easy kind of disagreement that ends with both people laughing. For anything harder than that, I hope we both learned to be gentler. You remain someone I respect deeply, Maha.",
-        "Maha jiii, there's a special comfort in company that doesn't require a conversation to be filled. I liked the thought of that with you: a quiet moment still feeling companionable rather than empty. I hope your days have space for that kind of ease with people who care for you. A good friendship should sometimes feel like taking off heavy shoes at the door.",
-        "Maha, knowing you as a best friend has meant more to me than any clever sentence can hold. I remember the feeling of having someone whose ordinary updates I wanted to hear, not just the big events. Whatever shape life takes now, I don't want this page to turn the friendship into an obligation or ask you to keep it exactly as it was. I just want to say thank you for the laughter and trust. Those things were real, and they are dear to me."
+        "Maha jiii, this one is about us as friends. Not about romance, not about a secret question. Just the boy you could tell an unimportant story to and know he'd treat it like breaking news. I liked being that person. The first person you wanted to tell about an annoying little thing, a funny misunderstanding, or a day that somehow went completely sideways. If you miss having that easy listener, I understand. I miss the ordinary conversations too.",
+        "Doctor, we need to revisit the seriousness of our imaginary arguments. We'd disagree about the most harmless thing—what to order, which route is faster, whether my joke deserves any appreciation. I'd argue confidently for two minutes before discovering you were right. Again. And then I'd say, 'Fine, madam, you win,' like I had generously allowed it. Friendship is made of these ridiculous little negotiations as much as the big conversations.",
+        "You know those stories that start with 'Nothing happened' and then take fifteen minutes? I loved those. The supporting cast, the wrong turn halfway through, the way you'd suddenly remember an important detail and begin again. I wouldn't need you to shorten anything. I'd pull up a chair and ask, 'Okay, wait. What happened before that?' To me, listening wasn't a favour. Your way of seeing the world made the whole thing interesting.",
+        "I sometimes picture two friends doing absolutely nothing impressive. You're scrolling through something, I'm looking out the window, and every few minutes one of us says a sentence that makes the other laugh. That's it. No music swelling in the background. No important speech. Just the comfort of not having to fill every second. If I ever gave you that feeling, even once, I'm glad.",
+        "If you were tired, I'd want to notice before you had to announce it. Not because I'm some heroic friend; because that's what it means to care about a person. I'd ask whether you wanted a distraction or quiet. If you chose quiet, I'd try very hard not to invent a topic. My personal best would probably be four minutes. Still, I would try, Maha. You deserve the kind of friendship that doesn't make you work to feel understood.",
+        "There are days when I'd see something absurd and immediately think, 'Maha would have something to say about this.' Not a dramatic memory—just a signboard with a ridiculous spelling mistake, a very ambitious dessert, or someone delivering a speech about something entirely unimportant. I don't need to turn those moments into a message. I let them make me smile. It's a small way that friendship continues to mean something to me.",
+        "Habibiii, I was lucky to know the friendship side of you: the unfiltered stories, the teasing, the sincere worry, the quiet moments. If things aren't exactly the same now, I respect that. I'm not using this letter to ask for the old days back. I only wanted you to know I treasure them, and I still value you as the person at the centre of them. If you ever remember the boy who liked hearing your whole day, I hope the memory feels warm."
       ],
-      "ps": "If you’re telling a story in your head right now, start from the beginning. And include the part where someone does something ridiculous. There’s always one.",
+      "ps": "If a silly story made you think of me, I hope you laughed at it anyway. I would have wanted that.",
       "noteTitles": [
-        "The ordinary stories",
-        "A seat without a performance",
-        "The person I'd tell",
-        "The long version",
-        "A little disagreement",
-        "When words aren't necessary",
-        "What I was lucky to have"
+        "The person you told first",
+        "Our extremely serious debates",
+        "The full story, please",
+        "Your side of the sofa",
+        "The friend who notices",
+        "A very ordinary day",
+        "Still grateful for us"
       ],
       "notePostscripts": [
-        "My favourite stories have always come with unnecessary side plots.",
-        "One comfortable chair is worth a thousand clever speeches.",
-        "You'd probably have a better punchline than I would.",
-        "I have cleared the imaginary calendar for the director's cut.",
-        "I will continue being wrong about directions. Consistency matters.",
-        "I would probably ruin the silence by asking if you wanted chai.",
-        "If you tell a long story today, I hope someone asks for the sequel."
+        "I will always demand the unnecessary details.",
+        "I stand by my snack-related arguments.",
+        "The director's cut is my favourite version.",
+        "I promise not to steal the good cushion. Probably.",
+        "Being a friend sometimes means bringing water and shutting up.",
+        "The ordinary days were never ordinary to me.",
+        "Thank you for trusting me with pieces of your day."
       ]
     },
     {
@@ -1040,40 +1040,40 @@
     },
     {
       "id": "when-what-i-meant",
-      "title": "When you wonder what you mean to me",
+      "title": "What you mean to me. Still.",
       "kind": "openWhen",
       "section": "openWhen",
-      "preview": "Not a request. Just an honest answer about why you're so dear to me.",
+      "preview": "Not only what you meant then, Magaa. What I feel, admire, and carry for you today.",
       "unlock": {
         "type": "always"
       },
       "pages": [
-        "Maha, you mean so much to me. Sometimes I try to explain it and sound like I've swallowed a greeting card, so let me say it normally. You're the person whose little stories I want to hear, whose laugh I can imagine in the middle of a bad day, whose tiredness I notice even when you insist you're fine. I admire your mind, your kindness, and the way you're so unmistakably yourself. I'm not asking you a question here. I'm not building up to a proposal or a grand scene. I just wanted the truth to sit on a page where you could read it without having to answer.",
-        "Habibiii, there was something lovely about sharing news with you, even the small and foolish news. The thought of telling Maha made an ordinary moment more interesting. That was one way you mattered to me. You gave the little stories of my day somewhere warm to land. That closeness is part of my past, and it is still precious to me in the present. I remain grateful for every ordinary story that had your name in it.",
-        "Dr. Maha, I thought you were beautiful then, and I think you are beautiful now. Your face caught my attention, but your mind, curiosity, humour, and the way you move from serious to mischievous held it. I admired those parts of you when we were close, and I admire them still. My affection did not become untrue because life became different. It is here, quiet and respectful, without asking you to return it.",
-        "Maha jiii, being your best friend mattered in ways I still find difficult to explain. You were my best friend, and you are my best friend in the quiet, honest place where I keep what mattered most. With you, ordinary thoughts did not need polishing. There was room for humour, concern, and every messy little detail that made us ourselves. I am grateful for the friendship we had, and I value what it means to me now.",
-        "Magaaa, when I asked 'Had food?' or wondered whether you had enough rest, it was never a clever romantic line. It was the most ordinary way my affection knew how to speak. When I ask it in my heart now, it means the same thing. I care whether you are eating, resting, and receiving kindness, especially on the days when you are busy caring for everyone else. That care existed then, and it exists now.",
-        "Habibiii, I loved you then, and I love you now with a great deal of tenderness. I say that without pretending we are in the same place we once were. I respect the life you are living, the choices you make, and the feelings that belong only to you. My affection has no request hidden inside it. It was real in the past, and it is real in the present. That is the whole truth I wanted this letter to hold.",
-        "Maha, you were deeply precious to me, and you are deeply precious to me now. Your laughter, peace, health, and the small things that make you yourself mattered to me then and matter to me today. I remember what we shared with gratitude, and I hold what I feel with gentleness. You meant so much to me. You mean so much to me. I am saying only that—clearly, honestly, and without asking for anything in return."
+        "Maha, I don't want this envelope to sound like I'm talking only about someone from my past. I'm talking about you. The woman who exists right now, living her days, making her choices, laughing at things I may never hear about. You mean so much to me today. Yes, I treasure what we shared. But the love and admiration I have for you aren't locked inside those old moments. They are real in the present, too. I wanted you to know that without turning it into something you have to answer.",
+        "Do you know what makes you special to me, Doctor? It's not one impressive thing I can put into a sentence. It's how you think, how you care, how you can be serious and then suddenly mischievous. It's the way I imagine you asking a question because you're genuinely curious, not just because you need the answer. You have a beautiful mind, Maha. I admire your strength, but I also admire the ordinary human parts: when you're tired, uncertain, stubborn, excited, or just being silly. I don't need you to be extraordinary every minute to think you're wonderful.",
+        "I love the tiny details. The way a conversation can take a wild turn with you. The way you can make a small story sound important because you are the one telling it. The thought of you getting excited over something new, tasting something delicious, or finally sitting down after a long day. I don't only think of you on special dates. My affection lives in those unremarkable moments too. I'd be happy to hear about your afternoon, even if you began with 'nothing much.' Especially then.",
+        "Magaa, I think you're beautiful. There, I've said it properly. I don't mean just in a photograph, with the light perfect and everything arranged. I mean the face you make when you're concentrating, the smile that escapes when something genuinely amuses you, the eyes that give away how interested you are. But I don't want to reduce you to how you look. Your humour, intelligence, kindness, opinions, and the way you carry your own world make you beautiful to me in a far bigger way.",
+        "When I ask 'Had food?' it sounds like such a small, silly question. But what I mean is, have you been taken care of today? Did you get a moment to sit down? Are you carrying too much by yourself? I can't manage your day or remove its difficult parts, and I wouldn't pretend I can. I just care. I want you to have rest, good meals, people who really listen, and ordinary moments that belong entirely to you. I wanted those things for you before. I want them for you now.",
+        "Habibiii, I love you. In the present tense. I don't need to hide that behind a long poem or turn it into a dramatic announcement. It's a feeling that contains admiration, affection, longing, gratitude, and a very simple wish that life is kind to you. It doesn't mean I get to decide what you feel or what place I have in your life. Those things are yours. I just want to be truthful about my own heart. You are not someone I used to care about. You are someone I care about deeply, right now.",
+        "If I were there, I think I'd run out of clever words at this point. I'd probably look at you and say, 'Magaa, do you know how much you mean to me?' And when you gave me that look—yes, that one—I'd smile and say, 'A lot. More than I'm managing to explain.' You are dear to me because you're you, not because of anything you do for me. I admire you. I'm proud of the person you are. And today, just as surely as yesterday, I love you. That's the line I wanted you to carry away from this page."
       ],
-      "ps": "I kept the jokes out of the last page on purpose. This one is serious. They’ve all been moved here. There are none. I got nervous.",
+      "ps": "I wish you could hear how softly I'd say this if I were sitting beside you: you mean the world to me, Maha. You still do.",
       "noteTitles": [
-        "The answer without poetry",
-        "What your name did to a day",
-        "The beautiful part",
-        "A friendship I treasured",
-        "The care in small questions",
-        "Love, without a demand",
-        "What remains true"
+        "Not just a memory",
+        "The way I see you",
+        "My favourite ordinary things",
+        "The beauty I mean",
+        "The care that stayed",
+        "Love, in the present tense",
+        "If I had one last line"
       ],
       "notePostscripts": [
-        "The boy has managed one serious answer with no distracting joke. Almost.",
-        "I still suspect you'd have improved my ending.",
-        "This is the part where the boy blushes and suddenly remembers he has work to do.",
-        "Some stories don't need dramatic music to be important.",
-        "I still believe a warm meal solves at least the problem of being hungry.",
-        "This P.S. is a quiet heart, not a question mark.",
-        "And please, my dear Doctor, remember to look after yourself too."
+        "I tried writing this casually. It didn't work.",
+        "Yes, Doctor, I notice when your eyes light up.",
+        "I would still ask for the long version.",
+        "Please don't make fun of how shy I got writing this one.",
+        "Had food? Some things never change.",
+        "I can say something true without asking you to say it back.",
+        "The smallest sentence took the most courage."
       ]
     },
     {
