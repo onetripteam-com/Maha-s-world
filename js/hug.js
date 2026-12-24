@@ -1,6 +1,6 @@
 import {startSound,soundEffect} from './audio.js';
 import {store} from './store.js';
-import {hugMoment,deliveryReceipts} from './hug-moments.js';
+import {hugMoment,deliveryReceipts} from './hug-moments.js?v=2';
 
 /** An actual little ritual, not a forced sequence: always respects decline.
  * New arrivals get the first envelope; 'A little hug' offers a new playful
@@ -26,20 +26,20 @@ export function mountHug(root,data,onDone,{revisit=false}={}){
  let disposed=false,finished=false,opened=revisit||visit>1,receiptIndex=0;
  const first=script.first&&!revisit;
  const responseButtons=script.refusals.map((label,index)=>`<button type="button" class="hug-decline" data-hug-no="${['no','never','not-at-all'][index]}">${escapeHTML(label)}</button>`).join('');
- const contents=first?`<details class="hug-delivery-inspection"><summary>What else came in the parcel? ✦</summary><ul>${script.contents.map(item=>'<li>'+escapeHTML(item)+'</li>').join('')}</ul><p class="hug-postnote">I hope you find a little thing that makes you smile. That's all. ♡</p></details>`:'';
+ const contents=first?`<details class="hug-delivery-inspection"><summary>What else came in the parcel? ✦</summary><ul>${script.contents.map(item=>'<li>'+escapeHTML(item)+'</li>').join('')}</ul><p class="hug-postnote">I made this for the days you want somewhere lovely to land. ♡</p></details>`:'';
  root.innerHTML=`<section class="scene new-hug" data-hug-visit="${visit}" aria-label="A small letter for Maha">
   <div class="hug-night-sky" aria-hidden="true"></div>
   <div class="hug-live-stars" aria-hidden="true"></div>
   <div class="hug-stage">
-   <div class="hug-overline">${first?'A LITTLE LETTER · FOR HABIBIII':'ANOTHER LITTLE NOTE · JUST FOR YOU'}</div>
-   <h1>${first?'A little place, <em>with your name on it.</em>':escapeHTML(script.title)}</h1>
+   <div class="hug-overline">${first?'A LETTER FROM THIS BOY · FOR YOU':'ANOTHER LITTLE NOTE · JUST FOR YOU'}</div>
+   <h1>${first?'A little home, <em>made with you in mind.</em>':escapeHTML(script.title)}</h1>
    <div class="hug-postbird" aria-hidden="true"><img class="hug-whale" src="./assets/whale-courier.svg" alt="" draggable="false"><div class="hug-butterflies"><img class="flutter flutter-1" src="./assets/butterfly-courier.svg" alt=""><img class="flutter flutter-2" src="./assets/butterfly-courier.svg" alt=""><img class="flutter flutter-3" src="./assets/butterfly-courier.svg" alt=""><img class="flutter flutter-4" src="./assets/butterfly-courier.svg" alt=""></div><div class="hug-delivery-thread"></div></div>
    <button type="button" class="hug-envelope" id="hug-open" aria-expanded="${opened}" aria-controls="hug-letter" ${opened?'hidden':''}>
     <span class="hug-envelope-flap"></span><span class="hug-envelope-wax">M</span><span class="hug-envelope-address">TO MAHA · PRIVATE LITTLE PARCEL</span>
     <span class="hug-open-instruction">Tap to break the seal ↗</span>
    </button>
    <div class="hug-letter ${opened?'is-revealed':''}" id="hug-letter" ${opened?'':'hidden'}>
-    <span class="hug-letter-stamp">${first?'I WROTE THIS FOR YOU · ♡':'ONE MORE NOTE · JUST BECAUSE'}</span>
+    <span class="hug-letter-stamp">${first?'A LITTLE PIECE OF HOME · ♡':'ONE MORE NOTE · JUST BECAUSE'}</span>
     <p>${escapeHTML(script.opening)}</p>
     <p>${escapeHTML(first?script.second:script.note)}</p>
     ${first&&script.third?`<p class="hug-gift-note">${escapeHTML(script.third)}</p>`:script.postscript?`<p class="hug-gift-note">${escapeHTML(script.postscript)}</p>`:''}
@@ -49,16 +49,16 @@ export function mountHug(root,data,onDone,{revisit=false}={}){
      <button type="button" class="hug-accept" id="hug-yes">${escapeHTML(script.yes)}</button>
      <div class="hug-no-choices" role="group" aria-label="Decline the virtual hug">${responseButtons}</div>
     </div>
-    <small class="hug-consent-note">No pressure, Habibiii. The flowers are yours either way. ♡</small>
+    <small class="hug-consent-note">Hug or no hug, Habibiii, this little home is yours. ♡</small>
    </div>
    <div id="hug-result" class="hug-result" hidden aria-live="polite" data-outcome="yes">
     <div class="hug-heart-burst" aria-hidden="true">♡</div>
-    <h2 id="hug-result-title">Consider yourself <em>hugged.</em></h2>
-    <p id="hug-result-copy">A tiny delivery has arrived.</p>
-    <button type="button" id="hug-one-more" class="hug-receipt" hidden>One little P.S. from me ✦</button>
+    <h2 id="hug-result-title">A little warmth, <em>sent your way.</em></h2>
+    <p id="hug-result-copy">From this boy, with a very full heart.</p>
+    <button type="button" id="hug-one-more" class="hug-receipt" hidden>One more tiny note from me ✦</button>
     <button type="button" id="next-flowers" class="hug-accept">${first?'There are flowers waiting →':'Back to my room →'}</button>
    </div>
-   <button type="button" id="hug-skip" class="hug-skip">${first?'Straight to the flowers, please →':'Back to my room, please →'}</button>
+   <button type="button" id="hug-skip" class="hug-skip">${first?'I'd like to see the flowers →':'Back to my room, please →'}</button>
   </div>
  </section>`;
  const envelope=select(root,'#hug-open');
@@ -76,7 +76,7 @@ export function mountHug(root,data,onDone,{revisit=false}={}){
   opened=true;startSound();soundEffect('paper');
   envelope.classList.add('is-open');envelope.setAttribute('aria-expanded','true');
   envelope.hidden=true;letter.hidden=false;letter.classList.add('is-revealed');
-  skip.textContent='Flowers without the hug, please →';
+  skip.textContent='Take me to the flowers →';
   syncGuide();yes.focus({preventScroll:true});
  };
  envelope.addEventListener('click',showLetter);
@@ -93,12 +93,12 @@ export function mountHug(root,data,onDone,{revisit=false}={}){
   next.textContent=first?'See your flowers →':'Back to my room →';
   next.focus({preventScroll:true});
  };
- yes.addEventListener('click',()=>finish('yes',script.accepted,'A little hug, <em>just for you.</em>'));
+ yes.addEventListener('click',()=>finish('yes',script.accepted,'A little hug, <em>from me to you.</em>'));
  const labels=['no','never','not-at-all'];
  root.querySelectorAll('[data-hug-no]').forEach(button=>{
   button.addEventListener('click',()=>{
    const i=labels.indexOf(button.dataset.hugNo);
-   finish('no',script.declined[i<0?0:i],['All right, <em>no hug.</em>','The flowers <em>are still yours.</em>','As you wish, <em>Habibiii.</em>'][i<0?0:i]);
+   finish('no',script.declined[i<0?0:i],['No hug, <em>no problem.</em>','Your little home <em>is still yours.</em>','Your choice, <em>Maha jiii.</em>'][i<0?0:i]);
   });
  });
  receipt.addEventListener('click',()=>{
