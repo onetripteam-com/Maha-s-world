@@ -2,14 +2,14 @@
  * The flower catalogue emits an event only after a selection is accepted.
  * User progress is never sent to a server. */
 const whispers=[
- 'Go on, Magaa. I want to see which one you reach for first.',
- 'Ah, that one! I had a feeling you might like it.',
- 'Two already? Right, I see you have a plan. Or a very good lack of one.',
- 'Three flowers in. I am trying not to interfere with your artistic decisions.',
- 'Four! Should I be taking notes, or are you keeping your method a secret?',
- 'Five now, Habibiii. I think these flowers are getting along rather well.',
- 'Six. One last choice, Maha. No pressure; the vase is being patient.',
- 'Seven! There it is, Magaa. You made this bunch yours. Let me wrap it properly.'
+ 'Come on, Magaa. Show me which one you like.',
+ 'Ahh, that one! Here, I will hold it.',
+ 'Two already. Are you planning this, or just making it up as you go?',
+ 'Three. Okay, I am starting to see what you are doing. Maybe.',
+ 'Four flowers! Wait, let me make some room for that one.',
+ 'Five? Habibiii, you are making me carry quite a bunch now.',
+ 'Six, Maha. One more. Take your time, I am not going anywhere.',
+ 'There! Seven. Let me wrap them before you change your mind again.'
 ];
 export function initFlowerWhispers(root){
  let scene=null,node=null,hideTimer=0;
