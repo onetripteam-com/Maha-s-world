@@ -37,7 +37,7 @@ export function bouquetPresentation(selected=[]){
  const observation=aside[distinct[(distinct.length+2)%distinct.length]];
  return {
   title,
-  message:intro+observation+' Wait, let me straighten the wrapping. There. Now it looks like yours.',
+  message:intro+' '+observation+' Wait, let me straighten the wrapping. There. Now it looks like yours.',
   arrival:same?'Magaa, I put your '+asPlural(first,7)+' right here. Yes, all seven. Come look.':
    'Hey, Maha. I found a spot for your flowers. I kept the '+last+' just where you wanted it. Come see.'
  };
