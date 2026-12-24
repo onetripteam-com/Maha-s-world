@@ -12,7 +12,7 @@ import {reduce} from './animation.js';
 
 
 const MODULE_LOADERS={
- letters:()=>import('./letters.js'),
+ letters:()=>import('./letters.js?v=7'),
  games:()=>import('./arcade.js'),
  movies:()=>import('./cinema.js'),
  music:()=>import('./radio.js'),
