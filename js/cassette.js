@@ -9,7 +9,7 @@ export function mountCassette(host){
  const format=t=>{if(!Number.isFinite(t))return '0:00';const v=Math.max(0,Math.floor(t));return Math.floor(v/60)+':'+String(v%60).padStart(2,'0')};
  const current=()=>tracks[order[position]]||null;
  const status=s=>{const el=$('[data-cassette-status]');if(el)el.textContent=s};
- const stop=()=>{if(audio){releaseMedia(audio);audio.removeAttribute('src');audio.load();audio=null}playing=false;loadedIndex=-1;host.classList.remove('is-cassette-playing')};
+ const stop=()=>{const old=audio;audio=null;playing=false;loadedIndex=-1;host.classList.remove('is-cassette-playing');if(old){releaseMedia(old);old.removeAttribute('src')}};
  function paint(){
   const t=current();$('[data-song-title]').textContent=t?.title||'Waiting for your songs';$('[data-song-artist]').textContent=t?.artist||'Maha’s mixtape';
   $('[data-cassette-counter]').textContent=tracks.length?(position+1)+' / '+tracks.length:'0 / 0';
@@ -20,13 +20,14 @@ export function mountCassette(host){
  }
  function play(){
   const t=current();if(!t)return;
-  if(audio&&loadedIndex===order[position]){audio.play().then(()=>{playing=true;paint()}).catch(()=>status('Could not start this song. Check the file and sound settings.'));return}
+  if(audio&&loadedIndex===order[position]){const el=audio;takeMedia(el);el.play().then(()=>{if(disposed||audio!==el)return;playing=true;paint()}).catch(()=>{if(!disposed&&audio===el)status('Could not start this song. Check the file and sound settings.')});return}
   stop();loadedIndex=order[position];audio=new Audio(new URL(t.src,document.baseURI).href);audio.preload='metadata';audio.volume=Number($('[data-cassette-volume]').value)/100;audio.muted=isMediaMuted();
   takeMedia(audio);
-  audio.addEventListener('timeupdate',()=>{if(audio&&Number.isFinite(audio.duration)&&audio.duration>0){$('[data-cassette-seek]').value=String(Math.round(audio.currentTime/audio.duration*1000));$('[data-elapsed]').textContent=format(audio.currentTime);$('[data-duration]').textContent=format(audio.duration)}});
-  audio.addEventListener('ended',()=>{if(repeat){audio.currentTime=0;audio.play().catch(()=>{});}else advance(1,true)});
-  audio.addEventListener('error',()=>{status('Song file unavailable. Upload '+t.src.split('/').pop()+' to assets/music, then try again.');stop();paint()});
-  audio.play().then(()=>{playing=true;status('Now playing · '+t.title);paint()}).catch(()=>{status('Could not play '+t.src.split('/').pop()+'. Check that it has been uploaded.');stop();paint()});
+  const el=audio;
+  el.addEventListener('timeupdate',()=>{if(!disposed&&audio===el&&Number.isFinite(el.duration)&&el.duration>0){$('[data-cassette-seek]').value=String(Math.round(el.currentTime/el.duration*1000));$('[data-elapsed]').textContent=format(el.currentTime);$('[data-duration]').textContent=format(el.duration)}});
+  el.addEventListener('ended',()=>{if(disposed||audio!==el)return;if(repeat){el.currentTime=0;el.play().catch(()=>{});}else advance(1,true)});
+  el.addEventListener('error',()=>{if(disposed||audio!==el)return;status('This song could not be played. Please try another.');stop();paint()});
+  el.play().then(()=>{if(disposed||audio!==el)return;playing=true;status('Now playing · '+t.title);paint()}).catch(()=>{if(disposed||audio!==el)return;status('Could not play '+t.title+'. Try another song or unmute.');stop();paint()});
  }
  function advance(n,auto=false){if(!tracks.length)return;stop();position=(position+n+order.length)%order.length;$('[data-cassette-seek]').value='0';$('[data-elapsed]').textContent='0:00';$('[data-duration]').textContent='0:00';paint();if(auto)play()}
  function reorder(){
