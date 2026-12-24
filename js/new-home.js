@@ -25,6 +25,19 @@ const welcomeWhispers=[
  'A warm cup, a soft corner, and no rush. ♡'
 ];
 const welcomeWhisper=(visits,date)=>welcomeWhispers[(Math.max(1,Number(visits)||1)+Number(kuwaitParts(date).date.replaceAll('-','')))%welcomeWhispers.length];
+// Living welcome: rotate independently of visits, including on phones.
+const rotatingGreetings={
+ morning:['Good morning, Mahaa ji.','Morning, Habibiii.','Rise and shine, Magaa.','A softer start, just for you.','Hello, morning sunshine.','Good morning, Doctor.'],
+ afternoon:['Good afternoon, Mahaa ji.','A little afternoon hello.','There you are, Habibiii.','Afternoon, sunshine.','A tiny break, Magaa?','Hello again, Doctor.'],
+ dusk:['Good evening, Mahaa ji.','The golden hour says hello.','Welcome back, Habibiii.','Evening, Magaa.','The lights are warm for you.','A gentle evening hello.'],
+ night:['Good night, Mahaa ji.','Still awake, Habibiii?','A little moonlit hello.','Welcome, night owl.','The room saved you a soft corner.','Rest easy, Magaa.']
+};
+const rotatingTaglines={
+ morning:['A little sunshine, just for you. ♡','Slow mornings belong here. ♡','Chai first. The world can wait. ♡','A fresh day, a familiar welcome. ♡','Something lovely may happen today. ♡'],
+ afternoon:['Take five. This place is yours. ♡','A little pause in a busy day. ♡','You deserve a soft moment. ♡','No rush. Just a little joy. ♡','The afternoon saved you a smile. ♡'],
+ dusk:['A warm light is waiting for you. ♡','Let the day settle softly. ♡','Golden skies and little comforts. ♡','You can leave the rush outside. ♡','A cosy corner, always yours. ♡'],
+ night:['A quiet place beneath the stars. ♡','The world can wait until morning. ♡','Soft lights, softer thoughts. ♡','A little peace, just for you. ♡','Come as you are. Stay a while. ♡']
+};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const worlds=[['story','Kuwait'],['kerala','Kerala'],['bengaluru','Bangalore']];
 const objects=[['letters','Letters','A little post for any day'],['music','Habibii FM','Find your frequency'],['movies','Cinema','One seat. All yours.'],['travel','Travel','Where shall we go?'],['games','Arcade','Highly unserious business'],['garden','Word garden','Let a thought grow'],['rest','Rest','No plans required']];
@@ -160,6 +173,22 @@ root.querySelector('#room-traces').innerHTML=`${store.get('postcardPinned')?'<bu
  const updateLight=()=>{room.dataset.light=effectiveLight();lightButton.setAttribute('aria-label','Room lighting: '+(LIGHT_CHOICES.find(x=>x.id===light)?.name||light)+'. Change lighting');root.querySelectorAll('[data-light-option]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.lightOption===light)));};
  root.querySelectorAll('[data-light-option]').forEach(b=>b.onclick=()=>{light=b.dataset.lightOption;store.set('roomLight',light);updateLight();lighting.close()});
  updateLight();
+ let welcomePeriod=copyForRoom(visits).period;
+ let welcomeIndex=0;
+ const paintWelcome=()=>{
+  const greetings=rotatingGreetings[welcomePeriod]||rotatingGreetings.morning;
+  const taglines=rotatingTaglines[welcomePeriod]||rotatingTaglines.morning;
+  const heading=root.querySelector('#room-welcome'),tagline=root.querySelector('#room-welcome-copy');
+  if(heading)heading.textContent=greetings[welcomeIndex%greetings.length];
+  if(tagline)tagline.textContent=taglines[welcomeIndex%taglines.length];
+ };
+ paintWelcome();
+ const welcomeTimer=setInterval(()=>{
+  const nextPeriod=copyForRoom(visits).period;
+  if(nextPeriod!==welcomePeriod){welcomePeriod=nextPeriod;welcomeIndex=0;}
+  else welcomeIndex++;
+  paintWelcome();
+ },14000);
  const refreshMoments=()=>{
    const month=Number(kuwaitParts().date.slice(5,7));
    room.dataset.season=month>=6&&month<=9?'monsoon':month===12||month<=2?'winter':month<=5?'spring':'autumn';
@@ -168,8 +197,7 @@ root.querySelector('#room-traces').innerHTML=`${store.get('postcardPinned')?'<bu
    root.querySelector('.room-invitation').textContent=moment.invitation;
    root.querySelector('.cinematic-issue').textContent=moment.placeLine;
    root.querySelector('#room-scene-label').textContent=theme==='special'?(specialDay?.name.toUpperCase()||'KUWAIT'):({story:'KUWAIT',kerala:'KERALA',bengaluru:'BENGALURU'})[theme]||'KUWAIT';
-   root.querySelector('#room-welcome').textContent=now.heading;
-   root.querySelector('#room-welcome-copy').textContent=welcomeWhisper(visits);
+   if(now.period!==welcomePeriod){welcomePeriod=now.period;welcomeIndex=0;paintWelcome();}
    root.querySelector('#room-aside-copy').textContent=now.aside;
    if(light==='auto')updateLight();
  };
@@ -198,5 +226,5 @@ root.querySelector('#room-traces').innerHTML=`${store.get('postcardPinned')?'<bu
  }
  root.querySelector('#clock-value').textContent=kuwaitParts().clock;refreshMoments();
 },60000);
- return ()=>{clearInterval(timer);roomToolbar?.remove();disposeLivingPhoto();disposeOriginalArt();disposePeek();disposeCinema();disposeLife();disposeMemory();disposeKitchen();portal.destroy()};
+ return ()=>{clearInterval(welcomeTimer);clearInterval(timer);roomToolbar?.remove();disposeLivingPhoto();disposeOriginalArt();disposePeek();disposeCinema();disposeLife();disposeMemory();disposeKitchen();portal.destroy()};
 }
