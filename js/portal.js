@@ -16,7 +16,7 @@ const MODULE_LOADERS={
  games:()=>import('./arcade.js'),
  movies:()=>import('./cinema.js'),
  music:()=>import('./radio.js'),
- travel:()=>import('./travel.js?v=5'),
+ travel:()=>import('./travel.js?v=6'),
  garden:()=>import('./garden.js'),
  rest:()=>import('./rest.js')
 };
