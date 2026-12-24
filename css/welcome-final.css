@@ -497,3 +497,11 @@
   animation:none!important;transition:none!important;
  }
 }
+
+/* Letters: let the writing, not inventory numbers, lead on phones. */
+@media(max-width:759px){
+ #portal-screen[data-place="letters"] .postroom-tab-count,
+ #portal-screen[data-place="letters"] .postroom-section-count{display:none!important}
+ #portal-screen[data-place="letters"] .mail-tabs button{min-width:0!important}
+ #portal-screen[data-place="letters"] .mail-section-caption{gap:7px!important}
+}
