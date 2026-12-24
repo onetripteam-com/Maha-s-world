@@ -1,0 +1,276 @@
+{
+  "version": 1,
+  "note": "Upload 45 MP3 files to assets/music using these exact filenames. Replace title and artist values with actual song metadata whenever ready.",
+  "tracks": [
+    {
+      "id": "song-01",
+      "title": "Song 01",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-01.mp3"
+    },
+    {
+      "id": "song-02",
+      "title": "Song 02",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-02.mp3"
+    },
+    {
+      "id": "song-03",
+      "title": "Song 03",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-03.mp3"
+    },
+    {
+      "id": "song-04",
+      "title": "Song 04",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-04.mp3"
+    },
+    {
+      "id": "song-05",
+      "title": "Song 05",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-05.mp3"
+    },
+    {
+      "id": "song-06",
+      "title": "Song 06",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-06.mp3"
+    },
+    {
+      "id": "song-07",
+      "title": "Song 07",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-07.mp3"
+    },
+    {
+      "id": "song-08",
+      "title": "Song 08",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-08.mp3"
+    },
+    {
+      "id": "song-09",
+      "title": "Song 09",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-09.mp3"
+    },
+    {
+      "id": "song-10",
+      "title": "Song 10",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-10.mp3"
+    },
+    {
+      "id": "song-11",
+      "title": "Song 11",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-11.mp3"
+    },
+    {
+      "id": "song-12",
+      "title": "Song 12",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-12.mp3"
+    },
+    {
+      "id": "song-13",
+      "title": "Song 13",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-13.mp3"
+    },
+    {
+      "id": "song-14",
+      "title": "Song 14",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-14.mp3"
+    },
+    {
+      "id": "song-15",
+      "title": "Song 15",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-15.mp3"
+    },
+    {
+      "id": "song-16",
+      "title": "Song 16",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-16.mp3"
+    },
+    {
+      "id": "song-17",
+      "title": "Song 17",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-17.mp3"
+    },
+    {
+      "id": "song-18",
+      "title": "Song 18",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-18.mp3"
+    },
+    {
+      "id": "song-19",
+      "title": "Song 19",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-19.mp3"
+    },
+    {
+      "id": "song-20",
+      "title": "Song 20",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-20.mp3"
+    },
+    {
+      "id": "song-21",
+      "title": "Song 21",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-21.mp3"
+    },
+    {
+      "id": "song-22",
+      "title": "Song 22",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-22.mp3"
+    },
+    {
+      "id": "song-23",
+      "title": "Song 23",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-23.mp3"
+    },
+    {
+      "id": "song-24",
+      "title": "Song 24",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-24.mp3"
+    },
+    {
+      "id": "song-25",
+      "title": "Song 25",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-25.mp3"
+    },
+    {
+      "id": "song-26",
+      "title": "Song 26",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-26.mp3"
+    },
+    {
+      "id": "song-27",
+      "title": "Song 27",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-27.mp3"
+    },
+    {
+      "id": "song-28",
+      "title": "Song 28",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-28.mp3"
+    },
+    {
+      "id": "song-29",
+      "title": "Song 29",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-29.mp3"
+    },
+    {
+      "id": "song-30",
+      "title": "Song 30",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-30.mp3"
+    },
+    {
+      "id": "song-31",
+      "title": "Song 31",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-31.mp3"
+    },
+    {
+      "id": "song-32",
+      "title": "Song 32",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-32.mp3"
+    },
+    {
+      "id": "song-33",
+      "title": "Song 33",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-33.mp3"
+    },
+    {
+      "id": "song-34",
+      "title": "Song 34",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-34.mp3"
+    },
+    {
+      "id": "song-35",
+      "title": "Song 35",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-35.mp3"
+    },
+    {
+      "id": "song-36",
+      "title": "Song 36",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-36.mp3"
+    },
+    {
+      "id": "song-37",
+      "title": "Song 37",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-37.mp3"
+    },
+    {
+      "id": "song-38",
+      "title": "Song 38",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-38.mp3"
+    },
+    {
+      "id": "song-39",
+      "title": "Song 39",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-39.mp3"
+    },
+    {
+      "id": "song-40",
+      "title": "Song 40",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-40.mp3"
+    },
+    {
+      "id": "song-41",
+      "title": "Song 41",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-41.mp3"
+    },
+    {
+      "id": "song-42",
+      "title": "Song 42",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-42.mp3"
+    },
+    {
+      "id": "song-43",
+      "title": "Song 43",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-43.mp3"
+    },
+    {
+      "id": "song-44",
+      "title": "Song 44",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-44.mp3"
+    },
+    {
+      "id": "song-45",
+      "title": "Song 45",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/song-45.mp3"
+    }
+  ]
+}
