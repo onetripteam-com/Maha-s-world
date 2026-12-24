@@ -165,7 +165,7 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
   const shelves=[
    {name:'When the day feels heavy',hint:'Come sit down, Habibiii. Nothing to prove and nothing to finish.',ids:['when-tired','when-miss-home','when-prayer','when-nervous','when-cant-sleep','when-overthinking','when-stuck','when-forgot-yourself']},
    {name:"When you've got a story",hint:'Good news, ridiculous moments, rainy afternoons—I want every detail.',ids:['when-great-news','when-finished-big','when-raining','when-change-scene','when-first-vlog','when-laugh']},
-   {name:'A little space between you and me',hint:'A little love, a little teasing, and the things I would say if you were here, Habibiii.',ids:personalLetters}
+   {name:'When you think of me',hint:'When you miss me, when you are upset with me, or when you simply wonder what is in my heart. These letters are always your choice.',ids:personalLetters}
   ];
   const used=new Set(shelves.flatMap(s=>s.ids));
   shelves[0].ids.push(...items.filter(l=>!used.has(l.id)).map(l=>l.id));
@@ -198,6 +198,32 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
   deliver();
   const scroll=host.querySelector('#mail-scroll');if(scroll)scroll.scrollTop=savedPosition;
  }
+ function openPersonalCaution(trigger){
+  // No personal letter opens until she explicitly chooses it. Nothing is remembered.
+  if(current||disposed)return;
+  const modal=document.createElement('dialog');
+  modal.className='postroom-mood-dialog';
+  modal.setAttribute('aria-labelledby','postroom-personal-title');
+  modal.setAttribute('aria-describedby','postroom-personal-description');
+  modal.innerHTML=`<div class="postroom-mood-inner">
+   <div class="postroom-mood-top"><span class="postroom-section-kicker">A GENTLE NOTE BEFORE YOU OPEN</span><button type="button" data-close-personal aria-label="Close this note">×</button></div>
+   <h2 id="postroom-personal-title">Just a little heads-up, Habibiii.</h2>
+   <p id="postroom-personal-description">This part is a little more personal. I might have said too much here, and I honestly don't know whether these letters will make you smile or bring up feelings you'd rather leave alone. I don't want to make your day heavier.</p>
+   <p>There are plenty of other letters for when you need a laugh, a little encouragement, or a reminder that I'm proud of you. You can choose any of those instead.</p>
+   <p>You never have to read this part, Maha jiii. If it doesn't feel right today—or ever—please leave it closed. Nothing is expected of you. Your comfort matters more than any words I've written.</p>
+   <div class="postroom-personal-actions"><button type="button" data-close-personal>Not now — take me back</button><button type="button" data-continue-personal>I'd like to read it</button></div>
+  </div>`;
+  host.append(modal);
+  modal.addEventListener('close',()=>{modal.remove();if(trigger.isConnected)trigger.focus({preventScroll:true});},{once:true});
+  modal.querySelectorAll('[data-close-personal]').forEach(button=>button.addEventListener('click',()=>modal.close()));
+  modal.addEventListener('click',e=>{if(e.target===modal)modal.close();});
+  modal.querySelector('[data-continue-personal]').addEventListener('click',()=>{
+   modal.close();
+   if(!disposed&&trigger.isConnected)openEnvelope(trigger.dataset.openLetter,trigger);
+  });
+  modal.showModal();
+  modal.querySelector('.postroom-personal-actions [data-close-personal]')?.focus({preventScroll:true});
+ }
  function openMoodPicker(trigger){
   // She chooses the feeling herself. The answer is neither predicted nor saved.
   const modal=document.createElement('dialog');
@@ -227,7 +253,7 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
  }
  function bindList(){
   host.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.tab===activeTab)return;tabScroll[activeTab]=host.querySelector('#mail-scroll')?.scrollTop||0;activeTab=b.dataset.tab;store.set('lettersTab',activeTab);soundEffect('paper');renderList();}));
-  host.querySelectorAll('[data-open-letter]').forEach(b=>b.addEventListener('click',()=>openEnvelope(b.dataset.openLetter,b)));
+  host.querySelectorAll('[data-open-letter]').forEach(b=>b.addEventListener('click',()=>{if(personalLetters.includes(b.dataset.openLetter))openPersonalCaution(b);else openEnvelope(b.dataset.openLetter,b);}));
   host.querySelector('[data-pick-letter]')?.addEventListener('click',e=>openMoodPicker(e.currentTarget));
   host.querySelectorAll('[data-open-occasion]').forEach(b=>b.addEventListener('click',e=>{
    host.querySelector('[data-open-letter="'+e.currentTarget.dataset.openOccasion+'"]')?.click();
