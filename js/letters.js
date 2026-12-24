@@ -206,12 +206,12 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
   modal.setAttribute('aria-labelledby','postroom-personal-title');
   modal.setAttribute('aria-describedby','postroom-personal-description');
   modal.innerHTML=`<div class="postroom-mood-inner">
-   <div class="postroom-mood-top"><span class="postroom-section-kicker">A GENTLE NOTE BEFORE YOU OPEN</span><button type="button" data-close-personal aria-label="Close this note">×</button></div>
-   <h2 id="postroom-personal-title">Just a little heads-up, Habibiii.</h2>
-   <p id="postroom-personal-description">This part is a little more personal. I might have said too much here, and I honestly don't know whether these letters will make you smile or bring up feelings you'd rather leave alone. I don't want to make your day heavier.</p>
-   <p>There are plenty of other letters for when you need a laugh, a little encouragement, or a reminder that I'm proud of you. You can choose any of those instead.</p>
-   <p>You never have to read this part, Maha jiii. If it doesn't feel right today—or ever—please leave it closed. Nothing is expected of you. Your comfort matters more than any words I've written.</p>
-   <div class="postroom-personal-actions"><button type="button" data-close-personal>Not now — take me back</button><button type="button" data-continue-personal>I'd like to read it</button></div>
+   <div class="postroom-mood-top"><span class="postroom-section-kicker">A TINY HEADS-UP FROM THIS BOY</span><button type="button" data-close-personal aria-label="Close this note">×</button></div>
+   <h2 id="postroom-personal-title">Habibiii, one second. ♡</h2>
+   <p id="postroom-personal-description">You've found the slightly-too-personal corner. You know this boy: sometimes the heart starts talking and forgets where the full stop goes. Some letters are sweet, some are silly, and a few might bring up feelings you weren't expecting.</p>
+   <p>Not in the mood for all that? Fair enough, Maha jiii! There are plenty of other letters waiting with laughs, encouragement, little celebrations, and reminders of how proud I am of you.</p>
+   <p>No test, no hidden question, no need to read a single word here. Pick what feels good for you today. Even if that means closing this and going somewhere happier, that's a perfectly lovely choice.</p>
+   <div class="postroom-personal-actions"><button type="button" data-close-personal>Maybe another time ♡</button><button type="button" data-continue-personal>Okay, show me the letter</button></div>
   </div>`;
   host.append(modal);
   modal.addEventListener('close',()=>{modal.remove();if(trigger.isConnected)trigger.focus({preventScroll:true});},{once:true});
