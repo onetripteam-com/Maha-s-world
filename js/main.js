@@ -68,7 +68,7 @@ async function init(){
  document.addEventListener('pointerdown',event=>{if(event.isTrusted)startSound();},{once:true,passive:true});
  // The private Codespaces/localhost preview must not precache 130+ files
  // or revalidate every script and stylesheet through its service worker.
- if('serviceWorker' in navigator && location.protocol.startsWith('http') && !window.__MAHA_PRIVATE_PREVIEW__){
+ if(false && 'serviceWorker' in navigator && location.protocol.startsWith('http') && !window.__MAHA_PRIVATE_PREVIEW__){
    const registerOfflineShell=()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(error=>{
      console.warn('MAHA offline shell is unavailable:',error?.message||error);
    });
