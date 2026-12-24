@@ -386,7 +386,7 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
   const controller=new AbortController();
   const timeout=setTimeout(()=>controller.abort(),14000);
   try {
-   const response=await fetch(new URL('../content/letters.json?v=10',import.meta.url),{cache:'no-store',signal:controller.signal});
+   const response=await fetch(new URL('../content/letters.json?v=11',import.meta.url),{cache:'no-store',signal:controller.signal});
    if(!response.ok)throw new Error('Letters file returned HTTP '+response.status);
    const payload=await response.json();
    if(!Array.isArray(payload?.letters)||!payload.letters.length)throw new Error('Letters file has no envelopes');
