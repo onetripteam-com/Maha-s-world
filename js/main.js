@@ -1,5 +1,5 @@
 import {store,beginVisit} from './store.js';
-import {mountHug} from './hug.js';
+import {mountHug} from './hug.js?v=2';
 import {initFlowerWhispers} from './flower-whispers.js?v=3';
 import {mountFlowers} from './flowers.js?v=6';
 import {mountRoom} from './new-home.js?v=25';
@@ -13,7 +13,7 @@ async function init(){
  initFlowerWhispers(root);
  // GSAP is optional progressive enhancement. CSS/Web Animations stay functional offline.
  const [hug,flowerList,todayLines]=await Promise.all([
-  getJSON('../content/hug.json'),getJSON('../content/flowers.json'),getJSON('../content/today.json').catch(error=>{console.warn('Optional daily notes are unavailable:',error.message);return [];})]);
+  getJSON('../content/hug.json?v=2'),getJSON('../content/flowers.json'),getJSON('../content/today.json').catch(error=>{console.warn('Optional daily notes are unavailable:',error.message);return [];})]);
  const visits=beginVisit();const previousVisit=store.get('lastVisit');
  const catalogue={hug,flowerList,todayLines};
  function transition(type,render){unmount();frame.dataset.scene=type;root.innerHTML='';render();}
