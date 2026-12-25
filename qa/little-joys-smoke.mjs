@@ -49,21 +49,23 @@ async function check(name,engine,viewport){
   await page.locator('.little-escapes-picker .picker-close').click();
   await page.locator('[data-door="games"]').click();
   await page.locator('#portal-screen.portal-arrived[data-place="games"]').waitFor();
-  // The original Flower Shop and Hidden Room modules are preserved in the
-  // repository, but the visible Arcade is now the six-game storybook gallery.
-  await page.locator('[data-pick="2"]').click();
-  await page.locator('.hideaways-game').waitFor();
-  for(let i=0;i<4;i++){
-   await page.locator('.hideaways-hotspots [data-found]:not([disabled])').first().click({force:true});
-  }
-  await page.locator('[data-done]').click();
+  // The Arcade now features four games, with the constellation atlas first.
+  await page.locator('[data-pick="0"]').click();
+  await page.locator('.universe-game').waitFor();
+  assert.equal(await page.locator('.universe-book [data-select]').count(),7);
+  const starCount=await page.locator('.universe-point').count();
+  for(let i=0;i<starCount;i++)await page.locator('.universe-point.is-next').click();
+  await page.locator('.universe-controls [data-finish]').click();
   await page.locator('.arcade-result').waitFor();
   assert.match(await page.locator('.arcade-result').innerText(),/PASSPORT STAMPED/);
   await page.locator('[data-cabinets]').click();
-  await page.locator('[data-pick="5"]').click();
-  await page.locator('.universe-game').waitFor();
-  for(let i=0;i<8;i++)await page.locator('.universe-point.is-next').click();
-  await page.locator('[data-finish]').click();
+  await page.locator('[data-pick="3"]').click();
+  await page.locator('.cafe-studio').waitFor();
+  await page.locator('[data-addon="Honey"]').click();
+  await page.locator('.cafe-actions [data-pour]').click();
+  await page.locator('.cafe-actions [data-stir]').click();
+  await page.locator('.cafe-actions [data-serve]').click();
+  await page.locator('.cafe-journal [data-finish]').click();
   await page.locator('.arcade-result').waitFor();
   assert.match(await page.locator('.arcade-result').innerText(),/PASSPORT STAMPED/);
   await page.locator('.portal-back').click();
@@ -82,7 +84,7 @@ async function check(name,engine,viewport){
   assert.ok(tickets?.length>=1,'Cinema ticket must be saved locally');
   assert.deepEqual(errors,[],name+' JavaScript errors: '+errors.join('; '));
   await context.close();
-  console.log(name+': Little Jar, wall, escapes, hidden-object gallery, constellation puzzle — PASS');
+  console.log(name+': Little Jar, wall, escapes, seven-constellation atlas, chai café — PASS');
  }finally{await browser.close();}
 }
 try{
