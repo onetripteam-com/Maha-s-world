@@ -196,3 +196,50 @@
     overflow-y:scroll;
   }
 }
+
+/* Compact single-row cassette transport: icons, with play as the one labelled action. */
+#portal-screen .hfm-host .cassette-controls{
+ display:flex!important;
+ flex-wrap:nowrap!important;
+ align-items:center;
+ justify-content:center;
+ gap:clamp(5px,1.2vw,12px);
+ width:100%;
+}
+#portal-screen .hfm-host .cassette-controls button{
+ display:inline-flex;align-items:center;justify-content:center;
+ flex:0 0 43px;min-width:0!important;width:43px;min-height:44px;
+ padding:7px!important;font:600 23px/1 system-ui,sans-serif;
+ white-space:nowrap;
+}
+#portal-screen .hfm-host .cassette-controls [data-cassette-play]{
+ flex:0 1 102px;width:auto;min-width:83px!important;
+ font:650 13px/1 system-ui,sans-serif;
+}
+#portal-screen .hfm-host .cassette-controls button[aria-pressed="true"]{
+ border-color:#3e7257!important;
+ background:#e1eadf!important;
+ color:#2e5c45!important;
+}
+#portal-screen .hfm-host .cassette-controls [data-cassette-play]:focus-visible{
+ outline-offset:3px;
+}
+#portal-screen .hfm-host .cassette-footer [data-cassette-counter]{
+ color:#8c7770;
+ font-size:18px;
+}
+#portal-screen .hfm-host .hfm-science-note{
+ margin-top:9px;
+ font-size:12px;
+ opacity:.74;
+}
+@media(max-width:480px){
+ #portal-screen .hfm-host .cassette-controls{gap:4px}
+ #portal-screen .hfm-host .cassette-controls button{
+  flex-basis:37px;width:37px;min-height:43px;
+  padding:4px!important;font-size:20px;
+ }
+ #portal-screen .hfm-host .cassette-controls [data-cassette-play]{
+  flex-basis:86px;min-width:76px!important;font-size:12px;
+ }
+}
