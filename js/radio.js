@@ -3,7 +3,7 @@ import {store} from './store.js';
 import {startSound,soundEffect,radioStatic} from './audio.js';
 import {isMediaMuted} from './media-control.js';
 import {makeRadioAtmosphere} from './radio-ambience.js?v=3';
-import {mountCassette} from './cassette.js?v=6';
+import {mountCassette} from './cassette.js?v=7';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const moods={forest:'♧',ocean:'≈',night:'☾',birds:'♫',rain:'☂'};
 export function mountRadio(host){
