@@ -1,90 +1,117 @@
-/** MAHA — A Little Escape · Rest Room. Optional, pressure-free and offline. */
-import {soundEffect,startSound} from './audio.js';
-import {takeMedia,releaseMedia,isMediaMuted} from './media-control.js';
+/** MAHA · The Little Hideaways. No scores, pressure or remote dependencies. */
+import {mountGarden} from './garden.js';
 import {store} from './store.js';
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[c]));
-const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const PHASES=[['Inhale',4000],['Hold',4000],['Exhale',6000]];
-const fallback={shows:['A favourite episode you already know by heart.'],snacks:['Something warm, easy, and good.'],songs:['A song you have loved for years.'],voice:{src:'',caption:''},rain:{src:'',licence:'Original local sound.'}};
-export function mountRest(host,{onPlay=()=>{}}={}){
- let disposed=false,runningBreath=false,breathStart=0,breathPaused=0,raf=0,visibilityPaused=false;
- let audioContext=null,noiseSource=null,noiseGain=null,voice=null,voiceBusy=false,rainArmed=false;
- const savedPercent=(key,otherwise)=>{const n=Number(store.get(key,otherwise));return Number.isFinite(n)?Math.max(0,Math.min(100,Math.round(n))):otherwise;};
- let light=savedPercent('restLamp',72),rainVolume=savedPercent('restRainVolume',36)/100;
- let comfortTab=['shows','snacks','songs'].includes(store.get('restComfortTab'))?store.get('restComfortTab'):'shows';
- let drips=[],rainCanvas,rainCtx,stage,comfort=fallback;
- host.classList.add('rest-host');
- host.innerHTML=`<section class="restroom" aria-label="A little room for resting">
- <div class="restroom-top"><span class="rr-kicker">MAHA'S QUIET ROOM · NO EXPECTATIONS</span><h1>Leave the day <em>at the door.</em></h1><p class="rr-intro">There's a comfortable chair, some rain outside, and nowhere you need to be.</p></div>
- <div class="rr-window" id="rr-window"><canvas id="rr-rain-canvas" aria-hidden="true"></canvas><div class="rr-window-bars" aria-hidden="true"></div><div class="rr-night-sill" aria-hidden="true"></div><div class="rr-lamp" aria-hidden="true"><div class="rr-lamp-light" id="rr-lamp-light"></div><div class="rr-lamp-shade"></div><div class="rr-lamp-stem"></div><div class="rr-lamp-base"></div></div><p class="rr-glass-note">Rain against the glass. The world can wait.</p></div>
- <div class="rr-dials"><label>THE LAMP · Brightness <input id="rr-brightness" type="range" min="0" max="100" value="${light}" aria-label="Lamp brightness"><output id="rr-lamp-value">${light}%</output></label><label>OUTSIDE · Rain sound <input id="rr-volume" type="range" min="0" max="100" value="${Math.round(rainVolume*100)}" aria-label="Rain sound volume"><output id="rr-volume-value">${Math.round(rainVolume*100)}%</output></label></div><button type="button" id="rr-rain-toggle" class="rr-rain-toggle">Listen to the rain ↗</button>
- <div class="rr-lower"><section class="rr-breath-card"><div class="rr-breath-header"><span>IF YOU FEEL LIKE IT</span><button type="button" id="rr-breath-toggle">Start ↗</button></div><div class="rr-breath-display"><div class="rr-breath-orb" id="rr-breath-orb" aria-hidden="true"><span>◌</span></div><div class="rr-breath-copy" aria-live="off"><strong id="rr-breath-stage">Whenever you like</strong><small id="rr-breath-timer">In 4 · Hold 4 · Out 6</small></div></div><p>Optional. No counts to keep, nothing to achieve.</p></section>
- <section class="rr-comfort"><span class="rr-section-kicker">ON THE BEDSIDE TABLE</span><div class="rr-comfort-tabs" role="group" aria-label="Comfort ideas"><button data-comfort="shows" aria-pressed="true">Shows</button><button data-comfort="snacks" aria-pressed="false">Snacks</button><button data-comfort="songs" aria-pressed="false">Songs</button></div><ul id="rr-comfort-list"></ul></section></div>
- <div class="rr-foot"><button id="rr-voice" type="button" hidden>▶ Press to hear me</button><button id="rr-bored" type="button">✦ Bored in bed?</button></div><p class="rr-voice-caption" id="rr-voice-caption" hidden>${esc(fallback.voice.caption)}</p><p class="rr-copyright">Nothing to finish. Come back whenever.</p>
- </section>`;
- const canvas=host.querySelector('#rr-rain-canvas'),ctx=canvas.getContext('2d'),windowEl=host.querySelector('#rr-window');
- const glow=host.querySelector('#rr-lamp-light'),brightOut=host.querySelector('#rr-lamp-value'),volOut=host.querySelector('#rr-volume-value');
- const voiceButton=host.querySelector('#rr-voice'),voiceCaption=host.querySelector('#rr-voice-caption');
- const view=window.visualViewport;
- function resize(){const r=windowEl.getBoundingClientRect(),dpi=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*dpi);canvas.height=Math.round(r.height*dpi);canvas.style.width=r.width+'px';canvas.style.height=r.height+'px';ctx.setTransform(dpi,0,0,dpi,0,0);drips=Array.from({length:43},(_,i)=>({x:(i*73.87)%Math.max(1,r.width),y:(i*47.13)%Math.max(1,r.height),speed:.2+(i%7)*.08,l:8+(i*13)%27,w:.7+(i%3)*.45}))}
- function paint(now){if(disposed)return;const w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);
- const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#6f9187');g.addColorStop(.6,'#819e90');g.addColorStop(1,'#b5ae8f');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
- const moon=ctx.createRadialGradient(w*.78,h*.22,1,w*.78,h*.22,85);moon.addColorStop(0,'#fff0cbaa');moon.addColorStop(1,'#fff0ca00');ctx.fillStyle=moon;ctx.fillRect(0,0,w,h);
- ctx.fillStyle='#e9deb4';ctx.beginPath();ctx.arc(w*.79,h*.22,17,0,Math.PI*2);ctx.fill();
- ctx.fillStyle='#50766c';for(let i=0;i<13;i++){const x=i*23,y=h*.72+(i%5)*12;ctx.beginPath();ctx.ellipse(x,y,32,65,i%2?.18:-.2,0,Math.PI*2);ctx.fill()}
- ctx.strokeStyle='rgba(248,244,223,.44)';ctx.lineCap='round';drips.forEach((drop,i)=>{
-  const move=reduced()?0:(now*drop.speed*.014)%Math.max(1,h+drop.l);const y=(drop.y+move)%(h+drop.l)-drop.l;
-  ctx.lineWidth=drop.w;ctx.beginPath();ctx.moveTo(drop.x,y);ctx.lineTo(drop.x-1,y+drop.l);ctx.stroke();ctx.fillStyle='rgba(255,255,245,.28)';ctx.beginPath();ctx.arc(drop.x-1,y+drop.l,drop.w*2,0,Math.PI*2);ctx.fill();
- });
- raf=requestAnimationFrame(tick);
+const cards=[
+ {id:'rooftop',title:'The Rooftop',subtitle:'Sit beneath a thousand little stars',icon:'✦',photo:'./assets/escapes/rooftop.webp'},
+ {id:'rain',title:'The Rain Room',subtitle:'Listen to the world soften outside',icon:'☂',photo:'./assets/escapes/reading-nook.webp'},
+ {id:'midnight',title:'The Midnight Garden',subtitle:'Follow fireflies through moonlit flowers',icon:'❀',photo:'./assets/escapes/midnight-garden.webp'},
+ {id:'words',title:'The Word Garden',subtitle:'Let a thought become a flower',icon:'✎',photo:''}
+];
+const littleLines=['The sky is full of small reasons to smile.','Somewhere, a star is making a wish too.','You can stay here as long as you like.','Nothing to chase. Just a little bit of wonder.'];
+// Approximate synodic moon phase, with a known new moon on 2000-01-06 18:14 UTC.
+// An artistic phase indicator, not an ephemeris or live astronomical observation.
+function moonPhase(date){
+ const age=((date.getTime()-Date.UTC(2000,0,6,18,14))/86400000%29.53058867+29.53058867)%29.53058867;
+ return {age,lit:(1-Math.cos(age/29.53058867*Math.PI*2))/2,waning:age>14.7653};
+}
+function moonLabel(age){return age<1.85?'New moon':age<5.54?'Waxing crescent':age<9.23?'First quarter':age<12.92?'Waxing gibbous':age<16.61?'Full moon':age<20.30?'Waning gibbous':age<23.99?'Last quarter':age<27.68?'Waning crescent':'New moon'}
+function skyMood(month){return month>=2&&month<=4?'Spring sky':month>=5&&month<=7?'Summer night':month>=8&&month<=10?'Autumn sky':'Winter stars'}
+function rand(i,salt=0){let n=Math.sin((i+1)*127.1+salt*311.7)*43758.5453;return n-Math.floor(n)}
+export function mountRest(host){
+ let disposed=false,cleanup=[],raf=0,canvas=null,ctx=null,scene='lobby',gardenCleanup=null,noise=null,audio=null,gain=null,rainOn=false,shoots=[],lastShooting=0,stars=[],fireflies=[],drops=[],tickAt=0,night=0,paused=false,starCount=0,resizeObserver=null;
+ const on=(el,event,fn,opts)=>{el?.addEventListener(event,fn,opts);cleanup.push(()=>el?.removeEventListener(event,fn,opts))};
+ host.classList.add('hideaways-host');
+ host.innerHTML=`<section class="hideaways"><header class="hideaways-heading"><span>MAHA’S LITTLE HIDEAWAYS · A PLACE TO SIMPLY BE</span><h1>A softer place to <em>disappear into.</em></h1><p>Four tiny worlds. No levels, no hurry, nothing to finish.</p></header><div class="hideaways-grid">${cards.map((c,i)=>`<button type="button" class="hideaway-card hideaway-${c.id}" data-open="${c.id}"><span class="hideaway-card-image" ${c.photo?`style="background-image:url('${c.photo}')"`:''} aria-hidden="true"><span>${c.icon}</span></span><span class="hideaway-card-copy"><small>0${i+1} / A LITTLE ESCAPE</small><strong>${c.title}</strong><span>${c.subtitle}</span></span><span class="hideaway-card-arrow" aria-hidden="true">↗</span></button>`).join('')}</div><p class="hideaways-footer">Just a little space for you, whenever you need one. ♡</p></section>`;
+ const lobby=host.querySelector('.hideaways');
+ let stage=null,canvasBox=null,headline=null,caption=null,moonEl=null,skyStatus=null;
+ function stopScene(){
+  cancelAnimationFrame(raf);raf=0;resizeObserver?.disconnect();resizeObserver=null;gardenCleanup?.();gardenCleanup=null;
+  if(noise){try{noise.stop();noise.disconnect()}catch{}noise=null}if(gain){try{gain.disconnect()}catch{}gain=null}
+  if(audio){audio.close().catch(()=>{});audio=null}rainOn=false;
+  if(stage){stage.remove();stage=null}lobby.hidden=false;scene='lobby';
  }
- function tick(now){if(!disposed&&!document.hidden){paint(now);updateBreath(now)}else if(!disposed)raf=requestAnimationFrame(tick)}
- function glowValue(){glow.style.opacity=String(.04+light/100*.96);glow.style.transform=`translate(-50%,-42%) scale(${.45+light/100*.55})`;windowEl.style.setProperty('--rr-lamp-brightness',String(light/100));brightOut.textContent=light+'%'}
- function setVolume(v){rainVolume=v/100;volOut.textContent=v+'%';if(noiseGain&&audioContext)noiseGain.gain.setTargetAtTime(isMediaMuted()?0:rainVolume*.11,audioContext.currentTime,.10);if(v>0&&rainArmed)startRain();else stopRain()}
- function stopRain(){if(noiseGain&&audioContext)noiseGain.gain.setTargetAtTime(0,audioContext.currentTime,.06);if(noiseSource){const s=noiseSource;noiseSource=null;setTimeout(()=>{try{s.stop();s.disconnect()}catch{}},320)}}
- function startRain(){if(disposed||document.hidden||isMediaMuted()||rainVolume===0||voiceBusy||!rainArmed)return;
-  try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-   if(!audioContext)audioContext=new AC();audioContext.resume().catch(()=>{});
-   if(noiseSource)return;
-   // Entirely synthesized rain, no samples, licences, or network fetches.
-   const size=audioContext.sampleRate*2,buffer=audioContext.createBuffer(1,size,audioContext.sampleRate),a=buffer.getChannelData(0);
-   for(let i=0;i<size;i++)a[i]=(Math.random()*2-1)*.62;
-   const src=audioContext.createBufferSource(),lp=audioContext.createBiquadFilter(),hi=audioContext.createBiquadFilter(),gain=audioContext.createGain();
-   lp.type='lowpass';lp.frequency.value=1500;hi.type='highpass';hi.frequency.value=180;gain.gain.value=0;
-   src.buffer=buffer;src.loop=true;src.connect(lp).connect(hi).connect(gain).connect(audioContext.destination);src.start();
-   noiseSource=src;noiseGain=gain;gain.gain.setTargetAtTime(rainVolume*.11,audioContext.currentTime,.3);
-  }catch(e){console.warn('Rain unavailable',e)}
+ function paint(now){
+  if(disposed||!canvas||!ctx||!stage)return;
+  const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h){raf=requestAnimationFrame(paint);return}
+  const d=reduce()||paused?0:Math.min(48,Math.max(0,now-tickAt||16));tickAt=now;night+=d;
+  ctx.clearRect(0,0,w,h);
+  if(scene==='rooftop'){
+   const sky=ctx.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#090d28');sky.addColorStop(.53,'#1b2349');sky.addColorStop(1,'#624966');ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+   const halo=ctx.createRadialGradient(w*.76,h*.22,2,w*.76,h*.22,w*.45);halo.addColorStop(0,'#b2a7f322');halo.addColorStop(1,'#292a6100');ctx.fillStyle=halo;ctx.fillRect(0,0,w,h);
+   for(let i=0;i<stars.length;i++){const s=stars[i],a=reduce()?.66:(.40+.45*Math.sin(night*.00065+s.p));ctx.globalAlpha=clamp(a,.12,1);ctx.fillStyle=i%11===0?'#ffdcad':'#eef2ff';ctx.beginPath();ctx.arc(s.x*w,s.y*h,s.r,0,Math.PI*2);ctx.fill();if(i%19===0){ctx.strokeStyle='#ffffff66';ctx.lineWidth=.55;ctx.beginPath();ctx.moveTo(s.x*w-4,s.y*h);ctx.lineTo(s.x*w+4,s.y*h);ctx.moveTo(s.x*w,s.y*h-4);ctx.lineTo(s.x*w,s.y*h+4);ctx.stroke()}}ctx.globalAlpha=1;
+   if(!reduce()&&!paused&&now-lastShooting>4200+rand(Math.floor(now/7000),9)*2900){lastShooting=now;shoots.push({x:.1+rand(now|0,2)*.75,y:.04+rand(now|0,4)*.35,life:0,speed:.00034+rand(now|0,6)*.0002})}
+   shoots=shoots.filter(s=>s.life<1);
+   for(const s of shoots){s.life+=d*s.speed;const x=(s.x+s.life*.28)*w,y=(s.y+s.life*.22)*h;const tail=ctx.createLinearGradient(x-110,y-65,x,y);tail.addColorStop(0,'#fff9db00');tail.addColorStop(1,'#fff9dbdf');ctx.strokeStyle=tail;ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(x-110,y-65);ctx.lineTo(x,y);ctx.stroke();ctx.fillStyle='#fff8dc';ctx.beginPath();ctx.arc(x,y,2.4,0,Math.PI*2);ctx.fill()}
+   // Distant city silhouette and warm windows, with gentle depth parallax.
+   ctx.fillStyle='#12182d';for(let i=0;i<30;i++){const x=i*w/29,bh=h*(.10+rand(i,7)*.22);ctx.fillRect(x,h*.78-bh,w/27+2,bh+h*.25);ctx.fillStyle='#eecb8844';for(let j=0;j<3;j++)if(rand(i*13+j,8)>.48)ctx.fillRect(x+5+j*7,h*.78-bh+14,3,5);ctx.fillStyle='#12182d'}
+   ctx.fillStyle='#10192a';ctx.fillRect(0,h*.82,w,h*.18);ctx.fillStyle='#8e7a91';ctx.fillRect(0,h*.82,w,4);
+   // A cozy seat and planter silhouette, deliberately below the sky interaction.
+   ctx.fillStyle='#31293e';ctx.fillRect(w*.17,h*.80,w*.26,h*.055);ctx.fillRect(w*.19,h*.75,w*.22,h*.055);ctx.fillRect(w*.20,h*.84,7,h*.13);ctx.fillRect(w*.39,h*.84,7,h*.13);
+   ctx.fillStyle='#d6a66f';for(let i=0;i<9;i++){const x=w*(.08+i*.105);ctx.beginPath();ctx.arc(x,h*.80,2.7,0,Math.PI*2);ctx.fill()}
+  }else if(scene==='rain'){
+   const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#344e66');g.addColorStop(1,'#798f93');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+   ctx.fillStyle='#293b4a';for(let i=0;i<17;i++){const x=i*w/16;ctx.fillRect(x,h*(.53+rand(i,4)*.1),w/13,h*.5)}
+   ctx.strokeStyle='#e5ecff85';ctx.lineCap='round';for(const r of drops){r.y+=d*r.speed;if(r.y>h+25)r.y=-25;ctx.lineWidth=r.size;ctx.beginPath();ctx.moveTo(r.x*w,r.y);ctx.lineTo(r.x*w-3,r.y+18);ctx.stroke()}
+   ctx.fillStyle='#231f30';ctx.fillRect(0,h*.85,w,h*.15);ctx.fillStyle='#d2a475';ctx.fillRect(0,h*.84,w,7);
+  }else if(scene==='midnight'){
+   const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0b1634');g.addColorStop(1,'#344f4b');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+   for(const s of stars.slice(0,100)){ctx.fillStyle='#fff2d9a8';ctx.beginPath();ctx.arc(s.x*w,s.y*h*.72,s.r*.7,0,Math.PI*2);ctx.fill()}
+   for(let i=0;i<42;i++){const x=rand(i,5)*w,y=h*(.72+rand(i,6)*.28);ctx.strokeStyle='#638c70';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,h);ctx.quadraticCurveTo(x+18,y,x,y-17);ctx.stroke();ctx.fillStyle=['#c69fc5','#a6bbd4','#e5c4a0'][i%3];for(let j=0;j<5;j++){const a=j*Math.PI*2/5;ctx.beginPath();ctx.ellipse(x+Math.cos(a)*7,y-17+Math.sin(a)*7,5,8,a,0,Math.PI*2);ctx.fill()}ctx.fillStyle='#f9e9a4';ctx.beginPath();ctx.arc(x,y-17,3,0,Math.PI*2);ctx.fill()}
+   for(const f of fireflies){if(!paused&&!reduce()){f.x=(f.x+Math.sin(night*.0007+f.p)*.000014*d+1)%1;f.y=(f.y+Math.cos(night*.0009+f.p)*.000012*d+1)%1}const x=f.x*w,y=f.y*h;const a=reduce()?.6:(.4+.5*Math.sin(night*.002+f.p));ctx.fillStyle='rgba(252,236,156,'+clamp(a,0,1)+')';ctx.shadowColor='#ffe59c';ctx.shadowBlur=16;ctx.beginPath();ctx.arc(x,y,2.4,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0}
+  }
+  raf=requestAnimationFrame(paint);
  }
- function pauseBreath(){if(!runningBreath)return;breathPaused=performance.now()-breathStart;runningBreath=false;host.querySelector('#rr-breath-toggle').textContent='Resume ↗';}
- function resetBreath(){runningBreath=false;breathPaused=0;host.querySelector('#rr-breath-toggle').textContent='Start ↗';host.querySelector('#rr-breath-stage').textContent='Whenever you like';host.querySelector('#rr-breath-timer').textContent='In 4 · Hold 4 · Out 6';host.querySelector('#rr-breath-orb').style.transform='scale(.83)'}
- function updateBreath(now){if(!runningBreath)return;const elapsed=now-breathStart,cycle=14000,t=elapsed%cycle;let phase,remaining,scale;
-  if(t<4000){phase='Inhale';remaining=4-Math.floor(t/1000);scale=.83+.20*(t/4000)}
-  else if(t<8000){phase='Hold';remaining=4-Math.floor((t-4000)/1000);scale=1.03}
-  else{phase='Exhale';remaining=6-Math.floor((t-8000)/1000);scale=1.03-.2*((t-8000)/6000)}
-  host.querySelector('#rr-breath-stage').textContent=phase;host.querySelector('#rr-breath-timer').textContent=remaining+' second'+(remaining===1?'':'s');host.querySelector('#rr-breath-orb').style.transform=reduced()?'scale(.9)':`scale(${scale})`;
+ function resize(){
+  if(!canvas||!canvasBox)return;
+  const rect=canvasBox.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+  canvas.width=Math.max(1,Math.round(rect.width*dpr));canvas.height=Math.max(1,Math.round(rect.height*dpr));
+  canvas.style.width=rect.width+'px';canvas.style.height=rect.height+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
  }
- function renderComfort(k){comfortTab=k;store.set('restComfortTab',k);host.querySelectorAll('[data-comfort]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.comfort===k)));
-  const list=Array.isArray(comfort[k])?comfort[k]:[];host.querySelector('#rr-comfort-list').innerHTML=list.map(v=>`<li>✿ ${esc(typeof v==='string'?v:v.title||'A little comfort')}</li>`).join('')||'<li>Something cosy, whenever it turns up.</li>';
+ function stopRain(){if(noise){try{noise.stop();noise.disconnect()}catch{}noise=null}if(gain){gain.disconnect();gain=null}rainOn=false;stage?.querySelector('[data-sound]')?.setAttribute('aria-pressed','false');}
+ function toggleRain(){
+  if(rainOn){stopRain();return}try{
+   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audio=audio||new AC();
+   const buf=audio.createBuffer(1,audio.sampleRate*2,audio.sampleRate),data=buf.getChannelData(0);
+   for(let i=0;i<data.length;i++)data[i]=(Math.random()*2-1)*.35;
+   const src=audio.createBufferSource(),low=audio.createBiquadFilter(),high=audio.createBiquadFilter(),vol=audio.createGain();
+   low.type='lowpass';low.frequency.value=1250;high.type='highpass';high.frequency.value=160;vol.gain.value=.075;
+   src.buffer=buf;src.loop=true;src.connect(low).connect(high).connect(vol).connect(audio.destination);src.start();
+   noise=src;gain=vol;rainOn=true;stage.querySelector('[data-sound]')?.setAttribute('aria-pressed','true');
+  }catch{stopRain()}
  }
- function stopVoice(){if(voice){releaseMedia(voice);voice.removeAttribute('src');voice.load();voice=null}voiceBusy=false;voiceButton.textContent='▶ Press to hear me';if(rainVolume>0&&rainArmed)startRain()}
- async function playVoice(){if(voiceBusy){stopVoice();return}startSound();soundEffect('tap');const src=String(comfort.voice?.src||'');
-  if(!src){voiceCaption.textContent=comfort.voice?.caption||fallback.voice.caption;return}
-  try{stopRain();voiceBusy=true;voiceButton.textContent='Ⅱ Stop voice note';voice=document.createElement('audio');voice.preload='none';voice.src=src;voice.muted=isMediaMuted();takeMedia(voice);voice.addEventListener('ended',stopVoice,{once:true});voice.addEventListener('error',()=>{voiceCaption.textContent='Your voice recording has not been added yet.';stopVoice()},{once:true});await voice.play();}
-  catch{voiceCaption.textContent='Not available yet. The caption is here instead.';stopVoice()}
+ function openScene(id){
+  if(disposed||!cards.some(c=>c.id===id))return;
+  stopScene();scene=id;lobby.hidden=true;paused=false;night=0;lastShooting=0;shoots=[];
+  const now=new Date(),moon=moonPhase(now),month=now.getMonth();
+  stage=document.createElement('section');stage.className='hideaway-world hideaway-world-'+id;
+  const title=cards.find(c=>c.id===id).title;
+  const sub=id==='rooftop'?'The stars have been waiting for you.':id==='rain'?'Rain on the glass, a warm place inside.':id==='midnight'?'Follow the small lights between the flowers.':'Your words can grow here.';
+  stage.innerHTML=`<header class="hideaway-world-header"><button type="button" data-back aria-label="Return to the hideaways">← All hideaways</button><div><small>A LITTLE PLACE TO STAY</small><h2>${title}</h2><p>${sub}</p></div></header>${id==='words'?'<div class="hideaway-wordmount" data-wordmount></div>':`<div class="hideaway-scene" data-scene><canvas aria-label="${title} animated illustrated environment"></canvas><div class="hideaway-moon" aria-hidden="true"><span></span></div><div class="hideaway-scene-note" data-note></div></div><div class="hideaway-scene-actions"><button type="button" data-pause aria-pressed="false">Ⅱ Pause movement</button><button type="button" data-moment>✦ A little moment</button>${id==='rain'?'<button type="button" data-sound aria-pressed="false">☂ Rain sound: off</button>':''}</div><p class="hideaway-fact" data-fact></p>`}`;
+  host.append(stage);
+  on(stage.querySelector('[data-back]'),'click',stopScene);
+  if(id==='words'){gardenCleanup=mountGarden(stage.querySelector('[data-wordmount]'))||(()=>{});return}
+  canvasBox=stage.querySelector('[data-scene]');canvas=stage.querySelector('canvas');ctx=canvas.getContext('2d');
+  stars=Array.from({length:360},(_,i)=>({x:rand(i,1),y:rand(i,2)*.79,r:.5+rand(i,3)*1.55,p:rand(i,4)*Math.PI*2}));
+  drops=Array.from({length:150},(_,i)=>({x:rand(i,8),y:rand(i,9)*700,speed:.12+rand(i,10)*.37,size:.6+rand(i,11)}));
+  fireflies=Array.from({length:35},(_,i)=>({x:rand(i,12),y:.23+rand(i,13)*.64,p:rand(i,14)*Math.PI*2}));
+  const moonDiv=stage.querySelector('.hideaway-moon');
+  if(id==='rooftop'||id==='midnight'){
+   const angle=moon.age/29.53058867*Math.PI*2;
+   moonDiv.style.setProperty('--moon-lit',moon.lit.toFixed(3));
+   moonDiv.style.setProperty('--moon-shift',(moon.waning?1:-1)*Math.abs(Math.cos(angle))*100+'%');
+   moonDiv.dataset.phase=moon.waning?'waning':'waxing';
+   stage.querySelector('[data-fact]').textContent=`${skyMood(month)} · ${moonLabel(moon.age)} (approximate) · Look up and stay a while.`;
+  }else{moonDiv.hidden=true;stage.querySelector('[data-fact]').textContent='A soft rain sound is optional. It starts only if you tap the sound button.'}
+  const note=stage.querySelector('[data-note]');note.textContent=id==='rooftop'?'Watch the sky. Shooting stars arrive every few seconds.':id==='rain'?'Rain against the window. No need to hurry.':'Fireflies are having their own little party.';
+  on(stage.querySelector('[data-moment]'),'click',()=>{note.textContent=littleLines[Math.floor(Math.random()*littleLines.length)];if(id==='rooftop'&&!reduce())shoots.push({x:.12+Math.random()*.48,y:.04+Math.random()*.22,life:0,speed:.0006})});
+  on(stage.querySelector('[data-pause]'),'click',e=>{paused=!paused;e.currentTarget.setAttribute('aria-pressed',String(paused));e.currentTarget.textContent=paused?'▶ Resume movement':'Ⅱ Pause movement'});
+  if(id==='rain')on(stage.querySelector('[data-sound]'),'click',e=>{toggleRain();e.currentTarget.textContent=rainOn?'☂ Rain sound: on':'☂ Rain sound: off'});
+  const vis=()=>{if(document.hidden){paused=true;stopRain();stage?.querySelector('[data-pause]')?.setAttribute('aria-pressed','true')}};
+  on(document,'visibilitychange',vis);
+  resizeObserver=new ResizeObserver(resize);resizeObserver.observe(canvasBox);resize();tickAt=performance.now();raf=requestAnimationFrame(paint);
  }
- const mute=()=>{if(isMediaMuted())stopRain();else if(rainVolume>0&&rainArmed)startRain();if(voice)voice.muted=isMediaMuted()};
- const onVisibility=()=>{if(document.hidden){pauseBreath();stopRain()}else if(rainVolume>0&&!isMediaMuted())startRain()};
- host.querySelector('#rr-brightness').addEventListener('input',e=>{light=+e.target.value;store.set('restLamp',light);glowValue()});
- host.querySelector('#rr-volume').addEventListener('input',e=>{const volume=+e.target.value;store.set('restRainVolume',volume);setVolume(volume)});
- host.querySelector('#rr-rain-toggle').addEventListener('click',()=>{startSound();soundEffect('tap');rainArmed=!rainArmed;host.querySelector('#rr-rain-toggle').textContent=rainArmed?'☂ Pause the rain sound Ⅱ':'☂ Start the rain sound ↗';if(rainArmed)startRain();else stopRain()});
- host.querySelector('#rr-volume').addEventListener('pointerdown',()=>{if(rainArmed)startRain()},{passive:true});
- host.querySelector('#rr-breath-toggle').addEventListener('click',()=>{soundEffect('tap');if(runningBreath){pauseBreath();return}breathStart=performance.now()-breathPaused;runningBreath=true;host.querySelector('#rr-breath-toggle').textContent='Pause Ⅱ'});
- host.querySelectorAll('[data-comfort]').forEach(b=>b.addEventListener('click',()=>renderComfort(b.dataset.comfort)));
- host.querySelector('#rr-voice').addEventListener('click',playVoice);
- host.querySelector('#rr-bored').addEventListener('click',()=>{stopVoice();stopRain();onPlay()});
- document.addEventListener('maha:mutechange',mute);document.addEventListener('visibilitychange',onVisibility);window.addEventListener('resize',resize);
- resize();glowValue();renderComfort(comfortTab);raf=requestAnimationFrame(tick);
- fetch('./content/comfort.json').then(r=>{if(!r.ok)throw Error('No comfort JSON');return r.json()}).then(c=>{if(!disposed){comfort={...fallback,...c};renderComfort(comfortTab);voiceCaption.textContent=comfort.voice?.caption||fallback.voice.caption;voiceButton.hidden=!comfort.voice?.src;voiceCaption.hidden=!comfort.voice?.src}}).catch(()=>{});
- return ()=>{disposed=true;cancelAnimationFrame(raf);stopRain();stopVoice();audioContext?.close().catch(()=>{});document.removeEventListener('maha:mutechange',mute);document.removeEventListener('visibilitychange',onVisibility);window.removeEventListener('resize',resize);host.innerHTML='';host.classList.remove('rest-host')};
+ on(lobby,'click',e=>{const b=e.target.closest('[data-open]');if(b)openScene(b.dataset.open)});
+ return ()=>{disposed=true;stopScene();cleanup.forEach(fn=>fn());host.classList.remove('hideaways-host');};
 }
