@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "collectionTitle": "Mini Days with Maha",
   "collectionIntro": "Little journeys, beautiful places and moments worth keeping. No episode numbers, just a new story whenever you feel like exploring.",
   "films": [
@@ -7,11 +7,11 @@
       "id": "kerala",
       "title": "Kerala — God's Own Country",
       "eyebrow": "MINI DAYS WITH MAHA · CHENGANNUR & ALAPPUZHA, KERALA",
-      "duration": 30,
-      "tag": "Chengannur churches, Alappuzha backwaters and the beauty of home",
+      "duration": 20,
+      "tag": "Backwaters, Fort Kochi, misty Munnar, monsoon rain and a golden Kerala sunset",
       "location": "Chengannur & Alappuzha, Kerala",
       "category": "Cinematic mini vlog",
-      "status": "planned — video not yet uploaded",
+      "status": "edited video ready — awaiting GitHub upload",
       "poster": [
         "#426b62",
         "#d6c18c"
@@ -21,9 +21,9 @@
       "shots": [
         {
           "at": 0,
-          "duration": 6,
-          "title": "Morning in Chengannur",
-          "caption": "A quieter beginning, close to home.",
+          "duration": 4,
+          "title": "Welcome to Kerala",
+          "caption": "Mini Days with Maha ♡",
           "motif": "palms",
           "colors": [
             "#426b62",
@@ -32,10 +32,10 @@
           "still": null
         },
         {
-          "at": 6,
-          "duration": 6,
-          "title": "Church bells and old stone",
-          "caption": "A moment of peace at a real local church.",
+          "at": 4,
+          "duration": 4,
+          "title": "Fort Kochi",
+          "caption": "Stories by the sea",
           "motif": "city",
           "colors": [
             "#426b62",
@@ -44,11 +44,23 @@
           "still": null
         },
         {
+          "at": 8,
+          "duration": 4,
+          "title": "Munnar",
+          "caption": "Into the clouds",
+          "motif": "hills",
+          "colors": [
+            "#426b62",
+            "#d6c18c"
+          ],
+          "still": null
+        },
+        {
           "at": 12,
-          "duration": 6,
-          "title": "Alappuzha backwaters",
-          "caption": "Where the water makes everything slow down.",
-          "motif": "palms",
+          "duration": 4,
+          "title": "Kerala Monsoon",
+          "caption": "Beauty in the little things",
+          "motif": "rain",
           "colors": [
             "#426b62",
             "#d6c18c"
@@ -56,22 +68,10 @@
           "still": null
         },
         {
-          "at": 18,
-          "duration": 6,
-          "title": "Little Kerala details",
-          "caption": "Coconut trees, local streets and a cup of chai.",
-          "motif": "chai",
-          "colors": [
-            "#426b62",
-            "#d6c18c"
-          ],
-          "still": null
-        },
-        {
-          "at": 24,
-          "duration": 6,
-          "title": "Golden hour",
-          "caption": "God's Own Country, one small moment at a time.",
+          "at": 16,
+          "duration": 4,
+          "title": "God's Own Country",
+          "caption": "Until our next little journey",
           "motif": "sun",
           "colors": [
             "#426b62",
@@ -90,7 +90,7 @@
       "tag": "St. Mark's Cathedral, Church Street, Jayanagar and the city's softer side",
       "location": "Bengaluru, Karnataka",
       "category": "Cinematic mini vlog",
-      "status": "planned — video not yet uploaded",
+      "status": "coming soon",
       "poster": [
         "#6d6979",
         "#e0ba99"
@@ -169,7 +169,7 @@
       "tag": "Filter coffee, dosa, neighborhood bakeries and food worth walking for",
       "location": "Bengaluru, Karnataka",
       "category": "Cinematic mini vlog",
-      "status": "planned — video not yet uploaded",
+      "status": "coming soon",
       "poster": [
         "#9a6955",
         "#ebc89e"
@@ -248,7 +248,7 @@
       "tag": "Kuwait Towers, Souq Al-Mubarakiya, the Gulf and desert skies",
       "location": "Kuwait City, Kuwait",
       "category": "Cinematic mini vlog",
-      "status": "planned — video not yet uploaded",
+      "status": "coming soon",
       "poster": [
         "#79677b",
         "#e6bb92"
@@ -327,7 +327,7 @@
       "tag": "High mountains, Pangong Lake, sunset and clear night skies",
       "location": "Ladakh, India",
       "category": "Cinematic mini vlog",
-      "status": "planned — video not yet uploaded",
+      "status": "coming soon",
       "poster": [
         "#485d77",
         "#c9c4aa"
@@ -406,7 +406,7 @@
       "tag": "Pine forests, rivers, mountain roads and a little winter magic",
       "location": "Manali, Himachal Pradesh",
       "category": "Cinematic mini vlog",
-      "status": "planned — video not yet uploaded",
+      "status": "coming soon",
       "poster": [
         "#54736b",
         "#c4d3c4"
@@ -485,7 +485,7 @@
       "tag": "Kathmandu's heritage, prayer flags and Himalayan views",
       "location": "Kathmandu & Himalayan foothills, Nepal",
       "category": "Cinematic mini vlog",
-      "status": "planned — video not yet uploaded",
+      "status": "coming soon",
       "poster": [
         "#7a6b65",
         "#d7b7a0"
