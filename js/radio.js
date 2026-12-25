@@ -67,7 +67,7 @@ export function mountRadio(host){
   cassetteHost.dispatchEvent(new CustomEvent('maha:radio-play'));
   const button=$('[data-play-mood]');if(button)button.disabled=true;
   const ok=await atmosphere.start(stations[stationIndex].id);
-  if(disposed||ticket!==request){atmosphere.stop();return;}
+  if(disposed||ticket!==request)return;
   if(button)button.disabled=false;
   refreshMoodButton();
   $('[data-radio-status]').textContent=ok?'On air · '+stations[stationIndex].name+'.':'This browser could not start the soundscape.';
