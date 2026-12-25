@@ -42,6 +42,19 @@ export function mountRest(host){
    const sky=ctx.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#090d28');sky.addColorStop(.53,'#1b2349');sky.addColorStop(1,'#624966');ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
    const halo=ctx.createRadialGradient(w*.76,h*.22,2,w*.76,h*.22,w*.45);halo.addColorStop(0,'#b2a7f322');halo.addColorStop(1,'#292a6100');ctx.fillStyle=halo;ctx.fillRect(0,0,w,h);
    for(let i=0;i<stars.length;i++){const s=stars[i],a=reduce()?.66:(.40+.45*Math.sin(night*.00065+s.p));ctx.globalAlpha=clamp(a,.12,1);ctx.fillStyle=i%11===0?'#ffdcad':'#eef2ff';ctx.beginPath();ctx.arc(s.x*w,s.y*h,s.r,0,Math.PI*2);ctx.fill();if(i%19===0){ctx.strokeStyle='#ffffff66';ctx.lineWidth=.55;ctx.beginPath();ctx.moveTo(s.x*w-4,s.y*h);ctx.lineTo(s.x*w+4,s.y*h);ctx.moveTo(s.x*w,s.y*h-4);ctx.lineTo(s.x*w,s.y*h+4);ctx.stroke()}}ctx.globalAlpha=1;
+   // Thin, slowly travelling cloud wisps and one quiet satellite give depth.
+   for(let i=0;i<4;i++){
+    const drift=reduce()?0:night*(.000003+i*.0000008);
+    const x=((rand(i,18)+drift)%1.5-.25)*w,y=h*(.12+i*.115);
+    ctx.fillStyle=i%2?'#b9c0df0b':'#d6c7e513';
+    ctx.beginPath();ctx.ellipse(x,y,w*(.10+i*.024),h*.026,-.07,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.ellipse(x+w*.06,y+4,w*.10,h*.017,.03,0,Math.PI*2);ctx.fill();
+   }
+   if(!reduce()){
+    const satelliteX=((night*.000008+.06)%1.25)*w;
+    const satelliteY=h*(.15+.025*Math.sin(night*.00011));
+    ctx.fillStyle='#d9e7ffb8';ctx.beginPath();ctx.arc(satelliteX,satelliteY,1.3,0,Math.PI*2);ctx.fill();
+   }
    if(!reduce()&&!paused&&now-lastShooting>4200+rand(Math.floor(now/7000),9)*2900){lastShooting=now;shoots.push({x:.1+rand(now|0,2)*.75,y:.04+rand(now|0,4)*.35,life:0,speed:.00034+rand(now|0,6)*.0002})}
    shoots=shoots.filter(s=>s.life<1);
    for(const s of shoots){s.life+=d*s.speed;const x=(s.x+s.life*.28)*w,y=(s.y+s.life*.22)*h;const tail=ctx.createLinearGradient(x-110,y-65,x,y);tail.addColorStop(0,'#fff9db00');tail.addColorStop(1,'#fff9dbdf');ctx.strokeStyle=tail;ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(x-110,y-65);ctx.lineTo(x,y);ctx.stroke();ctx.fillStyle='#fff8dc';ctx.beginPath();ctx.arc(x,y,2.4,0,Math.PI*2);ctx.fill()}
