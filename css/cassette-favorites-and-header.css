@@ -1,0 +1,155 @@
+/* MAHA — consistent navigation, quiet cassette details, and balanced branding.
+   Loaded last so all destination-specific styles share the same navigation geometry. */
+
+/* One Back-to-Room control, identical in every portal on phone and desktop. */
+.app-frame[data-scene="room"][data-portal-open="true"] #portal-screen .portal-back{
+ position:absolute!important;
+ top:calc(10px + env(safe-area-inset-top,0px))!important;
+ right:max(12px,env(safe-area-inset-right,0px))!important;
+ left:auto!important;
+ display:grid!important;
+ place-items:center!important;
+ box-sizing:border-box!important;
+ width:46px!important;
+ min-width:46px!important;
+ max-width:46px!important;
+ height:46px!important;
+ min-height:46px!important;
+ max-height:46px!important;
+ padding:0!important;
+ margin:0!important;
+ border-radius:50%!important;
+ aspect-ratio:1!important;
+ transform:none!important;
+}
+.app-frame[data-scene="room"][data-portal-open="true"] #portal-screen .portal-back .portal-back-arrow{
+ display:grid!important;place-items:center!important;
+ width:100%!important;height:100%!important;
+ padding:0!important;margin:0!important;
+}
+.app-frame[data-scene="room"][data-portal-open="true"] #portal-screen .portal-back .portal-back-arrow svg{
+ display:block!important;width:21px!important;height:21px!important;
+ max-width:21px!important;max-height:21px!important;
+}
+
+/* The name is more legible while the sound icon remains visually secondary. */
+.app-frame .identity-type b{
+ font-size:clamp(14px,1.5vw,17px)!important;
+ line-height:1.1!important;
+ letter-spacing:.18em!important;
+}
+.app-frame .identity-type small{
+ font-size:clamp(9px,1vw,11px)!important;
+ line-height:1.2!important;
+ letter-spacing:.1em!important;
+}
+.app-frame .identity-flower{
+ width:clamp(31px,3vw,37px)!important;
+ height:clamp(31px,3vw,37px)!important;
+}
+.app-frame .app-header .sound-toggle{
+ width:40px!important;height:40px!important;
+ min-width:40px!important;min-height:40px!important;
+ padding:0!important;
+ display:grid!important;place-items:center!important;
+ font-size:17px!important;
+}
+.app-frame .app-header .sound-toggle span{font-size:17px!important;line-height:1!important}
+@media(max-width:480px){
+ .app-frame .identity{gap:7px!important}
+ .app-frame .identity-type b{font-size:13px!important;letter-spacing:.14em!important}
+ .app-frame .identity-type small{font-size:9px!important;letter-spacing:.07em!important}
+ .app-frame .identity-flower{width:29px!important;height:29px!important}
+ .app-frame .app-header .sound-toggle{
+  width:36px!important;height:36px!important;
+  min-width:36px!important;min-height:36px!important;
+ }
+}
+
+/* A cassette reel is a window decoration. On narrow screens keep both
+   reels inside that window, clear of the printed label below. */
+#portal-screen .hfm-host .cassette-window{
+ box-sizing:border-box!important;
+ min-height:100px;
+ overflow:hidden!important;
+}
+#portal-screen .hfm-host .cassette-bottom{
+ position:relative!important;
+ z-index:2!important;
+ box-sizing:border-box!important;
+ display:flex!important;
+ flex-wrap:wrap!important;
+ justify-content:space-between!important;
+ align-items:center!important;
+ gap:5px 10px!important;
+ min-height:36px!important;
+ padding:11px 8px 6px!important;
+ line-height:1.3!important;
+}
+#portal-screen .hfm-host .cassette-bottom span{
+ display:block;min-width:0;white-space:normal;
+ overflow-wrap:anywhere;
+}
+@media(max-width:600px){
+ #portal-screen .hfm-host .cassette-shell{
+  min-width:0!important;overflow:hidden!important;
+  padding:10px!important;
+ }
+ #portal-screen .hfm-host .cassette-window{
+  height:112px!important;
+  min-height:112px!important;
+  padding:10px 12px!important;
+  gap:8px!important;
+ }
+ #portal-screen .hfm-host .cassette-reel{
+  box-sizing:border-box!important;
+  flex:0 1 auto!important;
+  width:clamp(50px,21vw,78px)!important;
+  max-width:calc((100% - 20px)/2)!important;
+  border-width:6px!important;
+  box-shadow:0 0 0 3px #2e252c,inset 0 0 0 5px #6d5960!important;
+ }
+ #portal-screen .hfm-host .cassette-bottom{
+  font-size:clamp(8px,2.2vw,10px)!important;
+  letter-spacing:.07em!important;
+  padding:12px 5px 7px!important;
+ }
+}
+@media(max-width:360px){
+ #portal-screen .hfm-host .cassette-bottom{justify-content:center!important;text-align:center!important}
+}
+
+/* Songs have no ordinal numbers. A separate heart is a real toggle, not a
+   nested button, and keeps the entire song title a large play target. */
+#portal-screen .hfm-host [data-cassette-list] .cassette-song-row{
+ display:flex;align-items:stretch;gap:6px;width:100%;min-width:0;
+}
+#portal-screen .hfm-host [data-cassette-list] .cassette-song-play{
+ flex:1 1 auto!important;min-width:0!important;width:auto!important;
+}
+#portal-screen .hfm-host [data-cassette-list] .cassette-favorite{
+ display:grid!important;place-items:center!important;
+ flex:0 0 45px!important;width:45px!important;min-width:45px!important;
+ min-height:46px!important;padding:5px!important;
+ font:24px/1 Georgia,serif!important;
+ color:#986978!important;
+}
+#portal-screen .hfm-host [data-cassette-list] .cassette-favorite[aria-pressed=true]{
+ color:#a94d6a!important;background:#f8e2e8!important;
+ border-color:#b77a8a!important;
+}
+#portal-screen .hfm-host .cassette-favorites-toolbar{
+ display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px;
+ margin:8px 0 12px;
+}
+#portal-screen .hfm-host .cassette-favorites-toolbar button{
+ min-height:40px;padding:7px 14px;border-radius:999px;
+ border:1px solid #c7aeb0;background:#fffaf3;
+ color:#805361;font:700 12px/1.3 system-ui,sans-serif;cursor:pointer;
+}
+#portal-screen .hfm-host .cassette-favorites-toolbar button[aria-pressed=true]{
+ background:#f4dce5;color:#6e384f;border-color:#a96b83;
+}
+#portal-screen .hfm-host .cassette-favorites-toolbar small{
+ font:11px/1.4 system-ui,sans-serif;color:#786f67;
+}
