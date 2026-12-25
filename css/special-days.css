@@ -52,3 +52,17 @@
  border:0!important;
  box-shadow:none!important;
 }
+
+/* The Christmas photo has an empty ceramic vase. Keep the chosen flowers,
+   align them with its opening, and never draw a second vase. */
+#app .cinematic-room[data-theme="special"]:not([data-seasonal-fallback="true"]) #room-bouquet .real-vase{
+ display:block!important;
+ visibility:visible!important;
+ opacity:1!important;
+}
+#app .cinematic-room[data-theme="special"]:not([data-seasonal-fallback="true"]) #room-bouquet .live-flowers{
+ display:block!important;
+}
+#app .cinematic-room[data-theme="special"]:not([data-seasonal-fallback="true"]) #room-bouquet .vase-glass{
+ display:none!important;
+}
