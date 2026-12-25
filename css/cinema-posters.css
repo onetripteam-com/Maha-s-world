@@ -1,6 +1,6 @@
 /* Mini Days with Maha — seven finished travel posters, sized to show their full artwork. */
 #portal-screen[data-place="movies"] .cinema-shelf .cinema-poster{aspect-ratio:2/3!important;min-height:0!important;overflow:hidden!important;}
-#portal-screen[data-place="movies"] .cinema-shelf .cinema-poster .cinema-poster-art{position:absolute!important;inset:0!important;top:0!important;left:0!important;right:0!important;width:100%!important;height:100%!important;opacity:1!important;background-size:100% 100%;background-position:center;background-repeat:no-repeat;}
+#portal-screen[data-place="movies"] .cinema-shelf .cinema-poster .cinema-poster-art{position:absolute!important;inset:0!important;top:0!important;left:0!important;right:0!important;width:100%!important;height:100%!important;opacity:1!important;background-size:contain;background-position:center;background-repeat:no-repeat;}
 #portal-screen[data-place="movies"] .cinema-shelf .cinema-poster .cinema-poster-art>*{display:none!important;}
 #portal-screen[data-place="movies"] .cinema-shelf .cinema-poster .cinema-poster-copy, #portal-screen[data-place="movies"] .cinema-shelf .cinema-poster .film-frames{display:none!important;}
 #portal-screen[data-place="movies"] .cinema-shelf .cinema-poster:before{border:0!important;}
@@ -31,7 +31,7 @@
  height:auto!important;
  min-height:0!important;
  aspect-ratio:2 / 3!important;
- background-size:100% 100%!important;
+ background-size:contain!important;
  background-position:center center!important;
  align-self:start!important;
 }
@@ -174,3 +174,7 @@
  line-height:1!important;
  flex:0 0 46px!important;
 }
+
+/* Poster art must retain its source proportions; letterboxing beats distortion. */
+#portal-screen[data-place="movies"] .cinema-shelf .cinema-poster .cinema-poster-art,#portal-screen[data-place="movies"] .cinema-feature-art{background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important}
+#portal-screen[data-place="movies"] video{object-fit:contain!important;object-position:center!important;max-width:100%!important;max-height:100%!important}
