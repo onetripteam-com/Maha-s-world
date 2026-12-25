@@ -2,6 +2,7 @@
  * Runs against the repository's own local site. No external network needed.
  */
 import assert from 'node:assert/strict';
+import {mkdir} from 'node:fs/promises';
 import {chromium,webkit} from 'playwright';
 import {createMahaServer} from '../scripts/dev-server.mjs';
 
@@ -69,6 +70,8 @@ async function check(engine,name,width,height){
    await page.locator('[data-pick="'+id+'"]').click();
    await page.locator(selector).waitFor();
    assert.ok(await page.locator(selector).isVisible());
+   await mkdir('qa/ui-audit-screens',{recursive:true});
+   await page.locator(selector).screenshot({path:'qa/ui-audit-screens/arcade-'+id+'-'+name.replace(/[^a-z0-9]+/gi,'-').toLowerCase()+'.png',animations:'disabled'});
   };
   const back=async()=>{await page.locator('[data-cabinets]').click();await page.locator('.arcade-lobby-v2').waitFor()};
 
