@@ -197,7 +197,7 @@ const welcomeMoments={
 };
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const worlds=[['story','Kuwait'],['kerala','Kerala'],['bengaluru','Bangalore']];
-const objects=[['letters','Letters','A little post for any day'],['movies','Cinema','One seat. All yours.'],['travel','Travel','Where shall we go?'],['games','Arcade','Highly unserious business'],['rest','Rest','No plans required']];
+const objects=[['music','Habibii FM','Find your frequency'],['letters','Letters','A little post for any day'],['movies','Cinema','One seat. All yours.'],['travel','Travel','Where shall we go?'],['games','Arcade','Highly unserious business'],['rest','Rest','No plans required']];
 export function mountRoom(root,{chosen,visits,lastVisit,onReplay,onNewBouquet,flowers}){
  let specialDay=specialRoomDay(),lastKuwaitDate=kuwaitParts().date;
  let theme=specialDay?'special':store.get('roomTheme','story');
