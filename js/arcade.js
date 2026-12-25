@@ -6,7 +6,7 @@ MODULES.sugar=()=>import('./games/sugar-garden.js?v=2');
 MODULES.stars=()=>import('./games/sky-universe.js?v=1');
 MODULES.joys=()=>import('./games/little-joys.js?v=1');
 MODULES.kitkat=()=>import('./games/chocolate-mystery.js?v=1');
-MODULES.cafe=()=>import('./games/chai-cafe-studio.js?v=1');
+MODULES.cafe=()=>import('./games/chai-cafe-studio.js?v=2');
 MODULES.guess=()=>import('./games/place-gallery.js?v=1');
 const CABINETS=[
  {id:'kitkat',name:'Who Kidnapped the KitKat?',marquee:'THE CHOCOLATE CASE',subtitle:'A tiny chocolate mystery',colour:'#a87963',screen:'#433736',icon:'🍫',accent:'#f4d5a0',blurb:'Someone took Maha’s KitKat! Follow clues, investigate the café and garden, and rescue the missing chocolate.'},
