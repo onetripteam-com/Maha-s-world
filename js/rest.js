@@ -17,7 +17,7 @@ function moonLabel(age){return age<1.85?'New moon':age<5.54?'Waxing crescent':ag
 function skyMood(month){return month>=2&&month<=4?'Spring sky':month>=5&&month<=7?'Summer night':month>=8&&month<=10?'Autumn sky':'Winter stars'}
 function rand(i,salt=0){let n=Math.sin((i+1)*127.1+salt*311.7)*43758.5453;return n-Math.floor(n)}
 export function mountRest(host){
- let disposed=false,cleanup=[],raf=0,canvas=null,ctx=null,scene='lobby',noise=null,audio=null,gain=null,rainOn=false,shoots=[],lastShooting=0,stars=[],fireflies=[],drops=[],tickAt=0,night=0,paused=false,starCount=0,resizeObserver=null,sceneCleanup=[];
+ let disposed=false,cleanup=[],raf=0,canvas=null,ctx=null,scene='lobby',noise=null,audio=null,gain=null,rainOn=false,shoots=[],lastShooting=0,stars=[],fireflies=[],drops=[],tickAt=0,night=0,paused=false,starCount=0,resizeObserver=null,sceneCleanup=[],lightsOn=true;
  const on=(el,event,fn,opts)=>{el?.addEventListener(event,fn,opts);cleanup.push(()=>el?.removeEventListener(event,fn,opts))};
  host.classList.add('hideaways-host');
  host.innerHTML=`<section class="hideaways"><header class="hideaways-heading"><span>MAHA’S LITTLE HIDEAWAYS · A PLACE TO SIMPLY BE</span><h1>A softer place to <em>disappear into.</em></h1><p>Three little worlds. No levels, no hurry, nothing to finish.</p></header><div class="hideaways-grid">${cards.map((c,i)=>`<button type="button" class="hideaway-card hideaway-${c.id}" data-open="${c.id}"><span class="hideaway-card-image" ${c.photo?`style="background-image:url('${c.photo}')"`:''} aria-hidden="true"><span>${c.icon}</span></span><span class="hideaway-card-copy"><small>0${i+1} / A LITTLE ESCAPE</small><strong>${c.title}</strong><span>${c.subtitle}</span></span><span class="hideaway-card-arrow" aria-hidden="true">↗</span></button>`).join('')}</div><p class="hideaways-footer">Just a little space for you, whenever you need one. ♡</p></section>`;
@@ -83,12 +83,12 @@ export function mountRest(host){
  const sceneOn=(el,event,fn,opts)=>{el?.addEventListener(event,fn,opts);sceneCleanup.push(()=>el?.removeEventListener(event,fn,opts))};
  function openScene(id){
   if(disposed||!cards.some(c=>c.id===id))return;
-  stopScene();scene=id;lobby.hidden=true;paused=false;night=0;lastShooting=0;shoots=[];
+  stopScene();scene=id;lobby.hidden=true;paused=false;lightsOn=true;night=0;lastShooting=0;shoots=[];
   const now=new Date(),moon=moonPhase(now),month=now.getMonth();
   stage=document.createElement('section');stage.className='hideaway-world hideaway-world-'+id;
   const title=cards.find(c=>c.id===id).title;
   const sub=id==='rooftop'?'The stars have been waiting for you.':id==='bedroom'?'Rain at the window, a warm light beside you.':id==='midnight'?'Follow the small lights between the flowers.':'A quiet corner to dream in.';
-  stage.innerHTML=`<header class="hideaway-world-header"><button type="button" data-back aria-label="Return to the hideaways">← All hideaways</button><div><small>A LITTLE PLACE TO STAY</small><h2>${title}</h2><p>${sub}</p></div></header>${`<div class="hideaway-scene" data-scene><canvas aria-label="${title} animated illustrated environment"></canvas><div class="hideaway-moon" aria-hidden="true"><span></span></div><div class="hideaway-scene-note" data-note></div></div><div class="hideaway-scene-actions"><button type="button" data-pause aria-pressed="false">Ⅱ Pause movement</button><button type="button" data-moment>✦ Make a little wish</button>${id==='bedroom'?'<button type="button" data-sound aria-pressed="false">☂ Rain sound: off</button>':''}</div><p class="hideaway-fact" data-fact></p>`}`;
+  stage.innerHTML=`<header class="hideaway-world-header"><button type="button" data-back aria-label="Return to the hideaways">← All hideaways</button><div><small>A LITTLE PLACE TO STAY</small><h2>${title}</h2><p>${sub}</p></div></header>${`<div class="hideaway-scene" data-scene><canvas aria-label="${title} animated illustrated environment"></canvas><div class="hideaway-moon" aria-hidden="true"><span></span></div><div class="hideaway-scene-note" data-note></div></div><div class="hideaway-scene-actions"><button type="button" data-light aria-pressed="true">✧ Warm lights: on</button><button type="button" data-pause aria-pressed="false">Ⅱ Pause movement</button><button type="button" data-moment>✦ Make a little wish</button>${id==='bedroom'?'<button type="button" data-sound aria-pressed="false">☂ Rain sound: off</button>':''}</div><p class="hideaway-fact" data-fact></p>`}`;
   host.append(stage);
   sceneOn(stage.querySelector('[data-back]'),'click',stopScene);
   
@@ -108,6 +108,7 @@ export function mountRest(host){
   const note=stage.querySelector('[data-note]');note.textContent=id==='rooftop'?'Watch the sky. Shooting stars arrive every few seconds.':id==='bedroom'?'Rain against the window. No need to hurry.':'Fireflies are having their own little party.';
   if(id==='rooftop')sceneOn(canvasBox,'pointerdown',e=>{if(paused||reduce())return;const rect=canvasBox.getBoundingClientRect(),x=clamp((e.clientX-rect.left)/rect.width,.05,.70),y=clamp((e.clientY-rect.top)/rect.height,.02,.52);shoots.push({x,y,life:0,speed:.0006});note.textContent='Your wish is on its way. ✦'});
   sceneOn(stage.querySelector('[data-moment]'),'click',()=>{note.textContent=id==='rooftop'?'Your wish has a little shooting star. ✦':littleLines[Math.floor(Math.random()*littleLines.length)];if(id==='rooftop'&&!reduce())shoots.push({x:.12+Math.random()*.48,y:.04+Math.random()*.22,life:0,speed:.0006})});
+  sceneOn(stage.querySelector('[data-light]'),'click',e=>{lightsOn=!lightsOn;stage.classList.toggle('hideaway-lights-dim',!lightsOn);e.currentTarget.setAttribute('aria-pressed',String(lightsOn));e.currentTarget.textContent=lightsOn?'✧ Warm lights: on':'✧ Warm lights: off'});
   sceneOn(stage.querySelector('[data-pause]'),'click',e=>{paused=!paused;e.currentTarget.setAttribute('aria-pressed',String(paused));e.currentTarget.textContent=paused?'▶ Resume movement':'Ⅱ Pause movement'});
   if(id==='bedroom')sceneOn(stage.querySelector('[data-sound]'),'click',e=>{toggleRain();e.currentTarget.textContent=rainOn?'☂ Rain sound: on':'☂ Rain sound: off'});
   const vis=()=>{if(document.hidden){paused=true;stopRain();stage?.querySelector('[data-pause]')?.setAttribute('aria-pressed','true')}};
