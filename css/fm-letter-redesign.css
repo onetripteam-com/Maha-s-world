@@ -161,39 +161,43 @@
   #portal-screen .hfm-host .hfm-bands button:hover{transform:none}
 }
 
-/* FM scrolling fix: the portal shell intentionally clips the page viewport.
-   The FM host, not the document or the decorated inner card, must scroll. */
-#portal-screen[data-place="music"] .portal-content .radio-host.hfm-host{
-  display:block;
-  position:relative;
-  width:100%;
-  height:100%;
-  max-height:100%;
+/* FM scroll root — mountRadio() is given .portal-content itself.
+   This element gets .radio-host.hfm-host, it is NOT its descendant.
+   The application shell intentionally clips the document and portal backdrop,
+   therefore the viewport-bounded .portal-content must own vertical scrolling. */
+#portal-screen[data-place="music"] .portal-place > .portal-content.radio-host.hfm-host{
+  position:absolute;
+  top:calc(60px + env(safe-area-inset-top,0px));
+  bottom:calc(8px + env(safe-area-inset-bottom,0px));
+  height:auto;
+  max-height:none;
   min-height:0;
+  box-sizing:border-box;
   overflow-x:hidden;
   overflow-y:auto;
   overscroll-behavior-y:contain;
   -webkit-overflow-scrolling:touch;
+  touch-action:pan-y;
   scrollbar-width:thin;
   scrollbar-color:#a9a08c transparent;
-  touch-action:pan-y;
 }
-#portal-screen[data-place="music"] .radio-host.hfm-host .hfm-shell{
+#portal-screen[data-place="music"] .portal-content.radio-host.hfm-host .hfm-shell{
   height:auto;
   min-height:100%;
   overflow:visible;
 }
-#portal-screen[data-place="music"] .radio-host.hfm-host [data-cassette-list]{
+#portal-screen[data-place="music"] .portal-content.radio-host.hfm-host [data-cassette-list]{
   overflow-y:auto;
   overscroll-behavior-y:contain;
 }
-#portal-screen[data-place="music"] .radio-host.hfm-host:focus-visible{
+#portal-screen[data-place="music"] .portal-content.radio-host.hfm-host:focus-visible{
   outline:2px solid #64836d;
   outline-offset:-3px;
 }
-@media (min-width:760px){
-  #portal-screen[data-place="music"] .portal-content .radio-host.hfm-host{
+@media(min-width:760px){
+  #portal-screen[data-place="music"] .portal-place > .portal-content.radio-host.hfm-host{
     overflow-y:scroll;
+    scrollbar-gutter:stable;
   }
 }
 
