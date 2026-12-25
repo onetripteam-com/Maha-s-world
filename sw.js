@@ -1,11 +1,12 @@
 /* Small offline fallback; always fetch current JavaScript and CSS first. */
-const VERSION='maha-worlds-v22.36.0';
+const VERSION='maha-worlds-v22.37.0';
 const BASE=new URL('./',self.location.href);
 const CORE=[
  './','./index.html','./css/style.css','./js/main.js',
  './css/arcade-scroll-architecture.css','./css/maha-six-arcade.css',
  './js/arcade.js','./js/games/match-core.js','./js/games/sugar-garden.js',
  './js/games/sky-universe.js','./js/games/chai-cafe-studio.js',
+ './js/games/little-invitations.js',
  './js/games/place-gallery.js',
  './assets/arcade/sugar.svg','./assets/arcade/guess.svg',
  './assets/arcade/cafe.svg','./assets/arcade/stars.svg'
