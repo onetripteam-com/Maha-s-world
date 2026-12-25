@@ -41,3 +41,7 @@
 #portal-screen[data-place="rest"] .hideaway-wordmount .wordgarden{max-width:100%}
 @media(max-width:680px){#portal-screen[data-place="rest"] .hideaways-grid{grid-template-columns:1fr;gap:14px}#portal-screen[data-place="rest"] .hideaway-card-image{min-height:180px}#portal-screen[data-place="rest"] .hideaway-world-header{flex-direction:column;gap:10px}#portal-screen[data-place="rest"] .hideaway-scene{height:clamp(300px,65vh,550px)}#portal-screen[data-place="rest"] .hideaway-moon{right:14%}}
 @media(prefers-reduced-motion:reduce){#portal-screen[data-place="rest"] .hideaway-card{transition:none}}
+
+#portal-screen[data-place="rest"] .hideaway-moon{background:transparent;box-shadow:0 0 25px 7px #e7d9b949,0 0 85px 36px #c4b2ec20}
+#portal-screen[data-place="rest"] .hideaway-moon svg{display:block;width:100%;height:100%;filter:drop-shadow(0 0 4px #fff2d788)}
+#portal-screen[data-place="rest"] .hideaway-moon span{display:none}
