@@ -96,7 +96,7 @@ export function mountLivingRoomPhoto(room,chosen=[]){
  placements.special={
  rest:[0,41,30,44],garden:[42,10,18,34],movies:[86,6,14,34],
  travel:[62,12,23,29],letters:[62,34,18,27],music:[85,41,15,19],
- games:[61,72,17,19],flowers:[42,43,17,34]
+ games:[61,72,17,19],flowers:[23,52,17,34]
  };
  function syncFlowers(id){
   // The old photo rim cutout must not be pasted into a new Kuwait vase.
