@@ -96,3 +96,18 @@
 #portal-screen[data-place="rest"] .hideaway-lights-dim .hideaway-scene-note{filter:brightness(1.5)}
 #portal-screen[data-place="rest"] .hideaway-scene-actions [data-light][aria-pressed=true]{background:#ffe2b9;color:#292a43;border-color:#ffe2b9;box-shadow:0 0 20px #f8c98245}
 @media(prefers-reduced-motion:reduce){#portal-screen[data-place="rest"] .hideaway-scene{transition:none}}
+
+/* One vertical scroll owner, no nested overflow lock; safe on touch devices. */
+#portal-screen[data-place="rest"]{overflow:hidden}
+#portal-screen[data-place="rest"] .portal-surface{overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:auto!important;scroll-behavior:smooth;touch-action:pan-y;-webkit-overflow-scrolling:touch;height:100%;min-height:0}
+#portal-screen[data-place="rest"] .portal-content{overflow:visible!important;min-height:0;height:auto!important;max-height:none!important}
+#portal-screen[data-place="rest"] .hideaways-host{overflow:visible!important;min-height:0;max-height:none!important}
+#portal-screen[data-place="rest"] .hideaways,#portal-screen[data-place="rest"] .hideaway-world{max-height:none;overflow:visible;padding-bottom:max(90px,calc(env(safe-area-inset-bottom) + 75px))}
+#portal-screen[data-place="rest"] .hideaway-scene-note{max-width:min(86%,540px);font-size:clamp(15px,1.7vw,20px);line-height:1.5;max-height:45%;overflow-y:auto;overscroll-behavior:contain}
+#portal-screen[data-place="rest"] .hideaway-scene-actions{position:relative;z-index:4}
+@media(max-width:680px){
+ #portal-screen[data-place="rest"] .portal-surface{height:100dvh;max-height:100dvh}
+ #portal-screen[data-place="rest"] .hideaway-world{padding-bottom:max(125px,calc(env(safe-area-inset-bottom) + 100px))}
+ #portal-screen[data-place="rest"] .hideaway-scene-note{left:12px;right:12px;bottom:12px;max-width:none;max-height:40%;font-size:15px}
+ #portal-screen[data-place="rest"] .hideaway-scene{height:min(62svh,530px);min-height:310px}
+}
