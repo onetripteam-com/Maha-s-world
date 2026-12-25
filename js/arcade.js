@@ -2,12 +2,12 @@
 import {store} from './store.js';
 import {startSound,soundEffect} from './audio.js';
 const MODULES={};
-MODULES.sugar=()=>import('./games/sugar-garden.js?v=3');
+MODULES.sugar=()=>import('./games/sugar-garden.js?v=4');
 MODULES.stars=()=>import('./games/sky-universe.js?v=3');
 MODULES.joys=()=>import('./games/little-joys.js?v=1');
 MODULES.kitkat=()=>import('./games/chocolate-mystery.js?v=1');
-MODULES.cafe=()=>import('./games/chai-cafe-studio.js?v=4');
-MODULES.guess=()=>import('./games/place-gallery.js?v=4');
+MODULES.cafe=()=>import('./games/chai-cafe-studio.js?v=5');
+MODULES.guess=()=>import('./games/place-gallery.js?v=5');
 const CABINETS=[
  {id:'stars',name:'A Sky Full of Wishes',marquee:'THE STAR GARDEN',subtitle:'Seven skies to discover',colour:'#777c9c',screen:'#303750',icon:'✦',accent:'#e4d8ff',blurb:'Trace seven recognizable constellations, watch the night sky glow, and collect a little wish with each one.'},
  {id:'guess',name:'Guess the Place',marquee:'POSTCARD MYSTERY',subtitle:'Ten destinations, a world of clues',colour:'#709a98',screen:'#304d55',icon:'⌖',accent:'#f4dda7',blurb:'Travel through a postcard gallery. Uncover clues, choose a destination, and discover its little story.'},
