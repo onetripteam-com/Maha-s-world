@@ -66,8 +66,28 @@ export function mountCassette(host){
  const pauseForRadio=()=>{if(audio){audio.pause();releaseMedia(audio);playing=false;paint();}};
  const sleepStop=()=>{stop();paint();status('Goodnight, Habibiii. The music is resting too.');};
  host.addEventListener('click',click);host.addEventListener('input',input);document.addEventListener('maha:mutechange',mute);host.addEventListener('maha:radio-play',pauseForRadio);host.addEventListener('maha:radio-sleep',sleepStop);
- fetch('./content/mixtape.json?updated='+Date.now()).then(r=>{if(!r.ok)throw Error('Track list unavailable');return r.json()}).then(data=>{
-  if(disposed)return;tracks=(data.tracks||[]).filter(t=>t&&typeof t.src==='string'&&t.src.startsWith('./assets/music/')&&/\.(mp3|m4a|ogg|wav)$/i.test(t.src)&&!t.src.includes('../'));
+ // GitHub Pages cannot enumerate a folder itself. Read the public repository
+ // music directory to discover additions automatically, with the manifest as
+ // a reliable fallback if GitHub's API is temporarily unavailable.
+ const manifest=fetch('./content/mixtape.json?updated='+Date.now())
+  .then(r=>{if(!r.ok)throw Error('Track list unavailable');return r.json()});
+ const directory=fetch('https://api.github.com/repos/onetripteam-com/Maha-s-world/contents/assets/music?ref=main',
+  {headers:{Accept:'application/vnd.github+json'}})
+  .then(r=>{if(!r.ok)throw Error('Music directory unavailable');return r.json()})
+  .catch(()=>null);
+ Promise.all([manifest,directory]).then(([data,files])=>{
+  if(disposed)return;
+  const valid=t=>t&&typeof t.src==='string'&&t.src.startsWith('./assets/music/')&&/\.(mp3|m4a|ogg|wav)$/i.test(t.src)&&!t.src.includes('../');
+  tracks=(data.tracks||[]).filter(valid);
+  if(Array.isArray(files)){
+   const seen=new Set(tracks.map(t=>decodeURIComponent(t.src.slice('./assets/music/'.length)).toLocaleLowerCase()));
+   for(const file of files){
+    if(file.type!=='file'||!/\.(mp3|m4a|ogg|wav)$/i.test(file.name)||seen.has(file.name.toLocaleLowerCase()))continue;
+    tracks.push({id:'github-'+file.sha,title:file.name.replace(/\.[^.]+$/,''),artist:"Maha's mixtape",
+     src:'./assets/music/'+encodeURIComponent(file.name)});
+    seen.add(file.name.toLocaleLowerCase());
+   }
+  }
   order=tracks.map((_,i)=>i);reorder();
   paintLibrary();
   paint();status(isMediaMuted()?'Songs are loaded. Unmute the site using the music note above, then press Play.':'Your mixtape is ready. Press play whenever you like.');
