@@ -6,7 +6,32 @@ const cards=[
  {id:'bedroom',title:'The Cozy Bedroom',subtitle:'A soft window, rain and a little lamp',icon:'☾',photo:'./assets/escapes/reading-nook.webp'},
  {id:'midnight',title:'The Midnight Garden',subtitle:'Follow fireflies through moonlit flowers',icon:'❀',photo:'./assets/escapes/midnight-garden.webp'}
 ];
-const littleLines=['The sky is full of small reasons to smile.','Somewhere, a star is making a wish too.','You can stay here as long as you like.','Nothing to chase. Just a little bit of wonder.'];
+const wishes={
+ rooftop:[
+ 'May every star you look up at remind you how much wonder is still waiting for you.',
+ 'May the wishes you keep quietly in your heart find their own beautiful way into the world.',
+ 'May the sky always give you a little hope, especially on the days you need it most.',
+ 'May something you have been dreaming about surprise you in the loveliest way.',
+ 'May your next chapter feel as limitless and bright as this night sky.',
+ 'May the right moments find you, without you having to chase every single one.'
+ ],
+ bedroom:[
+ 'May you have nights so peaceful that tomorrow feels a little lighter.',
+ 'May every worry grow quieter with the rain, and every dream feel a little closer.',
+ 'May you always have a warm place to return to, even after the longest day.',
+ 'May the things you cannot solve tonight become easier in the morning.',
+ 'May you be surrounded by small comforts, gentle people, and unhurried moments.',
+ 'May your heart get the rest it deserves, and wake up ready for beautiful things.'
+ ],
+ midnight:[
+ 'May your life keep blooming in ways you never thought to wish for.',
+ 'May you find magic in ordinary moments and courage in every new beginning.',
+ 'May every little hope you plant grow into something wonderful in its own time.',
+ 'May the people and places you love always make room for you to flourish.',
+ 'May beautiful surprises find you like butterflies finding their way to flowers.',
+ 'May you never lose the part of you that notices the smallest beautiful things.'
+ ]
+};
 // Approximate synodic moon phase, with a known new moon on 2000-01-06 18:14 UTC.
 // An artistic phase indicator, not an ephemeris or live astronomical observation.
 function moonPhase(date){
@@ -17,7 +42,7 @@ function moonLabel(age){return age<1.85?'New moon':age<5.54?'Waxing crescent':ag
 function skyMood(month){return month>=2&&month<=4?'Spring sky':month>=5&&month<=7?'Summer night':month>=8&&month<=10?'Autumn sky':'Winter stars'}
 function rand(i,salt=0){let n=Math.sin((i+1)*127.1+salt*311.7)*43758.5453;return n-Math.floor(n)}
 export function mountRest(host){
- let disposed=false,cleanup=[],raf=0,canvas=null,ctx=null,scene='lobby',noise=null,audio=null,gain=null,rainOn=false,shoots=[],lastShooting=0,stars=[],fireflies=[],drops=[],tickAt=0,night=0,paused=false,starCount=0,resizeObserver=null,sceneCleanup=[],lightsOn=true;
+ let disposed=false,cleanup=[],raf=0,canvas=null,ctx=null,scene='lobby',noise=null,audio=null,gain=null,rainOn=false,shoots=[],lastShooting=0,stars=[],fireflies=[],drops=[],tickAt=0,night=0,paused=false,starCount=0,resizeObserver=null,sceneCleanup=[],lightsOn=true,wishCounts={rooftop:0,bedroom:0,midnight:0},butterflies=[];
  const on=(el,event,fn,opts)=>{el?.addEventListener(event,fn,opts);cleanup.push(()=>el?.removeEventListener(event,fn,opts))};
  host.classList.add('hideaways-host');
  host.innerHTML=`<section class="hideaways"><header class="hideaways-heading"><span>MAHA’S LITTLE HIDEAWAYS · A PLACE TO SIMPLY BE</span><h1>A softer place to <em>disappear into.</em></h1><p>Three little worlds. No levels, no hurry, nothing to finish.</p></header><div class="hideaways-grid">${cards.map((c,i)=>`<button type="button" class="hideaway-card hideaway-${c.id}" data-open="${c.id}"><span class="hideaway-card-image" ${c.photo?`style="background-image:url('${c.photo}')"`:''} aria-hidden="true"><span>${c.icon}</span></span><span class="hideaway-card-copy"><small>0${i+1} / A LITTLE ESCAPE</small><strong>${c.title}</strong><span>${c.subtitle}</span></span><span class="hideaway-card-arrow" aria-hidden="true">↗</span></button>`).join('')}</div><p class="hideaways-footer">Just a little space for you, whenever you need one. ♡</p></section>`;
@@ -55,10 +80,26 @@ export function mountRest(host){
    shoots=shoots.filter(s=>s.life<1);
    for(const s of shoots){s.life+=d*s.speed;const x=(s.x+s.life*.28)*w,y=(s.y+s.life*.22)*h;const tail=ctx.createLinearGradient(x-110,y-65,x,y);tail.addColorStop(0,'#fff9db00');tail.addColorStop(1,'#fff9dbdf');ctx.strokeStyle=tail;ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(x-110,y-65);ctx.lineTo(x,y);ctx.stroke();ctx.fillStyle='#fff8dc';ctx.beginPath();ctx.arc(x,y,2.4,0,Math.PI*2);ctx.fill()}
   }else if(scene==='bedroom'){
-   ctx.strokeStyle='#e5ecff85';ctx.lineCap='round';for(const r of drops){r.y+=d*r.speed;if(r.y>h+25)r.y=-25;ctx.lineWidth=r.size;ctx.beginPath();ctx.moveTo(r.x*w,r.y);ctx.lineTo(r.x*w-3,r.y+18);ctx.stroke()}
+   // Rain is clipped to the bedroom's glass panes, never the bed or furniture.
+   // The existing illustrated window occupies approximately the right-hand 48%.
+   const panes=[{x:.505,y:.035,w:.215,h:.49},{x:.733,y:.035,w:.22,h:.49}];
+   ctx.save();ctx.beginPath();for(const p of panes)ctx.rect(p.x*w,p.y*h,p.w*w,p.h*h);ctx.clip();
+   ctx.strokeStyle='#dcecff8a';ctx.lineCap='round';
+   for(const r of drops){r.y+=d*r.speed;if(r.y>h*.55)r.y=-20;ctx.lineWidth=r.size;ctx.beginPath();ctx.moveTo(r.x*w,r.y);ctx.lineTo(r.x*w-2,r.y+13);ctx.stroke()}
+   ctx.restore();
   }else if(scene==='midnight'){
    for(const s of stars.slice(0,100)){ctx.fillStyle='#fff2d9a8';ctx.beginPath();ctx.arc(s.x*w,s.y*h*.72,s.r*.7,0,Math.PI*2);ctx.fill()}
-   for(let i=0;i<58;i++){const t=night*.00035+i*1.8;const bx=(rand(i,22)*.8+.1)*w+Math.sin(t)*22,by=(.25+rand(i,23)*.55)*h+Math.cos(t*1.4)*18;const wing=reduce()?8:5+Math.abs(Math.sin(night*.018+i))*8;ctx.save();ctx.translate(bx,by);ctx.rotate(Math.sin(t)*.3);ctx.fillStyle=['#e5b9dbbb','#a9c6ecbb','#f6d2a6cc'][i%3];ctx.beginPath();ctx.ellipse(-wing*.45,-3,wing*.55,7,-.45,0,Math.PI*2);ctx.ellipse(wing*.45,-3,wing*.55,7,.45,0,Math.PI*2);ctx.fill();ctx.fillStyle='#eee5ca';ctx.fillRect(-1,-4,2,10);ctx.restore()}for(const f of fireflies){if(!paused&&!reduce()){f.x=(f.x+Math.sin(night*.0007+f.p)*.000014*d+1)%1;f.y=(f.y+Math.cos(night*.0009+f.p)*.000012*d+1)%1}const x=f.x*w,y=f.y*h;const a=reduce()?.6:(.4+.5*Math.sin(night*.002+f.p));ctx.fillStyle='rgba(252,236,156,'+clamp(a,0,1)+')';ctx.shadowColor='#ffe59c';ctx.shadowBlur=16;ctx.beginPath();ctx.arc(x,y,2.4,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0}
+   // Each butterfly travels independently, circles flowers and flaps both wings.
+   for(const b of butterflies){
+    if(!paused&&!reduce()){b.x+=d*b.speed;b.y+=Math.sin(night*.0011+b.phase)*d*.000018;if(b.x>1.08)b.x=-.08;if(b.y>.84)b.y=.22;if(b.y<.17)b.y=.78}
+    const x=b.x*w,y=b.y*h,flap=reduce()?.55:(.25+.75*Math.abs(Math.sin(night*.014+b.phase)));
+    const wing=(4+b.size*5)*flap;
+    ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(night*.001+b.phase)*.24);
+    ctx.shadowColor=b.color;ctx.shadowBlur=8;ctx.fillStyle=b.color;
+    ctx.beginPath();ctx.ellipse(-wing*.7,-3,Math.max(1,wing*.8),5+b.size*3,-.45,0,Math.PI*2);ctx.ellipse(wing*.7,-3,Math.max(1,wing*.8),5+b.size*3,.45,0,Math.PI*2);ctx.fill();
+    ctx.shadowBlur=0;ctx.fillStyle='#f5e5d6';ctx.fillRect(-.8,-4,1.6,8);ctx.restore();
+   }
+   for(const f of fireflies){if(!paused&&!reduce()){f.x=(f.x+Math.sin(night*.0007+f.p)*.000014*d+1)%1;f.y=(f.y+Math.cos(night*.0009+f.p)*.000012*d+1)%1}const x=f.x*w,y=f.y*h;const a=reduce()?.6:(.4+.5*Math.sin(night*.002+f.p));ctx.fillStyle='rgba(252,236,156,'+clamp(a,0,1)+')';ctx.shadowColor='#ffe59c';ctx.shadowBlur=16;ctx.beginPath();ctx.arc(x,y,2.4,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0}
   }
   raf=requestAnimationFrame(paint);
  }
@@ -95,6 +136,7 @@ export function mountRest(host){
   canvasBox=stage.querySelector('[data-scene]');canvas=stage.querySelector('canvas');ctx=canvas.getContext('2d');
   stars=Array.from({length:360},(_,i)=>({x:rand(i,1),y:rand(i,2)*.79,r:.5+rand(i,3)*1.55,p:rand(i,4)*Math.PI*2}));
   drops=Array.from({length:150},(_,i)=>({x:rand(i,8),y:rand(i,9)*700,speed:.12+rand(i,10)*.37,size:.6+rand(i,11)}));
+  butterflies=Array.from({length:42},(_,i)=>({x:rand(i,22),y:.22+rand(i,23)*.58,speed:.000004+rand(i,24)*.000012,phase:rand(i,25)*Math.PI*2,size:.5+rand(i,26),color:['#f3bde7cc','#b9d5ffdd','#ffe0a7cc','#d2c0ffcc'][i%4]}));
   fireflies=Array.from({length:35},(_,i)=>({x:rand(i,12),y:.23+rand(i,13)*.64,p:rand(i,14)*Math.PI*2}));
   const moonDiv=stage.querySelector('.hideaway-moon');
   if(id==='rooftop'||id==='midnight'){
@@ -105,9 +147,17 @@ export function mountRest(host){
    moonDiv.dataset.phase=moon.waning?'waning':'waxing';
    stage.querySelector('[data-fact]').textContent=`${skyMood(month)} · A dreamy full moon · Look up and stay a while.`;
   }else{moonDiv.hidden=true;stage.querySelector('[data-fact]').textContent='A soft rain sound is optional. It starts only if you tap the sound button.'}
-  const note=stage.querySelector('[data-note]');note.textContent=id==='rooftop'?'Watch the sky. Shooting stars arrive every few seconds.':id==='bedroom'?'Rain against the window. No need to hurry.':'Fireflies are having their own little party.';
-  if(id==='rooftop')sceneOn(canvasBox,'pointerdown',e=>{if(paused||reduce())return;const rect=canvasBox.getBoundingClientRect(),x=clamp((e.clientX-rect.left)/rect.width,.05,.70),y=clamp((e.clientY-rect.top)/rect.height,.02,.52);shoots.push({x,y,life:0,speed:.0006});note.textContent='Your wish is on its way. ✦'});
-  sceneOn(stage.querySelector('[data-moment]'),'click',()=>{note.textContent=id==='rooftop'?'Your wish has a little shooting star. ✦':littleLines[Math.floor(Math.random()*littleLines.length)];if(id==='rooftop'&&!reduce())shoots.push({x:.12+Math.random()*.48,y:.04+Math.random()*.22,life:0,speed:.0006})});
+  const note=stage.querySelector('[data-note]');
+  note.textContent=id==='rooftop'?'Tap the sky to send a wish with a shooting star.':id==='bedroom'?'Rain belongs at the window. A wish belongs wherever your heart feels safe.':'Follow the butterflies, and leave a little wish among the flowers.';
+  function makeWish(){
+   const options=wishes[id],previous=wishCounts[id]++;
+   const index=(Math.floor(Date.now()/86400000)+previous)%options.length;
+   note.textContent=options[index];
+   if(id==='rooftop'&&!reduce())shoots.push({x:.12+Math.random()*.48,y:.04+Math.random()*.22,life:0,speed:.0006});
+   if(id==='midnight'&&!reduce())for(const b of butterflies)b.phase+=.3;
+  }
+  if(id==='rooftop')sceneOn(canvasBox,'pointerdown',e=>{if(paused)return;const rect=canvasBox.getBoundingClientRect(),x=clamp((e.clientX-rect.left)/rect.width,.05,.70),y=clamp((e.clientY-rect.top)/rect.height,.02,.52);if(!reduce())shoots.push({x,y,life:0,speed:.0006});makeWish()});
+  sceneOn(stage.querySelector('[data-moment]'),'click',makeWish);
   sceneOn(stage.querySelector('[data-light]'),'click',e=>{lightsOn=!lightsOn;stage.classList.toggle('hideaway-lights-dim',!lightsOn);e.currentTarget.setAttribute('aria-pressed',String(lightsOn));e.currentTarget.textContent=lightsOn?'✧ Warm lights: on':'✧ Warm lights: off'});
   sceneOn(stage.querySelector('[data-pause]'),'click',e=>{paused=!paused;e.currentTarget.setAttribute('aria-pressed',String(paused));e.currentTarget.textContent=paused?'▶ Resume movement':'Ⅱ Pause movement'});
   if(id==='bedroom')sceneOn(stage.querySelector('[data-sound]'),'click',e=>{toggleRain();e.currentTarget.textContent=rainOn?'☂ Rain sound: on':'☂ Rain sound: off'});
