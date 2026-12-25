@@ -1,6 +1,6 @@
 {
-  "version": 5,
-  "notice": "Five original nature-inspired soundscapes, synthesized locally. These are relaxation ambience choices, not therapeutic treatment or clinical recordings.",
+  "version": 6,
+  "notice": "Five nature ambience stations. Each uses its original MP3 recording when uploaded to assets/fm, with local synthesized fallback if a recording is unavailable.",
   "stations": [
     {
       "id": "forest",
@@ -8,7 +8,7 @@
       "frequency": "7.1",
       "tagline": "A slow morning among the trees.",
       "introCaption": "Leaves moving softly, a distant stream and the gentle hush of a forest waking up.",
-      "ambientAudio": null
+      "ambientAudio": "./assets/fm/morning-nature.mp3"
     },
     {
       "id": "ocean",
@@ -16,7 +16,7 @@
       "frequency": "7.2",
       "tagline": "Let the waves come and go.",
       "introCaption": "Soft waves rolling onto a quiet sandy beach and falling away again.",
-      "ambientAudio": null
+      "ambientAudio": "./assets/fm/beach-waves.mp3"
     },
     {
       "id": "night",
@@ -24,7 +24,7 @@
       "frequency": "7.3",
       "tagline": "The day can rest now.",
       "introCaption": "A hushed night with a light breeze and a few distant crickets. Nothing urgent, nothing loud.",
-      "ambientAudio": null
+      "ambientAudio": "./assets/fm/late-night.mp3"
     },
     {
       "id": "birds",
@@ -32,7 +32,7 @@
       "frequency": "7.4",
       "tagline": "A little birdsong, a little sunshine.",
       "introCaption": "Gentle birds calling across a calm garden with enough space to hear the morning air.",
-      "ambientAudio": null
+      "ambientAudio": "./assets/fm/birdsong.mp3"
     },
     {
       "id": "rain",
@@ -40,7 +40,7 @@
       "frequency": "7.5",
       "tagline": "Rain on leaves, softly.",
       "introCaption": "Light, steady drizzling, small raindrops and that peaceful sound of rain close to the window.",
-      "ambientAudio": null
+      "ambientAudio": "./assets/fm/gentle-drizzle.mp3"
     }
   ]
 }
