@@ -29,12 +29,15 @@ async function run(engine,name,viewport){
   const missing=page.locator('[data-open-letter="when-missing-me"]');
   await missing.waitFor();
   await missing.click();
+  // Personal letters intentionally require consent before opening.
+  await page.locator('[data-continue-personal]').click();
   await page.locator('.postroom-reader[data-letter-id="when-missing-me"]').waitFor();
   assert.match(await page.locator('.postroom-reader h1').innerText(),/miss me/i);
   await page.locator('[data-miss-choice="yes"]').click();
   assert.equal(await page.locator('.reader-miss-reveal[hidden]').count(),0);
   await page.locator('[data-back-letters]').click();
   await page.locator('[data-open-letter="when-what-i-meant"]').click();
+  await page.locator('[data-continue-personal]').click();
   await page.locator('.postroom-reader h1').waitFor();
   assert.equal(await page.locator('.postroom-reader h1').innerText(),'What you mean to me');
   assert.deepEqual(errors,[],name+' browser errors: '+errors.join('; '));
