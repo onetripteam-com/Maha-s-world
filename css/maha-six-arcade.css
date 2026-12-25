@@ -729,3 +729,29 @@
  #portal-screen[data-place="games"] .arcade-v2-nav{width:44px!important;min-width:44px!important}
  #portal-screen[data-place="games"] .arcade-v2-under{flex-direction:column;gap:1px}
 }
+
+/* Interactive universe canvas: a flex child with absolutely positioned
+   descendants must have explicit width. Otherwise stars render outside its
+   hit-test box and tapping hits the canvas instead of the stars. */
+#portal-screen[data-place="games"] .arcade-active .universe-game{
+ align-items:stretch!important;
+}
+#portal-screen[data-place="games"] .universe-canvas{
+ width:100%!important;
+ max-width:100%!important;
+ min-width:0!important;
+ box-sizing:border-box!important;
+ flex:none!important;
+}
+#portal-screen[data-place="games"] .universe-deepfield{
+ pointer-events:none!important;
+}
+#portal-screen[data-place="games"] .universe-interact{
+ pointer-events:none!important;
+}
+#portal-screen[data-place="games"] .universe-interact .universe-point{
+ pointer-events:auto!important;
+ position:absolute!important;
+ z-index:4!important;
+ touch-action:manipulation!important;
+}
