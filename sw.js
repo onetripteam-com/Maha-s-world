@@ -1,5 +1,5 @@
 /* Small offline fallback; always fetch current JavaScript and CSS first. */
-const VERSION='maha-worlds-v22.35.0';
+const VERSION='maha-worlds-v22.36.0';
 const BASE=new URL('./',self.location.href);
 const CORE=[
  './','./index.html','./css/style.css','./js/main.js',
