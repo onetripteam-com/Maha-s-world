@@ -64,7 +64,7 @@ export function mountArcade(host,{onStamp=()=>{},autoPlayId=null}={}){
   host.querySelector('[data-next]').addEventListener('click',()=>select(index+1));
   host.querySelector('[data-play]').addEventListener('click',()=>launch());
   host.querySelector('[data-dots]').addEventListener('click',e=>{const b=e.target.closest('[data-pip]');if(b)select(Number(b.dataset.pip))});
-  host.querySelector('[data-grid]').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b){select(Number(b.dataset.pick));}});
+  host.querySelector('[data-grid]').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b||showing!=='lobby')return;select(Number(b.dataset.pick));void launch()});
   let start=null;
   stage.addEventListener('pointerdown',e=>{if(e.isPrimary)start={x:e.clientX,y:e.clientY,id:e.pointerId};});
   stage.addEventListener('pointerup',e=>{if(!start||start.id!==e.pointerId)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;start=null;if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.2)select(index+(dx<0?1:-1))});
