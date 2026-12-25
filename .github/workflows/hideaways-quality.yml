@@ -1,0 +1,46 @@
+name: Little Hideaways quality
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'js/rest.js'
+      - 'js/garden.js'
+      - 'js/cinema.js'
+      - 'js/portal.js'
+      - 'css/little-hideaways.css'
+      - 'qa/hideaways-smoke.mjs'
+      - '.github/workflows/hideaways-quality.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hideaways-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate scripts
+        run: |
+          node --check js/rest.js
+          node --check js/cinema.js
+          node --check js/garden.js
+      - name: Install browser engines
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium webkit
+      - name: Exercise all four hideaways on mobile and desktop
+        run: node qa/hideaways-smoke.mjs
+      - name: Preserve real screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hideaways-browser-screenshots
+          path: qa/ui-audit-screens/hideaways-*.png
+          if-no-files-found: ignore
+          retention-days: 14
