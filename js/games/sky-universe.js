@@ -1,6 +1,6 @@
 import {store} from '../store.js';
 /* Seven recognizable star patterns, drawn as connected asterisms.
-   Coordinates are stylized 2D projections (not astronomical chart coordinates).
+   Coordinates are schematic drawings of recognizable star patterns, not measured sky positions.\n   The IAU standardizes constellation boundaries, not stick-figure connections.
    Edges explicitly describe each shape, including branched constellations. */
 export const constellations=[
  {name:'Orion',subtitle:'The Hunter',wish:'Even the longest night holds a little light for us.',
@@ -13,8 +13,8 @@ export const constellations=[
   points:[[.14,.61],[.31,.29],[.49,.56],[.68,.27],[.86,.53]],
   edges:[[0,1],[1,2],[2,3],[3,4]],note:'Five bright stars form Cassiopeia’s unmistakable W.'},
  {name:'Cygnus',subtitle:'The Swan · Northern Cross',wish:'Some wishes learn to fly when we believe in them.',
-  points:[[.49,.14],[.49,.37],[.49,.55],[.49,.84],[.20,.46],[.79,.46]],
-  edges:[[0,1],[1,2],[2,3],[4,1],[1,5]],note:'The Northern Cross traces the swan’s long neck and outstretched wings.'},
+  points:[[.49,.14],[.49,.46],[.49,.62],[.49,.84],[.20,.46],[.79,.46]],
+  edges:[[0,1],[1,2],[2,3],[4,1],[1,5]],note:'The Northern Cross traces a long body and the swan’s outstretched wings.'},
  {name:'Lyra',subtitle:'The Lyre',wish:'May the quiet music of our days always feel like home.',
   points:[[.34,.20],[.48,.37],[.67,.40],[.69,.66],[.43,.64]],
   edges:[[0,1],[1,2],[2,3],[3,4],[4,1]],note:'Brilliant Vega sits near a small tilted parallelogram.'},
@@ -22,8 +22,8 @@ export const constellations=[
   points:[[.25,.19],[.44,.22],[.59,.29],[.54,.42],[.48,.55],[.55,.68],[.68,.78],[.78,.67],[.82,.52]],
   edges:[[0,2],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8]],note:'Follow the scorpion’s curved tail and its hooked sting.'},
  {name:'Taurus',subtitle:'The Bull',wish:'May we keep finding a little wonder in the ordinary sky.',
-  points:[[.22,.23],[.43,.42],[.55,.53],[.68,.37],[.82,.19],[.43,.68],[.65,.70]],
-  edges:[[0,1],[1,2],[2,3],[3,4],[2,5],[5,6]],note:'The V-shaped face of the bull leads toward two long horns.'}
+  points:[[.19,.18],[.39,.40],[.53,.58],[.65,.39],[.83,.16],[.39,.66],[.65,.67]],
+  edges:[[0,1],[1,2],[2,3],[3,4],[1,5],[5,6],[6,3]],note:'The bull’s face makes a V, with long horns stretching outward. The Pleiades are nearby in Taurus.'}
 ];
 const stars=Array.from({length:200},(_,i)=>({x:((i*149+37)%1000)/10,y:((i*257+13)%1000)/10,r:i%11===0?.28:i%4===0?.16:.10,a:i%5===0?.8:.35}));
 const PROGRESS='arcade:stars:progress',DONE='arcade:stars:discovered';
@@ -38,7 +38,7 @@ export function start(root,ctx){
  const on=(el,k,fn)=>{el.addEventListener(k,fn);events.push(()=>el.removeEventListener(k,fn))};
  const state={stop(){disposed=true;events.forEach(fn=>fn())}};active=state;
  root.innerHTML=`<section class="mini-game universe-game universe-atlas">
- <div class="universe-header"><span>✧ A LITTLE UNIVERSE · MADE FOR MAHA</span><h2>A Sky Full of Wishes</h2><p>Seven real constellation patterns, seven little wishes. Trace the bright stars in order and watch the sky come alive.</p></div>
+ <div class="universe-header"><span>✧ A LITTLE UNIVERSE · MADE FOR MAHA</span><h2>A Sky Full of Wishes</h2><p>Seven recognizable star patterns, seven little wishes. Trace the bright stars in order and watch the sky come alive.</p></div>
  <div class="universe-book" data-journal aria-label="Constellation journal"></div>
  <div class="universe-canvas" data-canvas>
  <svg class="universe-deepfield" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="universe-nebula"><stop stop-color="#b19cd8" stop-opacity=".42"/><stop offset=".55" stop-color="#6868a4" stop-opacity=".15"/><stop offset="1" stop-color="#25284a" stop-opacity="0"/></radialGradient></defs><ellipse cx="43" cy="43" rx="51" ry="30" fill="url(#universe-nebula)" transform="rotate(-26 43 43)"/>${stars.map(s=>`<circle cx="${s.x}" cy="${s.y}" r="${s.r}" fill="#f0e9ff" opacity="${s.a}"/>`).join('')}<g data-constellation-lines></g></svg>
