@@ -49,22 +49,21 @@ async function check(name,engine,viewport){
   await page.locator('.little-escapes-picker .picker-close').click();
   await page.locator('[data-door="games"]').click();
   await page.locator('#portal-screen.portal-arrived[data-place="games"]').waitFor();
-  await page.locator('[data-pip="6"]').click();
-  await page.locator('[data-play]').click();
-  await page.locator('.flower-shop-game').waitFor();
-  for(const flower of ['sunflowers','roses','jasmine','lavender','daisies']){
-   await page.locator('[data-flower="'+flower+'"]').click();
-   await page.locator('.flower-shop-game [data-next]').click();
+  // The original Flower Shop and Hidden Room modules are preserved in the
+  // repository, but the visible Arcade is now the six-game storybook gallery.
+  await page.locator('[data-pick="2"]').click();
+  await page.locator('.hideaways-game').waitFor();
+  for(let i=0;i<4;i++){
+   await page.locator('.hideaways-hotspots [data-found]:not([disabled])').first().click({force:true});
   }
+  await page.locator('[data-done]').click();
   await page.locator('.arcade-result').waitFor();
   assert.match(await page.locator('.arcade-result').innerText(),/PASSPORT STAMPED/);
   await page.locator('[data-cabinets]').click();
-  await page.locator('[data-pip="7"]').click();
-  await page.locator('[data-play]').click();
-  await page.locator('.hidden-room-game').waitFor();
-  for(const item of ['garden','travel','flowers','radio','games','letters']){
-   await page.locator('.hidden-room-hotspot[data-spot="'+item+'"]').click();
-  }
+  await page.locator('[data-pick="5"]').click();
+  await page.locator('.universe-game').waitFor();
+  for(let i=0;i<8;i++)await page.locator('.universe-point.is-next').click();
+  await page.locator('[data-finish]').click();
   await page.locator('.arcade-result').waitFor();
   assert.match(await page.locator('.arcade-result').innerText(),/PASSPORT STAMPED/);
   await page.locator('.portal-back').click();
@@ -83,7 +82,7 @@ async function check(name,engine,viewport){
   assert.ok(tickets?.length>=1,'Cinema ticket must be saved locally');
   assert.deepEqual(errors,[],name+' JavaScript errors: '+errors.join('; '));
   await context.close();
-  console.log(name+': Little Jar, wall, escapes, flower shop, hidden room — PASS');
+  console.log(name+': Little Jar, wall, escapes, hidden-object gallery, constellation puzzle — PASS');
  }finally{await browser.close();}
 }
 try{
