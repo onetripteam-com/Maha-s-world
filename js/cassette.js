@@ -82,7 +82,9 @@ export function mountCassette(host){
   {headers:{Accept:'application/vnd.github+json'}})
   .then(r=>{if(!r.ok)throw Error('Music directory unavailable');return r.json()})
   .catch(()=>null);
- Promise.all([manifest,directory]).then(([data,files])=>{
+ Promise.allSettled([manifest,directory]).then(([manifestResult,directoryResult])=>{
+  if(manifestResult.status!=='fulfilled')throw Error('Track manifest unavailable');
+  const data=manifestResult.value,files=directoryResult.status==='fulfilled'?directoryResult.value:[];
   if(disposed)return;
   const valid=t=>t&&typeof t.src==='string'&&t.src.startsWith('./assets/music/')&&/\.(mp3|m4a|ogg|wav)$/i.test(t.src)&&!t.src.includes('../');
   tracks=(data.tracks||[]).filter(valid);
