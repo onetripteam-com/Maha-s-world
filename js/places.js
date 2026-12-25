@@ -9,7 +9,7 @@ export const PLACES={
  rest:{id:'rest',name:'The Little Hideaways',short:'Rest',icon:'◡',metaphor:'lamp',entry:'rest',sound:'rest',unlock:1,theme:{bg:'#6f8173',ink:'#fff2d7',accent:'#e8b87d',soft:'#bbcfb0',font:'Georgia,serif',texture:'linen'}},
  garden:{id:'garden',name:'The Little Greenhouse',short:'Garden',icon:'❀',metaphor:'sprout',entry:'garden',sound:'garden',unlock:1,theme:{bg:'#dfe8cd',ink:'#385742',accent:'#a76d5e',soft:'#88a77c',font:'Georgia,serif',texture:'leaf'}}
 };
-export const PLACE_LIST=Object.values(PLACES);
+export const PLACE_LIST=Object.values(PLACES).filter(place=>place.id!=='garden');
 export function isUnlocked(id,visits){return visits>=(PLACES[id]?.unlock??Infinity) || Boolean(store.get('unlocked:'+id,false));}
 export function isNew(id,visits){return isUnlocked(id,visits)&&!store.get('seenPlace:'+id,false);}
 export function visitPlace(id){store.set('seenPlace:'+id,true);}
