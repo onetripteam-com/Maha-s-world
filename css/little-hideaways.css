@@ -62,3 +62,31 @@
 [data-door="garden"],[data-visit="garden"],[data-target-door="garden"],[data-room-hotspot="garden"]{display:none!important}
 #portal-screen[data-place="rest"] .hideaway-scene{touch-action:pan-y}
 #portal-screen[data-place="rest"] .hideaway-card-copy strong{letter-spacing:.01em}
+
+/* Polished luminous hideaway presentation */
+#portal-screen[data-place="rest"] .hideaways-grid{gap:clamp(15px,2vw,26px)}
+#portal-screen[data-place="rest"] .hideaway-card-image{min-height:clamp(190px,25vw,300px);background-position:center 48%;filter:saturate(1.16) contrast(1.05)}
+#portal-screen[data-place="rest"] .hideaway-card-image:after{background:linear-gradient(0deg,#10172dc9 0%,#10172d20 65%,#090e2314)}
+#portal-screen[data-place="rest"] .hideaway-card{background:linear-gradient(145deg,#313b53,#202a3f);border-color:#ffe6bc50}
+#portal-screen[data-place="rest"] .hideaway-card:is(:hover,:focus-visible) .hideaway-card-image{filter:saturate(1.27) brightness(1.07)}
+#portal-screen[data-place="rest"] .hideaway-scene{border:2px solid #f7dcb077;box-shadow:0 25px 70px #030a1aab,0 0 42px #e8b7781b;position:relative}
+#portal-screen[data-place="rest"] .hideaway-scene:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 70px #0c112b3d;border-radius:inherit}
+#portal-screen[data-place="rest"] .hideaway-world-rooftop .hideaway-scene{background-position:center 48%}
+#portal-screen[data-place="rest"] .hideaway-world-bedroom .hideaway-scene{background-position:center 53%}
+#portal-screen[data-place="rest"] .hideaway-world-midnight .hideaway-scene{background-position:center 50%}
+#portal-screen[data-place="rest"] .hideaway-scene-note{z-index:3;max-width:min(80%,420px);padding:10px 16px;border-radius:14px;background:#111b32a8;backdrop-filter:blur(7px);font-size:clamp(15px,1.7vw,20px)}
+#portal-screen[data-place="rest"] .hideaway-moon{top:8%;right:17%;width:clamp(50px,7vw,96px);filter:drop-shadow(0 0 16px #fff0c88c)}
+#portal-screen[data-place="rest"] .hideaway-world-midnight .hideaway-moon{right:40%;top:8%;width:clamp(43px,5vw,72px)}
+#portal-screen[data-place="rest"] .hideaway-world-header h2{text-shadow:0 0 24px #f9d4b12b}
+#portal-screen[data-place="rest"] .hideaway-world-header [data-back]:focus-visible,#portal-screen[data-place="rest"] .hideaway-scene-actions button:focus-visible{outline:3px solid #ffe4b6;outline-offset:3px}
+#portal-screen[data-place="rest"] .hideaway-world-bedroom .hideaway-scene{background-image:linear-gradient(#11152a10,#15182b12),url('../assets/escapes/reading-nook.webp')}
+#portal-screen[data-place="rest"] .hideaway-world-midnight .hideaway-scene{background-image:linear-gradient(#11152a18,#15182b18),url('../assets/escapes/midnight-garden.webp')}
+#portal-screen[data-place="rest"] .hideaway-world-rooftop .hideaway-scene{background-image:linear-gradient(#11152a12,#15182b0a),url('../assets/escapes/rooftop.webp')}
+@media(max-width:680px){
+ #portal-screen[data-place="rest"] .portal-surface{overflow-y:auto!important;height:100%;max-height:100%;touch-action:pan-y}
+ #portal-screen[data-place="rest"] .hideaways{padding-top:clamp(40px,9vh,78px)}
+ #portal-screen[data-place="rest"] .hideaway-world{padding-top:clamp(35px,8vh,75px);padding-bottom:100px}
+ #portal-screen[data-place="rest"] .hideaway-scene{height:min(65svh,580px);min-height:350px}
+ #portal-screen[data-place="rest"] .hideaway-card-image{min-height:190px}
+ #portal-screen[data-place="rest"] .hideaway-moon{right:12%}
+}
