@@ -96,3 +96,100 @@
 #portal-screen .radio-host .fm-section-picker button:focus-visible{outline:3px solid #b57280;outline-offset:2px}
 #portal-screen .radio-host .radio-cassette-mount{scroll-margin-top:18px}
 @media(max-width:520px){#portal-screen .radio-host .fm-section-picker{border-radius:15px;padding:4px;gap:4px}#portal-screen .radio-host .fm-section-picker button{flex:1 1 120px;padding:9px 10px;font-size:12px}}
+
+/* HABIBIII FM / full listening-room redesign */
+#portal-screen .hfm-host{--hfm-ink:#482e39;--hfm-wine:#653647;--hfm-rose:#985a62;--hfm-gold:#e2bc87;--hfm-cream:#fff3df;color:var(--hfm-ink);overflow:visible;min-width:0}
+#portal-screen .hfm-host .hfm-shell{max-width:1120px;margin:0 auto;padding:clamp(14px,3vw,36px) clamp(12px,3.3vw,40px) 56px;background:linear-gradient(160deg,#f8ecda 0%,#eee0cf 54%,#f9eedb 100%);border:1px solid #d6bca5;box-shadow:0 20px 58px #1b0d1640;box-sizing:border-box;border-radius:clamp(16px,3vw,30px);overflow:visible}
+#portal-screen .hfm-host .hfm-hero{padding:clamp(18px,3.5vw,38px);background:radial-gradient(ellipse at 87% 16%,#d49f8d45,transparent 40%),linear-gradient(137deg,#623a4d,#422939 72%);border-radius:20px;color:#fff0d7;box-shadow:0 14px 32px #30202d30;position:relative;overflow:hidden}
+#portal-screen .hfm-host .hfm-hero:after{content:'♫';position:absolute;right:2%;top:4%;font:normal clamp(120px,18vw,220px)/1 Georgia,serif;color:#ffdfb009;pointer-events:none}
+#portal-screen .hfm-host .hfm-hero-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;font:700 10px/1.4 system-ui;letter-spacing:.18em;position:relative;z-index:1}
+#portal-screen .hfm-host .hfm-onair{display:flex;align-items:center;gap:7px;color:#ebc4a4}
+#portal-screen .hfm-host .hfm-onair i{display:block;width:7px;height:7px;border-radius:50%;background:#f0a18e;box-shadow:0 0 0 4px #e5a69525}
+#portal-screen .hfm-host .hfm-hero h1{font:normal clamp(36px,6vw,70px)/1.03 Georgia,serif;letter-spacing:-.035em;margin:clamp(30px,5vw,52px) 0 14px;max-width:790px;position:relative;z-index:1;color:#fff2dc}
+#portal-screen .hfm-host .hfm-hero h1 em{color:#ecc5a5;font-style:italic}
+#portal-screen .hfm-host .hfm-hero>p{max-width:570px;color:#f1dcd2;font:clamp(14px,1.6vw,17px)/1.65 Georgia,serif;margin:0 0 28px;position:relative;z-index:1}
+#portal-screen .hfm-host .hfm-bands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(9px,2vw,18px);position:relative;z-index:1}
+#portal-screen .hfm-host .hfm-bands button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:7px;min-width:0;min-height:126px;padding:clamp(14px,2.5vw,23px);background:#f5e6d515;border:1px solid #eed2b956;color:#fff0dc;border-radius:15px;cursor:pointer;transition:background .2s,border-color .2s,transform .2s;box-sizing:border-box}
+#portal-screen .hfm-host .hfm-bands button[aria-pressed=true]{background:#f8e4ce;color:#472d3b;border-color:#ffe5c2;box-shadow:0 8px 23px #29162545}
+#portal-screen .hfm-host .hfm-bands button>span{font:700 10px/1.2 system-ui;letter-spacing:.13em;opacity:.72}
+#portal-screen .hfm-host .hfm-bands button strong{font:normal clamp(20px,2.6vw,31px)/1.2 Georgia,serif;overflow-wrap:anywhere}
+#portal-screen .hfm-host .hfm-bands button small{font:12px/1.5 system-ui;opacity:.85}
+#portal-screen .hfm-host .hfm-panel{padding:clamp(20px,3vw,36px) 0 12px;min-width:0}
+#portal-screen .hfm-host .hfm-panel[hidden]{display:none!important}
+#portal-screen .hfm-host .hfm-panel-eyebrow{display:flex;justify-content:space-between;gap:10px;padding:0 clamp(5px,1vw,12px) 17px;font:700 10px/1.3 system-ui;letter-spacing:.15em;color:#895a64}
+#portal-screen .hfm-host .radio-cassette-mount{width:100%!important;max-width:none!important;margin:0!important}
+#portal-screen .hfm-host .cassette-app{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);column-gap:clamp(20px,3.5vw,45px);row-gap:14px;align-items:start;background:#fef8eec9!important;max-width:none;padding:clamp(15px,2.6vw,32px)!important;box-shadow:0 6px 25px #62423a1b!important;border:1px solid #d6bfa8!important;border-radius:19px!important}
+#portal-screen .hfm-host .cassette-heading{grid-column:1/-1;text-align:left;max-width:none;margin:0 0 10px}
+#portal-screen .hfm-host .cassette-heading>span{font-size:10px;letter-spacing:.18em;color:#885a68}
+#portal-screen .hfm-host .cassette-heading h2{font-size:clamp(30px,4.4vw,50px);margin:7px 0 8px}
+#portal-screen .hfm-host .cassette-heading p{max-width:690px;font:14px/1.55 Georgia,serif}
+#portal-screen .hfm-host .cassette-shell{grid-column:1;grid-row:2;width:100%;margin:0;max-width:none;min-width:0;transform:rotate(-1deg);border-radius:16px!important;padding:clamp(10px,2vw,24px)!important;border-width:6px!important}
+#portal-screen .hfm-host .cassette-label{min-height:125px;justify-content:center;border-radius:7px 7px 0 0}
+#portal-screen .hfm-host .cassette-label strong{font-size:clamp(21px,2.5vw,29px)}
+#portal-screen .hfm-host .cassette-window{height:clamp(94px,13vw,148px)}
+#portal-screen .hfm-host .cassette-reel{width:clamp(56px,8vw,105px);border-width:clamp(7px,1vw,12px)}
+#portal-screen .hfm-host .cassette-controls{grid-column:1;grid-row:3;display:flex;justify-content:center;gap:7px;margin:8px 0 0;min-width:0}
+#portal-screen .hfm-host .cassette-controls button{min-width:0;min-height:43px;padding:8px 11px}
+#portal-screen .hfm-host .cassette-controls [data-cassette-play]{min-width:96px;background:#603848!important;color:#fff0dd!important}
+#portal-screen .hfm-host .cassette-progress{grid-column:1;grid-row:4;margin:0;width:100%}
+#portal-screen .hfm-host .cassette-footer{grid-column:1;grid-row:5;margin:0;width:100%}
+#portal-screen .hfm-host .cassette-status{grid-column:1;grid-row:6;text-align:left;margin:0;font-size:12px}
+#portal-screen .hfm-host .cassette-tracklist{grid-column:2;grid-row:2 / span 5;display:flex;flex-direction:column;min-width:0;width:100%;max-width:none;min-height:390px;max-height:570px;box-sizing:border-box;margin:0!important;background:#f3e7d6!important;padding:clamp(13px,2vw,22px)!important;border:1px solid #dbc2a8!important;border-radius:14px!important}
+#portal-screen .hfm-host .cassette-library-head{flex:0 0 auto}
+#portal-screen .hfm-host .cassette-library-tools{flex:0 0 auto}
+#portal-screen .hfm-host [data-cassette-list]{flex:1;display:flex;flex-direction:column;gap:6px;min-height:160px;max-height:none;overflow-y:auto;padding-right:5px;scrollbar-color:#b78e89 transparent}
+#portal-screen .hfm-host [data-cassette-list] button{width:100%;min-height:46px;flex:0 0 auto;background:#fffaf2;border-radius:9px;box-shadow:none}
+#portal-screen .hfm-host [data-cassette-list] button[aria-current=true]{background:#edd8d1!important;border-color:#a96e79!important}
+#portal-screen .hfm-host .cassette-library-head h3{font-size:clamp(21px,2.6vw,28px)}
+#portal-screen .hfm-host .cassette-no-results[hidden]{display:none!important}
+#portal-screen .hfm-host .hfm-moods-intro{text-align:center;max-width:620px;margin:2px auto 22px}
+#portal-screen .hfm-host .hfm-panel-label{font:700 10px/1.4 system-ui;letter-spacing:.15em;color:#9c626b}
+#portal-screen .hfm-host .hfm-moods-intro h2{font:normal clamp(31px,4.5vw,51px)/1.1 Georgia,serif;color:#563744;margin:10px 0}
+#portal-screen .hfm-host .hfm-moods-intro h2 em{color:#9b626b}
+#portal-screen .hfm-host .hfm-moods-intro p{font:14px/1.65 Georgia,serif;color:#735963;margin:0}
+#portal-screen .hfm-host .hfm-stations{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:22px auto}
+#portal-screen .hfm-host .hfm-stations button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;min-width:0;min-height:122px;padding:13px 8px;border:1px solid #d9bfb1;border-radius:15px;background:#fff8ed;color:#5c3d4a;cursor:pointer}
+#portal-screen .hfm-host .hfm-stations button[aria-pressed=true]{background:#613a4b;color:#fff0db;border-color:#613a4b;box-shadow:0 7px 19px #4227372b}
+#portal-screen .hfm-host .hfm-stations button small{font:700 11px system-ui;letter-spacing:.06em}
+#portal-screen .hfm-host .hfm-stations button span{font:30px/1 Georgia,serif}
+#portal-screen .hfm-host .hfm-stations button strong{font:600 12px/1.3 system-ui;overflow-wrap:anywhere}
+#portal-screen .hfm-host .hfm-receiver{max-width:760px;margin:24px auto;padding:clamp(18px,3vw,30px);background:linear-gradient(138deg,#704455,#462b3b 75%);border:7px solid #b89478;border-radius:20px;color:#fae5c7;box-shadow:0 14px 38px #301d2b3e,inset 0 0 0 2px #eed4a85b}
+#portal-screen .hfm-host .hfm-receiver-top{display:flex;justify-content:space-between;gap:10px;font:700 10px system-ui;letter-spacing:.14em}
+#portal-screen .hfm-host .hfm-receiver-body{display:flex;gap:clamp(15px,4vw,44px);align-items:center;justify-content:space-between;margin:20px 0}
+#portal-screen .hfm-host .hfm-receiver-screen{flex:1;min-width:0;padding:22px;background:#eed4a7;color:#432c34;border:6px inset #9b7b6b;border-radius:10px;box-shadow:inset 0 0 24px #8c624844}
+#portal-screen .hfm-host .hfm-receiver-screen>small{display:block;font:700 10px system-ui;letter-spacing:.15em}
+#portal-screen .hfm-host [data-frequency]{display:block;font:normal clamp(45px,8vw,90px)/1.05 Georgia,serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+#portal-screen .hfm-host [data-frequency] i{font:normal clamp(17px,2.8vw,30px) Georgia,serif;letter-spacing:0}
+#portal-screen .hfm-host [data-station-name]{display:block;font:600 14px system-ui}
+#portal-screen .hfm-host .hfm-levels{display:flex;align-items:end;gap:5px;height:26px;margin-top:12px}
+#portal-screen .hfm-host .hfm-levels i{display:block;flex:1;height:20%;border-radius:3px;background:#815366}
+#portal-screen .hfm-host .hfm-levels i:nth-child(3n+2){height:75%}
+#portal-screen .hfm-host .hfm-levels i:nth-child(4n){height:48%}
+#portal-screen .hfm-host .is-on-air .hfm-levels i{animation:hfm-equalizer .85s ease-in-out infinite alternate}
+#portal-screen .hfm-host .is-on-air .hfm-levels i:nth-child(2n){animation-delay:-.3s}
+@keyframes hfm-equalizer{to{height:96%}}
+#portal-screen .hfm-host .hfm-receiver-knob{width:clamp(65px,11vw,117px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:repeating-conic-gradient(#d8b88c 0deg 13deg,#8f6771 13deg 21deg);border:7px solid #e0bd8c;box-shadow:0 0 0 6px #3e2635,inset 0 0 0 12px #815263;flex:0 0 auto}
+#portal-screen .hfm-host .hfm-receiver-knob span{font:40px Georgia,serif;color:#ffdfaa}
+#portal-screen .hfm-host .hfm-tuning{display:flex;align-items:center;gap:12px}
+#portal-screen .hfm-host .hfm-tuning button{width:46px;height:43px;border:1px solid #c59e84;border-radius:12px;background:#efd6b0;color:#503341;cursor:pointer}
+#portal-screen .hfm-host .hfm-tuning label{display:flex;flex:1;flex-direction:column;gap:8px;font:700 10px system-ui;letter-spacing:.12em}
+#portal-screen .hfm-host .hfm-tuning input{width:100%;accent-color:#dcb58b}
+#portal-screen .hfm-host .hfm-mood-letter{display:flex;align-items:center;justify-content:space-between;gap:18px;max-width:760px;margin:20px auto 8px;padding:clamp(16px,3vw,25px);background:#fff9ee;border:1px solid #d9bea7;border-radius:15px}
+#portal-screen .hfm-host .hfm-mood-letter h3{font:normal clamp(22px,3vw,30px)/1.2 Georgia,serif;margin:7px 0;color:#613d4a}
+#portal-screen .hfm-host .hfm-mood-letter p{font:14px/1.55 Georgia,serif;color:#785c64;margin:0}
+#portal-screen .hfm-host .hfm-play-mood{flex:0 0 auto;min-height:46px;border:0;border-radius:999px;background:#613e50;color:#fff3df;padding:11px 21px;cursor:pointer}
+#portal-screen .hfm-host .hfm-radio-status{text-align:center;font:13px/1.5 system-ui;color:#735a60;margin:12px 0}
+#portal-screen .hfm-host .hfm-footer{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:25px;padding:clamp(20px,3vw,27px);background:#e7d6c5;border:1px solid #d2b7a3;border-radius:15px}
+#portal-screen .hfm-host .hfm-footer>div:first-child>span{font:700 10px system-ui;letter-spacing:.12em;color:#945f66}
+#portal-screen .hfm-host .hfm-footer strong{display:block;font:normal 25px Georgia,serif;margin:5px 0;color:#513643}
+#portal-screen .hfm-host .hfm-footer p{font:13px/1.5 Georgia,serif;margin:0;color:#7b5d65}
+#portal-screen .hfm-host .hfm-sleep>div{display:flex;flex-wrap:wrap;gap:6px}
+#portal-screen .hfm-host .hfm-sleep button{min-width:47px;min-height:38px;border:1px solid #c8a591;background:#fff5e6;color:#664855;border-radius:999px;cursor:pointer}
+#portal-screen .hfm-host .hfm-sleep button[aria-pressed=true]{background:#613d50;color:#fff2e1;border-color:#613d50}
+#portal-screen .hfm-host .hfm-sleep small{display:block;margin-top:8px;font:12px/1.4 system-ui;color:#715562}
+#portal-screen .hfm-host .hfm-signoff{text-align:center;margin:25px 0 0;font:700 10px/1.4 system-ui;letter-spacing:.18em;color:#8e6870}
+#portal-screen .hfm-host button:focus-visible,#portal-screen .hfm-host input:focus-visible{outline:3px solid #bc7d85!important;outline-offset:3px!important}
+@media(hover:hover){#portal-screen .hfm-host .hfm-bands button:hover{transform:translateY(-2px)}#portal-screen .hfm-host [data-cassette-list] button:hover{background:#f3e2d6}}
+@media(max-width:800px){#portal-screen .hfm-host .cassette-app{grid-template-columns:minmax(0,1fr)!important}#portal-screen .hfm-host .cassette-shell,#portal-screen .hfm-host .cassette-controls,#portal-screen .hfm-host .cassette-progress,#portal-screen .hfm-host .cassette-footer,#portal-screen .hfm-host .cassette-status,#portal-screen .hfm-host .cassette-tracklist{grid-column:1!important;grid-row:auto!important}#portal-screen .hfm-host .cassette-shell{max-width:560px;margin:0 auto}#portal-screen .hfm-host .cassette-tracklist{max-height:450px;min-height:320px}#portal-screen .hfm-host .hfm-stations{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:540px){#portal-screen .hfm-host .hfm-shell{border-radius:16px;padding:10px 9px 30px}#portal-screen .hfm-host .hfm-hero{padding:19px 15px}#portal-screen .hfm-host .hfm-hero h1{margin:28px 0 12px}#portal-screen .hfm-host .hfm-bands{gap:8px}#portal-screen .hfm-host .hfm-bands button{padding:12px 10px;min-height:127px}#portal-screen .hfm-host .hfm-bands button strong{font-size:19px}#portal-screen .hfm-host .hfm-bands button small{font-size:11px}#portal-screen .hfm-host .hfm-panel-eyebrow{font-size:9px}#portal-screen .hfm-host .cassette-app{padding:15px 10px!important}#portal-screen .hfm-host .cassette-shell{transform:none}#portal-screen .hfm-host .cassette-controls{flex-wrap:wrap}#portal-screen .hfm-host .cassette-tracklist{max-height:400px}#portal-screen .hfm-host .hfm-stations{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#portal-screen .hfm-host .hfm-stations button{min-height:100px}#portal-screen .hfm-host .hfm-receiver{padding:12px;border-width:5px}#portal-screen .hfm-host .hfm-receiver-screen{padding:12px;border-width:4px}#portal-screen .hfm-host .hfm-receiver-knob{width:57px;border-width:4px;box-shadow:none}#portal-screen .hfm-host .hfm-receiver-knob span{font-size:28px}#portal-screen .hfm-host .hfm-mood-letter{flex-direction:column;align-items:stretch}#portal-screen .hfm-host .hfm-footer{flex-direction:column;align-items:stretch}#portal-screen .hfm-host .hfm-sleep button{flex:1}}
+@media(prefers-reduced-motion:reduce){#portal-screen .hfm-host .hfm-bands button{transition:none}#portal-screen .hfm-host .is-on-air .hfm-levels i{animation:none}}
