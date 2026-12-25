@@ -121,6 +121,7 @@ export function mountRest(host){
    stage.querySelector('[data-fact]').textContent=`${skyMood(month)} · ${moonLabel(moon.age)} (approximate) · Look up and stay a while.`;
   }else{moonDiv.hidden=true;stage.querySelector('[data-fact]').textContent='A soft rain sound is optional. It starts only if you tap the sound button.'}
   const note=stage.querySelector('[data-note]');note.textContent=id==='rooftop'?'Watch the sky. Shooting stars arrive every few seconds.':id==='rain'?'Rain against the window. No need to hurry.':'Fireflies are having their own little party.';
+  if(id==='rooftop')sceneOn(canvasBox,'pointerdown',e=>{if(paused||reduce())return;const rect=canvasBox.getBoundingClientRect(),x=clamp((e.clientX-rect.left)/rect.width,.05,.70),y=clamp((e.clientY-rect.top)/rect.height,.02,.52);shoots.push({x,y,life:0,speed:.0006});note.textContent='You caught a little wish in the sky. ✦'});
   sceneOn(stage.querySelector('[data-moment]'),'click',()=>{note.textContent=id==='rooftop'?'Your wish has a little shooting star. ✦':littleLines[Math.floor(Math.random()*littleLines.length)];if(id==='rooftop'&&!reduce())shoots.push({x:.12+Math.random()*.48,y:.04+Math.random()*.22,life:0,speed:.0006})});
   sceneOn(stage.querySelector('[data-pause]'),'click',e=>{paused=!paused;e.currentTarget.setAttribute('aria-pressed',String(paused));e.currentTarget.textContent=paused?'▶ Resume movement':'Ⅱ Pause movement'});
   if(id==='rain')sceneOn(stage.querySelector('[data-sound]'),'click',e=>{toggleRain();e.currentTarget.textContent=rainOn?'☂ Rain sound: on':'☂ Rain sound: off'});
