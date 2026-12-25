@@ -34,7 +34,7 @@ async function check(engine,label,width,height){
     assert.equal(await page.locator(selector+' [data-pause]').getAttribute('aria-pressed'),'true');
     await page.locator(selector+' [data-pause]').click();
     if(id==='rooftop'){
-     assert.ok(await page.locator(selector+' .hideaway-moon svg path').count());
+     assert.ok(await page.locator(selector+' .hideaway-moon svg circle').count());
      assert.match(await page.locator(selector+' [data-fact]').innerText(),/moon/i);
     }
    }else{
