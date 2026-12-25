@@ -755,3 +755,48 @@
  z-index:4!important;
  touch-action:manipulation!important;
 }
+
+/* The four-game edition: night-sky atlas and animated tea ceremony. */
+#portal-screen[data-place="games"] .arcade-v2-heading>span{letter-spacing:.18em}
+#portal-screen[data-place="games"] .universe-atlas .universe-book{gap:7px}
+#portal-screen[data-place="games"] .universe-atlas .universe-book button{font-size:11px;min-height:42px;padding:8px 11px}
+#portal-screen[data-place="games"] .universe-atlas .universe-book button[disabled]{opacity:.4}
+#portal-screen[data-place="games"] .universe-atlas .universe-line-guide{stroke:#c5bce9;stroke-width:.23;stroke-opacity:.22;stroke-dasharray:1.1 1.4;pointer-events:none}
+#portal-screen[data-place="games"] .universe-atlas .universe-line-lit{stroke:#fbe4b5;stroke-width:.68;stroke-opacity:.95;stroke-linecap:round;filter:drop-shadow(0 0 2px #c7adf7);pointer-events:none}
+#portal-screen[data-place="games"] .universe-atlas .universe-point.is-found{color:#fff1c3;font-size:27px;text-shadow:0 0 12px #e8c5ff}
+#portal-screen[data-place="games"] .universe-atlas .universe-point.is-next{color:#fff3c5}
+#portal-screen[data-place="games"] .universe-atlas .universe-story{border:1px solid #aaa3d34d;background:#fff9ff0e;border-radius:16px;padding:14px 18px}
+#portal-screen[data-place="games"] .universe-atlas .universe-story>span{font:800 10px system-ui,sans-serif;letter-spacing:.13em;color:#d9c9f6}
+#portal-screen[data-place="games"] .universe-atlas .universe-story p{font:italic 16px/1.6 Georgia,serif;color:#f3eafa;margin:5px 0 0}
+#portal-screen[data-place="games"] .cafe-studio-scene{isolation:isolate}
+#portal-screen[data-place="games"] .cafe-visual{isolation:isolate}
+#portal-screen[data-place="games"] .cafe-pour-kettle{position:absolute;z-index:4;width:125px;height:115px;left:-62px;top:-25px;transform:translate(-48px,-35px) rotate(-28deg);opacity:0;pointer-events:none}
+#portal-screen[data-place="games"] .cafe-pour-kettle svg{height:100%;width:100%;filter:drop-shadow(0 8px 7px #654b4355)}
+#portal-screen[data-place="games"] .cafe-pour-stream{position:absolute;z-index:3;left:14%;top:38px;width:9px;height:120px;border-radius:70% 70% 55% 55%;background:linear-gradient(90deg,#9b5b3a,#e5b278,#b87b52);transform:rotate(-17deg) scaleY(0);transform-origin:top;opacity:0;box-shadow:0 0 6px #c8865088;pointer-events:none}
+#portal-screen[data-place="games"] .cafe-liquid{transform-origin:200px 118px;transform:scaleY(.23);opacity:.65}
+#portal-screen[data-place="games"] .cafe-spoon-art{opacity:0;transform-origin:200px 118px}
+#portal-screen[data-place="games"] .cafe-ripple-art{opacity:0;transform-origin:200px 118px}
+#portal-screen[data-place="games"] .cafe-studio-scene[data-phase=pour] .cafe-pour-kettle{opacity:1;animation:cafe-kettle-arrive .9s cubic-bezier(.2,.8,.3,1) both}
+#portal-screen[data-place="games"] .cafe-studio-scene[data-phase=pour] .cafe-pour-stream{opacity:1;animation:cafe-tea-flow 2.1s ease-in-out infinite}
+#portal-screen[data-place="games"] .cafe-studio-scene[data-phase=pour] .cafe-liquid{animation:cafe-cup-fill 1.9s ease-out both}
+#portal-screen[data-place="games"] .cafe-studio-scene[data-phase=stir] .cafe-liquid,
+#portal-screen[data-place="games"] .cafe-studio-scene[data-phase=serve] .cafe-liquid{transform:scaleY(1);opacity:1}
+#portal-screen[data-place="games"] .cafe-studio-scene[data-phase=stir] .cafe-spoon-art{opacity:1;animation:cafe-spoon-stir 1.25s ease-in-out infinite}
+#portal-screen[data-place="games"] .cafe-studio-scene[data-phase=stir] .cafe-ripple-art{opacity:.9;animation:cafe-ripple 1.4s ease-in-out infinite}
+#portal-screen[data-place="games"] .cafe-studio-scene[data-phase=serve] .cafe-steam-art{opacity:1;animation:cafe-steam 2s ease-in-out infinite alternate}
+#portal-screen[data-place="games"] .cafe-studio-scene[data-base=tea] .cafe-liquid{fill:#a36b45}
+#portal-screen[data-place="games"] .cafe-studio-scene[data-base=coffee] .cafe-liquid{fill:#714b3c}
+#portal-screen[data-place="games"] .cafe-studio-scene[data-base=milk] .cafe-liquid{fill:#e7d7ba}
+@keyframes cafe-kettle-arrive{0%{transform:translate(-65px,-35px) rotate(-40deg);opacity:0}70%{opacity:1}100%{transform:translate(0,0) rotate(10deg);opacity:1}}
+@keyframes cafe-tea-flow{0%{transform:rotate(-17deg) scaleY(0);opacity:0}18%,75%{transform:rotate(-17deg) scaleY(1);opacity:1}100%{transform:rotate(-17deg) scaleY(.08);opacity:0}}
+@keyframes cafe-cup-fill{0%{transform:scaleY(.2);opacity:.6}100%{transform:scaleY(1);opacity:1}}
+@keyframes cafe-spoon-stir{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(20deg)}}
+@keyframes cafe-ripple{0%{transform:scale(.75);opacity:0}35%{opacity:.8}100%{transform:scale(1.12);opacity:0}}
+@media(max-width:520px){#portal-screen[data-place="games"] .cafe-pour-kettle{left:-18px;top:-20px;width:96px}#portal-screen[data-place="games"] .cafe-pour-stream{left:22%}}
+@media(prefers-reduced-motion:reduce){
+ #portal-screen[data-place="games"] .cafe-studio-scene[data-phase=pour] .cafe-pour-kettle{animation:none;opacity:1;transform:rotate(10deg)}
+ #portal-screen[data-place="games"] .cafe-studio-scene[data-phase=pour] .cafe-pour-stream{animation:none;opacity:1;transform:rotate(-17deg) scaleY(1)}
+ #portal-screen[data-place="games"] .cafe-studio-scene[data-phase=pour] .cafe-liquid{animation:none;transform:scaleY(1);opacity:1}
+ #portal-screen[data-place="games"] .cafe-studio-scene[data-phase=stir] .cafe-spoon-art,
+ #portal-screen[data-place="games"] .cafe-studio-scene[data-phase=stir] .cafe-ripple-art{animation:none;opacity:1}
+}
