@@ -2,7 +2,7 @@ import {store,beginVisit} from './store.js';
 import {mountHug} from './hug.js?v=3';
 import {initFlowerWhispers} from './flower-whispers.js?v=3';
 import {mountFlowers} from './flowers.js?v=6';
-import {mountRoom} from './new-home.js?v=35';
+import {mountRoom} from './new-home.js?v=36';
 import {initAudioUI,startSound} from './audio.js';
 import {move} from './animation.js';
 const root=document.querySelector('#scene-root'),frame=document.querySelector('#app');
