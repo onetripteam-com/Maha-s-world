@@ -1,7 +1,14 @@
 {
-  "version": 2,
-  "note": "Original uploaded filenames are preserved exactly. Display titles are derived from each filename. 46 files verified in assets/music on 2026-12-24.",
+  "version": 3,
+  "note": "Generated from assets/music. Add an audio file to that folder and the playlist updater includes it automatically. Featured tracks appear first.",
   "tracks": [
+    {
+      "id": "track-10",
+      "title": "Gonna be okay",
+      "artist": "Maha's mixtape",
+      "src": "./assets/music/Gonna be okay.mp3",
+      "featured": true
+    },
     {
       "id": "track-01",
       "title": "Agar Tum Khao",
@@ -55,12 +62,6 @@
       "title": "Girl in my story",
       "artist": "Maha's mixtape",
       "src": "./assets/music/Girl in my story.mp3"
-    },
-    {
-      "id": "track-10",
-      "title": "Gonna be okay",
-      "artist": "Maha's mixtape",
-      "src": "./assets/music/Gonna be okay.mp3"
     },
     {
       "id": "track-11",
