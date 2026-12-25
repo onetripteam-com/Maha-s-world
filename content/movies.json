@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "collectionTitle": "Mini Days with Maha",
   "collectionIntro": "Little journeys, beautiful places and moments worth keeping. No episode numbers, just a new story whenever you feel like exploring.",
   "films": [
@@ -80,7 +80,8 @@
           "still": null
         }
       ],
-      "suggestedVideo": "./assets/video/mini-days-with-maha/kerala.mp4"
+      "suggestedVideo": "./assets/video/mini-days-with-maha/kerala.mp4",
+      "posterImage": "./assets/video/mini-days-with-maha/posters/kerala.webp"
     },
     {
       "id": "bangalore",
@@ -159,7 +160,8 @@
           "still": null
         }
       ],
-      "suggestedVideo": "./assets/video/mini-days-with-maha/bangalore.mp4"
+      "suggestedVideo": "./assets/video/mini-days-with-maha/bangalore.mp4",
+      "posterImage": "./assets/video/mini-days-with-maha/posters/bangalore.webp"
     },
     {
       "id": "bangalore-food",
@@ -238,7 +240,8 @@
           "still": null
         }
       ],
-      "suggestedVideo": "./assets/video/mini-days-with-maha/bangalore-food.mp4"
+      "suggestedVideo": "./assets/video/mini-days-with-maha/bangalore-food.mp4",
+      "posterImage": "./assets/video/mini-days-with-maha/posters/bangalore-food.webp"
     },
     {
       "id": "kuwait",
@@ -317,7 +320,8 @@
           "still": null
         }
       ],
-      "suggestedVideo": "./assets/video/mini-days-with-maha/kuwait.mp4"
+      "suggestedVideo": "./assets/video/mini-days-with-maha/kuwait.mp4",
+      "posterImage": "./assets/video/mini-days-with-maha/posters/kuwait.webp"
     },
     {
       "id": "ladakh",
@@ -396,7 +400,8 @@
           "still": null
         }
       ],
-      "suggestedVideo": "./assets/video/mini-days-with-maha/ladakh.mp4"
+      "suggestedVideo": "./assets/video/mini-days-with-maha/ladakh.mp4",
+      "posterImage": "./assets/video/mini-days-with-maha/posters/ladakh.webp"
     },
     {
       "id": "manali",
@@ -475,7 +480,8 @@
           "still": null
         }
       ],
-      "suggestedVideo": "./assets/video/mini-days-with-maha/manali.mp4"
+      "suggestedVideo": "./assets/video/mini-days-with-maha/manali.mp4",
+      "posterImage": "./assets/video/mini-days-with-maha/posters/manali.webp"
     },
     {
       "id": "nepal",
@@ -554,7 +560,8 @@
           "still": null
         }
       ],
-      "suggestedVideo": "./assets/video/mini-days-with-maha/nepal.mp4"
+      "suggestedVideo": "./assets/video/mini-days-with-maha/nepal.mp4",
+      "posterImage": "./assets/video/mini-days-with-maha/posters/nepal.webp"
     }
   ]
 }
