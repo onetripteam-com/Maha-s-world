@@ -14,7 +14,7 @@ async function check(engine,label,width,height){
   const page=await ctx.newPage(),errors=[];page.setDefaultTimeout(30000);
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base,{waitUntil:'domcontentloaded'});
-  await page.locator('.room-scene.new-home').waitFor();
+  await page.locator('#home-menu-trigger').waitFor();
   if(width<760){await page.locator('#home-menu-trigger').click();await page.locator('#home-menu [data-visit="rest"]').click()}
   else await page.locator('[data-door="rest"]').click();
   await page.locator('#portal-screen[data-place="rest"].portal-arrived').waitFor();
