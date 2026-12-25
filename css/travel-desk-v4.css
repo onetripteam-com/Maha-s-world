@@ -719,7 +719,7 @@
  background:#8cb5bd!important;
 }
 #portal-screen[data-place="travel"] .travel-desk-v4 .atlas-watercolor{
- object-fit:fill!important;filter:none!important;
+ object-fit:contain!important;filter:none!important;
 }
 #portal-screen[data-place="travel"] .travel-desk-v4 .atlas-map-layer{
  transform-origin:69% 47%!important;
@@ -1163,3 +1163,7 @@
   flex:1 1 100%!important;margin-right:0!important;
  }
 }
+
+/* Preserve image geometry throughout the atlas and travel gallery. */
+#portal-screen[data-place="travel"] .travel-desk-v4 .atlas-watercolor{object-fit:contain!important;object-position:center!important}
+#portal-screen[data-place="travel"] .travel-desk-v4 :is(img,video){max-width:100%;object-position:center}
