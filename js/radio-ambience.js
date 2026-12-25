@@ -10,20 +10,36 @@ const P={
  rain:{low:280,high:4200,gain:.29,mod:.13,depth:.12}
 };
 export function makeRadioAtmosphere(){
- let context=null,nodes=[],activeStation=null,version=0;
+ let context=null,nodes=[],activeStation=null,version=0,recording=null;
  const stop=()=>{
   version++;
   const old=context;
+  if(recording){recording.pause();recording.removeAttribute('src');recording.load();recording=null;}
   context=null;activeStation=null;
   for(const n of nodes){try{n.stop?.()}catch{}try{n.disconnect()}catch{}}
   nodes=[];
   if(old)old.close().catch(()=>{});
  };
- const start=async station=>{
+ const start=async(station,audioUrl=null)=>{
   stop();
+  const ticket=version;
+  // When real ambience is supplied later, use it before synthesized fallback.
+  if(typeof audioUrl==='string'&&/^\.\/assets\/fm\/[a-z0-9-]+\.(mp3|wav|ogg|m4a)$/i.test(audioUrl)){
+   const player=new Audio(new URL(audioUrl,document.baseURI).href);
+   recording=player;player.loop=true;player.volume=.65;player.preload='auto';
+   try{
+    await player.play();
+    if(ticket!==version){player.pause();return false}
+    activeStation=station;return true;
+   }catch(error){
+    if(ticket!==version)return false;
+    player.pause();recording=null;
+    console.warn('Using synthesized fallback soundscape',error);
+   }
+  }
   const AC=window.AudioContext||window.webkitAudioContext;
   if(!AC)return false;
-  const ticket=version,p=P[station]||P.rain;
+  const p=P[station]||P.rain;
   try{
    const ac=new AC();context=ac;await ac.resume();
    if(ticket!==version){ac.close().catch(()=>{});return false}
