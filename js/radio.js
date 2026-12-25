@@ -14,7 +14,7 @@ export function mountRadio(host){
  const $=sel=>host.querySelector(sel);
  const cassetteHost=$('[data-cassette-host]');
  let unmountCassette=()=>{};
- const stopMood=()=>{request++;atmosphere.stop();refreshMoodButton()};
+ const stopMood=()=>{request++;atmosphere.stop();const button=$('[data-play-mood]');if(button)button.disabled=false;refreshMoodButton()};
  function refreshMoodButton(){
   const button=$('[data-play-mood]');
   if(button){button.textContent=atmosphere.active?'Ⅱ Stop atmosphere':'▶ Hear this place';button.setAttribute('aria-pressed',String(atmosphere.active));}
