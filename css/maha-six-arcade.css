@@ -653,3 +653,27 @@
 @media(prefers-reduced-motion:reduce){
  #portal-screen[data-place="games"] .universe-point.is-next,#portal-screen[data-place="games"] .sugar-piece.sugar-hinted,#portal-screen[data-place="games"] .cafe-steam-art{animation:none!important}
 }
+
+#portal-screen[data-place="games"] .postcard-game{background:linear-gradient(145deg,#fcf3df,#e7e4d3)!important;border:1px solid #cbbbaa!important}
+#portal-screen[data-place="games"] .postcard-head>span{font:800 10px system-ui,sans-serif;color:#96765c;letter-spacing:.17em}
+#portal-screen[data-place="games"] .postcard-head p{font:15px/1.6 Georgia,serif;margin:0;color:#6b685d}
+#portal-screen[data-place="games"] .postcard-tabs{display:flex;flex-wrap:wrap;gap:8px}
+#portal-screen[data-place="games"] .postcard-tabs button{border:1px solid #c8c5aa;background:#fef9e9;color:#696455;border-radius:30px;padding:10px 15px;font:700 12px system-ui,sans-serif}
+#portal-screen[data-place="games"] .postcard-tabs button[aria-pressed=true]{background:#667e69;color:#fff9e8}
+#portal-screen[data-place="games"] .postcard-progress{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font:800 11px system-ui,sans-serif;letter-spacing:.08em;color:#80705b}
+#portal-screen[data-place="games"] .postcard-art{position:relative;aspect-ratio:16/9;min-height:240px;max-height:480px;border:12px solid #fff9e9;border-radius:20px;overflow:hidden;box-shadow:0 12px 28px #6559443d;background:linear-gradient(130deg,#b0c7ac,#e8d0ae)}
+#portal-screen[data-place="games"] .postcard-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#portal-screen[data-place="games"] .postcard-art>span{position:absolute;left:16px;bottom:15px;padding:9px 14px;border-radius:40px;background:#fff7e4df;color:#5b5e4d;font:800 10px system-ui,sans-serif;letter-spacing:.13em}
+#portal-screen[data-place="games"] .postcard-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#portal-screen[data-place="games"] .postcard-options button{min-height:54px;padding:12px 18px;border-radius:13px;border:1px solid #c6bea2;background:#fff9ed;color:#4f5d4f;font:700 14px system-ui,sans-serif}
+#portal-screen[data-place="games"] .postcard-options button.is-correct{background:#d7e8d1;border-color:#69926c}
+#portal-screen[data-place="games"] .postcard-options button.is-wrong{background:#f6ddd8}
+#portal-screen[data-place="games"] .postcard-fact{padding:14px 18px;border-radius:14px;border:1px solid #dfd4be;background:#fff8e8;font:14px/1.6 Georgia,serif;color:#695d52}
+#portal-screen[data-place="games"] .postcard-fact strong{font-size:19px}
+#portal-screen[data-place="games"] .postcard-fact p{margin:5px 0 0}
+#portal-screen[data-place="games"] .postcard-actions{display:flex;gap:9px;flex-wrap:wrap}
+#portal-screen[data-place="games"] .postcard-actions button{padding:11px 18px;border-radius:30px;border:1px solid #9cac94;background:#617b67;color:#fff6e3;font:700 13px system-ui,sans-serif}
+@media(max-width:510px){
+ #portal-screen[data-place="games"] .postcard-options{grid-template-columns:1fr}
+ #portal-screen[data-place="games"] .postcard-art{min-height:205px;border-width:6px}
+}
