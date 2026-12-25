@@ -1,8 +1,13 @@
 /* Small offline fallback; always fetch current JavaScript and CSS first. */
-const VERSION='maha-worlds-v22.38.0';
+const VERSION='maha-worlds-v22.39.0';
 const BASE=new URL('./',self.location.href);
 const CORE=[
  './','./index.html','./css/style.css','./js/main.js',
+ './js/portal.js','./js/places.js','./js/letters.js','./js/letter-unlocks.js',
+ './js/radio.js','./js/radio-ambience.js','./js/cassette.js','./content/mixtape.json',
+ './js/cinema.js','./js/travel.js','./js/special-days.js',
+ './css/living-room-photo.css','./css/cinema-posters.css','./css/travel-desk-v4.css','./css/special-days.css',
+ './assets/rooms/maha-kuwait.webp','./assets/special-days/christmas.avif',
  './css/arcade-scroll-architecture.css','./css/maha-six-arcade.css',
  './js/arcade.js','./js/games/match-core.js','./js/games/sugar-garden.js',
  './js/games/sky-universe.js','./js/games/chai-cafe-studio.js',
