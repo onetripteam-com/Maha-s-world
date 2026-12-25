@@ -46,20 +46,20 @@ export function mountArcade(host,{onStamp=()=>{},autoPlayId=null}={}){
   const stage=host.querySelector('[data-stage]');
   function paint(){const c=CABINETS[index],a=stats(c.id);
    stage.innerHTML=`<div class="arcade-v2-art arcade-v2-art-${c.id}" style="--scene-accent:${c.colour};--scene-light:${c.accent}">
-      <span class="arcade-v2-scene-glow"></span><span class="arcade-v2-big-icon" aria-hidden="true">${c.icon}</span>
+      <img class="arcade-v3-artwork" src="./assets/arcade/${c.id}.svg" alt="" loading="eager" decoding="async"><span class="arcade-v2-scene-glow" aria-hidden="true"></span>
       <span class="arcade-v2-art-label">${escape(c.marquee)}</span></div>
       <div class="arcade-v2-details"><span class="arcade-v2-eyebrow">LITTLE WORLD ${String(index+1).padStart(2,'0')} / ${CABINETS.length}</span>
       <h3>${escape(c.name)}</h3><p>${escape(c.blurb)}</p><span class="arcade-v2-progress">${a.stamp?'✦ Already explored':'♡ Waiting to be explored'}</span></div>`;
    host.querySelector('[data-count]').textContent=`${index+1} of ${CABINETS.length}`;
    host.querySelector('[data-dots]').innerHTML=CABINETS.map((x,i)=>`<button type="button" data-pip="${i}" aria-label="Choose ${escape(x.name)}" aria-pressed="${i===index}"></button>`).join('');
-   host.querySelector('[data-grid]').innerHTML=CABINETS.map((x,i)=>`<button type="button" data-pick="${i}" aria-pressed="${i===index}"><span>${x.icon}</span><strong>${escape(x.name)}</strong></button>`).join('');
+   host.querySelector('[data-grid]').innerHTML=CABINETS.map((x,i)=>`<button type="button" data-pick="${i}" aria-pressed="${i===index}"><img src="./assets/arcade/${x.id}.svg" alt="" loading="lazy" decoding="async"><strong>${escape(x.name)}</strong><span class="arcade-v3-card-action" aria-hidden="true">PLAY ↗</span></button>`).join('');
   }
   function select(i){if(showing!=='lobby')return;index=(i+CABINETS.length)%CABINETS.length;paint();}
   host.querySelector('[data-prev]').addEventListener('click',()=>select(index-1));
   host.querySelector('[data-next]').addEventListener('click',()=>select(index+1));
   host.querySelector('[data-play]').addEventListener('click',()=>launch());
   host.querySelector('[data-dots]').addEventListener('click',e=>{const b=e.target.closest('[data-pip]');if(b)select(Number(b.dataset.pip))});
-  host.querySelector('[data-grid]').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b)select(Number(b.dataset.pick))});
+  host.querySelector('[data-grid]').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b){select(Number(b.dataset.pick));}});
   let start=null;
   stage.addEventListener('pointerdown',e=>{if(e.isPrimary)start={x:e.clientX,y:e.clientY,id:e.pointerId};});
   stage.addEventListener('pointerup',e=>{if(!start||start.id!==e.pointerId)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;start=null;if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.2)select(index+(dx<0?1:-1))});
