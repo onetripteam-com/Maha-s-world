@@ -1,0 +1,60 @@
+name: Arcade studio quality
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'js/arcade.js'
+      - 'js/games/**'
+      - 'css/maha-six-arcade.css'
+      - 'css/arcade-scroll-architecture.css'
+      - 'assets/arcade/**'
+      - 'qa/arcade-studio-smoke.mjs'
+      - 'tests/arcade-match-core.test.mjs'
+      - '.github/workflows/arcade-quality.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: arcade-studio-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  arcade-logic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate Arcade JavaScript syntax
+        run: |
+          node --check js/arcade.js
+          for file in js/games/{match-core,sugar-garden,sky-universe,little-joys,chocolate-mystery,chai-cafe-studio,place-gallery}.js; do node --check "$file"; done
+      - name: Run deterministic match-three tests
+        run: node --test tests/arcade-match-core.test.mjs
+
+  arcade-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install real Chromium and WebKit engines
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium webkit
+      - name: Test all six games on mobile and desktop
+        run: node qa/arcade-studio-smoke.mjs
+      - name: Keep actual gameplay screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arcade-studio-screenshots
+          path: qa/ui-audit-screens/arcade-*.png
+          if-no-files-found: ignore
+          retention-days: 14
