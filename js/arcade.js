@@ -31,16 +31,43 @@ export function mountArcade(host,{onStamp=()=>{},autoPlayId=null}={}){
    '<div class="arcade-info-rule"></div><div class="arcade-info-stats"><span>'+(record.stamp?'✳ PASSPORT STAMPED':'○ A FRESH CABINET')+'</span><strong>BEST '+record.best.toLocaleString('en-IN')+'</strong></div>'+
    '<small>Arrow keys, swipe, or use the cabinet controls. No rankings. No pressure.</small>';
  };
- function lobby(){showing='lobby';paused=false;current=null;host.innerHTML=`<div class="arcade-app arcade-lobby"><div class="arcade-sign"><span class="sign-sparks">✦ ✳ ✦</span> THE SLIGHTLY SILLY ARCADE <small>NO REAL COINS WERE HARMED</small></div><div class="cabinet-switcher"><button class="cabinet-arrow" data-prev type="button" aria-label="Previous cabinet">‹</button><div class="cabinet-stage" id="cabinet-stage" tabindex="0" role="group" aria-label="Arcade cabinet. Swipe to change games.">${markup(CABINETS[index])}</div><button class="cabinet-arrow" data-next type="button" aria-label="Next cabinet">›</button></div><div class="arcade-pips" aria-label="Game ${index+1} of ${CABINETS.length}">${CABINETS.map((c,i)=>`<button type="button" data-pip="${i}" aria-label="See ${c.name}" aria-pressed="${i===index}">${i===index?'●':'○'}</button>`).join('')}</div><button class="arcade-play" type="button" data-play>◉ INSERT COIN & PLAY</button><p class="arcade-footnote">Swipe the cabinet. Six little adventures. Absolutely no pressure.</p><div class="arcade-stamps" aria-label="Passport stamps">${CABINETS.map(c=>`<span class="${stats(c.id).stamp?'earned':''}" title="${c.name}">${c.icon}</span>`).join('')}</div><aside class="arcade-info" aria-live="polite">${renderDossier(CABINETS[index])}</aside></div>`;
-  host.querySelector('[data-prev]').addEventListener('click',()=>turn(-1));host.querySelector('[data-next]').addEventListener('click',()=>turn(1));
-  host.querySelector('[data-play]').addEventListener('click',()=>launch());host.querySelectorAll('[data-pip]').forEach(b=>b.addEventListener('click',()=>turn(0,+b.dataset.pip)));
-  const stage=host.querySelector('.cabinet-stage');let startX=null,startY=null;
-  stage.addEventListener('pointerdown',e=>{startX=e.clientX;startY=e.clientY});
-  stage.addEventListener('pointerup',e=>{if(startX===null)return;const dx=e.clientX-startX,dy=e.clientY-startY;startX=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))turn(dx<0?1:-1)});
-  stage.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();turn(1)}if(e.key==='ArrowLeft'){e.preventDefault();turn(-1)}if(e.key==='Enter'){e.preventDefault();launch()}});
+ function lobby(){showing='lobby';paused=false;current=null;
+  host.innerHTML=`<div class="arcade-app arcade-lobby arcade-lobby-v2">
+    <header class="arcade-v2-heading"><span>✦ THE SLIGHTLY SILLY ARCADE ✦</span><h2>Little adventures, just for you.</h2><p>Choose a little world. Stay as long as you like.</p></header>
+    <div class="arcade-v2-feature" aria-label="Selected game">
+      <button class="arcade-v2-nav" data-prev type="button" aria-label="Previous game">‹</button>
+      <div class="arcade-v2-scene" data-stage tabindex="0" role="group" aria-label="Selected game. Swipe left or right to browse."></div>
+      <button class="arcade-v2-nav" data-next type="button" aria-label="Next game">›</button>
+    </div>
+    <div class="arcade-v2-under"><div class="arcade-v2-count" data-count></div><div class="arcade-v2-dots" data-dots></div></div>
+    <button class="arcade-v2-play" type="button" data-play>Enter this little world <span aria-hidden="true">↗</span></button>
+    <div class="arcade-v2-collection"><span>OR PICK YOUR ADVENTURE</span><div class="arcade-v2-grid" data-grid></div></div>
+  </div>`;
+  const stage=host.querySelector('[data-stage]');
+  function paint(){const c=CABINETS[index],a=stats(c.id);
+   stage.innerHTML=`<div class="arcade-v2-art arcade-v2-art-${c.id}" style="--scene-accent:${c.colour};--scene-light:${c.accent}">
+      <span class="arcade-v2-scene-glow"></span><span class="arcade-v2-big-icon" aria-hidden="true">${c.icon}</span>
+      <span class="arcade-v2-art-label">${escape(c.marquee)}</span></div>
+      <div class="arcade-v2-details"><span class="arcade-v2-eyebrow">LITTLE WORLD ${String(index+1).padStart(2,'0')} / ${CABINETS.length}</span>
+      <h3>${escape(c.name)}</h3><p>${escape(c.blurb)}</p><span class="arcade-v2-progress">${a.stamp?'✦ Already explored':'♡ Waiting to be explored'}</span></div>`;
+   host.querySelector('[data-count]').textContent=`${index+1} of ${CABINETS.length}`;
+   host.querySelector('[data-dots]').innerHTML=CABINETS.map((x,i)=>`<button type="button" data-pip="${i}" aria-label="Choose ${escape(x.name)}" aria-pressed="${i===index}"></button>`).join('');
+   host.querySelector('[data-grid]').innerHTML=CABINETS.map((x,i)=>`<button type="button" data-pick="${i}" aria-pressed="${i===index}"><span>${x.icon}</span><strong>${escape(x.name)}</strong></button>`).join('');
+  }
+  function select(i){if(showing!=='lobby')return;index=(i+CABINETS.length)%CABINETS.length;paint();}
+  host.querySelector('[data-prev]').addEventListener('click',()=>select(index-1));
+  host.querySelector('[data-next]').addEventListener('click',()=>select(index+1));
+  host.querySelector('[data-play]').addEventListener('click',()=>launch());
+  host.querySelector('[data-dots]').addEventListener('click',e=>{const b=e.target.closest('[data-pip]');if(b)select(Number(b.dataset.pip))});
+  host.querySelector('[data-grid]').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b)select(Number(b.dataset.pick))});
+  let start=null;
+  stage.addEventListener('pointerdown',e=>{if(e.isPrimary)start={x:e.clientX,y:e.clientY,id:e.pointerId};});
+  stage.addEventListener('pointerup',e=>{if(!start||start.id!==e.pointerId)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;start=null;if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.2)select(index+(dx<0?1:-1))});
+  stage.addEventListener('pointercancel',()=>{start=null});
+  stage.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();select(index+1)}else if(e.key==='ArrowLeft'){e.preventDefault();select(index-1)}else if(e.key==='Enter'){e.preventDefault();launch()}});
+  paint();
  }
- function turn(n,absolute){const next=Number.isFinite(absolute)?absolute:getIndex(index+n);if(next===index)return;index=next;goodSound('tap');const stage=host.querySelector('.cabinet-stage');if(!stage)return;const old=stage.firstElementChild;stage.innerHTML=markup(CABINETS[index]);const dossier=host.querySelector('.arcade-info');if(dossier)dossier.innerHTML=renderDossier(CABINETS[index]);stage.classList.remove('cabinet-turn');void stage.offsetWidth;stage.classList.add('cabinet-turn');host.querySelector('.arcade-pips').innerHTML=CABINETS.map((c,i)=>`<button type="button" data-pip="${i}" aria-label="See ${c.name}" aria-pressed="${i===index}">${i===index?'●':'○'}</button>`).join('');host.querySelectorAll('[data-pip]').forEach(b=>b.addEventListener('click',()=>turn(0,+b.dataset.pip))); }
- async function launch(){if(showing!=='lobby'||disposed)return;showing='loading';goodSound('coin');const app=host.querySelector('.arcade-app');app.classList.add('coin-inserting');const coin=document.createElement('span');coin.className='falling-coin';coin.textContent='◉';app.append(coin);await new Promise(r=>entryTimer=setTimeout(r,reduced()?20:570));if(disposed||showing!=='loading')return;await startGame(CABINETS[index].id);}
+ async function launch(){if(showing!=='lobby'||disposed)return;showing='loading';goodSound('coin');const app=host.querySelector('.arcade-app');app.classList.add('coin-inserting');await new Promise(r=>entryTimer=setTimeout(r,reduced()?20:180));if(disposed||showing!=='loading')return;await startGame(CABINETS[index].id);}
  async function startGame(id){if(game){game.stop();game=null}showing='playing';paused=false;current=id;host.innerHTML=`<div class="arcade-app arcade-active arcade-active-${id}"><div class="arcade-game-bar"><button type="button" data-cabinets aria-label="Return to arcade cabinets">‹ Cabinets</button><span>◉ ${CABINETS.find(x=>x.id===id).name}</span><button type="button" data-arcade-mute aria-pressed="${muted}" aria-label="${muted?'Enable':'Mute'} arcade game sounds">${muted?'♩':'♫'}</button></div><div class="arcade-game-board" id="arcade-game-board"><p>Warming up the cabinet…</p></div><div class="arcade-control-row"><button type="button" data-pause>Ⅱ Pause</button><button type="button" data-restart>↻ Restart</button></div><div class="arcade-pause-curtain" hidden><strong>PAUSED</strong><span>Even a highly unofficial arcade allows breaks.</span><button type="button" data-resume>▶ Resume</button></div></div>`;
   let mod;
   try { mod=await MODULES[id](); }
