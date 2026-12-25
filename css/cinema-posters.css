@@ -160,3 +160,17 @@
   padding:8px 10px!important;
  }
 }
+
+/* Fullscreen remains an accessible, compact icon-only control. */
+#portal-screen[data-place="movies"] .cinema-button-row [data-fullscreen]{
+ display:grid!important;
+ place-items:center!important;
+ width:46px!important;
+ min-width:46px!important;
+ max-width:46px!important;
+ height:44px!important;
+ padding:0!important;
+ font-size:23px!important;
+ line-height:1!important;
+ flex:0 0 46px!important;
+}
