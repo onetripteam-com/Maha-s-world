@@ -14,7 +14,7 @@ import {reduce} from './animation.js';
 const MODULE_LOADERS={
  letters:()=>import('./letters.js?v=21'),
  games:()=>import('./arcade.js'),
- movies:()=>import('./cinema.js?v=7'),
+ movies:()=>import('./cinema.js?v=8'),
  music:()=>import('./radio.js?v=10'),
  travel:()=>import('./travel.js?v=6'),
  garden:()=>import('./garden.js'),
