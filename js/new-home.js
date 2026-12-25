@@ -10,7 +10,6 @@ import {mountPocketPeek} from './pocket-peek.js';
 import {mountOriginalRoomArt} from './original-room-art.js';
 import {mountLivingRoomPhoto} from './room-photo-stage.js';
 import {physicalObjectMarkup,bouquetObjectMarkup} from './physical-room-objects.js';
-import {mountMemoryTools} from './memory.js';
 
 // Short welcome lines adapted from the existing letters, not generic slogans.
 const welcomeWhispers=[
@@ -305,7 +304,7 @@ root.querySelector('#room-traces').innerHTML=`${store.get('postcardPinned')?'<bu
  const roomToolbar=room.querySelector(".room-top-controls");
  const soundButton=appHeader?.querySelector("#sound-toggle");
  if(appHeader&&roomToolbar&&soundButton)appHeader.insertBefore(roomToolbar,soundButton);
- const disposeKitchen=()=>{};const disposeLivingPhoto=mountLivingRoomPhoto(room,chosen);const disposeLife=mountAtelierLife(room);const disposeCinema=mountCinematicHome(room);const disposePeek=mountPocketPeek(room);const disposeOriginalArt=mountOriginalRoomArt(room);const disposeMemory=mountMemoryTools(root);const timer=setInterval(()=>{
+ const disposeKitchen=()=>{};const disposeLivingPhoto=mountLivingRoomPhoto(room,chosen);const disposeLife=mountAtelierLife(room);const disposeCinema=mountCinematicHome(room);const disposePeek=mountPocketPeek(room);const disposeOriginalArt=mountOriginalRoomArt(room);const disposeMemory=()=>{};const timer=setInterval(()=>{
  const currentDay=kuwaitParts().date;
  if(currentDay!==lastKuwaitDate){
   lastKuwaitDate=currentDay;const next=specialRoomDay();
