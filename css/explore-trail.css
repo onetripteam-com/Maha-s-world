@@ -50,3 +50,15 @@
  #app .home-menu .explore-treasure-actions{grid-column:1/-1}
  #app .home-menu .explore-treasure-actions button{flex:1 1 120px}
 }
+
+/* Explore is now a welcoming note and a clean directory of rooms. */
+#app .home-menu .home-about{margin:22px 0 24px;padding:clamp(18px,3vw,30px);border:1px solid #bda78b78;border-radius:20px;background:linear-gradient(150deg,#fff9ef,#f4e6d6);box-shadow:0 9px 24px #4c302311}
+#app .home-menu .home-about h3{font:400 clamp(24px,3.3vw,35px)/1.2 Georgia,serif;color:#503e39;margin:10px 0 15px}
+#app .home-menu .home-about p{font:clamp(14px,1.5vw,16px)/1.8 Georgia,serif;color:#55463f;margin:0 0 13px}
+#app .home-menu .home-about p:last-child{margin-bottom:0}
+#app .home-menu .room-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#app .home-menu .room-shortcuts button{min-height:52px;text-align:left;white-space:normal}
+#app .home-menu .room-footer{margin-top:20px}
+#app .home-menu .room-footer>div{display:flex;flex-wrap:wrap;gap:10px}
+[data-door="music"],[data-visit="music"],[data-target-door="music"],[data-room-hotspot="music"],[data-room-object="music"],[data-room-object="kitchen"],[data-door="kitchen"],[data-visit="kitchen"],#sound-toggle,.kitchen-corner,.kitchen-trigger{display:none!important}
+@media(max-width:520px){#app .home-menu .room-shortcuts{grid-template-columns:1fr}#app .home-menu .home-about{padding:18px}#app .home-menu .home-about p{line-height:1.65}}
