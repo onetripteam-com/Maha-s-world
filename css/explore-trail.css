@@ -60,5 +60,5 @@
 #app .home-menu .room-shortcuts button{min-height:52px;text-align:left;white-space:normal}
 #app .home-menu .room-footer{margin-top:20px}
 #app .home-menu .room-footer>div{display:flex;flex-wrap:wrap;gap:10px}
-[data-door="music"],[data-visit="music"],[data-target-door="music"],[data-room-hotspot="music"],[data-room-object="music"],[data-room-object="kitchen"],[data-door="kitchen"],[data-visit="kitchen"],#sound-toggle,.kitchen-corner,.kitchen-trigger{display:none!important}
+[data-visit="music"],[data-room-object="kitchen"],[data-door="kitchen"],[data-visit="kitchen"],.kitchen-corner,.kitchen-trigger{display:none!important}
 @media(max-width:520px){#app .home-menu .room-shortcuts{grid-template-columns:1fr}#app .home-menu .home-about{padding:18px}#app .home-menu .home-about p{line-height:1.65}}
