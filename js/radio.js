@@ -2,7 +2,7 @@
 import {store} from './store.js';
 import {startSound,soundEffect,radioStatic} from './audio.js';
 import {isMediaMuted} from './media-control.js';
-import {makeRadioAtmosphere} from './radio-ambience.js?v=2';
+import {makeRadioAtmosphere} from './radio-ambience.js?v=3';
 import {mountCassette} from './cassette.js?v=6';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const moods={forest:'♧',ocean:'≈',night:'☾',birds:'♫',rain:'☂'};
@@ -69,7 +69,7 @@ export function mountRadio(host){
   const ticket=++request;
   cassetteHost.dispatchEvent(new CustomEvent('maha:radio-play'));
   const button=$('[data-play-mood]');if(button)button.disabled=true;
-  const ok=await atmosphere.start(stations[stationIndex].id);
+  const ok=await atmosphere.start(stations[stationIndex].id,stations[stationIndex].ambientAudio);
   if(disposed||ticket!==request)return;
   if(button)button.disabled=false;
   refreshMoodButton();
