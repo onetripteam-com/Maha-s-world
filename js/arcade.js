@@ -2,7 +2,7 @@
 import {store} from './store.js';
 import {startSound,soundEffect} from './audio.js';
 const MODULES={};
-MODULES.sugar=()=>import('./games/sugar-garden.js?v=1');
+MODULES.sugar=()=>import('./games/sugar-garden.js?v=2');
 MODULES.stars=()=>import('./games/sky-universe.js?v=1');
 MODULES.joys=()=>import('./games/little-joys.js?v=1');
 MODULES.kitkat=()=>import('./games/chocolate-mystery.js?v=1');
