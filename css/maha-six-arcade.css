@@ -677,3 +677,23 @@
  #portal-screen[data-place="games"] .postcard-options{grid-template-columns:1fr}
  #portal-screen[data-place="games"] .postcard-art{min-height:205px;border-width:6px}
 }
+
+/* Small, silent illustrative previews. No media download, no autoplay audio. */
+#portal-screen[data-place="games"] .arcade-v2-art{overflow:hidden}
+#portal-screen[data-place="games"] .arcade-v3-artwork{transform:scale(1.025);transform-origin:center;animation:arcade-art-breathe 9s ease-in-out infinite alternate}
+#portal-screen[data-place="games"] .arcade-v2-art-stars .arcade-v3-artwork{animation:arcade-art-universe 13s ease-in-out infinite alternate}
+#portal-screen[data-place="games"] .arcade-v2-art-sugar .arcade-v3-artwork{animation:arcade-art-garden 7s ease-in-out infinite alternate}
+#portal-screen[data-place="games"] .arcade-v2-nav:active{transform:scale(.94)}
+#portal-screen[data-place="games"] .arcade-v2-grid button:hover{transform:translateY(-2px)}
+#portal-screen[data-place="games"] .arcade-v2-grid button:hover img{filter:saturate(1.08)}
+@keyframes arcade-art-breathe{to{transform:scale(1.095) translate(-1%,.7%)}}
+@keyframes arcade-art-universe{to{transform:scale(1.11) rotate(.9deg);filter:brightness(1.16)}}
+@keyframes arcade-art-garden{to{transform:scale(1.065);filter:saturate(1.13)}}
+/* Dedicated match-board gesture surface: vertical tile swaps must not be eaten
+   by browser scrolling, but scrolling anywhere outside the board still works. */
+#portal-screen[data-place="games"] .sugar-board-v3,
+#portal-screen[data-place="games"] .sugar-piece{touch-action:none!important}
+@media(prefers-reduced-motion:reduce){
+ #portal-screen[data-place="games"] .arcade-v3-artwork{animation:none!important;transform:none!important}
+ #portal-screen[data-place="games"] .arcade-v2-grid button:hover{transform:none!important}
+}
