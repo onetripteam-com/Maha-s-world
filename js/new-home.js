@@ -312,7 +312,7 @@ root.querySelector('#room-traces').innerHTML=`${store.get('postcardPinned')?'<bu
  root.querySelector('#take-me-anywhere').onclick=()=>{
    // A meaningful suggestion for this hour rather than a random roulette.
    const p=copyForRoom(visits).period;
-   const picks={morning:'garden',afternoon:'games',dusk:'music',night:'rest'};
+   const picks={morning:'letters',afternoon:'games',dusk:'travel',night:'rest'};
    const id=picks[p]||'letters';
    const door=root.querySelector('[data-door="'+id+'"]');
    if(door)portal.open(id,door);
