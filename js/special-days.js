@@ -15,3 +15,11 @@ export function specialRoomDay(now=new Date()){
  return SPECIAL_ROOM_DAYS.find(day=>occasionDate(day.rule,year)===today)||null;
 }
 export function specialRoomImage(day){return day?'./assets/special-days/'+day.image:null;}
+/** Always show a working room if seasonal artwork has not been published yet. */
+export const SPECIAL_ROOM_FALLBACK='./assets/rooms/maha-kuwait.webp';
+export function preloadSpecialRoomImage(day){
+ const src=specialRoomImage(day);
+ if(!src)return Promise.resolve(SPECIAL_ROOM_FALLBACK);
+ if(typeof Image==='undefined')return Promise.resolve(src);
+ return new Promise(resolve=>{const image=new Image();image.onload=()=>resolve(src);image.onerror=()=>resolve(SPECIAL_ROOM_FALLBACK);image.src=src;});
+}
