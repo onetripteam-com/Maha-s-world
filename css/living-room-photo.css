@@ -77,7 +77,7 @@
 }
 .cinematic-room[data-room-photo-scene="original"] #room-bouquet .real-vase{
  position:absolute!important;
- left:8%;top:-38%;width:84%;height:76%;
+ left:17%;top:-30%;width:84%;height:76%;
  display:block!important;visibility:visible!important;opacity:.95!important;
  transform:none!important;filter:drop-shadow(0 3px 4px #12140b4d)!important;
  pointer-events:none!important;
