@@ -49,39 +49,30 @@ export function makeRadioAtmosphere(){
     if(seconds)o.stop(startAt+seconds);
     nodes.push(o,g);return {o,g};
    };
-   if(station==='rain'){
-    // Fine rainfall with sparse, very quiet individual drops.
-    const drops=ac.createBuffer(1,Math.round(ac.sampleRate*.12),ac.sampleRate);
-    const d=drops.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(ac.sampleRate*.014));
-    for(let j=0;j<70;j++){
-     const t=ac.currentTime+.15+j*.17+Math.random()*.15;
-     const drop=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
-     drop.buffer=drops;f.type='bandpass';f.frequency.value=800+Math.random()*2600;f.Q.value=1.3;
-     g.gain.value=.018+Math.random()*.014;drop.connect(f).connect(g).connect(bus);
-     drop.start(t);nodes.push(drop,f,g);
+   if(station==='rain'||station==='stream'||station==='forest'){
+    // Small events are written into a looping buffer, so they continue for as long
+    // as the station is playing rather than stopping after a few seconds.
+    const events=ac.createBuffer(1,length,ac.sampleRate),v=events.getChannelData(0);
+    const spacing=station==='rain'?.11:station==='stream'?.27:.64;
+    const count=Math.floor(8/spacing);
+    for(let j=0;j<count;j++){
+     const t=j*spacing+(Math.random()-.5)*spacing*.65;
+     const begin=Math.max(0,Math.round(t*ac.sampleRate));
+     const dur=station==='rain'?.055:station==='stream'?.16:.23;
+     const n=Math.min(v.length-begin,Math.round(dur*ac.sampleRate));
+     const f=station==='forest'?950+Math.random()*900:station==='stream'?260+Math.random()*360:1100+Math.random()*1600;
+     for(let k=0;k<n;k++){
+      const sec=k/ac.sampleRate;
+      const env=Math.pow(Math.sin(Math.PI*k/n),2);
+      const sound=station==='rain'?(Math.random()*2-1)*Math.exp(-sec*90):
+       Math.sin(2*Math.PI*(f*sec+(station==='forest'?230: -170)*sec*sec))*env;
+      v[begin+k]+=sound*(station==='rain'?.30:station==='stream'?.065:.058);
+     }
     }
-   }
-   if(station==='stream'){
-    // A few gentle, irregular water-like bubbling tones over moving water.
-    for(let j=0;j<65;j++){
-     const t=ac.currentTime+.2+j*.19+Math.random()*.19;
-     const f=290+Math.random()*510;
-     const {o,g}=osc(f,'sine',0,t,.10+Math.random()*.13);
-     o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.58,t+.10);
-     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.013,t+.015);
-     g.gain.exponentialRampToValueAtTime(.0001,t+.115);
-    }
-   }
-   if(station==='forest'){
-    // Intermittent chirps over light leafy wind.
-    for(let j=0;j<34;j++){
-     const t=ac.currentTime+.4+j*.38+Math.random()*.6,f=930+Math.random()*1050;
-     const {o,g}=osc(f,'sine',0,t,.18);
-     o.frequency.setValueAtTime(f,t);o.frequency.linearRampToValueAtTime(f*1.27,t+.07);
-     o.frequency.linearRampToValueAtTime(f*.94,t+.15);
-     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.025,t+.025);
-     g.gain.exponentialRampToValueAtTime(.0001,t+.17);
-    }
+    const accents=ac.createBufferSource(),accentGain=ac.createGain();
+    accents.buffer=events;accents.loop=true;accentGain.gain.value=.85;
+    accents.connect(accentGain).connect(bus);accents.start();
+    nodes.push(accents,accentGain);
    }
    if(station==='ocean'||station==='breeze'){
     // A gentle rise and fall, slow for surf, a little lighter for wind.
