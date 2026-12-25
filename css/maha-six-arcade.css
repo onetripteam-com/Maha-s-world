@@ -238,3 +238,246 @@
  position:relative;z-index:1;justify-self:center;align-self:end;
  margin:0 0 14px;box-shadow:0 2px 12px #211b1b55;
 }
+
+/* ARCADE 2.0 — storybook game selector, not a simulated plastic cabinet */
+#portal-screen[data-place="games"] .arcade-lobby-v2{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ gap:18px!important;width:min(100%,940px)!important;margin:0 auto!important;
+ padding:16px clamp(8px,2vw,20px) 46px!important;height:auto!important;
+ min-height:0!important;overflow:visible!important;
+ font-family:Georgia,serif;color:#493f40;
+}
+#portal-screen[data-place="games"] .arcade-v2-heading{text-align:center;padding:8px 0 0}
+#portal-screen[data-place="games"] .arcade-v2-heading>span,
+#portal-screen[data-place="games"] .arcade-v2-collection>span{
+ font:800 10px/1.4 system-ui,sans-serif;letter-spacing:.2em;color:#986c62;
+}
+#portal-screen[data-place="games"] .arcade-v2-heading h2{
+ margin:8px 0!important;font:normal clamp(28px,4.5vw,46px)/1.1 Georgia,serif!important;
+ color:#534344;
+}
+#portal-screen[data-place="games"] .arcade-v2-heading p{
+ margin:0!important;font:15px/1.6 Georgia,serif;color:#786963;
+}
+#portal-screen[data-place="games"] .arcade-v2-feature{
+ display:grid;grid-template-columns:54px minmax(0,1fr) 54px;align-items:center;
+ gap:10px;min-width:0;
+}
+#portal-screen[data-place="games"] .arcade-v2-nav{
+ display:grid;place-items:center;width:54px;height:64px;
+ border:1px solid #d4b8a8!important;border-radius:18px!important;
+ background:#fff5e9!important;color:#795b60!important;
+ font:normal 42px/1 Georgia,serif!important;
+ box-shadow:0 4px 15px #4a36351c;cursor:pointer;
+ touch-action:manipulation;position:relative;z-index:3;
+}
+#portal-screen[data-place="games"] .arcade-v2-nav:hover{background:#f4ddc8!important}
+#portal-screen[data-place="games"] .arcade-v2-scene{
+ display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+ background:#fff8ee;border:1px solid #d7bfae;border-radius:25px;
+ overflow:hidden;min-width:0;min-height:320px;
+ box-shadow:0 14px 36px #45372e20;
+ touch-action:pan-y;user-select:none;
+}
+#portal-screen[data-place="games"] .arcade-v2-art{
+ position:relative;min-height:320px;display:flex;align-items:center;justify-content:center;
+ isolation:isolate;overflow:hidden;background:var(--scene-accent);
+}
+#portal-screen[data-place="games"] .arcade-v2-art:before{
+ content:"";position:absolute;inset:-30%;
+ background:radial-gradient(circle at 50% 45%,var(--scene-light),transparent 52%);
+ opacity:.6;z-index:-1;
+}
+#portal-screen[data-place="games"] .arcade-v2-art:after{
+ content:"✦　·　✧　·　✦";position:absolute;top:18px;left:18px;
+ color:#fff6e2a8;font:24px Georgia,serif;letter-spacing:12px;
+}
+#portal-screen[data-place="games"] .arcade-v2-big-icon{
+ font:clamp(96px,13vw,154px)/1 system-ui,sans-serif;
+ filter:drop-shadow(0 17px 20px #382d3450);
+}
+#portal-screen[data-place="games"] .arcade-v2-art-label{
+ position:absolute;bottom:20px;left:20px;right:20px;
+ text-align:center;color:#fff7ed;font:800 11px/1.5 system-ui,sans-serif;
+ letter-spacing:.2em;text-shadow:0 2px 7px #3025267a;
+}
+#portal-screen[data-place="games"] .arcade-v2-art-stars{
+ background:radial-gradient(ellipse at 40% 60%,#344b82,#10142d 75%);
+}
+#portal-screen[data-place="games"] .arcade-v2-art-stars:before{
+ background:radial-gradient(circle at 36% 35%,#7b7db9a8,transparent 44%),radial-gradient(circle at 72% 70%,#c4a0db66,transparent 30%);
+ opacity:1;
+}
+#portal-screen[data-place="games"] .arcade-v2-art-guess{
+ background:linear-gradient(150deg,#7baca1,#e7c9a6);
+}
+#portal-screen[data-place="games"] .arcade-v2-art-cafe{
+ background:linear-gradient(150deg,#718e76,#cfa481);
+}
+#portal-screen[data-place="games"] .arcade-v2-details{
+ display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+ padding:clamp(20px,3vw,38px);gap:13px;
+}
+#portal-screen[data-place="games"] .arcade-v2-eyebrow{
+ color:#986b65;font:800 10px/1.5 system-ui,sans-serif;letter-spacing:.17em;
+}
+#portal-screen[data-place="games"] .arcade-v2-details h3{
+ font:normal clamp(27px,3.5vw,42px)/1.1 Georgia,serif!important;
+ margin:0!important;color:#483c3e;
+}
+#portal-screen[data-place="games"] .arcade-v2-details p{
+ font:clamp(14px,1.6vw,16px)/1.6 Georgia,serif!important;
+ color:#6c5d59;margin:0!important;
+}
+#portal-screen[data-place="games"] .arcade-v2-progress{
+ font:700 12px system-ui,sans-serif;color:#87715f;
+ padding:8px 12px;border-radius:50px;background:#f3e5d6;
+}
+#portal-screen[data-place="games"] .arcade-v2-under{
+ display:flex;align-items:center;justify-content:center;gap:20px;
+}
+#portal-screen[data-place="games"] .arcade-v2-count{
+ font:700 12px system-ui,sans-serif;color:#816b61;
+}
+#portal-screen[data-place="games"] .arcade-v2-dots{display:flex;gap:9px;align-items:center}
+#portal-screen[data-place="games"] .arcade-v2-dots button{
+ width:11px;height:11px;min-width:11px;padding:0;border:0;
+ background:#d9c1ae;border-radius:50%;cursor:pointer;
+}
+#portal-screen[data-place="games"] .arcade-v2-dots button[aria-pressed=true]{
+ width:25px;border-radius:10px;background:#9d7275;
+}
+#portal-screen[data-place="games"] .arcade-v2-play{
+ align-self:center;width:min(100%,350px);min-height:54px;
+ background:#544349!important;color:#fff6e9!important;
+ border:1px solid #866a66!important;border-radius:50px!important;
+ font:800 14px/1.4 system-ui,sans-serif!important;
+ box-shadow:0 8px 22px #3c2d2b30;cursor:pointer;
+}
+#portal-screen[data-place="games"] .arcade-v2-play span{margin-left:12px}
+#portal-screen[data-place="games"] .arcade-v2-collection{
+ display:flex;flex-direction:column;gap:12px;margin-top:8px;
+}
+#portal-screen[data-place="games"] .arcade-v2-grid{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+}
+#portal-screen[data-place="games"] .arcade-v2-grid button{
+ display:flex;align-items:center;gap:12px;text-align:left;
+ min-height:75px;padding:13px!important;
+ border:1px solid #d8c4b4!important;border-radius:16px!important;
+ background:#fff8ed!important;color:#5b4a46!important;cursor:pointer;
+}
+#portal-screen[data-place="games"] .arcade-v2-grid button[aria-pressed=true]{
+ background:#f1ddd2!important;border-color:#a67b78!important;
+ box-shadow:inset 0 0 0 1px #a67b78;
+}
+#portal-screen[data-place="games"] .arcade-v2-grid button span{font-size:29px}
+#portal-screen[data-place="games"] .arcade-v2-grid button strong{
+ font:700 12px/1.4 system-ui,sans-serif;overflow-wrap:anywhere;
+}
+#portal-screen[data-place="games"] .arcade-lobby-v2 button:focus-visible{
+ outline:3px solid #8c5966!important;outline-offset:3px!important;
+}
+/* Each game owns a distinctive world, while the outer frame stays cohesive. */
+#portal-screen[data-place="games"] .maha-game{
+ background:linear-gradient(150deg,#fff9ef,#f7eadf)!important;
+ border:1px solid #d5bba7!important;
+ box-shadow:0 18px 44px #372d2c24!important;
+}
+#portal-screen[data-place="games"] .maha-game:has(.maha-starfield){
+ background:linear-gradient(150deg,#171e37,#222b4a 65%,#393253)!important;
+ border-color:#606184!important;color:#e7e5fa!important;
+}
+#portal-screen[data-place="games"] .maha-game:has(.maha-starfield) h2,
+#portal-screen[data-place="games"] .maha-game:has(.maha-starfield) .maha-game-intro,
+#portal-screen[data-place="games"] .maha-game:has(.maha-starfield) [data-feedback]{
+ color:#eae8fb!important;
+}
+#portal-screen[data-place="games"] .maha-game:has(.maha-starfield) .maha-game-kicker{color:#d9c9ff}
+#portal-screen[data-place="games"] .maha-game:has(.maha-starfield) .maha-status{
+ background:#ffffff18;color:#f0e6ff;
+}
+#portal-screen[data-place="games"] .maha-starfield{
+ background:
+ radial-gradient(ellipse at 22% 38%,#7d6aa760 0,transparent 37%),
+ radial-gradient(ellipse at 80% 70%,#3f8da45c 0,transparent 30%),
+ radial-gradient(ellipse at 45% 50%,#2b3f77,#0c1228 76%)!important;
+ border:1px solid #7b78a6!important;min-height:360px!important;
+ box-shadow:inset 0 0 85px #090b20,0 12px 30px #05091950;
+}
+#portal-screen[data-place="games"] .maha-starfield:before{
+ content:"";inset:0;opacity:1;
+ background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#d2b8f9 1px,transparent 1.5px),radial-gradient(#a7d8fa 1px,transparent 1.5px);
+ background-size:53px 59px,89px 79px,127px 113px;
+ background-position:11px 18px,35px 47px,73px 14px;
+}
+#portal-screen[data-place="games"] .maha-starfield:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(ellipse at 40% 55%,transparent 35%,#070b22a8 100%);
+}
+#portal-screen[data-place="games"] .maha-starfield [data-stars]{z-index:2}
+#portal-screen[data-place="games"] .maha-starfield svg{z-index:1}
+#portal-screen[data-place="games"] .maha-starfield [data-stars] button{
+ font-size:30px!important;text-shadow:0 0 8px #f3e3ff;
+}
+#portal-screen[data-place="games"] .maha-starfield [data-stars] button.is-next{
+ color:#fff0b5!important;font-size:38px!important;
+ text-shadow:0 0 12px #ffe0a1,0 0 28px #e1c6ff,0 0 50px #b8b4ff;
+}
+#portal-screen[data-place="games"] .maha-match-board{
+ background:linear-gradient(140deg,#8bbaa3,#597f79)!important;
+ border:6px solid #f1dcbf!important;
+ box-shadow:0 13px 26px #38524736,inset 0 0 0 2px #6b9a89;
+}
+#portal-screen[data-place="games"] .maha-match-board button{
+ background:linear-gradient(145deg,#fffaf0,#e8f3e3)!important;
+ border:1px solid #e7dfc6!important;
+ box-shadow:0 4px 0 #477567!important;
+}
+#portal-screen[data-place="games"] .maha-mystery-scene{
+ background:radial-gradient(ellipse at 50% 32%,#fff1d8,#e4c7a9 70%,#b99479)!important;
+ border:7px solid #f7e7ce!important;box-shadow:0 12px 25px #6a4c3a24;
+}
+#portal-screen[data-place="games"] .maha-cafe-counter{
+ background:radial-gradient(ellipse at 50% 30%,#fff0d0,#d6e2c7 70%,#aac3ab)!important;
+ border:7px solid #f8e8d3!important;
+ box-shadow:0 10px 26px #596d5430;
+}
+#portal-screen[data-place="games"] .maha-joy-scene{
+ background-image:linear-gradient(#e9e0d3a8,#e9e0d3a8),url('./../assets/rooms/maha-living-room.webp')!important;
+ background-size:cover!important;background-position:center!important;
+}
+#portal-screen[data-place="games"] .maha-joy-decor{opacity:.48}
+@media(max-width:700px){
+ #portal-screen[data-place="games"] .arcade-v2-feature{
+  grid-template-columns:38px minmax(0,1fr) 38px;gap:5px;
+ }
+ #portal-screen[data-place="games"] .arcade-v2-nav{
+  width:38px;height:60px;font-size:32px!important;border-radius:12px!important;
+ }
+ #portal-screen[data-place="games"] .arcade-v2-scene{
+  display:flex;flex-direction:column;min-height:0;border-radius:19px;
+ }
+ #portal-screen[data-place="games"] .arcade-v2-art{min-height:195px;height:195px}
+ #portal-screen[data-place="games"] .arcade-v2-big-icon{font-size:88px}
+ #portal-screen[data-place="games"] .arcade-v2-details{
+  padding:18px;gap:9px;
+ }
+ #portal-screen[data-place="games"] .arcade-v2-details h3{font-size:27px!important}
+ #portal-screen[data-place="games"] .arcade-v2-details p{font-size:13px!important}
+ #portal-screen[data-place="games"] .arcade-v2-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+ }
+ #portal-screen[data-place="games"] .arcade-v2-grid button{
+  padding:9px!important;gap:7px;min-height:67px;
+ }
+ #portal-screen[data-place="games"] .arcade-v2-grid button span{font-size:24px}
+ #portal-screen[data-place="games"] .arcade-starfield{min-height:300px}
+}
+@media(max-width:370px){
+ #portal-screen[data-place="games"] .arcade-v2-grid{grid-template-columns:1fr}
+ #portal-screen[data-place="games"] .arcade-v2-feature{
+  grid-template-columns:32px minmax(0,1fr) 32px;
+ }
+ #portal-screen[data-place="games"] .arcade-v2-nav{width:32px}
+}
