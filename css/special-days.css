@@ -38,31 +38,3 @@
 .cinematic-room[data-seasonal-fallback="true"] .photographed-vase-flowers{
  display:block!important;
 }
-
-/* Christmas artwork already contains the flowers in its photographed vase.
-   Do not float a second, separately positioned SVG bouquet/vase over it. */
-#app .cinematic-room[data-theme="special"]:not([data-seasonal-fallback="true"]) #room-bouquet .real-vase,
-#app .cinematic-room[data-theme="special"]:not([data-seasonal-fallback="true"]) #room-bouquet .live-flowers,
-#app .cinematic-room[data-theme="special"]:not([data-seasonal-fallback="true"]) #room-bouquet .vase-glass,
-#app .cinematic-room[data-theme="special"]:not([data-seasonal-fallback="true"]) #room-bouquet .object-drawing{
- display:none!important;
-}
-#app .cinematic-room[data-theme="special"]:not([data-seasonal-fallback="true"]) #room-bouquet{
- background:transparent!important;
- border:0!important;
- box-shadow:none!important;
-}
-
-/* The Christmas photo has an empty ceramic vase. Keep the chosen flowers,
-   align them with its opening, and never draw a second vase. */
-#app .cinematic-room[data-theme="special"]:not([data-seasonal-fallback="true"]) #room-bouquet .real-vase{
- display:block!important;
- visibility:visible!important;
- opacity:1!important;
-}
-#app .cinematic-room[data-theme="special"]:not([data-seasonal-fallback="true"]) #room-bouquet .live-flowers{
- display:block!important;
-}
-#app .cinematic-room[data-theme="special"]:not([data-seasonal-fallback="true"]) #room-bouquet .vase-glass{
- display:none!important;
-}
