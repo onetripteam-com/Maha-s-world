@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {specialRoomDay,SPECIAL_ROOM_DAYS,specialRoomImage} from '../js/special-days.js';
+import {specialRoomDay,SPECIAL_ROOM_DAYS,specialRoomImage,preloadSpecialRoomImage,SPECIAL_ROOM_FALLBACK} from '../js/special-days.js';
 const inKuwait=(year,month,day,hour=12)=>new Date(Date.UTC(year,month-1,day,hour-3));
 test('seven unique special scenes with correctly assigned images',()=>{
  assert.equal(SPECIAL_ROOM_DAYS.length,7);
@@ -26,4 +26,14 @@ test('23:59 Kuwait stays locked, midnight Kuwait unlocks, next midnight closes',
  assert.equal(specialRoomDay(new Date('2026-12-24T21:00:00Z'))?.id,'christmas');
  assert.equal(specialRoomDay(new Date('2026-12-25T20:59:59Z'))?.id,'christmas');
  assert.equal(specialRoomDay(new Date('2026-12-25T21:00:00Z')),null);
+});
+
+test('missing special-day artwork falls back without hiding existing room features',async()=>{
+ const OriginalImage=globalThis.Image;
+ class BrokenImage{set src(value){this.requested=value;queueMicrotask(()=>this.onerror?.());}}
+ globalThis.Image=BrokenImage;
+ try{
+  for(const day of SPECIAL_ROOM_DAYS)assert.equal(await preloadSpecialRoomImage(day),SPECIAL_ROOM_FALLBACK,day.id);
+  assert.equal(await preloadSpecialRoomImage(null),SPECIAL_ROOM_FALLBACK);
+ }finally{if(OriginalImage===undefined)delete globalThis.Image;else globalThis.Image=OriginalImage;}
 });
