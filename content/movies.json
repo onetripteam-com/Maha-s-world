@@ -1,12 +1,12 @@
 {
-  "version": 1,
+  "version": 2,
   "films": [
     {
       "id": "kerala",
       "title": "Kerala, Slowly",
-      "eyebrow": "A LOVE LETTER TO SMALL THINGS",
+      "eyebrow": "EPISODE 01 · THROUGH MAHA'S LENS",
       "duration": 36,
-      "tag": "The little things deserve screen time",
+      "tag": "Backwaters, misty hills, monsoon rain and the quiet beauty of Kerala",
       "poster": [
         "#4d766c",
         "#d5bf8f"
@@ -20,8 +20,8 @@
         {
           "at": 0,
           "duration": 7,
-          "title": "A different kind of morning",
-          "caption": "The first light on a sleepy street.",
+          "title": "Morning on the backwaters",
+          "caption": "The water wakes before the world.",
           "motif": "palms",
           "colors": [
             "#3e786c",
@@ -32,8 +32,8 @@
         {
           "at": 7,
           "duration": 7,
-          "title": "A cup and a long pause",
-          "caption": "Not everything needs a plan.",
+          "title": "Walking through Fort Kochi",
+          "caption": "Old streets, sea breeze and stories in the walls.",
           "motif": "chai",
           "colors": [
             "#8e6e52",
@@ -44,8 +44,8 @@
         {
           "at": 14,
           "duration": 8,
-          "title": "The road home",
-          "caption": "A familiar turn. An unfamiliar feeling.",
+          "title": "Munnar in the mist",
+          "caption": "Tea gardens disappear into the clouds.",
           "motif": "road",
           "colors": [
             "#355c51",
@@ -56,8 +56,8 @@
         {
           "at": 22,
           "duration": 7,
-          "title": "Monsoon has opinions",
-          "caption": "Some rain refuses to be background noise.",
+          "title": "A gentle monsoon",
+          "caption": "Rain makes the smallest details feel cinematic.",
           "motif": "rain",
           "colors": [
             "#4d6973",
@@ -68,8 +68,8 @@
         {
           "at": 29,
           "duration": 7,
-          "title": "Kerala, slowly",
-          "caption": "The credits can wait.",
+          "title": "A slower sunset",
+          "caption": "A final quiet moment before the day ends.",
           "motif": "palms",
           "colors": [
             "#617b63",
@@ -77,6 +77,16 @@
           ],
           "still": null
         }
+      ],
+      "location": "Kerala, India",
+      "category": "Travel documentary",
+      "status": "awaiting-footage",
+      "clips": [
+        "./assets/video/kerala-slowly/01-backwaters.mp4",
+        "./assets/video/kerala-slowly/02-fort-kochi.mp4",
+        "./assets/video/kerala-slowly/03-munnar.mp4",
+        "./assets/video/kerala-slowly/04-monsoon.mp4",
+        "./assets/video/kerala-slowly/05-sunset.mp4"
       ]
     },
     {
@@ -155,7 +165,9 @@
           ],
           "still": null
         }
-      ]
+      ],
+      "status": "archive-preview",
+      "category": "Illustrated preview"
     },
     {
       "id": "places",
@@ -245,7 +257,9 @@
           ],
           "still": null
         }
-      ]
+      ],
+      "status": "archive-preview",
+      "category": "Illustrated preview"
     },
     {
       "id": "trailer",
@@ -335,7 +349,11 @@
           ],
           "still": null
         }
-      ]
+      ],
+      "status": "archive-preview",
+      "category": "Illustrated preview"
     }
-  ]
+  ],
+  "collectionTitle": "Through Maha's Lens",
+  "collectionIntro": "A quiet collection of cinematic journeys through beautiful places, streets, coastlines and night skies."
 }
