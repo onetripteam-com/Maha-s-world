@@ -19,11 +19,12 @@ export function mountLivingRoomPhoto(room,chosen=[]){
  const generatedKuwait='./assets/rooms/maha-kuwait.webp';
  const originalKuwait='./assets/rooms/maha-living-room.webp';
  let kuwaitMissing=false;
+ const missingSeasonal=new Set();
  image.src=generatedKuwait;
  image.addEventListener('error',()=>{
   // The approved photo is optional until its WebP has been uploaded to the repo.
   if(room.dataset.theme==='special'&&image.getAttribute('src')===specialRoomImage(specialRoomDay())){
-   image.src=generatedKuwait;return;
+   missingSeasonal.add(image.getAttribute('src'));setTheme();return;
   }
   if(!kuwaitMissing&&image.getAttribute('src')===generatedKuwait){
    kuwaitMissing=true;
@@ -35,7 +36,7 @@ export function mountLivingRoomPhoto(room,chosen=[]){
  image.addEventListener('load',()=>{
   room.dataset.roomPhoto='ready';
   room.dataset.kuwaitPhoto=image.getAttribute('src')===generatedKuwait?'ready':'fallback';
-  if(room.dataset.theme==='story')syncFlowers('story');
+  if(room.dataset.theme==='story'||room.dataset.seasonalFallback==='true')syncFlowers('story');
  });
  layer.append(image);
  const flowerLayer=document.createElement('div');
@@ -109,7 +110,7 @@ export function mountLivingRoomPhoto(room,chosen=[]){
  function setTheme(){
   const special=room.dataset.theme==='special'?specialRoomDay():null;
   const active=room.dataset.theme==='special'?Boolean(special):Boolean(sceneImages[room.dataset.theme]);
-  const id=active?room.dataset.theme:'story';
+  const id=active&&!(special&&missingSeasonal.has(specialRoomImage(special)))?room.dataset.theme:'story';
   const src=id==='special'?specialRoomImage(special):id==='story'&&kuwaitMissing?originalKuwait:'./assets/rooms/'+sceneImages[id];
   if(image.getAttribute('src')!==src)image.src=src;
   const region=placements[id]||placements.story;
@@ -119,6 +120,7 @@ export function mountLivingRoomPhoto(room,chosen=[]){
     ['--object-x','--object-y','--object-w','--object-h'].forEach((key,i)=>btn.style.setProperty(key,coords[i]+'%'));
   }
   // A bouquet is a living souvenir: it must appear in all three rooms.
+  room.dataset.seasonalFallback=String(Boolean(special&&id==='story'));
   flowerLayer.hidden=id==='special';
   if(id!=='special')syncFlowers(id);
   flowerLayer.setAttribute('aria-hidden','true');
