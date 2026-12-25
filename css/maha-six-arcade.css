@@ -697,3 +697,15 @@
  #portal-screen[data-place="games"] .arcade-v3-artwork{animation:none!important;transform:none!important}
  #portal-screen[data-place="games"] .arcade-v2-grid button:hover{transform:none!important}
 }
+
+#portal-screen[data-place="games"] .cafe-personalize{display:grid;grid-template-columns:minmax(190px,.75fr) minmax(0,1.25fr);gap:14px;padding:13px;border:1px solid #d6dfc6;border-radius:16px;background:#fffdf0}
+#portal-screen[data-place="games"] .cafe-personalize label{display:flex;flex-direction:column;gap:8px;font:700 12px system-ui,sans-serif;color:#557160}
+#portal-screen[data-place="games"] .cafe-personalize input{width:100%;min-height:44px;box-sizing:border-box;border:1px solid #aebfa5;border-radius:12px;padding:10px 12px;background:#fff;color:#3e5245;font:14px system-ui,sans-serif}
+#portal-screen[data-place="games"] .cafe-themes{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+#portal-screen[data-place="games"] .cafe-themes>span{width:100%;font:800 10px system-ui,sans-serif;letter-spacing:.08em;color:#66886c}
+#portal-screen[data-place="games"] .cafe-themes button{border:1px solid #becfb7;background:#eff6e7;color:#52755d;border-radius:22px;padding:9px 12px;font:700 11px system-ui,sans-serif}
+#portal-screen[data-place="games"] .cafe-themes button[aria-pressed=true]{background:#73967a;color:white}
+#portal-screen[data-place="games"] .cafe-studio-scene[data-theme=evening]{filter:sepia(.18) saturate(1.12)}
+#portal-screen[data-place="games"] .cafe-studio-scene[data-theme=rain]{filter:hue-rotate(14deg) saturate(.82) brightness(.96)}
+#portal-screen[data-place="games"] .arcade-active:has(.arcade-pause-curtain:not([hidden])) .mini-game *{animation-play-state:paused!important}
+@media(max-width:650px){#portal-screen[data-place="games"] .cafe-personalize{grid-template-columns:1fr}}
