@@ -73,7 +73,7 @@ export function makePortalSystem({room,frame,visits,lastVisit,onReturn}){
   } else if(place.id==='garden'){
    unmountPlace=module.mountGarden(portal.querySelector('.portal-content'));
   } else if(place.id==='rest'){
-   unmountPlace=module.mountRest(portal.querySelector('.portal-content'),{onPlay:()=>{const choices=['kitkat','sugar','joys','guess','cafe','stars'];nextArcadeId=choices[Math.floor(Math.random()*choices.length)];navigate('games')}});
+   unmountPlace=module.mountRest(portal.querySelector('.portal-content'),{onPlay:()=>{const choices=['stars','guess','sugar','cafe'];nextArcadeId=choices[Math.floor(Math.random()*choices.length)];navigate('games')}});
   } else {
    portal.querySelectorAll('[data-action]').forEach(button=>button.addEventListener('click',()=>action(button)));
   }
