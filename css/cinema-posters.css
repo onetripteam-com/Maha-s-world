@@ -1,0 +1,18 @@
+/* Mini Days with Maha — seven finished travel posters, sized to show their full artwork. */
+#portal-screen[data-place="movies"] .cinema-shelf .cinema-poster{aspect-ratio:2/3!important;min-height:0!important;overflow:hidden!important;}
+#portal-screen[data-place="movies"] .cinema-shelf .cinema-poster .cinema-poster-art{position:absolute!important;inset:0!important;top:0!important;left:0!important;right:0!important;width:100%!important;height:100%!important;opacity:1!important;background-size:100% 100%;background-position:center;background-repeat:no-repeat;}
+#portal-screen[data-place="movies"] .cinema-shelf .cinema-poster .cinema-poster-art>*{display:none!important;}
+#portal-screen[data-place="movies"] .cinema-shelf .cinema-poster .cinema-poster-copy, #portal-screen[data-place="movies"] .cinema-shelf .cinema-poster .film-frames{display:none!important;}
+#portal-screen[data-place="movies"] .cinema-shelf .cinema-poster:before{border:0!important;}
+#portal-screen[data-place="movies"] .cinema-feature-art{background-color:#242c2b!important;background-repeat:no-repeat!important;background-position:center!important;background-size:contain!important;min-height:280px;}
+#portal-screen[data-place="movies"] .cinema-feature-art .cinema-feature-motif, #portal-screen[data-place="movies"] .cinema-feature-art .cinema-feature-label{display:none!important;}
+#portal-screen[data-place="movies"] .cinema-shelf .cinema-poster-upcoming:hover{transform:none!important;}
+#portal-screen[data-place="movies"] .cinema-shelf > :nth-child(1) .cinema-poster-art{background-image:url("../assets/video/mini-days-with-maha/posters/kerala.webp")!important;}
+#portal-screen[data-place="movies"] .cinema-shelf > :nth-child(2) .cinema-poster-art{background-image:url("../assets/video/mini-days-with-maha/posters/bangalore.webp")!important;}
+#portal-screen[data-place="movies"] .cinema-shelf > :nth-child(3) .cinema-poster-art{background-image:url("../assets/video/mini-days-with-maha/posters/bangalore-food.webp")!important;}
+#portal-screen[data-place="movies"] .cinema-shelf > :nth-child(4) .cinema-poster-art{background-image:url("../assets/video/mini-days-with-maha/posters/kuwait.webp")!important;}
+#portal-screen[data-place="movies"] .cinema-shelf > :nth-child(5) .cinema-poster-art{background-image:url("../assets/video/mini-days-with-maha/posters/ladakh.webp")!important;}
+#portal-screen[data-place="movies"] .cinema-shelf > :nth-child(6) .cinema-poster-art{background-image:url("../assets/video/mini-days-with-maha/posters/manali.webp")!important;}
+#portal-screen[data-place="movies"] .cinema-shelf > :nth-child(7) .cinema-poster-art{background-image:url("../assets/video/mini-days-with-maha/posters/nepal.webp")!important;}
+#portal-screen[data-place="movies"] .cinema-feature-art{background-image:url("../assets/video/mini-days-with-maha/posters/kerala.webp")!important;}
+@media(max-width:600px){#portal-screen[data-place="movies"] .cinema-feature-art{min-height:235px!important;} #portal-screen[data-place="movies"] .cinema-shelf .cinema-poster{min-height:0!important;}}
