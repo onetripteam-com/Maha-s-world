@@ -57,7 +57,7 @@
   <link rel="stylesheet" href="./css/special-days.css">
   <link rel="stylesheet" href="./css/welcome-final.css?v=16">
   <title>MAHA — A Little Escape</title>
-<link rel="stylesheet" href="./css/radio-cassette.css?v=3">
+<link rel="stylesheet" href="./css/radio-cassette.css?v=4">
 </head>
 <body>
   <div class="desktop-backdrop" aria-hidden="true"><span class="bg-flower f-one">✳</span><span class="bg-flower f-two">✳</span><span class="bg-caption">a little place, just for her.</span></div>
@@ -93,7 +93,7 @@
     window.addEventListener('unhandledrejection', event => {
       if (isLoading()) { lastError = event.reason?.message || 'A required file could not load'; showRecovery(); }
     });
-    const start = () => import('./js/main.js?v=49').catch(error => {
+    const start = () => import('./js/main.js?v=50').catch(error => {
       lastError = error?.message || 'The app could not start';
       if (isLoading()) showRecovery();
       else console.error('MAHA startup error:', error);
