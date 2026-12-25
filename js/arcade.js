@@ -1,13 +1,13 @@
 /** PROMPT C / Phase 1 — the room's one-cabinet-at-a-time arcade. */
 import {store} from './store.js';
 import {startSound,soundEffect} from './audio.js';
-const NEW_GAME=()=>import('./games/maha-six.js?v=2');
-const MODULES=Object.fromEntries(['guess'].map(id=>[id,async()=>{const mod=await NEW_GAME();return {start:(root,ctx)=>mod.start(root,ctx,id),stop:mod.stop}}]));
+const MODULES={};
 MODULES.sugar=()=>import('./games/sugar-garden.js?v=1');
 MODULES.stars=()=>import('./games/sky-universe.js?v=1');
 MODULES.joys=()=>import('./games/little-joys.js?v=1');
 MODULES.kitkat=()=>import('./games/chocolate-mystery.js?v=1');
 MODULES.cafe=()=>import('./games/chai-cafe-studio.js?v=1');
+MODULES.guess=()=>import('./games/place-gallery.js?v=1');
 const CABINETS=[
  {id:'kitkat',name:'Who Kidnapped the KitKat?',marquee:'THE CHOCOLATE CASE',subtitle:'A tiny chocolate mystery',colour:'#a87963',screen:'#433736',icon:'🍫',accent:'#f4d5a0',blurb:'Someone took Maha’s KitKat! Follow clues, investigate the café and garden, and rescue the missing chocolate.'},
  {id:'sugar',name:'Sugar Rush Garden',marquee:'THE BLOOM LAB',subtitle:'Match, bloom, grow',colour:'#759879',screen:'#344e43',icon:'✿',accent:'#f7d6a1',blurb:'An original garden match-three puzzle. Swap blossoms, petals, clovers, starlight and dew to grow your little garden.'},
