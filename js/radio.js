@@ -91,7 +91,7 @@ export function mountRadio(host){
  host.addEventListener('maha:cassette-play',onCassettePlay);
  document.addEventListener('maha:mutechange',onMute);
  unmountCassette=mountCassette(cassetteHost);
- fetch('./content/radio.json?v=6').then(r=>{if(!r.ok)throw Error('Station data unavailable');return r.json()}).then(data=>{
+ fetch('./content/radio.json?v=7').then(r=>{if(!r.ok)throw Error('Station data unavailable');return r.json()}).then(data=>{
   if(disposed)return;
   stations=Array.isArray(data.stations)?data.stations:[];
   const saved=stations.findIndex(s=>s.id===store.get('radioLastStation'));stationIndex=saved<0?0:saved;
