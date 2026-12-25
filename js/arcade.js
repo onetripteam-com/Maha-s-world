@@ -1,7 +1,7 @@
 /** PROMPT C / Phase 1 — the room's one-cabinet-at-a-time arcade. */
 import {store} from './store.js';
 import {startSound,soundEffect} from './audio.js';
-const NEW_GAME=()=>import('./games/maha-six.js?v=1');
+const NEW_GAME=()=>import('./games/maha-six.js?v=2');
 const MODULES=Object.fromEntries(['kitkat','sugar','joys','guess','cafe','stars'].map(id=>[id,async()=>{const mod=await NEW_GAME();return {start:(root,ctx)=>mod.start(root,ctx,id),stop:mod.stop}}]));
 const CABINETS=[
  {id:'kitkat',name:'Who Kidnapped the KitKat?',marquee:'THE CHOCOLATE CASE',subtitle:'A tiny chocolate mystery',colour:'#a87963',screen:'#433736',icon:'🍫',accent:'#f4d5a0',blurb:'Someone took Maha’s KitKat! Follow clues, investigate the café and garden, and rescue the missing chocolate.'},
