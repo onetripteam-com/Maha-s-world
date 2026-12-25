@@ -1,81 +1,81 @@
 {
-  "version": 3,
-  "notice": "Five original mood stations and a separate cassette player for locally supplied song files.",
+  "version": 4,
+  "notice": "Five original, locally synthesized nature-inspired soundscapes; not field recordings. Listening preferences and effects vary.",
   "stations": [
     {
       "id": "rain",
-      "name": "Rain Day",
+      "name": "Gentle Drizzle",
       "frequency": "70.1",
-      "tagline": "If it rains, I hope you get to stop for a minute.",
-      "introCaption": "Habibiii, I would happily sit by the window with you and make very serious observations about absolutely unimportant things. You get the cosy seat. Obviously.",
+      "tagline": "Raindrops, and nothing to rush for.",
+      "introCaption": "A soft, steady drizzle against an imaginary window. For closing your eyes, reading, or simply taking a minute.",
+      "colors": [
+        "#718b83",
+        "#dae1d6"
+      ],
       "introAudio": null,
       "ambientAudio": null,
       "spotify": null,
-      "youtube": null,
-      "colors": [
-        "#60817b",
-        "#d5d8c2"
-      ]
+      "youtube": null
     },
     {
-      "id": "road",
-      "name": "Road Trip",
+      "id": "stream",
+      "name": "Flowing Water",
       "frequency": "70.2",
-      "tagline": "I would take the longer way, just to hear one more story.",
-      "introCaption": "You would tell me to watch the road, and I would insist I am listening too. Please include all the unnecessary details, Maha jiii. Those are my favourite bits.",
+      "tagline": "Let the water do the moving.",
+      "introCaption": "A gentle stream with tiny ripples and bubbles. A little background for slowing down.",
+      "colors": [
+        "#678f89",
+        "#cce7d9"
+      ],
       "introAudio": null,
       "ambientAudio": null,
       "spotify": null,
-      "youtube": null,
-      "colors": [
-        "#ac7967",
-        "#efd19d"
-      ]
+      "youtube": null
     },
     {
-      "id": "malayalam",
-      "name": "Malayalam Comfort",
+      "id": "forest",
+      "name": "Forest Morning",
       "frequency": "70.3",
-      "tagline": "Some evenings just need to feel familiar.",
-      "introCaption": "A bit of chaaya, a familiar sound, and a little room to be yourself. No performance, no impressive story needed, Magaa.",
+      "tagline": "A little air, a little birdsong.",
+      "introCaption": "Soft woodland air with occasional birdlike calls, for a moment that feels open and unhurried.",
+      "colors": [
+        "#6d9175",
+        "#e0e9c8"
+      ],
       "introAudio": null,
       "ambientAudio": null,
       "spotify": null,
-      "youtube": null,
-      "colors": [
-        "#64836a",
-        "#e9cba2"
-      ]
+      "youtube": null
     },
     {
-      "id": "chai",
-      "name": "Morning Chai",
+      "id": "ocean",
+      "name": "Ocean Waves",
       "frequency": "70.4",
-      "tagline": "First, chai. Then we solve the world.",
-      "introCaption": "Dr. Maha, this is an official reminder to have something nice to drink before you go around taking care of the entire universe. Yours sincerely, the concerned boy.",
+      "tagline": "In, out, and back again.",
+      "introCaption": "Slow, rolling waves arriving and fading away. Let them set an easy pace.",
+      "colors": [
+        "#638b9e",
+        "#d5dfe5"
+      ],
       "introAudio": null,
       "ambientAudio": null,
       "spotify": null,
-      "youtube": null,
-      "colors": [
-        "#9b7963",
-        "#f0d4a8"
-      ]
+      "youtube": null
     },
     {
-      "id": "night",
-      "name": "Late Night",
+      "id": "breeze",
+      "name": "Evening Breeze",
       "frequency": "70.5",
-      "tagline": "Nothing to finish. Nothing to prove tonight.",
-      "introCaption": "If your day was too long, let the last few minutes be yours. I hope you ate properly. I hope your pillow is cool. Goodnight, Habibiii.",
+      "tagline": "A softer end to the day.",
+      "introCaption": "A quiet breeze moving through leaves, with plenty of space between the sounds.",
+      "colors": [
+        "#777e94",
+        "#e4d8e1"
+      ],
       "introAudio": null,
       "ambientAudio": null,
       "spotify": null,
-      "youtube": null,
-      "colors": [
-        "#58607e",
-        "#d1b7c8"
-      ]
+      "youtube": null
     }
   ]
 }
