@@ -1,4 +1,4 @@
-/** Browser regression for four immersive Rest hideaways. */
+/** Browser regression for three immersive Rest hideaways. */
 import assert from 'node:assert/strict';
 import {mkdir} from 'node:fs/promises';
 import {chromium,webkit} from 'playwright';
@@ -19,10 +19,10 @@ async function check(engine,label,width,height){
   else await page.locator('[data-door="rest"]').click();
   await page.locator('#portal-screen[data-place="rest"].portal-arrived').waitFor();
   await page.locator('.hideaways-grid [data-open]').first().waitFor();
-  assert.equal(await page.locator('.hideaways-grid [data-open]').count(),4);
+  assert.equal(await page.locator('.hideaways-grid [data-open]').count(),3);
   await mkdir('qa/ui-audit-screens',{recursive:true});
   await page.locator('.hideaways').screenshot({path:'qa/ui-audit-screens/hideaways-lobby-'+label+'.png',animations:'disabled'});
-  for(const [id,selector] of [['rooftop','.hideaway-world-rooftop'],['rain','.hideaway-world-rain'],['midnight','.hideaway-world-midnight'],['words','.hideaway-world-words']]){
+  for(const [id,selector] of [['rooftop','.hideaway-world-rooftop'],['bedroom','.hideaway-world-bedroom'],['midnight','.hideaway-world-midnight']]){
    await page.locator('[data-open="'+id+'"]').click();
    await page.locator(selector).waitFor();
    if(id!=='words'){
