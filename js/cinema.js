@@ -19,7 +19,7 @@ export function mountCinema(host){
  function stop(){playing=false;cancelAnimationFrame(raf);raf=0;lastFrame=0;releaseMedia(video);if(video){video.remove();video=null}expanded=false;host.querySelector('.cinema-viewer')?.classList.remove('cinema-fullscreen');}
  function lobby(){
   stop();active=null;
-  const first=films[0];
+  const playable=films.map((film,i)=>({film,i})).filter(v=>v.film.video);const date=new Date();const day=Math.floor(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000);const featured=playable.length?playable[(day%playable.length+playable.length)%playable.length]:{film:films[0],i:0};const first=featured.film;
   host.innerHTML=`<div class="cinema-app cinema-redesign">
    <header class="cinema-new-hero">
     <div class="cinema-new-overline"><span>✳ MINI DAYS WITH MAHA</span><span>LITTLE VLOGS, LOVELY PLACES · ♡</span></div>
@@ -29,8 +29,8 @@ export function mountCinema(host){
     <div class="cinema-new-actions"><span>✧ Travel slowly. Notice everything.</span><span>SHORT CINEMATIC VLOGS</span></div>
    </header>
    ${first?`<section class="cinema-feature" aria-label="Featured film">
-    <div class="cinema-feature-art" style="--p1:${first.poster[0]};--p2:${first.poster[1]}"><span class="cinema-feature-label">FIRST LITTLE VLOG · KERALA</span><span class="cinema-feature-motif" aria-hidden="true">${paintedWorld(first.shots[0].motif)}${motif(first.shots[0].motif)}</span></div>
-    <div class="cinema-feature-copy"><span>✦ A LITTLE TRIP TO KERALA</span><h2>${esc(first.title)}</h2><p>${esc(first.tag)}.</p><button type="button" data-film="0">${first.video?'▶ Watch':'Preview'}</button><small>${time(first.duration)} · ${first.video?'NOW PLAYING':'VIDEO AWAITING UPLOAD'}</small></div>
+    <div class="cinema-feature-art" style="--p1:${first.poster[0]};--p2:${first.poster[1]}"><span class="cinema-feature-label">TODAY’S LITTLE FILM · CALENDAR PICK</span><span class="cinema-feature-motif" aria-hidden="true">${paintedWorld(first.shots[0].motif)}${motif(first.shots[0].motif)}</span></div>
+    <div class="cinema-feature-copy"><span>✦ TODAY’S CALENDAR PICK</span><h2>${esc(first.title)}</h2><p>${esc(first.tag)}.</p><button type="button" data-film="${featured.i}">${first.video?'▶ Watch':'Preview'}</button><small>${time(first.duration)} · ${first.video?'NOW PLAYING':'VIDEO AWAITING UPLOAD'}</small></div>
    </section>`:''}
    <section class="cinema-collection" aria-label="Film collection">
     <div class="cinema-collection-heading"><div><span>THE MINI VLOG COLLECTION</span><h2>Where shall we go today?</h2></div><p>Every place has a different little story.</p></div>
