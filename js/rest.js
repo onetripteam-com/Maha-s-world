@@ -101,8 +101,9 @@ export function mountRest(host){
   const moonDiv=stage.querySelector('.hideaway-moon');
   if(id==='rooftop'||id==='midnight'){
    const angle=moon.age/29.53058867*Math.PI*2;
-   moonDiv.style.setProperty('--moon-lit',moon.lit.toFixed(3));
-   moonDiv.style.setProperty('--moon-shift',(moon.waning?1:-1)*Math.abs(Math.cos(angle))*100+'%');
+   const k=moon.lit,control=50+(moon.waning?-1:1)*(1-2*k)*100;
+   const outline=moon.waning?'M50 0 A50 50 0 0 0 50 100':'M50 0 A50 50 0 0 1 50 100';
+   moonDiv.innerHTML=`<svg viewBox="0 0 100 100" role="img" aria-label="${moonLabel(moon.age)}"><circle cx="50" cy="50" r="50" fill="#283047"/><path d="${outline} Q${control.toFixed(2)} 50 50 0 Z" fill="#fff1ce"/></svg>`;
    moonDiv.dataset.phase=moon.waning?'waning':'waxing';
    stage.querySelector('[data-fact]').textContent=`${skyMood(month)} · ${moonLabel(moon.age)} (approximate) · Look up and stay a while.`;
   }else{moonDiv.hidden=true;stage.querySelector('[data-fact]').textContent='A soft rain sound is optional. It starts only if you tap the sound button.'}
