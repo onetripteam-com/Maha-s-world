@@ -90,3 +90,9 @@
  #portal-screen[data-place="rest"] .hideaway-card-image{min-height:190px}
  #portal-screen[data-place="rest"] .hideaway-moon{right:12%}
 }
+
+#portal-screen[data-place="rest"] .hideaway-scene{transition:filter .55s ease}
+#portal-screen[data-place="rest"] .hideaway-lights-dim .hideaway-scene{filter:brightness(.64) saturate(.83)}
+#portal-screen[data-place="rest"] .hideaway-lights-dim .hideaway-scene-note{filter:brightness(1.5)}
+#portal-screen[data-place="rest"] .hideaway-scene-actions [data-light][aria-pressed=true]{background:#ffe2b9;color:#292a43;border-color:#ffe2b9;box-shadow:0 0 20px #f8c98245}
+@media(prefers-reduced-motion:reduce){#portal-screen[data-place="rest"] .hideaway-scene{transition:none}}
