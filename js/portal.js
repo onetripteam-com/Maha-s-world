@@ -14,11 +14,11 @@ import {reduce} from './animation.js';
 const MODULE_LOADERS={
  letters:()=>import('./letters.js?v=21'),
  games:()=>import('./arcade.js?v=10'),
- movies:()=>import('./cinema.js?v=8'),
+ movies:()=>import('./cinema.js?v=9'),
  music:()=>import('./radio.js?v=10'),
  travel:()=>import('./travel.js?v=6'),
  garden:()=>import('./garden.js'),
- rest:()=>import('./rest.js')
+ rest:()=>import('./rest.js?v=2')
 };
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function rectInFrame(el,frame){const a=el.getBoundingClientRect(),f=frame.getBoundingClientRect();return {x:a.left-f.left,y:a.top-f.top,width:Math.max(1,a.width),height:Math.max(1,a.height),fw:f.width,fh:f.height};}
