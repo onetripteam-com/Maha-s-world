@@ -36,7 +36,7 @@ export function mountArcade(host,{onStamp=()=>{},autoPlayId=null}={}){
  const getIndex=i=>(i+CABINETS.length)%CABINETS.length;
  const renderDossier=c=>{
   const i=CABINETS.findIndex(x=>x.id===c.id),record=stats(c.id);
-  return '<span class="arcade-info-kicker">THE COLLECTION · '+String(i+1).padStart(2,'0')+' / 06</span>'+
+  return '<span class="arcade-info-kicker">THE COLLECTION · '+String(i+1).padStart(2,'0')+' / '+String(CABINETS.length).padStart(2,'0')</span>'+
    '<h2>'+escape(c.name)+'</h2><p>'+escape(c.blurb)+'</p>'+
    '<div class="arcade-info-rule"></div><div class="arcade-info-stats"><span>'+(record.stamp?'✳ PASSPORT STAMPED':'○ A FRESH CABINET')+'</span><strong>BEST '+record.best.toLocaleString('en-IN')+'</strong></div>'+
    '<small>Arrow keys, swipe, or use the cabinet controls. No rankings. No pressure.</small>';
