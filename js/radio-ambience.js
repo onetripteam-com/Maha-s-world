@@ -3,11 +3,11 @@
  * Each station has a distinct sound profile; no automatic playback.
  */
 const P={
- rain:{low:280,high:4500,gain:.21,mod:.13,depth:.13},
- stream:{low:180,high:2450,gain:.19,mod:.55,depth:.10},
- forest:{low:250,high:3100,gain:.075,mod:.17,depth:.12},
- ocean:{low:75,high:1350,gain:.30,mod:.105,depth:.8},
- breeze:{low:90,high:900,gain:.13,mod:.085,depth:.65}
+ forest:{low:140,high:2600,gain:.17,mod:.17,depth:.10},
+ ocean:{low:60,high:1700,gain:.40,mod:.115,depth:.8},
+ night:{low:95,high:850,gain:.17,mod:.08,depth:.4},
+ birds:{low:180,high:2500,gain:.09,mod:.17,depth:.08},
+ rain:{low:280,high:4200,gain:.29,mod:.13,depth:.12}
 };
 export function makeRadioAtmosphere(){
  let context=null,nodes=[],activeStation=null,version=0;
@@ -29,7 +29,7 @@ export function makeRadioAtmosphere(){
    if(ticket!==version){ac.close().catch(()=>{});return false}
    const bus=ac.createGain();bus.gain.value=0;bus.connect(ac.destination);nodes.push(bus);
    // Continuous stochastic texture, crossfade-free long loop with a short tapered edge.
-   const length=ac.sampleRate*8,buffer=ac.createBuffer(1,length,ac.sampleRate);
+   const length=ac.sampleRate*12,buffer=ac.createBuffer(1,length,ac.sampleRate);
    const arr=buffer.getChannelData(0);let seed=731+station.length*233;
    for(let i=0;i<length;i++){
     seed=(Math.imul(seed,1664525)+1013904223)>>>0;
@@ -49,24 +49,25 @@ export function makeRadioAtmosphere(){
     if(seconds)o.stop(startAt+seconds);
     nodes.push(o,g);return {o,g};
    };
-   if(station==='rain'||station==='stream'||station==='forest'){
+   if(station==='rain'||station==='forest'||station==='birds'||station==='night'){
     // Small events are written into a looping buffer, so they continue for as long
     // as the station is playing rather than stopping after a few seconds.
     const events=ac.createBuffer(1,length,ac.sampleRate),v=events.getChannelData(0);
-    const spacing=station==='rain'?.11:station==='stream'?.27:.64;
-    const count=Math.floor(8/spacing);
+    const spacing=station==='rain'?.11:station==='night'?.95:station==='birds'?.40:1.25;
+    const count=Math.floor(12/spacing);
     for(let j=0;j<count;j++){
      const t=j*spacing+(Math.random()-.5)*spacing*.65;
      const begin=Math.max(0,Math.round(t*ac.sampleRate));
-     const dur=station==='rain'?.055:station==='stream'?.16:.23;
+     const dur=station==='rain'?.055:station==='night'?.48:.26;
      const n=Math.min(v.length-begin,Math.round(dur*ac.sampleRate));
-     const f=station==='forest'?950+Math.random()*900:station==='stream'?260+Math.random()*360:1100+Math.random()*1600;
+     const f=station==='night'?2200+Math.random()*500:station==='birds'?950+Math.random()*1050:station==='forest'?680+Math.random()*480:1400+Math.random()*1200;
      for(let k=0;k<n;k++){
       const sec=k/ac.sampleRate;
       const env=Math.pow(Math.sin(Math.PI*k/n),2);
       const sound=station==='rain'?(Math.random()*2-1)*Math.exp(-sec*90):
-       Math.sin(2*Math.PI*(f*sec+(station==='forest'?230: -170)*sec*sec))*env;
-      v[begin+k]+=sound*(station==='rain'?.30:station==='stream'?.065:.058);
+       station==='night'?Math.sin(2*Math.PI*f*sec)*Math.sin(2*Math.PI*23*sec)*env:
+       Math.sin(2*Math.PI*(f*sec+(station==='birds'?270:120)*sec*sec))*env;
+      v[begin+k]+=sound*(station==='rain'?.24:station==='night'?.015:station==='birds'?.085:.045);
      }
     }
     const accents=ac.createBufferSource(),accentGain=ac.createGain();
@@ -74,14 +75,14 @@ export function makeRadioAtmosphere(){
     accents.connect(accentGain).connect(bus);accents.start();
     nodes.push(accents,accentGain);
    }
-   if(station==='ocean'||station==='breeze'){
+   if(station==='ocean'||station==='night'){
     // A gentle rise and fall, slow for surf, a little lighter for wind.
     const lfo=ac.createOscillator(),amount=ac.createGain();
     lfo.type='sine';lfo.frequency.value=p.mod;amount.gain.value=p.depth*p.gain*.45;
     lfo.connect(amount).connect(noiseGain.gain);lfo.start();nodes.push(lfo,amount);
     noiseGain.gain.value=p.gain*(1-p.depth*.5);
    }
-   bus.gain.setTargetAtTime(.25,ac.currentTime,.65);
+   bus.gain.setTargetAtTime(.68,ac.currentTime,.55);
    activeStation=station;
    return true;
   }catch(error){if(ticket===version)stop();console.warn('Soundscape unavailable',error);return false}
