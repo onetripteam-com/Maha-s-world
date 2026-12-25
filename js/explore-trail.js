@@ -5,7 +5,6 @@ const hints=[
  {door:'music',glyph:'♫',title:'The radio has opinions.',clue:'That lovely old radio on the right is hiding a station for nearly every mood.',cta:'Tune the radio'},
  {door:'travel',glyph:'✈',title:'A little suitcase wants to leave.',clue:'Follow the postcards on the wall. One tiny map can turn into a whole adventure.',cta:'Find a destination'},
  {door:'movies',glyph:'▣',title:'One seat. A whole universe.',clue:'The picture screen is pretending to be ordinary. It definitely is not.',cta:'Sneak into the cinema'},
- {door:'garden',glyph:'❀',title:'Some words prefer to grow.',clue:'That big leafy plant is keeping more secrets than its roots can handle.',cta:'Visit the word garden'},
  {door:'games',glyph:'♢',title:'The game console is suspiciously quiet.',clue:'On the little table, the handheld console is waiting to cause harmless chaos.',cta:'Play something ridiculous'},
  {door:'rest',glyph:'☕',title:'The sofa has made a reservation.',clue:'Its guest of honour is Maha. The dress code is blankets and zero deadlines.',cta:'Take the softest seat'}
 ];
