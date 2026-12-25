@@ -15,7 +15,7 @@
 .cinematic-room .living-photo-plane[hidden]{display:none!important}
 .cinematic-room .living-photo-image{
  position:absolute;inset:0;display:block;
- width:100%;height:100%;object-fit:fill;
+ width:100%;height:100%;object-fit:cover;object-position:center center;
  filter:brightness(var(--room-exposure,1)) saturate(var(--room-chroma,1));
  pointer-events:none;
  transition:filter .6s ease;
@@ -213,3 +213,6 @@
 .cinematic-room[data-room-photo-scene="original"] .living-photo-plane:before{display:none}
 .cinematic-room[data-room-photo-scene="original"][data-light="golden"] .scene-atmosphere{background:linear-gradient(115deg,#f5b85c22,transparent 65%)}
 .cinematic-room[data-room-photo-scene="original"][data-light="night"] .scene-atmosphere{background:linear-gradient(145deg,#14283b26,transparent 65%)}
+
+/* Keep every room photograph proportional while maintaining the hotspot plane. */
+.cinematic-room .living-photo-image{object-fit:cover!important;object-position:center center!important}
