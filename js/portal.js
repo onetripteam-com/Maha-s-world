@@ -18,7 +18,7 @@ const MODULE_LOADERS={
  music:()=>import('./radio.js?v=10'),
  travel:()=>import('./travel.js?v=6'),
  garden:()=>import('./garden.js'),
- rest:()=>import('./rest.js?v=6')
+ rest:()=>import('./rest.js?v=7')
 };
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function rectInFrame(el,frame){const a=el.getBoundingClientRect(),f=frame.getBoundingClientRect();return {x:a.left-f.left,y:a.top-f.top,width:Math.max(1,a.width),height:Math.max(1,a.height),fw:f.width,fh:f.height};}
