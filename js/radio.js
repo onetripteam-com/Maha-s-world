@@ -1,55 +1,106 @@
-/** HABIBII FM: local oscillator crackle; optional self-recorded AAC files only. */
+/** Habibiii FM · two listening rooms, one media lifecycle. */
 import {store} from './store.js';
 import {startSound,soundEffect,radioStatic} from './audio.js';
-import {takeMedia,releaseMedia,isMediaMuted} from './media-control.js';
+import {isMediaMuted} from './media-control.js';
 import {makeRadioAtmosphere} from './radio-ambience.js';
-import {mountCassette} from './cassette.js?v=4';
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const legalURL=url=>{try{const p=new URL(url);return ['https:','http:'].includes(p.protocol)?p.href:null}catch{return null}};
+import {mountCassette} from './cassette.js?v=5';
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const moods={rain:'☂',road:'✈',malayalam:'♡',chai:'☕',night:'☾'};
 export function mountRadio(host){
- let stations=[],index=0,audio=null,mode='',disposed=false,sleepTimer=null,sleepUntil=null;
+ let disposed=false,stations=[],stationIndex=0,activeTab='mixtape',sleepTimer=null,sleepEnd=null,request=0;
  const atmosphere=makeRadioAtmosphere();
- const cassetteHost=document.createElement('div');cassetteHost.className='radio-cassette-mount';
- let unmountCassette=null;
- host.classList.add('radio-host');
- const stop=()=>{atmosphere.stop();const old=audio;audio=null;mode='';if(old){releaseMedia(old);old.removeAttribute('src');old.remove();}};
- const updateSleep=()=>{const left=sleepUntil?Math.max(1,Math.ceil((sleepUntil-Date.now())/60000)):0;const label=host.querySelector('[data-sleep-state]');if(label)label.textContent=sleepUntil?'Sounds will stop in about '+left+' minutes.':'Sleep timer off. No deadline for listening.';host.querySelectorAll('[data-sleep]').forEach(b=>b.setAttribute('aria-pressed',String((Number(b.dataset.sleep)||0)===(sleepUntil?Number(host.dataset.sleepMinutes||0):0))));};
- const setSleep=minutes=>{if(sleepTimer)clearTimeout(sleepTimer);sleepTimer=null;sleepUntil=minutes>0?Date.now()+minutes*60000:null;host.dataset.sleepMinutes=String(minutes);if(sleepUntil)sleepTimer=setTimeout(()=>{sleepTimer=null;sleepUntil=null;host.dataset.sleepMinutes='0';stop();cassetteHost.dispatchEvent(new CustomEvent('maha:radio-sleep'));updatePlayer();updateSleep();const status=host.querySelector('.radio-audio-state');if(status)status.textContent='The radio has gone quiet, just as you asked.';},minutes*60000);updateSleep();};
- const mute=()=>{if(audio)audio.muted=isMediaMuted();if(isMediaMuted()&&atmosphere.active){atmosphere.stop();mode='';if(!disposed)updatePlayer();}};document.addEventListener('maha:mutechange',mute);
- function playLocal(src,type){if(!src)return;cassetteHost.dispatchEvent(new CustomEvent('maha:radio-play'));stop();const el=new Audio();el.preload='none';el.muted=isMediaMuted();el.src=src;el.loop=type==='ambient';audio=el;mode=type;takeMedia(el);el.play().then(()=>updatePlayer()).catch(()=>{stop();host.querySelector('.radio-audio-state').textContent='Audio unavailable. The voice caption is still here.';updatePlayer()});el.addEventListener('ended',()=>{if(audio===el){releaseMedia(el);audio=null;mode='';updatePlayer()}})}
- function updatePlayer(){const b=host.querySelector('[data-audio]');if(b)b.textContent=audio&&mode==='intro'?'Ⅱ Pause voice intro':(stations[index]?.introAudio?'▶ Hear my introduction':'◌ Voice caption only');const amb=host.querySelector('[data-ambience]');if(amb)amb.textContent=mode==='ambient'?'Ⅱ Stop atmosphere':(stations[index]?.ambientAudio?'▶ Play recorded atmosphere':'▶ Hear this place')}
- const onCassettePlay=()=>{if(mode||atmosphere.active){stop();updatePlayer();const message=host.querySelector('.radio-audio-state');if(message)message.textContent='Cassette playing · the radio is resting.';}};
- host.addEventListener('maha:cassette-play',onCassettePlay);
- function switchStation(n){if(!stations.length)return;stop();index=(n+stations.length)%stations.length;store.set('radioLastStation',stations[index].id);startSound();radioStatic();soundEffect('tap');render()}
- function render(){const s=stations[index];if(!s)return;const angle=-71+index*(142/Math.max(1,stations.length-1));host.innerHTML=`<div class="fm-app" id="fm-mood-dial" style="--fm1:${esc(s.colors[0])};--fm2:${esc(s.colors[1])}"><div class="fm-head"><span>✳ HABIBIII FM</span><span>70.1 — 70.5 · YOUR LITTLE FREQUENCIES</span></div><div class="fm-section-picker" aria-label="Choose a part of Habibiii FM"><button type="button" data-go-radio aria-current="location">✳ Mood radio</button><button type="button" data-go-cassette>♫ Maha’s mixtape</button></div><h1>One dial, <em>many moods.</em></h1><div class="fm-radio portal-entry"><div class="fm-speaker" aria-hidden="true"></div><div class="fm-face"><div class="fm-frequency"><span>FM</span><strong>${esc(s.frequency)}</strong><small>${esc(s.name)}</small></div><div class="fm-dial" style="--needle:${angle}deg" aria-hidden="true"><div class="fm-needle"></div><div class="fm-knob">◉</div></div></div><div class="fm-radio-base">✳ YOU'RE TUNED IN ✳</div></div><div class="fm-tune"><button data-prev type="button" aria-label="Previous station">‹</button><label><span>TURN THE DIAL · 70.${index+1} FM · STATION ${index+1} / ${stations.length}</span><input type="range" min="0" max="${stations.length-1}" step="1" value="${index}" data-slider aria-label="Choose radio station"></label><button data-next type="button" aria-label="Next station">›</button></div><div class="fm-station"><span>ON AIR · ${esc(s.name.toUpperCase())}</span><h2>${esc(s.tagline)}</h2><p class="fm-intro">${esc(s.introCaption)}</p><p class="radio-audio-state" aria-live="polite">${s.introAudio?'Recorded voice is ready.':'A little atmosphere is ready. Press play to hear this place.'}</p></div><div class="fm-audio"><button type="button" data-audio>${s.introAudio?'▶ Hear my introduction':'◌ Voice caption only'}</button><button type="button" data-ambience>${s.ambientAudio?'▶ Play recorded atmosphere':'▶ Hear this place'}</button></div><section class="fm-sleep" aria-label="Radio sleep timer"><strong>Fall asleep to this place</strong><div class="fm-sleep-buttons" role="group" aria-label="Stop sounds after"><button type="button" data-sleep="0" aria-pressed="true">Off</button><button type="button" data-sleep="10">10 min</button><button type="button" data-sleep="20">20 min</button><button type="button" data-sleep="30">30 min</button></div><p data-sleep-state role="status">Sleep timer off.</p></section><div class="fm-links"><a ${legalURL(s.spotify)?`href="${esc(legalURL(s.spotify))}" target="_blank" rel="noopener noreferrer"`:'aria-disabled="true" tabindex="-1"'}>↗ Spotify playlist</a><a ${legalURL(s.youtube)?`href="${esc(legalURL(s.youtube))}" target="_blank" rel="noopener noreferrer"`:'aria-disabled="true" tabindex="-1"'}>↗ YouTube playlist</a></div><p class="fm-credit">No rush. The radio is happy to keep you company.</p></div>`;
-  host.append(cassetteHost);
-  cassetteHost.id='fm-cassette';
-  const scrollRadioTo=target=>{
-   const scroller=host.closest('.portal-content');
-   if(!target||!scroller)return;
-   const top=scroller.scrollTop+target.getBoundingClientRect().top-scroller.getBoundingClientRect().top-14;
-   scroller.scrollTo({top:Math.max(0,top),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
-  };
-  host.querySelector('[data-go-radio]')?.addEventListener('click',()=>scrollRadioTo(host.querySelector('#fm-mood-dial')));
-  host.querySelector('[data-go-cassette]')?.addEventListener('click',()=>scrollRadioTo(cassetteHost));
-  host.querySelector('[data-prev]').addEventListener('click',()=>switchStation(index-1));host.querySelector('[data-next]').addEventListener('click',()=>switchStation(index+1));host.querySelector('[data-slider]').addEventListener('change',e=>{const n=+e.target.value;if(n!==index)switchStation(n)});
-  host.querySelectorAll('[data-sleep]').forEach(b=>b.addEventListener('click',()=>setSleep(Number(b.dataset.sleep)||0)));updateSleep();
-  host.querySelector('[data-audio]').addEventListener('click',()=>{startSound();if(audio&&mode==='intro'){stop();updatePlayer();return;}if(s.introAudio)playLocal(s.introAudio,'intro')});host.querySelector('[data-ambience]').addEventListener('click',async()=>{
-     if(mode==='ambient'){stop();updatePlayer();host.querySelector('.radio-audio-state').textContent='The room is quiet again.';return;}
-     if(isMediaMuted()){host.querySelector('.radio-audio-state').textContent='Unmute sound at the top, then press play here.';return;}
-     startSound();
-     cassetteHost.dispatchEvent(new CustomEvent('maha:radio-play'));
-     if(s.ambientAudio){playLocal(s.ambientAudio,'ambient');return;}
-     stop();
-     const ok=await atmosphere.start(s.id);
-     if(disposed){atmosphere.stop();return;}
-     mode=ok?'ambient':'';
-     host.querySelector('.radio-audio-state').textContent=ok?'A little original ambience, made right here in your browser.':'This browser could not start its sound engine.';
-     updatePlayer();
-   });
-  let startX=null;const radio=host.querySelector('.fm-radio');radio.addEventListener('pointerdown',e=>startX=e.clientX);radio.addEventListener('pointerup',e=>{if(startX===null)return;const diff=e.clientX-startX;startX=null;if(Math.abs(diff)>48)switchStation(index+(diff<0?1:-1))});
+ host.classList.add('radio-host','hfm-host');
+ host.innerHTML='<div class="hfm-shell"><header class="hfm-hero"><div class="hfm-hero-top"><span class="hfm-kicker">✳ THE LITTLE LISTENING ROOM</span><span class="hfm-onair"><i></i> HABIBIII FM · 70.x</span></div><h1>Press play, <em>Maha jiii.</em></h1><p>A few sounds for the weather outside, and a whole mixtape for whatever is happening inside. This is your little station. ♡</p><div class="hfm-bands" aria-label="Choose listening experience"><button type="button" data-radio-tab="mixtape" aria-pressed="true"><span>01 / YOUR SONGS</span><strong>♫ The mixtape</strong><small>All your favourites, on one cassette</small></button><button type="button" data-radio-tab="moods" aria-pressed="false"><span>02 / THE FREQUENCIES</span><strong>✳ Mood radio</strong><small>Five quiet sounds for five kinds of day</small></button></div></header><section class="hfm-panel hfm-mixtape-panel" data-radio-panel="mixtape" aria-label="Maha’s song cassette"><div class="hfm-panel-eyebrow"><span>NOW SHOWING · SIDE A</span><span>HANDPICKED FOR MAHA ♡</span></div><div class="radio-cassette-mount" data-cassette-host></div></section><section class="hfm-panel hfm-moods-panel" data-radio-panel="moods" aria-label="Mood radio stations" hidden><div class="hfm-moods-intro"><span class="hfm-panel-label">THE 70.x FREQUENCIES</span><h2>Find your <em>kind of day.</em></h2><p>Turn the dial. Pick a little atmosphere. No recordings or songs mixed in here—just five soft original soundscapes.</p></div><div class="hfm-stations" data-station-list role="group" aria-label="FM stations"></div><div class="hfm-receiver" data-receiver><div class="hfm-receiver-top"><span>HABIBIII · FM</span><span>LOCAL BROADCAST ♡</span></div><div class="hfm-receiver-body"><div class="hfm-receiver-screen"><small>YOU ARE TUNED TO</small><strong data-frequency>70.1 <i>FM</i></strong><span data-station-name>Rain Day</span><div class="hfm-levels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="hfm-receiver-knob" aria-hidden="true"><span>✳</span></div></div><div class="hfm-tuning"><button type="button" data-station-prev aria-label="Previous FM frequency">←</button><label><span>TURN THE DIAL</span><input type="range" min="0" max="4" step="1" value="0" data-station-range aria-label="Tune FM station"></label><button type="button" data-station-next aria-label="Next FM frequency">→</button></div></div><div class="hfm-mood-letter"><div><span class="hfm-panel-label">A LITTLE NOTE ON THE AIR</span><h3 data-mood-tagline></h3><p data-mood-caption></p></div><button type="button" class="hfm-play-mood" data-play-mood aria-pressed="false">▶ Hear this place</button></div><p class="hfm-radio-status" data-radio-status role="status">Pick a frequency, then press play.</p></section><footer class="hfm-footer"><div><span>✳ GOODNIGHT, WHENEVER YOU LIKE</span><strong>Sleep timer</strong><p>For both the radio and the cassette.</p></div><div class="hfm-sleep"><div role="group" aria-label="Stop music in"><button type="button" data-sleep="0" aria-pressed="true">Off</button><button type="button" data-sleep="10">10m</button><button type="button" data-sleep="20">20m</button><button type="button" data-sleep="30">30m</button></div><small data-sleep-status>Keep listening as long as you like.</small></div></footer><p class="hfm-signoff">MADE FOR MAHA · ONE LITTLE SONG AT A TIME ♡</p></div>';
+ const $=sel=>host.querySelector(sel);
+ const cassetteHost=$('[data-cassette-host]');
+ let unmountCassette=()=>{};
+ const stopMood=()=>{request++;atmosphere.stop();refreshMoodButton()};
+ function refreshMoodButton(){
+  const button=$('[data-play-mood]');
+  if(button){button.textContent=atmosphere.active?'Ⅱ Stop atmosphere':'▶ Hear this place';button.setAttribute('aria-pressed',String(atmosphere.active));}
+  $('[data-receiver]')?.classList.toggle('is-on-air',atmosphere.active);
  }
+ const updateSleep=()=>{
+  host.querySelectorAll('[data-sleep]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.sleep)===(sleepEnd?Number(host.dataset.sleepMinutes):0))));
+  const status=$('[data-sleep-status]');
+  if(status)status.textContent=sleepEnd?'Sounds stop in about '+Math.max(1,Math.ceil((sleepEnd-Date.now())/60000))+' minutes.':'Keep listening as long as you like.';
+ };
+ const setSleep=minutes=>{
+  if(sleepTimer!==null)clearTimeout(sleepTimer);
+  sleepTimer=null;sleepEnd=minutes?Date.now()+minutes*60000:null;
+  host.dataset.sleepMinutes=String(minutes);
+  if(minutes)sleepTimer=setTimeout(()=>{
+   sleepTimer=null;sleepEnd=null;host.dataset.sleepMinutes='0';
+   stopMood();cassetteHost.dispatchEvent(new CustomEvent('maha:radio-sleep'));updateSleep();
+   const status=$('[data-radio-status]');if(status)status.textContent='Goodnight, Habibiii. Everything is quiet now.';
+  },minutes*60000);
+  updateSleep();
+ };
+ const selectTab=tab=>{
+  activeTab=tab==='moods'?'moods':'mixtape';
+  host.querySelectorAll('[data-radio-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.radioTab===activeTab)));
+  host.querySelectorAll('[data-radio-panel]').forEach(p=>{p.hidden=p.dataset.radioPanel!==activeTab;});
+  if(activeTab==='mixtape')stopMood();
+ };
+ const paintStation=()=>{
+  const s=stations[stationIndex];if(!s)return;
+  $('[data-frequency]').innerHTML=esc(s.frequency)+' <i>FM</i>';
+  $('[data-station-name]').textContent=s.name;
+  $('[data-mood-tagline]').textContent=s.tagline;
+  $('[data-mood-caption]').textContent=s.introCaption;
+  const range=$('[data-station-range]');if(range){range.max=String(stations.length-1);range.value=String(stationIndex);}
+  host.querySelectorAll('[data-station]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.station)===stationIndex)));
+  refreshMoodButton();
+ };
+ const tune=n=>{
+  if(!stations.length)return;
+  stopMood();stationIndex=(n+stations.length)%stations.length;
+  store.set('radioLastStation',stations[stationIndex].id);
+  startSound();radioStatic();soundEffect('tap');
+  paintStation();$('[data-radio-status]').textContent='Tuned to '+stations[stationIndex].frequency+' FM · '+stations[stationIndex].name+'.';
+ };
+ const playMood=async()=>{
+  if(atmosphere.active){stopMood();$('[data-radio-status]').textContent='The station has gone quiet.';return;}
+  if(!stations.length)return;
+  if(isMediaMuted()){$('[data-radio-status]').textContent='Unmute with the music-note button above to hear the station.';return;}
+  const ticket=++request;
+  cassetteHost.dispatchEvent(new CustomEvent('maha:radio-play'));
+  const button=$('[data-play-mood]');if(button)button.disabled=true;
+  const ok=await atmosphere.start(stations[stationIndex].id);
+  if(disposed||ticket!==request){atmosphere.stop();return;}
+  if(button)button.disabled=false;
+  refreshMoodButton();
+  $('[data-radio-status]').textContent=ok?'On air · '+stations[stationIndex].name+'.':'This browser could not start the soundscape.';
+ };
+ const onCassettePlay=()=>{stopMood();};
+ const onMute=()=>{if(isMediaMuted())stopMood();};
+ function click(e){
+  const b=e.target.closest('button');if(!b||!host.contains(b))return;
+  if(b.matches('[data-radio-tab]'))selectTab(b.dataset.radioTab);
+  else if(b.matches('[data-station]'))tune(Number(b.dataset.station));
+  else if(b.matches('[data-station-prev]'))tune(stationIndex-1);
+  else if(b.matches('[data-station-next]'))tune(stationIndex+1);
+  else if(b.matches('[data-play-mood]'))void playMood();
+  else if(b.matches('[data-sleep]'))setSleep(Number(b.dataset.sleep)||0);
+ }
+ const change=e=>{if(e.target.matches('[data-station-range]'))tune(Number(e.target.value));};
+ host.addEventListener('click',click);host.addEventListener('change',change);
+ host.addEventListener('maha:cassette-play',onCassettePlay);
+ document.addEventListener('maha:mutechange',onMute);
  unmountCassette=mountCassette(cassetteHost);
- fetch('./content/radio.json?v=3').then(r=>{if(!r.ok)throw Error('Manifest missing');return r.json()}).then(data=>{if(disposed)return;stations=data.stations||[];const remember=stations.findIndex(s=>s.id===store.get('radioLastStation'));index=remember>=0?remember:0;render()}).catch(()=>{if(!disposed)host.innerHTML='<p class="fm-error">The station list got lost in the static. Please reload.</p>'});
- return ()=>{disposed=true;try{unmountCassette?.();}catch(error){console.error('Cassette cleanup failed',error);}stop();if(sleepTimer)clearTimeout(sleepTimer);document.removeEventListener('maha:mutechange',mute);host.removeEventListener('maha:cassette-play',onCassettePlay);host.classList.remove('radio-host');host.innerHTML=''};
+ fetch('./content/radio.json?v=4').then(r=>{if(!r.ok)throw Error('Station data unavailable');return r.json()}).then(data=>{
+  if(disposed)return;
+  stations=Array.isArray(data.stations)?data.stations:[];
+  const saved=stations.findIndex(s=>s.id===store.get('radioLastStation'));stationIndex=saved<0?0:saved;
+  $('[data-station-list]').innerHTML=stations.map((s,i)=>'<button type="button" data-station="'+i+'" aria-pressed="false"><small>'+esc(s.frequency)+' FM</small><span aria-hidden="true">'+(moods[s.id]||'✳')+'</span><strong>'+esc(s.name)+'</strong></button>').join('');
+  paintStation();
+ }).catch(err=>{if(!disposed){console.warn('FM stations unavailable',err);$('[data-radio-status]').textContent='Stations could not load. Your cassette is still available.';}});
+ return ()=>{
+  disposed=true;stopMood();if(sleepTimer!==null)clearTimeout(sleepTimer);
+  try{unmountCassette();}catch(error){console.error('Cassette cleanup',error);}
+  host.removeEventListener('click',click);host.removeEventListener('change',change);
+  host.removeEventListener('maha:cassette-play',onCassettePlay);
+  document.removeEventListener('maha:mutechange',onMute);
+  host.classList.remove('radio-host','hfm-host');host.innerHTML='';
+ };
 }
