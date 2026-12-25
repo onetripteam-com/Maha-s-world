@@ -106,7 +106,7 @@ async function check(engine,name,width,height){
   await page.locator('.sugar-piece[data-tile="'+pair[0]+'"]').click();
   await page.locator('.sugar-piece[data-tile="'+pair[1]+'"]').click();
   await page.waitForTimeout(350);
-  assert.doesNotMatch(await page.locator('.sugar-hud [data-score]').innerText(),/^0 \\/ /);
+  assert.ok(!(await page.locator('.sugar-hud [data-score]').innerText()).startsWith('0 / '),'Match must collect flowers');
   await back();
 
   await open(3,'.cafe-studio');
