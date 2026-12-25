@@ -1,6 +1,6 @@
 /* The extra scene is a quiet, one-day gift, not a new destination. */
 .cinematic-room .home-world-choices [data-world="special"] .theme-preview-art {
- background-image:var(--special-day-photo)!important;background-size:cover!important;background-position:center!important;
+ background-image:var(--special-day-photo),url('../assets/rooms/maha-kuwait.webp')!important;background-size:cover!important;background-position:center!important;
 }
 .cinematic-room .home-world-choices [data-world="special"]:disabled{
  opacity:.62;cursor:not-allowed;filter:saturate(.65);
@@ -24,4 +24,17 @@
  .cinematic-room[data-theme="special"]:not([data-seasonal-fallback="true"])[data-peek="0"]{--room-pan-shift:calc((max(100vw,218.7svh) - 100vw)/2)}
  .cinematic-room[data-theme="special"]:not([data-seasonal-fallback="true"])[data-peek="1"]{--room-pan-shift:0px}
  .cinematic-room[data-theme="special"]:not([data-seasonal-fallback="true"])[data-peek="2"]{--room-pan-shift:calc((100vw - max(100vw,218.7svh))/2)}
+}
+
+/* A missing seasonal photograph must not create an empty preview or hide doors. */
+.cinematic-room .home-world-choices [data-world="special"] .theme-preview-art{
+ background-color:#b99170;
+ background-repeat:no-repeat;
+ background-position:center;
+}
+.cinematic-room[data-seasonal-fallback="true"] .living-photo-plane{
+ width:100%!important;
+}
+.cinematic-room[data-seasonal-fallback="true"] .photographed-vase-flowers{
+ display:block!important;
 }
