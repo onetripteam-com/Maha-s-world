@@ -1,25 +1,15 @@
 /** PROMPT C / Phase 1 — the room's one-cabinet-at-a-time arcade. */
 import {store} from './store.js';
 import {startSound,soundEffect} from './audio.js';
-const MODULES={
- chai:()=>import('./games/chai.js'),
- sadya:()=>import('./games/sadya.js'),
- baggage:()=>import('./games/baggage.js'),
- doctor:()=>import('./games/doctor.js'),
- world:()=>import('./games/world.js'),
- vlog:()=>import('./games/vlog.js'),
- flowershop:()=>import('./games/flowershop.js'),
- hiddenroom:()=>import('./games/hiddenroom.js')
-};
+const NEW_GAME=()=>import('./games/maha-six.js?v=1');
+const MODULES=Object.fromEntries(['kitkat','sugar','joys','guess','cafe','stars'].map(id=>[id,async()=>{const mod=await NEW_GAME();return {start:(root,ctx)=>mod.start(root,ctx,id),stop:mod.stop}}]));
 const CABINETS=[
- {id:'chai',name:'Chai Maker',marquee:'CHAAYA DEPARTMENT',subtitle:'Pour, simmer and get the spices right',colour:'#b87956',screen:'#453c3a',icon:'☕',accent:'#f5c984',blurb:'Run a tiny chai counter. Hold to pour, stop the boil at the right moment, then add ginger and cardamom on the beat. Complaints from imaginary aunties included.'},
- {id:'sadya',name:'Sadya Builder',marquee:'SADYA SERVICE',subtitle:'Build a feast, one dish at a time',colour:'#6e9476',screen:'#30594c',icon:'✽',accent:'#efdeb5',blurb:'Set out a Kerala sadya on a banana leaf by tapping or dragging nine dishes into the right spots. Regional house rules apply, naturally.'},
- {id:'baggage',name:'Airport Baggage',marquee:'KWI BAGGAGE DESK',subtitle:'Can it all fit in the suitcase?',colour:'#9a7665',screen:'#3a454d',icon:'▤',accent:'#e3c79a',blurb:'Pack the suitcase like a real airport puzzle: rotate shapes, watch the weight limit, save enough room for the jhumkas.'},
- {id:'doctor',name:'Decode the Doctor',marquee:'DR. SQUIGGLE',subtitle:'Certified handwriting chaos',colour:'#9c738c',screen:'#323753',icon:'✎',accent:'#f7c3de',blurb:'Five fake scribbles. A PharmD degree cannot save this pen.'},
- {id:'world',name:'Where in the World?',marquee:'POSTCARD HUNT',subtitle:'Five quick travel mysteries',colour:'#6a9a98',screen:'#284e54',icon:'⌖',accent:'#f4dea5',blurb:'Watch illustrated travel clues, then guess the destination.'},
- {id:'vlog',name:'Vlog Director',marquee:'DIRECTOR MAHA',subtitle:'Five shots · Twenty seconds',colour:'#b68475',screen:'#423c5a',icon:'▣',accent:'#e7d1fa',blurb:'Rearrange the story. Premiere your cinematic masterpiece.'},
- {id:'flowershop',name:'Little Flower Shop',marquee:'FLORIST FOR A DAY',subtitle:'Bouquets and ridiculous requests',colour:'#9c7864',screen:'#343d34',icon:'✿',accent:'#edd5ad',blurb:'Open a tiny flower counter. Five imaginary customers, zero time limits, all the blossoms.'},
- {id:'hiddenroom',name:'Find the Little Things',marquee:'MAHA’S HOME DETECTIVE',subtitle:'Six little things to discover',colour:'#718778',screen:'#2b3834',icon:'⌕',accent:'#e7d9b6',blurb:'Explore the actual photographed living room and find six familiar objects. Take your time.'}
+ {id:'kitkat',name:'Who Kidnapped the KitKat?',marquee:'THE CHOCOLATE CASE',subtitle:'A tiny chocolate mystery',colour:'#a87963',screen:'#433736',icon:'🍫',accent:'#f4d5a0',blurb:'Someone took Maha’s KitKat! Follow clues, investigate the café and garden, and rescue the missing chocolate.'},
+ {id:'sugar',name:'Sugar Rush Garden',marquee:'THE BLOOM LAB',subtitle:'Match, bloom, grow',colour:'#759879',screen:'#344e43',icon:'✿',accent:'#f7d6a1',blurb:'An original garden match-three puzzle. Swap blossoms, petals, clovers, starlight and dew to grow your little garden.'},
+ {id:'joys',name:'Find the Little Joys',marquee:'THE LITTLE THINGS',subtitle:'Hidden treasures, no timer',colour:'#8a8770',screen:'#3a453b',icon:'♡',accent:'#eee0b5',blurb:'Explore a cozy illustrated room and discover eight little treasures hiding in plain sight.'},
+ {id:'guess',name:'Guess the Place',marquee:'POSTCARD MYSTERY',subtitle:'Six beautiful little destinations',colour:'#709a98',screen:'#304d55',icon:'⌖',accent:'#f4dda7',blurb:'An illustrated place clue appears. Pick the destination from four choices and learn a lovely little fact.'},
+ {id:'cafe',name:'Maha’s Little Chai Café',marquee:'THE LITTLE CAFÉ',subtitle:'Mix, taste, discover',colour:'#b58b6b',screen:'#4b4137',icon:'☕',accent:'#f7d7a4',blurb:'Experiment with chai, milk, spices, honey and more. Discover signature drinks and build your own cozy menu.'},
+ {id:'stars',name:'A Sky Full of Wishes',marquee:'THE STAR GARDEN',subtitle:'Connect the stars, take your time',colour:'#777c9c',screen:'#303750',icon:'✦',accent:'#e4d8ff',blurb:'A quiet constellation puzzle. Connect glowing stars and uncover little wishes, with no timer or pressure.'}
 ];
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const escape=s=>String(s).replace(/[&<>"']/g,v=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[v]));
@@ -41,7 +31,7 @@ export function mountArcade(host,{onStamp=()=>{},autoPlayId=null}={}){
    '<div class="arcade-info-rule"></div><div class="arcade-info-stats"><span>'+(record.stamp?'✳ PASSPORT STAMPED':'○ A FRESH CABINET')+'</span><strong>BEST '+record.best.toLocaleString('en-IN')+'</strong></div>'+
    '<small>Arrow keys, swipe, or use the cabinet controls. No rankings. No pressure.</small>';
  };
- function lobby(){showing='lobby';paused=false;current=null;host.innerHTML=`<div class="arcade-app arcade-lobby"><div class="arcade-sign"><span class="sign-sparks">✦ ✳ ✦</span> THE SLIGHTLY SILLY ARCADE <small>NO REAL COINS WERE HARMED</small></div><div class="cabinet-switcher"><button class="cabinet-arrow" data-prev type="button" aria-label="Previous cabinet">‹</button><div class="cabinet-stage" id="cabinet-stage" tabindex="0" role="group" aria-label="Arcade cabinet. Swipe to change games.">${markup(CABINETS[index])}</div><button class="cabinet-arrow" data-next type="button" aria-label="Next cabinet">›</button></div><div class="arcade-pips" aria-label="Game ${index+1} of ${CABINETS.length}">${CABINETS.map((c,i)=>`<button type="button" data-pip="${i}" aria-label="See ${c.name}" aria-pressed="${i===index}">${i===index?'●':'○'}</button>`).join('')}</div><button class="arcade-play" type="button" data-play>◉ INSERT COIN & PLAY</button><p class="arcade-footnote">Swipe the cabinet. Eight little diversions. Absolutely no pressure.</p><div class="arcade-stamps" aria-label="Passport stamps">${CABINETS.map(c=>`<span class="${stats(c.id).stamp?'earned':''}" title="${c.name}">${c.icon}</span>`).join('')}</div><aside class="arcade-info" aria-live="polite">${renderDossier(CABINETS[index])}</aside></div>`;
+ function lobby(){showing='lobby';paused=false;current=null;host.innerHTML=`<div class="arcade-app arcade-lobby"><div class="arcade-sign"><span class="sign-sparks">✦ ✳ ✦</span> THE SLIGHTLY SILLY ARCADE <small>NO REAL COINS WERE HARMED</small></div><div class="cabinet-switcher"><button class="cabinet-arrow" data-prev type="button" aria-label="Previous cabinet">‹</button><div class="cabinet-stage" id="cabinet-stage" tabindex="0" role="group" aria-label="Arcade cabinet. Swipe to change games.">${markup(CABINETS[index])}</div><button class="cabinet-arrow" data-next type="button" aria-label="Next cabinet">›</button></div><div class="arcade-pips" aria-label="Game ${index+1} of ${CABINETS.length}">${CABINETS.map((c,i)=>`<button type="button" data-pip="${i}" aria-label="See ${c.name}" aria-pressed="${i===index}">${i===index?'●':'○'}</button>`).join('')}</div><button class="arcade-play" type="button" data-play>◉ INSERT COIN & PLAY</button><p class="arcade-footnote">Swipe the cabinet. Six little adventures. Absolutely no pressure.</p><div class="arcade-stamps" aria-label="Passport stamps">${CABINETS.map(c=>`<span class="${stats(c.id).stamp?'earned':''}" title="${c.name}">${c.icon}</span>`).join('')}</div><aside class="arcade-info" aria-live="polite">${renderDossier(CABINETS[index])}</aside></div>`;
   host.querySelector('[data-prev]').addEventListener('click',()=>turn(-1));host.querySelector('[data-next]').addEventListener('click',()=>turn(1));
   host.querySelector('[data-play]').addEventListener('click',()=>launch());host.querySelectorAll('[data-pip]').forEach(b=>b.addEventListener('click',()=>turn(0,+b.dataset.pip)));
   const stage=host.querySelector('.cabinet-stage');let startX=null,startY=null;
