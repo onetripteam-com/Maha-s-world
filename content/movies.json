@@ -16,6 +16,7 @@
         "#426b62",
         "#d6c18c"
       ],
+      "posterImage": "./assets/video/mini-days-with-maha/posters/kerala.webp",
       "video": "./assets/video/mini-days-with-maha/kerala.mp4",
       "vtt": {},
       "shots": [
@@ -80,8 +81,7 @@
           "still": null
         }
       ],
-      "suggestedVideo": "./assets/video/mini-days-with-maha/kerala.mp4",
-      "posterImage": "./assets/video/mini-days-with-maha/posters/kerala.webp"
+      "suggestedVideo": "./assets/video/mini-days-with-maha/kerala.mp4"
     },
     {
       "id": "bangalore",
@@ -96,6 +96,7 @@
         "#6d6979",
         "#e0ba99"
       ],
+      "posterImage": "./assets/video/mini-days-with-maha/posters/bangalore.webp",
       "video": null,
       "vtt": {},
       "shots": [
@@ -160,8 +161,7 @@
           "still": null
         }
       ],
-      "suggestedVideo": "./assets/video/mini-days-with-maha/bangalore.mp4",
-      "posterImage": "./assets/video/mini-days-with-maha/posters/bangalore.webp"
+      "suggestedVideo": "./assets/video/mini-days-with-maha/bangalore.mp4"
     },
     {
       "id": "bangalore-food",
@@ -176,6 +176,7 @@
         "#9a6955",
         "#ebc89e"
       ],
+      "posterImage": "./assets/video/mini-days-with-maha/posters/bangalore-food.webp",
       "video": null,
       "vtt": {},
       "shots": [
@@ -240,8 +241,7 @@
           "still": null
         }
       ],
-      "suggestedVideo": "./assets/video/mini-days-with-maha/bangalore-food.mp4",
-      "posterImage": "./assets/video/mini-days-with-maha/posters/bangalore-food.webp"
+      "suggestedVideo": "./assets/video/mini-days-with-maha/bangalore-food.mp4"
     },
     {
       "id": "kuwait",
@@ -256,6 +256,7 @@
         "#79677b",
         "#e6bb92"
       ],
+      "posterImage": "./assets/video/mini-days-with-maha/posters/kuwait.webp",
       "video": null,
       "vtt": {},
       "shots": [
@@ -320,8 +321,7 @@
           "still": null
         }
       ],
-      "suggestedVideo": "./assets/video/mini-days-with-maha/kuwait.mp4",
-      "posterImage": "./assets/video/mini-days-with-maha/posters/kuwait.webp"
+      "suggestedVideo": "./assets/video/mini-days-with-maha/kuwait.mp4"
     },
     {
       "id": "ladakh",
@@ -336,6 +336,7 @@
         "#485d77",
         "#c9c4aa"
       ],
+      "posterImage": "./assets/video/mini-days-with-maha/posters/ladakh.webp",
       "video": null,
       "vtt": {},
       "shots": [
@@ -400,8 +401,7 @@
           "still": null
         }
       ],
-      "suggestedVideo": "./assets/video/mini-days-with-maha/ladakh.mp4",
-      "posterImage": "./assets/video/mini-days-with-maha/posters/ladakh.webp"
+      "suggestedVideo": "./assets/video/mini-days-with-maha/ladakh.mp4"
     },
     {
       "id": "manali",
@@ -416,6 +416,7 @@
         "#54736b",
         "#c4d3c4"
       ],
+      "posterImage": "./assets/video/mini-days-with-maha/posters/manali.webp",
       "video": null,
       "vtt": {},
       "shots": [
@@ -480,8 +481,7 @@
           "still": null
         }
       ],
-      "suggestedVideo": "./assets/video/mini-days-with-maha/manali.mp4",
-      "posterImage": "./assets/video/mini-days-with-maha/posters/manali.webp"
+      "suggestedVideo": "./assets/video/mini-days-with-maha/manali.mp4"
     },
     {
       "id": "nepal",
@@ -496,6 +496,7 @@
         "#7a6b65",
         "#d7b7a0"
       ],
+      "posterImage": "./assets/video/mini-days-with-maha/posters/nepal.webp",
       "video": null,
       "vtt": {},
       "shots": [
@@ -560,8 +561,7 @@
           "still": null
         }
       ],
-      "suggestedVideo": "./assets/video/mini-days-with-maha/nepal.mp4",
-      "posterImage": "./assets/video/mini-days-with-maha/posters/nepal.webp"
+      "suggestedVideo": "./assets/video/mini-days-with-maha/nepal.mp4"
     }
   ]
 }
