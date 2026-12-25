@@ -2,12 +2,14 @@
 import {store} from './store.js';
 import {startSound,soundEffect} from './audio.js';
 const NEW_GAME=()=>import('./games/maha-six.js?v=2');
-const MODULES=Object.fromEntries(['kitkat','sugar','joys','guess','cafe','stars'].map(id=>[id,async()=>{const mod=await NEW_GAME();return {start:(root,ctx)=>mod.start(root,ctx,id),stop:mod.stop}}]));
+const MODULES=Object.fromEntries(['kitkat','joys','guess','cafe'].map(id=>[id,async()=>{const mod=await NEW_GAME();return {start:(root,ctx)=>mod.start(root,ctx,id),stop:mod.stop}}]));
+MODULES.sugar=()=>import('./games/sugar-garden.js?v=1');
+MODULES.stars=()=>import('./games/sky-universe.js?v=1');
 const CABINETS=[
  {id:'kitkat',name:'Who Kidnapped the KitKat?',marquee:'THE CHOCOLATE CASE',subtitle:'A tiny chocolate mystery',colour:'#a87963',screen:'#433736',icon:'🍫',accent:'#f4d5a0',blurb:'Someone took Maha’s KitKat! Follow clues, investigate the café and garden, and rescue the missing chocolate.'},
  {id:'sugar',name:'Sugar Rush Garden',marquee:'THE BLOOM LAB',subtitle:'Match, bloom, grow',colour:'#759879',screen:'#344e43',icon:'✿',accent:'#f7d6a1',blurb:'An original garden match-three puzzle. Swap blossoms, petals, clovers, starlight and dew to grow your little garden.'},
  {id:'joys',name:'Find the Little Joys',marquee:'THE LITTLE THINGS',subtitle:'Hidden treasures, no timer',colour:'#8a8770',screen:'#3a453b',icon:'♡',accent:'#eee0b5',blurb:'Explore a cozy illustrated room and discover eight little treasures hiding in plain sight.'},
- {id:'guess',name:'Guess the Place',marquee:'POSTCARD MYSTERY',subtitle:'Six beautiful little destinations',colour:'#709a98',screen:'#304d55',icon:'⌖',accent:'#f4dda7',blurb:'An illustrated place clue appears. Pick the destination from four choices and learn a lovely little fact.'},
+ {id:'guess',name:'Guess the Place',marquee:'POSTCARD MYSTERY',subtitle:'Six beautiful little destinations',colour:'#709a98',screen:'#304d55',icon:'⌖',accent:'#f4dda7',blurb:'A real travel photograph appears. Pick the destination from four choices and learn a lovely little fact.'},
  {id:'cafe',name:'Maha’s Little Chai Café',marquee:'THE LITTLE CAFÉ',subtitle:'Mix, taste, discover',colour:'#b58b6b',screen:'#4b4137',icon:'☕',accent:'#f7d7a4',blurb:'Experiment with chai, milk, spices, honey and more. Discover signature drinks and build your own cozy menu.'},
  {id:'stars',name:'A Sky Full of Wishes',marquee:'THE STAR GARDEN',subtitle:'Connect the stars, take your time',colour:'#777c9c',screen:'#303750',icon:'✦',accent:'#e4d8ff',blurb:'A quiet constellation puzzle. Connect glowing stars and uncover little wishes, with no timer or pressure.'}
 ];
