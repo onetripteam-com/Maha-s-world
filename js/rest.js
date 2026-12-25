@@ -36,7 +36,6 @@ export function mountRest(host){
   const d=reduce()||paused?0:Math.min(48,Math.max(0,now-tickAt||16));tickAt=now;night+=d;
   ctx.clearRect(0,0,w,h);
   if(scene==='rooftop'){
-   const sky=ctx.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#090d28');sky.addColorStop(.53,'#1b2349');sky.addColorStop(1,'#624966');ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
    const halo=ctx.createRadialGradient(w*.76,h*.22,2,w*.76,h*.22,w*.45);halo.addColorStop(0,'#b2a7f322');halo.addColorStop(1,'#292a6100');ctx.fillStyle=halo;ctx.fillRect(0,0,w,h);
    for(let i=0;i<stars.length;i++){const s=stars[i],a=reduce()?.66:(.40+.45*Math.sin(night*.00065+s.p));ctx.globalAlpha=clamp(a,.12,1);ctx.fillStyle=i%11===0?'#ffdcad':'#eef2ff';ctx.beginPath();ctx.arc(s.x*w,s.y*h,s.r,0,Math.PI*2);ctx.fill();if(i%19===0){ctx.strokeStyle='#ffffff66';ctx.lineWidth=.55;ctx.beginPath();ctx.moveTo(s.x*w-4,s.y*h);ctx.lineTo(s.x*w+4,s.y*h);ctx.moveTo(s.x*w,s.y*h-4);ctx.lineTo(s.x*w,s.y*h+4);ctx.stroke()}}ctx.globalAlpha=1;
    // Thin, slowly travelling cloud wisps and one quiet satellite give depth.
@@ -55,22 +54,11 @@ export function mountRest(host){
    if(!reduce()&&!paused&&now-lastShooting>2600+rand(Math.floor(now/7000),9)*2900){lastShooting=now;shoots.push({x:.1+rand(now|0,2)*.75,y:.04+rand(now|0,4)*.35,life:0,speed:.00034+rand(now|0,6)*.0002})}
    shoots=shoots.filter(s=>s.life<1);
    for(const s of shoots){s.life+=d*s.speed;const x=(s.x+s.life*.28)*w,y=(s.y+s.life*.22)*h;const tail=ctx.createLinearGradient(x-110,y-65,x,y);tail.addColorStop(0,'#fff9db00');tail.addColorStop(1,'#fff9dbdf');ctx.strokeStyle=tail;ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(x-110,y-65);ctx.lineTo(x,y);ctx.stroke();ctx.fillStyle='#fff8dc';ctx.beginPath();ctx.arc(x,y,2.4,0,Math.PI*2);ctx.fill()}
-   // Distant city silhouette and warm windows, with gentle depth parallax.
-   ctx.fillStyle='#12182d';for(let i=0;i<30;i++){const x=i*w/29,bh=h*(.10+rand(i,7)*.22);ctx.fillRect(x,h*.78-bh,w/27+2,bh+h*.25);ctx.fillStyle='#eecb8844';for(let j=0;j<3;j++)if(rand(i*13+j,8)>.48)ctx.fillRect(x+5+j*7,h*.78-bh+14,3,5);ctx.fillStyle='#12182d'}
-   ctx.fillStyle='#10192a';ctx.fillRect(0,h*.82,w,h*.18);ctx.fillStyle='#8e7a91';ctx.fillRect(0,h*.82,w,4);
-   // A cozy seat and planter silhouette, deliberately below the sky interaction.
-   ctx.fillStyle='#31293e';ctx.fillRect(w*.17,h*.80,w*.26,h*.055);ctx.fillRect(w*.19,h*.75,w*.22,h*.055);ctx.fillRect(w*.20,h*.84,7,h*.13);ctx.fillRect(w*.39,h*.84,7,h*.13);
-   ctx.fillStyle='#d6a66f';for(let i=0;i<9;i++){const x=w*(.08+i*.105);ctx.beginPath();ctx.arc(x,h*.80,2.7,0,Math.PI*2);ctx.fill()}
   }else if(scene==='bedroom'){
-   const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#2a3558');g.addColorStop(1,'#76677e');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
-   ctx.fillStyle='#293b4a';for(let i=0;i<17;i++){const x=i*w/16;ctx.fillRect(x,h*(.53+rand(i,4)*.1),w/13,h*.5)}
    ctx.strokeStyle='#e5ecff85';ctx.lineCap='round';for(const r of drops){r.y+=d*r.speed;if(r.y>h+25)r.y=-25;ctx.lineWidth=r.size;ctx.beginPath();ctx.moveTo(r.x*w,r.y);ctx.lineTo(r.x*w-3,r.y+18);ctx.stroke()}
-   ctx.fillStyle='#241f36';ctx.fillRect(0,h*.85,w,h*.15);ctx.fillStyle='#d2a475';ctx.fillRect(0,h*.84,w,7);ctx.strokeStyle='#d2a475';ctx.lineWidth=12;ctx.strokeRect(w*.12,h*.08,w*.76,h*.68);ctx.beginPath();ctx.moveTo(w*.50,h*.08);ctx.lineTo(w*.50,h*.76);ctx.stroke();ctx.fillStyle='#f6c786';ctx.shadowColor='#f4bd73';ctx.shadowBlur=35;ctx.fillRect(w*.82,h*.70,15,32);ctx.shadowBlur=0;ctx.fillStyle='#a58da8';ctx.fillRect(w*.02,h*.85,w*.43,h*.13);ctx.fillStyle='#e2b6a7';ctx.fillRect(w*.02,h*.81,w*.16,h*.07);
   }else if(scene==='midnight'){
-   const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0b1634');g.addColorStop(1,'#344f4b');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
    for(const s of stars.slice(0,100)){ctx.fillStyle='#fff2d9a8';ctx.beginPath();ctx.arc(s.x*w,s.y*h*.72,s.r*.7,0,Math.PI*2);ctx.fill()}
-   for(let i=0;i<42;i++){const x=rand(i,5)*w,y=h*(.72+rand(i,6)*.28);ctx.strokeStyle='#638c70';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,h);ctx.quadraticCurveTo(x+18,y,x,y-17);ctx.stroke();ctx.fillStyle=['#c69fc5','#a6bbd4','#e5c4a0'][i%3];for(let j=0;j<5;j++){const a=j*Math.PI*2/5;ctx.beginPath();ctx.ellipse(x+Math.cos(a)*7,y-17+Math.sin(a)*7,5,8,a,0,Math.PI*2);ctx.fill()}ctx.fillStyle='#f9e9a4';ctx.beginPath();ctx.arc(x,y-17,3,0,Math.PI*2);ctx.fill()}
-   for(let i=0;i<24;i++){const t=night*.00035+i*1.8;const bx=(rand(i,22)*.8+.1)*w+Math.sin(t)*22,by=(.25+rand(i,23)*.55)*h+Math.cos(t*1.4)*18;const wing=reduce()?8:5+Math.abs(Math.sin(night*.018+i))*8;ctx.save();ctx.translate(bx,by);ctx.rotate(Math.sin(t)*.3);ctx.fillStyle=['#e5b9dbbb','#a9c6ecbb','#f6d2a6cc'][i%3];ctx.beginPath();ctx.ellipse(-wing*.45,-3,wing*.55,7,-.45,0,Math.PI*2);ctx.ellipse(wing*.45,-3,wing*.55,7,.45,0,Math.PI*2);ctx.fill();ctx.fillStyle='#eee5ca';ctx.fillRect(-1,-4,2,10);ctx.restore()}for(const f of fireflies){if(!paused&&!reduce()){f.x=(f.x+Math.sin(night*.0007+f.p)*.000014*d+1)%1;f.y=(f.y+Math.cos(night*.0009+f.p)*.000012*d+1)%1}const x=f.x*w,y=f.y*h;const a=reduce()?.6:(.4+.5*Math.sin(night*.002+f.p));ctx.fillStyle='rgba(252,236,156,'+clamp(a,0,1)+')';ctx.shadowColor='#ffe59c';ctx.shadowBlur=16;ctx.beginPath();ctx.arc(x,y,2.4,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0}
+   for(let i=0;i<58;i++){const t=night*.00035+i*1.8;const bx=(rand(i,22)*.8+.1)*w+Math.sin(t)*22,by=(.25+rand(i,23)*.55)*h+Math.cos(t*1.4)*18;const wing=reduce()?8:5+Math.abs(Math.sin(night*.018+i))*8;ctx.save();ctx.translate(bx,by);ctx.rotate(Math.sin(t)*.3);ctx.fillStyle=['#e5b9dbbb','#a9c6ecbb','#f6d2a6cc'][i%3];ctx.beginPath();ctx.ellipse(-wing*.45,-3,wing*.55,7,-.45,0,Math.PI*2);ctx.ellipse(wing*.45,-3,wing*.55,7,.45,0,Math.PI*2);ctx.fill();ctx.fillStyle='#eee5ca';ctx.fillRect(-1,-4,2,10);ctx.restore()}for(const f of fireflies){if(!paused&&!reduce()){f.x=(f.x+Math.sin(night*.0007+f.p)*.000014*d+1)%1;f.y=(f.y+Math.cos(night*.0009+f.p)*.000012*d+1)%1}const x=f.x*w,y=f.y*h;const a=reduce()?.6:(.4+.5*Math.sin(night*.002+f.p));ctx.fillStyle='rgba(252,236,156,'+clamp(a,0,1)+')';ctx.shadowColor='#ffe59c';ctx.shadowBlur=16;ctx.beginPath();ctx.arc(x,y,2.4,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0}
   }
   raf=requestAnimationFrame(paint);
  }
@@ -118,7 +106,7 @@ export function mountRest(host){
    stage.querySelector('[data-fact]').textContent=`${skyMood(month)} · A dreamy full moon · Look up and stay a while.`;
   }else{moonDiv.hidden=true;stage.querySelector('[data-fact]').textContent='A soft rain sound is optional. It starts only if you tap the sound button.'}
   const note=stage.querySelector('[data-note]');note.textContent=id==='rooftop'?'Watch the sky. Shooting stars arrive every few seconds.':id==='bedroom'?'Rain against the window. No need to hurry.':'Fireflies are having their own little party.';
-  if(id==='rooftop')sceneOn(canvasBox,'pointerdown',e=>{if(paused||reduce())return;const rect=canvasBox.getBoundingClientRect(),x=clamp((e.clientX-rect.left)/rect.width,.05,.70),y=clamp((e.clientY-rect.top)/rect.height,.02,.52);shoots.push({x,y,life:0,speed:.0006});note.textContent='You caught a little wish in the sky. ✦'});
+  if(id==='rooftop')sceneOn(canvasBox,'pointerdown',e=>{if(paused||reduce())return;const rect=canvasBox.getBoundingClientRect(),x=clamp((e.clientX-rect.left)/rect.width,.05,.70),y=clamp((e.clientY-rect.top)/rect.height,.02,.52);shoots.push({x,y,life:0,speed:.0006});note.textContent='Your wish is on its way. ✦'});
   sceneOn(stage.querySelector('[data-moment]'),'click',()=>{note.textContent=id==='rooftop'?'Your wish has a little shooting star. ✦':littleLines[Math.floor(Math.random()*littleLines.length)];if(id==='rooftop'&&!reduce())shoots.push({x:.12+Math.random()*.48,y:.04+Math.random()*.22,life:0,speed:.0006})});
   sceneOn(stage.querySelector('[data-pause]'),'click',e=>{paused=!paused;e.currentTarget.setAttribute('aria-pressed',String(paused));e.currentTarget.textContent=paused?'▶ Resume movement':'Ⅱ Pause movement'});
   if(id==='bedroom')sceneOn(stage.querySelector('[data-sound]'),'click',e=>{toggleRain();e.currentTarget.textContent=rainOn?'☂ Rain sound: on':'☂ Rain sound: off'});
