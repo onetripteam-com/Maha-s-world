@@ -2,22 +2,23 @@
 import {store} from './store.js';
 import {startSound,soundEffect,radioStatic} from './audio.js';
 import {isMediaMuted} from './media-control.js';
-import {makeRadioAtmosphere} from './radio-ambience.js';
-import {mountCassette} from './cassette.js?v=5';
+import {makeRadioAtmosphere} from './radio-ambience.js?v=3';
+import {mountCassette} from './cassette.js?v=6';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const moods={rain:'☂',road:'✈',malayalam:'♡',chai:'☕',night:'☾'};
+const moods={forest:'♧',ocean:'≈',night:'☾',birds:'♫',rain:'☂'};
 export function mountRadio(host){
- let disposed=false,stations=[],stationIndex=0,activeTab='mixtape',sleepTimer=null,sleepEnd=null,request=0;
+ let disposed=false,stations=[],stationIndex=0,activeTab='moods',sleepTimer=null,sleepEnd=null,request=0;
  const atmosphere=makeRadioAtmosphere();
  host.classList.add('radio-host','hfm-host');
- host.innerHTML='<div class="hfm-shell"><header class="hfm-hero"><div class="hfm-hero-top"><span class="hfm-kicker">✳ THE LITTLE LISTENING ROOM</span><span class="hfm-onair"><i></i> HABIBIII FM · 70.x</span></div><h1>Press play, <em>Maha jiii.</em></h1><p>A few sounds for the weather outside, and a whole mixtape for whatever is happening inside. This is your little station. ♡</p><div class="hfm-bands" aria-label="Choose listening experience"><button type="button" data-radio-tab="mixtape" aria-pressed="true"><span>01 / YOUR SONGS</span><strong>♫ The mixtape</strong><small>All your favourites, on one cassette</small></button><button type="button" data-radio-tab="moods" aria-pressed="false"><span>02 / THE FREQUENCIES</span><strong>✳ Mood radio</strong><small>Five quiet sounds for five kinds of day</small></button></div></header><section class="hfm-panel hfm-mixtape-panel" data-radio-panel="mixtape" aria-label="Maha’s song cassette"><div class="hfm-panel-eyebrow"><span>NOW SHOWING · SIDE A</span><span>HANDPICKED FOR MAHA ♡</span></div><div class="radio-cassette-mount" data-cassette-host></div></section><section class="hfm-panel hfm-moods-panel" data-radio-panel="moods" aria-label="Mood radio stations" hidden><div class="hfm-moods-intro"><span class="hfm-panel-label">THE 70.x FREQUENCIES</span><h2>Find your <em>kind of day.</em></h2><p>Turn the dial. Pick a little atmosphere. No recordings or songs mixed in here—just five soft original soundscapes.</p></div><div class="hfm-stations" data-station-list role="group" aria-label="FM stations"></div><div class="hfm-receiver" data-receiver><div class="hfm-receiver-top"><span>HABIBIII · FM</span><span>LOCAL BROADCAST ♡</span></div><div class="hfm-receiver-body"><div class="hfm-receiver-screen"><small>YOU ARE TUNED TO</small><strong data-frequency>70.1 <i>FM</i></strong><span data-station-name>Rain Day</span><div class="hfm-levels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="hfm-receiver-knob" aria-hidden="true"><span>✳</span></div></div><div class="hfm-tuning"><button type="button" data-station-prev aria-label="Previous FM frequency">←</button><label><span>TURN THE DIAL</span><input type="range" min="0" max="4" step="1" value="0" data-station-range aria-label="Tune FM station"></label><button type="button" data-station-next aria-label="Next FM frequency">→</button></div></div><div class="hfm-mood-letter"><div><span class="hfm-panel-label">A LITTLE NOTE ON THE AIR</span><h3 data-mood-tagline></h3><p data-mood-caption></p></div><button type="button" class="hfm-play-mood" data-play-mood aria-pressed="false">▶ Hear this place</button></div><p class="hfm-radio-status" data-radio-status role="status">Pick a frequency, then press play.</p></section><footer class="hfm-footer"><div><span>✳ GOODNIGHT, WHENEVER YOU LIKE</span><strong>Sleep timer</strong><p>For both the radio and the cassette.</p></div><div class="hfm-sleep"><div role="group" aria-label="Stop music in"><button type="button" data-sleep="0" aria-pressed="true">Off</button><button type="button" data-sleep="10">10m</button><button type="button" data-sleep="20">20m</button><button type="button" data-sleep="30">30m</button></div><small data-sleep-status>Keep listening as long as you like.</small></div></footer><p class="hfm-signoff">MADE FOR MAHA · ONE LITTLE SONG AT A TIME ♡</p></div>';
+ host.tabIndex=0; // Allow keyboard scrolling inside the desktop FM viewport.
+ host.innerHTML='<div class="hfm-shell"><header class="hfm-hero"><div class="hfm-hero-top"><span class="hfm-kicker">A LITTLE PLACE TO LISTEN</span><span class="hfm-onair"><i></i> HABIBIII FM</span></div><div class="hfm-intro-mark" aria-hidden="true">✳ &nbsp; a little pause, just for you &nbsp; ✳</div><h1>What shall we <em>listen to?</em></h1><p>Habibiii, some days you want a song you love. Other days you just want the sound of rain and a little peace. So I made room for both. Pick what you feel like hearing, get comfortable, and stay as long as you like. ♡</p><div class="hfm-bands" aria-label="Choose listening experience"><button type="button" data-radio-tab="moods" aria-pressed="true"><span>01 / SLOW THINGS DOWN</span><strong>☂ Mood stations</strong><small>Nature sounds for a calmer moment</small></button><button type="button" data-radio-tab="mixtape" aria-pressed="false"><span>02 / PRESS PLAY</span><strong>♫ Your cassette</strong><small>A collection of songs, ready whenever you are</small></button></div></header><section class="hfm-panel hfm-moods-panel" data-radio-panel="moods" aria-label="Relaxing mood stations"><div class="hfm-moods-intro"><span class="hfm-panel-label">THE QUIET SIDE OF FM</span><h2>Find a little <em>calm.</em></h2><p>A few gentle sounds from nature, made for when the world feels too loud. Choose a sound, settle in, and let it play. No songs or talking here, just nature-inspired sounds in the background.</p><p class="hfm-science-note">Nature sounds may help some people unwind. A quiet place for a little pause; choose whichever sound helps you unwind.</p></div><div class="hfm-stations" data-station-list role="group" aria-label="Nature sound stations"></div><div class="hfm-receiver" data-receiver><div class="hfm-receiver-top"><span>HABIBIII · FM</span><span>A QUIET LITTLE FREQUENCY ♡</span></div><div class="hfm-receiver-body"><div class="hfm-receiver-screen"><small>YOU ARE TUNED TO</small><strong data-frequency>7.1 <i>FM</i></strong><span data-station-name>Morning Nature</span><div class="hfm-levels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="hfm-receiver-knob" aria-hidden="true"><span>✳</span></div></div><div class="hfm-tuning"><button type="button" data-station-prev aria-label="Previous FM frequency">←</button><label><span>CHOOSE YOUR SOUND</span><input type="range" min="0" max="4" step="1" value="0" data-station-range aria-label="Tune FM station"></label><button type="button" data-station-next aria-label="Next FM frequency">→</button></div></div><div class="hfm-mood-letter"><div><span class="hfm-panel-label">A LITTLE BREATHING ROOM</span><h3 data-mood-tagline></h3><p data-mood-caption></p></div><button type="button" class="hfm-play-mood" data-play-mood aria-pressed="false">▶ Play</button></div><p class="hfm-radio-status" data-radio-status role="status">Tap any station to listen, or choose Play.</p></section><section class="hfm-panel hfm-mixtape-panel" data-radio-panel="mixtape" aria-label="Maha’s cassette" hidden><div class="hfm-panel-eyebrow"><span>THE SONG SIDE OF FM</span><span>FOR MAHA ♡</span></div><div class="radio-cassette-mount" data-cassette-host></div></section><footer class="hfm-footer"><div><span>✳ REST FOR AS LONG AS YOU LIKE</span><strong>Sleep timer</strong><p>Automatically stop the mood station or cassette.</p></div><div class="hfm-sleep"><div role="group" aria-label="Stop audio in"><button type="button" data-sleep="0" aria-pressed="true">Off</button><button type="button" data-sleep="10">10m</button><button type="button" data-sleep="20">20m</button><button type="button" data-sleep="30">30m</button></div><small data-sleep-status>Keep listening as long as you like.</small></div></footer><p class="hfm-signoff">A LITTLE PEACE, A LITTLE MUSIC, JUST FOR YOU ♡</p></div>';
  const $=sel=>host.querySelector(sel);
  const cassetteHost=$('[data-cassette-host]');
  let unmountCassette=()=>{};
  const stopMood=()=>{request++;atmosphere.stop();const button=$('[data-play-mood]');if(button)button.disabled=false;refreshMoodButton()};
  function refreshMoodButton(){
   const button=$('[data-play-mood]');
-  if(button){button.textContent=atmosphere.active?'Ⅱ Stop atmosphere':'▶ Hear this place';button.setAttribute('aria-pressed',String(atmosphere.active));}
+  if(button){button.textContent=atmosphere.active?'Ⅱ Stop':'▶ Play';button.setAttribute('aria-pressed',String(atmosphere.active));}
   $('[data-receiver]')?.classList.toggle('is-on-air',atmosphere.active);
  }
  const updateSleep=()=>{
@@ -37,7 +38,7 @@ export function mountRadio(host){
   updateSleep();
  };
  const selectTab=tab=>{
-  activeTab=tab==='moods'?'moods':'mixtape';
+  activeTab=tab==='mixtape'?'mixtape':'moods';
   host.querySelectorAll('[data-radio-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.radioTab===activeTab)));
   host.querySelectorAll('[data-radio-panel]').forEach(p=>{p.hidden=p.dataset.radioPanel!==activeTab;});
   if(activeTab==='mixtape')stopMood();
@@ -56,17 +57,19 @@ export function mountRadio(host){
   if(!stations.length)return;
   stopMood();stationIndex=(n+stations.length)%stations.length;
   store.set('radioLastStation',stations[stationIndex].id);
-  startSound();radioStatic();soundEffect('tap');
-  paintStation();$('[data-radio-status]').textContent='Tuned to '+stations[stationIndex].frequency+' FM · '+stations[stationIndex].name+'.';
+  paintStation();
+  // A station click or dial movement starts the selected sound.
+  void playMood();
  };
  const playMood=async()=>{
   if(atmosphere.active){stopMood();$('[data-radio-status]').textContent='The station has gone quiet.';return;}
   if(!stations.length)return;
-  if(isMediaMuted()){$('[data-radio-status]').textContent='Unmute with the music-note button above to hear the station.';return;}
+  if(isMediaMuted())document.getElementById('sound-toggle')?.click();
+  if(isMediaMuted()){$('[data-radio-status]').textContent='Turn on sound using the music note above, then try again.';return;}
   const ticket=++request;
   cassetteHost.dispatchEvent(new CustomEvent('maha:radio-play'));
   const button=$('[data-play-mood]');if(button)button.disabled=true;
-  const ok=await atmosphere.start(stations[stationIndex].id);
+  const ok=await atmosphere.start(stations[stationIndex].id,stations[stationIndex].ambientAudio);
   if(disposed||ticket!==request)return;
   if(button)button.disabled=false;
   refreshMoodButton();
@@ -88,7 +91,7 @@ export function mountRadio(host){
  host.addEventListener('maha:cassette-play',onCassettePlay);
  document.addEventListener('maha:mutechange',onMute);
  unmountCassette=mountCassette(cassetteHost);
- fetch('./content/radio.json?v=4').then(r=>{if(!r.ok)throw Error('Station data unavailable');return r.json()}).then(data=>{
+ fetch('./content/radio.json?v=6').then(r=>{if(!r.ok)throw Error('Station data unavailable');return r.json()}).then(data=>{
   if(disposed)return;
   stations=Array.isArray(data.stations)?data.stations:[];
   const saved=stations.findIndex(s=>s.id===store.get('radioLastStation'));stationIndex=saved<0?0:saved;
@@ -101,6 +104,6 @@ export function mountRadio(host){
   host.removeEventListener('click',click);host.removeEventListener('change',change);
   host.removeEventListener('maha:cassette-play',onCassettePlay);
   document.removeEventListener('maha:mutechange',onMute);
-  host.classList.remove('radio-host','hfm-host');host.innerHTML='';
+  host.classList.remove('radio-host','hfm-host');host.removeAttribute('tabindex');host.innerHTML='';
  };
 }

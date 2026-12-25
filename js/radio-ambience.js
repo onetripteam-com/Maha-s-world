@@ -1,56 +1,107 @@
-/** HABIBII FM · Original offline atmospheric soundscapes.
- * Synthesized locally from filtered noise and very quiet oscillators.
- * Nothing copyrighted, downloaded, recorded, tracked or auto-played.
+/** Original, offline, nature-inspired ambient textures for Habibiii FM.
+ * Generated on demand using Web Audio, not sampled field recordings.
+ * Each station has a distinct sound profile; no automatic playback.
  */
-const PROFILES={
- rain:{low:130,high:1400,noise:.34,hum:87,drift:.13},
- road:{low:80,high:510,noise:.23,hum:110,drift:.08},
- malayalam:{low:150,high:650,noise:.13,hum:146.83,drift:.05},
- chai:{low:300,high:2150,noise:.20,hum:196,drift:.12},
- night:{low:70,high:370,noise:.17,hum:82.41,drift:.03}
+const P={
+ forest:{low:140,high:2600,gain:.17,mod:.17,depth:.10},
+ ocean:{low:60,high:1700,gain:.40,mod:.115,depth:.8},
+ night:{low:95,high:850,gain:.17,mod:.08,depth:.4},
+ birds:{low:180,high:2500,gain:.09,mod:.17,depth:.08},
+ rain:{low:280,high:4200,gain:.29,mod:.13,depth:.12}
 };
 export function makeRadioAtmosphere(){
- let ac=null,source=null,filterLo=null,filterHi=null,master=null,hum=null,humGain=null,lfo=null,lfoGain=null,id=null,generation=0;
- const C=window.AudioContext||window.webkitAudioContext;
+ let context=null,nodes=[],activeStation=null,version=0,recording=null;
  const stop=()=>{
-   generation++;
-   try{source?.stop()}catch{}try{hum?.stop()}catch{}try{lfo?.stop()}catch{}
-   for(const n of [source,filterLo,filterHi,master,hum,humGain,lfo,lfoGain])try{n?.disconnect()}catch{}
-   source=filterLo=filterHi=master=hum=humGain=lfo=lfoGain=null;
-   const old=ac;ac=null;id=null;old?.close().catch(()=>{});
+  version++;
+  const old=context;
+  if(recording){recording.pause();recording.removeAttribute('src');recording.load();recording=null;}
+  context=null;activeStation=null;
+  for(const n of nodes){try{n.stop?.()}catch{}try{n.disconnect()}catch{}}
+  nodes=[];
+  if(old)old.close().catch(()=>{});
  };
- const start=async station=>{
-   stop();if(!C)return false;
-   const ticket=generation;
-   const profile=PROFILES[station]||PROFILES.night;
+ const start=async(station,audioUrl=null)=>{
+  stop();
+  const ticket=version;
+  // When real ambience is supplied later, use it before synthesized fallback.
+  if(typeof audioUrl==='string'&&/^\.\/assets\/fm\/[a-z0-9-]+\.(mp3|wav|ogg|m4a)$/i.test(audioUrl)){
+   const player=new Audio(new URL(audioUrl,document.baseURI).href);
+   recording=player;player.loop=true;player.volume=.65;player.preload='auto';
    try{
-     ac=new C();const context=ac;await context.resume();
-     // A station change can cancel a pending AudioContext resume on iOS.
-     if(ticket!==generation)return false;
-     const duration=ac.sampleRate*3;
-     const buffer=ac.createBuffer(1,duration,ac.sampleRate),array=buffer.getChannelData(0);
-     // Deterministic low-level noise prevents a short audible click at loop end.
-     let seed=301+station.length*29;for(let i=0;i<duration;i++){
-       seed=(seed*1664525+1013904223)>>>0;
-       const ramp=Math.min(1,i/3200,(duration-i-1)/3200);
-       array[i]=((seed/4294967295)*2-1)*Math.max(0,ramp);
+    await player.play();
+    if(ticket!==version){player.pause();return false}
+    activeStation=station;return true;
+   }catch(error){
+    if(ticket!==version)return false;
+    player.pause();recording=null;
+    console.warn('Using synthesized fallback soundscape',error);
+   }
+  }
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return false;
+  const p=P[station]||P.rain;
+  try{
+   const ac=new AC();context=ac;await ac.resume();
+   if(ticket!==version){ac.close().catch(()=>{});return false}
+   const bus=ac.createGain();bus.gain.value=0;bus.connect(ac.destination);nodes.push(bus);
+   // Continuous stochastic texture, crossfade-free long loop with a short tapered edge.
+   const length=ac.sampleRate*12,buffer=ac.createBuffer(1,length,ac.sampleRate);
+   const arr=buffer.getChannelData(0);let seed=731+station.length*233;
+   for(let i=0;i<length;i++){
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    const fade=Math.min(1,i/1800,(length-i-1)/1800);
+    arr[i]=((seed/4294967295)*2-1)*Math.max(0,fade);
+   }
+   const src=ac.createBufferSource();src.buffer=buffer;src.loop=true;
+   const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=p.low;
+   const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=p.high;
+   const noiseGain=ac.createGain();noiseGain.gain.value=p.gain;
+   src.connect(hp).connect(lp).connect(noiseGain).connect(bus);
+   src.start();nodes.push(src,hp,lp,noiseGain);
+   const osc=(freq,type,gain,startAt=ac.currentTime,seconds=null)=>{
+    const o=ac.createOscillator(),g=ac.createGain();
+    o.type=type;o.frequency.value=freq;g.gain.value=gain;
+    o.connect(g).connect(bus);o.start(startAt);
+    if(seconds)o.stop(startAt+seconds);
+    nodes.push(o,g);return {o,g};
+   };
+   if(station==='rain'||station==='forest'||station==='birds'||station==='night'){
+    // Small events are written into a looping buffer, so they continue for as long
+    // as the station is playing rather than stopping after a few seconds.
+    const events=ac.createBuffer(1,length,ac.sampleRate),v=events.getChannelData(0);
+    const spacing=station==='rain'?.11:station==='night'?.95:station==='birds'?.40:1.25;
+    const count=Math.floor(12/spacing);
+    for(let j=0;j<count;j++){
+     const t=j*spacing+(Math.random()-.5)*spacing*.65;
+     const begin=Math.max(0,Math.round(t*ac.sampleRate));
+     const dur=station==='rain'?.055:station==='night'?.48:.26;
+     const n=Math.min(v.length-begin,Math.round(dur*ac.sampleRate));
+     const f=station==='night'?2200+Math.random()*500:station==='birds'?950+Math.random()*1050:station==='forest'?680+Math.random()*480:1400+Math.random()*1200;
+     for(let k=0;k<n;k++){
+      const sec=k/ac.sampleRate;
+      const env=Math.pow(Math.sin(Math.PI*k/n),2);
+      const sound=station==='rain'?(Math.random()*2-1)*Math.exp(-sec*90):
+       station==='night'?Math.sin(2*Math.PI*f*sec)*Math.sin(2*Math.PI*23*sec)*env:
+       Math.sin(2*Math.PI*(f*sec+(station==='birds'?270:120)*sec*sec))*env;
+      v[begin+k]+=sound*(station==='rain'?.24:station==='night'?.015:station==='birds'?.085:.045);
      }
-     source=ac.createBufferSource();source.buffer=buffer;source.loop=true;
-     filterHi=ac.createBiquadFilter();filterHi.type='highpass';filterHi.frequency.value=profile.low;
-     filterLo=ac.createBiquadFilter();filterLo.type='lowpass';filterLo.frequency.value=profile.high;
-     master=ac.createGain();master.gain.value=0;master.connect(ac.destination);
-     source.connect(filterHi).connect(filterLo).connect(master);
-     hum=ac.createOscillator();hum.type='sine';hum.frequency.value=profile.hum;
-     humGain=ac.createGain();humGain.gain.value=.004;
-     hum.connect(humGain).connect(master);
-     lfo=ac.createOscillator();lfo.type='sine';lfo.frequency.value=profile.drift;
-     lfoGain=ac.createGain();lfoGain.gain.value=.004;
-     lfo.connect(lfoGain).connect(master.gain);
-     source.start();hum.start();lfo.start();
-     master.gain.setTargetAtTime(Math.min(.05,profile.noise*.09),ac.currentTime,.45);
-     id=station;
-     return true;
-   }catch{if(ticket===generation)stop();return false;}
+    }
+    const accents=ac.createBufferSource(),accentGain=ac.createGain();
+    accents.buffer=events;accents.loop=true;accentGain.gain.value=.85;
+    accents.connect(accentGain).connect(bus);accents.start();
+    nodes.push(accents,accentGain);
+   }
+   if(station==='ocean'||station==='night'){
+    // A gentle rise and fall, slow for surf, a little lighter for wind.
+    const lfo=ac.createOscillator(),amount=ac.createGain();
+    lfo.type='sine';lfo.frequency.value=p.mod;amount.gain.value=p.depth*p.gain*.45;
+    lfo.connect(amount).connect(noiseGain.gain);lfo.start();nodes.push(lfo,amount);
+    noiseGain.gain.value=p.gain*(1-p.depth*.5);
+   }
+   bus.gain.setTargetAtTime(.68,ac.currentTime,.55);
+   activeStation=station;
+   return true;
+  }catch(error){if(ticket===version)stop();console.warn('Soundscape unavailable',error);return false}
  };
- return {start,stop,get active(){return id!==null},get station(){return id}};
+ return {start,stop,get active(){return activeStation!==null},get station(){return activeStation}};
 }

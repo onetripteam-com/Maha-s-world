@@ -1,81 +1,46 @@
 {
-  "version": 3,
-  "notice": "Five original mood stations and a separate cassette player for locally supplied song files.",
+  "version": 5,
+  "notice": "Five original nature-inspired soundscapes, synthesized locally. These are relaxation ambience choices, not therapeutic treatment or clinical recordings.",
   "stations": [
     {
-      "id": "rain",
-      "name": "Rain Day",
-      "frequency": "70.1",
-      "tagline": "Let the afternoon take its time.",
-      "introCaption": "Rain on the window. Nothing urgent on the agenda.",
-      "introAudio": null,
-      "ambientAudio": null,
-      "spotify": null,
-      "youtube": null,
-      "colors": [
-        "#60817b",
-        "#d5d8c2"
-      ]
+      "id": "forest",
+      "name": "Morning Nature",
+      "frequency": "7.1",
+      "tagline": "A slow morning among the trees.",
+      "introCaption": "Leaves moving softly, a distant stream and the gentle hush of a forest waking up.",
+      "ambientAudio": null
     },
     {
-      "id": "road",
-      "name": "Road Trip",
-      "frequency": "70.2",
-      "tagline": "The long route wins again.",
-      "introCaption": "The road looks longer from here. That might be the point.",
-      "introAudio": null,
-      "ambientAudio": null,
-      "spotify": null,
-      "youtube": null,
-      "colors": [
-        "#ac7967",
-        "#efd19d"
-      ]
-    },
-    {
-      "id": "malayalam",
-      "name": "Malayalam Comfort",
-      "frequency": "70.3",
-      "tagline": "A little closer to home.",
-      "introCaption": "Chaaya and an evening that somehow feels familiar.",
-      "introAudio": null,
-      "ambientAudio": null,
-      "spotify": null,
-      "youtube": null,
-      "colors": [
-        "#64836a",
-        "#e9cba2"
-      ]
-    },
-    {
-      "id": "chai",
-      "name": "Morning Chai",
-      "frequency": "70.4",
-      "tagline": "Tea before any major decisions.",
-      "introCaption": "Good morning, Doctor. First we find the kettle.",
-      "introAudio": null,
-      "ambientAudio": null,
-      "spotify": null,
-      "youtube": null,
-      "colors": [
-        "#9b7963",
-        "#f0d4a8"
-      ]
+      "id": "ocean",
+      "name": "Beach Waves",
+      "frequency": "7.2",
+      "tagline": "Let the waves come and go.",
+      "introCaption": "Soft waves rolling onto a quiet sandy beach and falling away again.",
+      "ambientAudio": null
     },
     {
       "id": "night",
       "name": "Late Night",
-      "frequency": "70.5",
-      "tagline": "For the hour between days.",
-      "introCaption": "Nothing left to prove tonight. The streetlights have the shift.",
-      "introAudio": null,
-      "ambientAudio": null,
-      "spotify": null,
-      "youtube": null,
-      "colors": [
-        "#58607e",
-        "#d1b7c8"
-      ]
+      "frequency": "7.3",
+      "tagline": "The day can rest now.",
+      "introCaption": "A hushed night with a light breeze and a few distant crickets. Nothing urgent, nothing loud.",
+      "ambientAudio": null
+    },
+    {
+      "id": "birds",
+      "name": "Birdsong",
+      "frequency": "7.4",
+      "tagline": "A little birdsong, a little sunshine.",
+      "introCaption": "Gentle birds calling across a calm garden with enough space to hear the morning air.",
+      "ambientAudio": null
+    },
+    {
+      "id": "rain",
+      "name": "Gentle Drizzle",
+      "frequency": "7.5",
+      "tagline": "Rain on leaves, softly.",
+      "introCaption": "Light, steady drizzling, small raindrops and that peaceful sound of rain close to the window.",
+      "ambientAudio": null
     }
   ]
 }
