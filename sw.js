@@ -1,15 +1,13 @@
 /* Small offline fallback; always fetch current JavaScript and CSS first. */
-const VERSION='maha-worlds-v22.34.0';
+const VERSION='maha-worlds-v22.35.0';
 const BASE=new URL('./',self.location.href);
 const CORE=[
  './','./index.html','./css/style.css','./js/main.js',
  './css/arcade-scroll-architecture.css','./css/maha-six-arcade.css',
  './js/arcade.js','./js/games/match-core.js','./js/games/sugar-garden.js',
- './js/games/sky-universe.js','./js/games/little-joys.js',
- './js/games/chocolate-mystery.js','./js/games/chai-cafe-studio.js',
+ './js/games/sky-universe.js','./js/games/chai-cafe-studio.js',
  './js/games/place-gallery.js',
- './assets/arcade/kitkat.svg','./assets/arcade/sugar.svg',
- './assets/arcade/joys.svg','./assets/arcade/guess.svg',
+ './assets/arcade/sugar.svg','./assets/arcade/guess.svg',
  './assets/arcade/cafe.svg','./assets/arcade/stars.svg'
 ];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
