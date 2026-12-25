@@ -709,3 +709,23 @@
 #portal-screen[data-place="games"] .cafe-studio-scene[data-theme=rain]{filter:hue-rotate(14deg) saturate(.82) brightness(.96)}
 #portal-screen[data-place="games"] .arcade-active:has(.arcade-pause-curtain:not([hidden])) .mini-game *{animation-play-state:paused!important}
 @media(max-width:650px){#portal-screen[data-place="games"] .cafe-personalize{grid-template-columns:1fr}}
+
+/* Keyboard/touch-safe Arcade gallery navigation: visible dots retain 44px hit boxes. */
+#portal-screen[data-place="games"] .arcade-v2-dots{gap:1px}
+#portal-screen[data-place="games"] .arcade-v2-dots button,
+#portal-screen[data-place="games"] .arcade-v2-dots button[aria-pressed=true]{
+ width:44px!important;height:44px!important;min-width:44px!important;
+ border-radius:12px!important;background:transparent!important;
+ position:relative;display:grid;place-items:center;touch-action:manipulation;
+}
+#portal-screen[data-place="games"] .arcade-v2-dots button:after{
+ content:'';display:block;width:10px;height:10px;border-radius:50%;background:#cbb5a1;
+}
+#portal-screen[data-place="games"] .arcade-v2-dots button[aria-pressed=true]:after{
+ width:24px;border-radius:8px;background:#997177;
+}
+@media(max-width:700px){
+ #portal-screen[data-place="games"] .arcade-v2-feature{grid-template-columns:44px minmax(0,1fr) 44px!important;gap:5px!important}
+ #portal-screen[data-place="games"] .arcade-v2-nav{width:44px!important;min-width:44px!important}
+ #portal-screen[data-place="games"] .arcade-v2-under{flex-direction:column;gap:1px}
+}
