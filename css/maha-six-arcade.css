@@ -800,3 +800,21 @@
  #portal-screen[data-place="games"] .cafe-studio-scene[data-phase=stir] .cafe-spoon-art,
  #portal-screen[data-place="games"] .cafe-studio-scene[data-phase=stir] .cafe-ripple-art{animation:none;opacity:1}
 }
+
+/* A little motion and a sense of discovery across the other two worlds. */
+#portal-screen[data-place="games"] .postcard-art img{transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .8s ease;transform:scale(1.055);filter:saturate(.85)}
+#portal-screen[data-place="games"] .postcard-art.is-revealed img{transform:scale(1);filter:saturate(1.16)}
+#portal-screen[data-place="games"] .postcard-art.is-revealed:after{content:'✦';position:absolute;right:15px;top:12px;font:42px Georgia,serif;color:#fff7d7;text-shadow:0 2px 12px #72523c;animation:postcard-stamp .6s cubic-bezier(.2,.9,.3,1) both;pointer-events:none}
+@keyframes postcard-stamp{from{transform:rotate(-20deg) scale(2);opacity:0}to{transform:rotate(8deg) scale(1);opacity:1}}
+#portal-screen[data-place="games"] .sugar-board-v3 .sugar-piece{transition:transform .19s ease,box-shadow .19s ease,filter .19s ease}
+#portal-screen[data-place="games"] .sugar-matching .sugar-piece{animation:sugar-bloom-flash .26s ease-in-out alternate}
+#portal-screen[data-place="games"] .sugar-board-v3 .sugar-piece:active{transform:scale(.90)}
+#portal-screen[data-place="games"] .sugar-scene:before{content:'✧ ✦ ✧';position:absolute;left:7%;top:10%;color:#fff8d8b9;font:27px Georgia,serif;letter-spacing:16px;animation:sugar-sparkle 4s ease-in-out infinite alternate;pointer-events:none}
+@keyframes sugar-bloom-flash{to{filter:brightness(1.24) saturate(1.28);transform:scale(1.04)}}
+@keyframes sugar-sparkle{to{opacity:.25;transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){
+ #portal-screen[data-place="games"] .postcard-art img{transition:none;transform:none;filter:none}
+ #portal-screen[data-place="games"] .postcard-art.is-revealed:after,
+ #portal-screen[data-place="games"] .sugar-matching .sugar-piece,
+ #portal-screen[data-place="games"] .sugar-scene:before{animation:none}
+}
