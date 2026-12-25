@@ -1,0 +1,43 @@
+/* The Little Hideaways · immersive Rest, no cards full of chores. */
+#portal-screen[data-place="rest"] .portal-place{background:radial-gradient(ellipse at 55% 8%,#36385b,transparent 58%),linear-gradient(160deg,#141b32,#222e41 63%,#111d28)!important}
+#portal-screen[data-place="rest"] .portal-content{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#portal-screen[data-place="rest"] .hideaways-host{min-height:100%;color:#f8f1e8;font-family:Georgia,serif}
+#portal-screen[data-place="rest"] .hideaways{max-width:1160px;margin:auto;padding:clamp(28px,5vw,65px) clamp(15px,3vw,38px) 65px}
+#portal-screen[data-place="rest"] .hideaways-heading{text-align:center;margin:0 auto 30px;max-width:760px}
+#portal-screen[data-place="rest"] .hideaways-heading>span{color:#d9c5bb;letter-spacing:.2em;font:700 10px/1.5 system-ui,sans-serif}
+#portal-screen[data-place="rest"] .hideaways-heading h1{font:400 clamp(37px,6vw,69px)/1.06 Georgia,serif;color:#fff5ec;margin:12px auto}
+#portal-screen[data-place="rest"] .hideaways-heading h1 em{color:#edc9bb;font-weight:400}
+#portal-screen[data-place="rest"] .hideaways-heading p{color:#d4d1d9;font:italic 17px/1.6 Georgia,serif}
+#portal-screen[data-place="rest"] .hideaways-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px}
+#portal-screen[data-place="rest"] .hideaway-card{display:grid;grid-template-columns:1fr;position:relative;overflow:hidden;border:1px solid #d9bfa54a;border-radius:21px;background:#29334a;color:#fff7f0;padding:0;text-align:left;cursor:pointer;box-shadow:0 16px 35px #030b1a50;transition:transform .25s,box-shadow .25s;touch-action:manipulation}
+#portal-screen[data-place="rest"] .hideaway-card:is(:hover,:focus-visible){transform:translateY(-4px);box-shadow:0 23px 50px #030b1a80}
+#portal-screen[data-place="rest"] .hideaway-card-image{display:block;position:relative;min-height:clamp(150px,22vw,248px);background-position:center;background-size:cover;background-color:#35445c}
+#portal-screen[data-place="rest"] .hideaway-card-image:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#131b35b0,transparent 72%)}
+#portal-screen[data-place="rest"] .hideaway-card-image>span{position:absolute;z-index:1;right:20px;top:14px;color:#fff1d5;font:42px Georgia,serif;text-shadow:0 0 14px #ffdcac}
+#portal-screen[data-place="rest"] .hideaway-words .hideaway-card-image{background:radial-gradient(circle at 30% 60%,#dfab8a6e,transparent 35%),radial-gradient(circle at 80% 25%,#a3bc91a6,transparent 28%),linear-gradient(135deg,#364b49,#68785e)}
+#portal-screen[data-place="rest"] .hideaway-card-copy{display:flex;flex-direction:column;gap:6px;padding:18px 23px 23px}
+#portal-screen[data-place="rest"] .hideaway-card-copy small{font:700 10px system-ui,sans-serif;letter-spacing:.15em;color:#d2bcb7}
+#portal-screen[data-place="rest"] .hideaway-card-copy strong{font:400 clamp(24px,3vw,33px) Georgia,serif;color:#fff5e7}
+#portal-screen[data-place="rest"] .hideaway-card-copy>span{font:italic 14px/1.5 Georgia,serif;color:#d6d5dc}
+#portal-screen[data-place="rest"] .hideaway-card-arrow{position:absolute;right:20px;bottom:24px;font:24px Georgia,serif;color:#e9c8b1}
+#portal-screen[data-place="rest"] .hideaways-footer{text-align:center;color:#d7c9d4;font:italic 15px Georgia,serif;margin:30px 0}
+#portal-screen[data-place="rest"] .hideaway-world{max-width:1260px;margin:auto;padding:25px clamp(12px,2.5vw,38px) 65px}
+#portal-screen[data-place="rest"] .hideaway-world-header{display:flex;align-items:start;gap:clamp(15px,4vw,55px);margin-bottom:18px}
+#portal-screen[data-place="rest"] .hideaway-world-header [data-back]{background:#fff9ed16;color:#f7e7d9;border:1px solid #f9dfc35c;border-radius:999px;min-height:46px;padding:10px 18px;white-space:nowrap;cursor:pointer}
+#portal-screen[data-place="rest"] .hideaway-world-header small{font:700 10px system-ui,sans-serif;letter-spacing:.16em;color:#d9c5b8}
+#portal-screen[data-place="rest"] .hideaway-world-header h2{font:400 clamp(30px,4.8vw,54px) Georgia,serif;color:#fff3e6;margin:6px 0}
+#portal-screen[data-place="rest"] .hideaway-world-header p{font:italic 15px Georgia,serif;color:#c9c9d8}
+#portal-screen[data-place="rest"] .hideaway-scene{position:relative;isolation:isolate;width:100%;height:clamp(320px,54vw,610px);border-radius:25px;overflow:hidden;border:1px solid #e9d4c550;box-shadow:0 20px 65px #04091c9c;background:#11172e}
+#portal-screen[data-place="rest"] .hideaway-scene canvas{display:block;width:100%;height:100%;pointer-events:none}
+#portal-screen[data-place="rest"] .hideaway-moon{position:absolute;z-index:2;top:10%;right:18%;width:clamp(44px,7vw,86px);aspect-ratio:1;border-radius:50%;background:#f9f0d8;box-shadow:0 0 20px 5px #e7d9b96b,0 0 75px 30px #c4b2ec29;overflow:hidden;pointer-events:none}
+#portal-screen[data-place="rest"] .hideaway-moon span{display:block;position:absolute;inset:-1px;border-radius:50%;background:#24284a;transform:translateX(var(--moon-shift,0%));opacity:calc(1 - var(--moon-lit,1));box-shadow:-5px 0 10px #24284a}
+#portal-screen[data-place="rest"] .hideaway-world-rain .hideaway-moon{display:none}
+#portal-screen[data-place="rest"] .hideaway-scene-note{position:absolute;left:clamp(15px,3vw,38px);bottom:22px;max-width:360px;color:#fff3e0;font:italic clamp(14px,1.5vw,19px)/1.5 Georgia,serif;text-shadow:0 2px 10px #111626,0 2px 16px #111626;pointer-events:none}
+#portal-screen[data-place="rest"] .hideaway-scene-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:19px 0}
+#portal-screen[data-place="rest"] .hideaway-scene-actions button{min-height:45px;padding:11px 18px;border:1px solid #dcc8c36b;border-radius:999px;background:#f6e7dc1c;color:#fff1e4;font:650 12px system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+#portal-screen[data-place="rest"] .hideaway-scene-actions button[aria-pressed=true]{background:#e9d5c3;color:#293043}
+#portal-screen[data-place="rest"] .hideaway-fact{text-align:center;color:#d4c8d2;font:italic 13px/1.6 Georgia,serif}
+#portal-screen[data-place="rest"] .hideaway-wordmount{background:#f1eadc;color:#314a3d;border-radius:22px;padding:12px;min-height:450px}
+#portal-screen[data-place="rest"] .hideaway-wordmount .wordgarden{max-width:100%}
+@media(max-width:680px){#portal-screen[data-place="rest"] .hideaways-grid{grid-template-columns:1fr;gap:14px}#portal-screen[data-place="rest"] .hideaway-card-image{min-height:180px}#portal-screen[data-place="rest"] .hideaway-world-header{flex-direction:column;gap:10px}#portal-screen[data-place="rest"] .hideaway-scene{height:clamp(300px,65vh,550px)}#portal-screen[data-place="rest"] .hideaway-moon{right:14%}}
+@media(prefers-reduced-motion:reduce){#portal-screen[data-place="rest"] .hideaway-card{transition:none}}
