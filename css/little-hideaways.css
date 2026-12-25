@@ -57,3 +57,8 @@
 #portal-screen[data-place="rest"] .hideaway-world-midnight .hideaway-scene-note{background:#101b2b85;padding:8px 14px;border-radius:14px}
 #portal-screen[data-place="rest"] .hideaway-world-header p,#portal-screen[data-place="rest"] .hideaway-fact{font-size:clamp(15px,1.6vw,18px);line-height:1.7}
 @media(max-width:680px){#portal-screen[data-place="rest"] .hideaway-world{padding-top:60px}#portal-screen[data-place="rest"] .hideaway-scene{height:clamp(370px,66vh,650px)}#portal-screen[data-place="rest"] .hideaways{padding-top:66px}}
+
+/* Word Garden is retired from the room and Explore until its independent rebuild. */
+[data-door="garden"],[data-visit="garden"],[data-target-door="garden"],[data-room-hotspot="garden"]{display:none!important}
+#portal-screen[data-place="rest"] .hideaway-scene{touch-action:pan-y}
+#portal-screen[data-place="rest"] .hideaway-card-copy strong{letter-spacing:.01em}
