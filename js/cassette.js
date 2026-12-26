@@ -1,5 +1,6 @@
 import {takeMedia,releaseMedia,isMediaMuted} from './media-control.js';
 import {store} from './store.js';
+import {ensureMediaSoundOn} from './audio.js';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function mountCassette(host){
  let tracks=[],order=[],position=0,audio=null,playing=false,shuffle=false,repeat=false,disposed=false,loadedIndex=-1;
@@ -22,7 +23,9 @@ export function mountCassette(host){
  }
  function play(){
   const t=current();if(!t)return;
-  if(audio&&loadedIndex===order[position]){const el=audio;host.dispatchEvent(new CustomEvent('maha:cassette-play',{bubbles:true}));takeMedia(el);el.play().then(()=>{if(disposed||audio!==el)return;playing=true;paint()}).catch(()=>{if(!disposed&&audio===el)status('Could not start this song. Check the file and sound settings.')});return}
+  // This runs directly inside the Play/track-selection gesture.
+  ensureMediaSoundOn();
+  if(audio&&loadedIndex===order[position]){const el=audio;host.dispatchEvent(new CustomEvent('maha:cassette-play',{bubbles:true}));el.muted=isMediaMuted();takeMedia(el);el.play().then(()=>{if(disposed||audio!==el)return;playing=true;paint()}).catch(()=>{if(!disposed&&audio===el)status('Could not start this song. Check the file and sound settings.')});return}
   stop();loadedIndex=order[position];audio=new Audio(new URL(t.src,document.baseURI).href);audio.preload='metadata';audio.volume=Number($('[data-cassette-volume]').value)/100;audio.muted=isMediaMuted();
   host.dispatchEvent(new CustomEvent('maha:cassette-play',{bubbles:true}));
   takeMedia(audio);
