@@ -1,5 +1,4 @@
 import {photoBloomsMarkup} from './photo-bouquet.js';
-import {specialRoomDay,specialRoomImage} from './special-days.js';
 /** Direct manipulation of Maha's own original room illustration.
  * Every portal is positioned over the exact physical object in the one
  * full-bleed scene. Buttons stay semantic, focusable and part of existing portal
@@ -19,13 +18,10 @@ export function mountLivingRoomPhoto(room,chosen=[]){
  const generatedKuwait='./assets/rooms/maha-kuwait.webp';
  const originalKuwait='./assets/rooms/maha-living-room.webp';
  let kuwaitMissing=false;
- const missingSeasonal=new Set();
  image.src=generatedKuwait;
  image.addEventListener('error',()=>{
   // The approved photo is optional until its WebP has been uploaded to the repo.
-  if(room.dataset.theme==='special'&&image.getAttribute('src')===specialRoomImage(specialRoomDay())){
-   missingSeasonal.add(image.getAttribute('src'));setTheme();return;
-  }
+
   if(!kuwaitMissing&&image.getAttribute('src')===generatedKuwait){
    kuwaitMissing=true;
    image.src=originalKuwait;
@@ -91,13 +87,9 @@ export function mountLivingRoomPhoto(room,chosen=[]){
   btn.title=area.title;
  }
  const oldImage=room.querySelector('.cinematic-photo');
- const sceneImages={story:'maha-kuwait.webp',kerala:'maha-kerala.webp',bengaluru:'maha-bengaluru.webp',special:'special'};
+ const sceneImages={story:'maha-kuwait.webp',kerala:'maha-kerala.webp',bengaluru:'maha-bengaluru.webp'};
  const placements={story:{flowers:[43,57,14,27],garden:[41,12,16,20],letters:[64,35,20,21],music:[87,42,13,20],games:[61,76,17,18],travel:[61,13,25,24],movies:[86,4,14,33],rest:[0,39,38,51]},kerala:{rest:[0,43,39,43],garden:[43,14,16,21],movies:[84,7,16,38],travel:[62,13,24,29],letters:[65,36,19,23],music:[88,41,12,20],games:[59,72,20,20],flowers:[49,52,17,32]},bengaluru:{rest:[0,46,41,42],garden:[40,12,18,21],movies:[84,5,16,37],travel:[60,15,24,28],letters:[64,39,19,23],music:[88,43,12,18],games:[59,70,23,23],flowers:[46,54,19,30]}};
- placements.special={
- rest:[0,41,30,44],garden:[42,10,18,34],movies:[86,6,14,34],
- travel:[62,12,23,29],letters:[62,34,18,27],music:[85,41,15,19],
- games:[61,72,17,19],flowers:[42,43,17,34]
- };
+
  function syncFlowers(id){
   // The old photo rim cutout must not be pasted into a new Kuwait vase.
   const spriteScene=id==='story'&&room.dataset.kuwaitPhoto==='ready'?'kuwait':id;
@@ -108,10 +100,9 @@ export function mountLivingRoomPhoto(room,chosen=[]){
   }
  }
  function setTheme(){
-  const special=room.dataset.theme==='special'?specialRoomDay():null;
-  const active=room.dataset.theme==='special'?Boolean(special):Boolean(sceneImages[room.dataset.theme]);
-  const id=active&&!(special&&missingSeasonal.has(specialRoomImage(special)))?room.dataset.theme:'story';
-  const src=id==='special'?specialRoomImage(special):id==='story'&&kuwaitMissing?originalKuwait:'./assets/rooms/'+sceneImages[id];
+  const active=Boolean(sceneImages[room.dataset.theme]);
+  const id=active?room.dataset.theme:'story';
+  const src=id==='story'&&kuwaitMissing?originalKuwait:'./assets/rooms/'+sceneImages[id];
   if(image.getAttribute('src')!==src)image.src=src;
   const region=placements[id]||placements.story;
   for(const [name,coords] of Object.entries(region)){
@@ -120,9 +111,9 @@ export function mountLivingRoomPhoto(room,chosen=[]){
     ['--object-x','--object-y','--object-w','--object-h'].forEach((key,i)=>btn.style.setProperty(key,coords[i]+'%'));
   }
   // A bouquet is a living souvenir: it must appear in all three rooms.
-  room.dataset.seasonalFallback=String(Boolean(special&&id==='story'));
-  flowerLayer.hidden=id==='special';
-  if(id!=='special')syncFlowers(id);
+  room.dataset.seasonalFallback='false';
+  flowerLayer.hidden=false;
+  syncFlowers(id);
   flowerLayer.setAttribute('aria-hidden','true');
   // In other themes, the SAME buttons must return to the scene root.
   // Hiding their parent would otherwise make all portals disappear.
