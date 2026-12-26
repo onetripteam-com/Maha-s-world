@@ -7,7 +7,7 @@ import {mountAtelierLife} from './atelier-life.js';
 import {mountCinematicHome} from './cinematic-home.js';
 import {mountPocketPeek} from './pocket-peek.js';
 import {mountOriginalRoomArt} from './original-room-art.js';
-import {mountLivingRoomPhoto} from './room-photo-stage.js?v=2';
+import {mountLivingRoomPhoto} from './room-photo-stage.js?v=3';
 import {physicalObjectMarkup,bouquetObjectMarkup} from './physical-room-objects.js';
 import {mountMemoryTools} from './memory.js';
 
