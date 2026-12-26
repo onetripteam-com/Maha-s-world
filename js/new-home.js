@@ -1,7 +1,6 @@
 import {store} from './store.js';
 import {kuwaitParts} from './time.js';
 import {noteForReturn,dailyPeriod} from './daily-notes.js';
-import {specialRoomDay,specialRoomImage} from './special-days.js';
 import {copyForRoom,sceneMoment,LIGHT_CHOICES,automaticLight} from './room-moments.js';
 import {makePortalSystem} from './portal.js?v=33';
 import {mountAtelierLife} from './atelier-life.js';
@@ -200,10 +199,10 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const worlds=[['story','Kuwait'],['kerala','Kerala'],['bengaluru','Bangalore']];
 const objects=[['music','Habibii FM','Find your frequency'],['letters','Letters','A little post for any day'],['movies','Cinema','One seat. All yours.'],['travel','Travel','Where shall we go?'],['games','Arcade','Highly unserious business'],['rest','Rest','No plans required']];
 export function mountRoom(root,{chosen,visits,lastVisit,onReplay,onNewBouquet,flowers}){
- let specialDay=specialRoomDay(),lastKuwaitDate=kuwaitParts().date;
- let theme=specialDay?'special':store.get('roomTheme','story');
+ let lastKuwaitDate=kuwaitParts().date;
+ let theme=store.get('roomTheme','story');
  if(theme!=='special'&&!worlds.some(w=>w[0]===theme)){theme=theme==='monsoon'?'kerala':'story';store.set('roomTheme',theme)}
- if(theme==='special'&&!specialDay)theme='story';
+ if(theme==='special'){theme='story';store.set('roomTheme',theme)}
  const context=copyForRoom(visits);
  let currentNote=noteForReturn(flowers?.today);
  let noteSlot=kuwaitParts().date+':'+dailyPeriod(kuwaitParts().hour);
@@ -225,7 +224,7 @@ export function mountRoom(root,{chosen,visits,lastVisit,onReplay,onNewBouquet,fl
  <section class="home-about"><span class="room-eyebrow">A HOME MADE JUST FOR YOU</span><h3>Come in. Be yourself. Stay a while. ♡</h3><p>Some people love a room full of noise. Some of us love a quiet corner where we can simply be ourselves. I made you this little virtual home so you can wander at your own pace, without needing a plan or a reason.</p><p>There is Habibiii FM for songs and mood stations, letters to open, places to travel to, films to watch, games to play, and three little hideaways for the moments you just want to watch the stars or listen to the rain outside.</p><p>It's a small way of saying: you have a place here. A place made with care, curiosity, and a little bit of magic. Every door is yours to open whenever you feel like it.</p></section>
  <footer class="room-footer"><p>A little home, made for Maha.<br><em>Explore whenever you like.</em></p><div><button id="memory-trigger" type="button">Keepsakes, backups & sound settings ♫</button><button id="replay-opening">Replay the beginning ↶</button></div></footer></dialog>
  <dialog id="room-light-overlay" class="home-picker room-light-picker"><form method="dialog"><button class="picker-close" aria-label="Close lighting menu">✕</button></form><span class="room-eyebrow">SET THE FEELING</span><h2>How should the light fall?</h2><div class="room-light-options" role="group" aria-label="Room lighting">${LIGHT_CHOICES.map(x=>`<button type="button" data-light-option="${x.id}" aria-pressed="${light===x.id}"><i aria-hidden="true"></i><strong>${x.name}</strong><small>${x.hint}</small></button>`).join('')}</div><p>These are lighting moods, not screen brightness controls.</p></dialog>
- <dialog id="home-world-overlay" class="home-picker"><form method="dialog"><button class="picker-close" aria-label="Close scenery selection">✕</button></form><span class="room-eyebrow">FAMILIAR THINGS. A DIFFERENT VIEW.</span><h2>Where are we today?</h2><div class="home-world-choices">${worlds.map(([id,name])=>`<button data-world="${id}" aria-pressed="${id===theme}"><span data-theme="${id}" class="theme-preview-art" aria-hidden="true"></span><strong>${name}</strong></button>`).join('')}<button type="button" data-world="special" aria-pressed="${theme==='special'}" ${specialDay?'':'disabled aria-disabled="true"'} style="${specialDay?'--special-day-photo:url(\''+specialRoomImage(specialDay)+'\')':''}"><span data-theme="special" class="theme-preview-art" aria-hidden="true"></span><strong>Special Day</strong><small>${specialDay?esc(specialDay.name):'Sealed until its day'}</small></button></div></dialog></section>`;
+ <dialog id="home-world-overlay" class="home-picker"><form method="dialog"><button class="picker-close" aria-label="Close scenery selection">✕</button></form><span class="room-eyebrow">FAMILIAR THINGS. A DIFFERENT VIEW.</span><h2>Where are we today?</h2><div class="home-world-choices">${worlds.map(([id,name])=>`<button data-world="${id}" aria-pressed="${id===theme}"><span data-theme="${id}" class="theme-preview-art" aria-hidden="true"></span><strong>${name}</strong></button>`).join('')}</div></dialog></section>`;
  const room=root.querySelector('.new-home');
  const menu=root.querySelector('#home-menu');root.querySelector('#home-menu-trigger').onclick=()=>menu.showModal();
  const openFromMenu=(id,source,line)=>{menu.close();portal.open(id,root.querySelector('#home-menu-trigger'),line)};
@@ -292,14 +291,14 @@ root.querySelector('#room-traces').innerHTML=`${store.get('postcardPinned')?'<bu
    const moment=sceneMoment(now.period,theme);
    root.querySelector('.room-invitation').textContent=moment.invitation;
    root.querySelector('.cinematic-issue').textContent=moment.placeLine;
-   root.querySelector('#room-scene-label').textContent=theme==='special'?(specialDay?.name.toUpperCase()||'KUWAIT'):({story:'KUWAIT',kerala:'KERALA',bengaluru:'BENGALURU'})[theme]||'KUWAIT';
+   root.querySelector('#room-scene-label').textContent=({story:'KUWAIT',kerala:'KERALA',bengaluru:'BENGALURU'})[theme]||'KUWAIT';
    if(now.period!==welcomePeriod){welcomePeriod=now.period;welcomeDate=kuwaitParts().date;welcomeIndex=0;welcomeSequence=makeWelcomeOrder();paintWelcome();}
    root.querySelector('#room-aside-copy').textContent=now.aside;
    if(light==='auto')updateLight();
  };
  refreshMoments();
  const picker=root.querySelector('#home-world-overlay');root.querySelector('#theme-trigger').onclick=()=>picker.showModal();
- root.querySelectorAll('[data-world]').forEach(b=>b.onclick=()=>{theme=b.dataset.world;if(theme==='special'&&!specialRoomDay())return;if(theme!=='special')store.set('roomTheme',theme);room.dataset.theme=theme;refreshMoments();/* Update in place without resetting the bouquet. */root.querySelectorAll('[data-world]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));picker.close()});
+ root.querySelectorAll('[data-world]').forEach(b=>b.onclick=()=>{theme=b.dataset.world;if(theme!=='special')store.set('roomTheme',theme);room.dataset.theme=theme;refreshMoments();/* Update in place without resetting the bouquet. */root.querySelectorAll('[data-world]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));picker.close()});
  // Group the scene and lighting controls beside Sound in the real header.
  const appHeader=document.querySelector(".app-header");
  const roomToolbar=room.querySelector(".room-top-controls");
@@ -308,17 +307,7 @@ root.querySelector('#room-traces').innerHTML=`${store.get('postcardPinned')?'<bu
  const disposeKitchen=()=>{};const disposeLivingPhoto=mountLivingRoomPhoto(room,chosen);const disposeLife=mountAtelierLife(room);const disposeCinema=mountCinematicHome(room);const disposePeek=mountPocketPeek(room);const disposeOriginalArt=mountOriginalRoomArt(room);const disposeMemory=mountMemoryTools(root);const timer=setInterval(()=>{
  const currentDay=kuwaitParts().date;
  if(currentDay!==lastKuwaitDate){
-  lastKuwaitDate=currentDay;const next=specialRoomDay();
-  if(theme==='special'&&!next)theme=store.get('roomTheme','story');
-  else if(next)theme='special';
-  specialDay=next;
-  room.dataset.theme=theme;
-  const option=root.querySelector('[data-world="special"]');
-  if(option){option.disabled=!next;option.setAttribute('aria-disabled',String(!next));
-   option.style.setProperty('--special-day-photo',next?'url("'+specialRoomImage(next)+'")':'none');
-   const label=option.querySelector('small');if(label)label.textContent=next?next.name:'Sealed until its day';
-  }
-  root.querySelectorAll('[data-world]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.world===theme)));
+  lastKuwaitDate=currentDay;
  }
  root.querySelector('#clock-value').textContent=kuwaitParts().clock;refreshMoments();
 },60000);
