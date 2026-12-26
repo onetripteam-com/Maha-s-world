@@ -10,7 +10,7 @@ async function check(engine,label,width,height){
  const browser=await engine.launch({headless:true});
  try{
   const ctx=await browser.newContext({viewport:{width,height},isMobile:width<760,hasTouch:width<760,reducedMotion:'reduce'});
-  await ctx.addInitScript(()=>{localStorage.setItem('maha.escape.v1.completed','true');localStorage.setItem('maha.escape.v1.visits','6')});
+  await ctx.addInitScript(()=>{localStorage.setItem('maha.escape.v1.completed','true');localStorage.setItem('maha.escape.v1.visits','6');localStorage.setItem('maha.escape.v1.flowers',JSON.stringify(Array(7).fill('rose')))});
   const page=await ctx.newPage(),errors=[];page.setDefaultTimeout(30000);
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base,{waitUntil:'domcontentloaded'});
