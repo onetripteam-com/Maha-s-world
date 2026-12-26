@@ -1,6 +1,6 @@
 /** Habibiii FM · two listening rooms, one media lifecycle. */
 import {store} from './store.js';
-import {startSound,soundEffect,radioStatic} from './audio.js';
+import {startSound,soundEffect,radioStatic,ensureMediaSoundOn} from './audio.js';
 import {isMediaMuted} from './media-control.js';
 import {makeRadioAtmosphere} from './radio-ambience.js?v=3';
 import {mountCassette} from './cassette.js?v=10';
@@ -64,8 +64,7 @@ export function mountRadio(host){
  const playMood=async()=>{
   if(atmosphere.active){stopMood();$('[data-radio-status]').textContent='The station has gone quiet.';return;}
   if(!stations.length)return;
-  if(isMediaMuted())document.getElementById('sound-toggle')?.click();
-  if(isMediaMuted()){$('[data-radio-status]').textContent='Turn on sound using the music note above, then try again.';return;}
+  ensureMediaSoundOn();
   const ticket=++request;
   cassetteHost.dispatchEvent(new CustomEvent('maha:radio-play'));
   const button=$('[data-play-mood]');if(button)button.disabled=true;
