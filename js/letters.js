@@ -417,6 +417,23 @@ export function mountLetters(host,{visits=1,lastVisit=null,onPlay=()=>{},onKeep=
    const payload=await response.json();
    if(!Array.isArray(payload?.letters)||!payload.letters.length)throw new Error('Letters file has no envelopes');
    letters=payload.letters;
+   // The birthday envelope stays the same; only its message changes each July 7.
+   // Keep the original letter if the optional 70-year collection cannot load.
+   try{
+    const birthdayResponse=await fetch(new URL('../content/birthday-70-years.json?v=1',import.meta.url),{cache:'no-store',signal:controller.signal});
+    if(birthdayResponse.ok){
+     const collection=await birthdayResponse.json();
+     const year=Number(kuwaitDay(new Date()).slice(0,4));
+     const annual=Array.isArray(collection.letters)?collection.letters.find(entry=>entry.year===year):null;
+     const envelope=letters.find(letter=>letter.id==='when-birthday');
+     if(envelope&&typeof annual?.text==='string'&&annual.text.length>100){
+      envelope.pages=[annual.text];
+      envelope.noteTitles=[annual.title];
+      envelope.preview='A new birthday letter, written just for this July 7. ♡';
+     }
+    }
+   }catch(error){if(error?.name!=='AbortError')console.warn('Using original birthday letter',error);}
+
   } finally {clearTimeout(timeout);}
   try {
    const response=await fetch(new URL('../content/config.json',import.meta.url),{cache:'no-store'});
